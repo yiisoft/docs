@@ -2,7 +2,7 @@
 
 ## Failure Handlers
 
-Each middleware may have its own failure handler. A failure handler should **not** implement `RequestHandlerInterface` because it is specific to the middleware.
+Each middleware may have its own failure handler interface. A failure handler should **not** implement `RequestHandlerInterface` because it is specific to the middleware. Create a separate failure handler interface for each middleware.
 
 ### Example
 
