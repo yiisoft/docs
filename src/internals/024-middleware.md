@@ -7,6 +7,9 @@ Each middleware may have its own failure handler. A failure handler should **not
 ### Example
 
 ```php
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+
 interface AuthenticationFailureHandlerInterface
 {
     public function handle(ServerRequestInterface $request): ResponseInterface;
@@ -16,6 +19,10 @@ interface AuthenticationFailureHandlerInterface
 When a failure handler needs additional context, a second parameter can be added:
 
 ```php
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Throwable;
+
 interface ThrowableHandlerInterface
 {
     public function create(ServerRequestInterface $request, Throwable $throwable): ResponseInterface;
