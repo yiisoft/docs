@@ -155,7 +155,7 @@ Environment=APP_ENV=prod
 ExecStart=/usr/bin/php ./yii app:send-digests --no-interaction
 ```
 
-Allow enough time for your largest batch when choosing `TimeoutStartSec`. This example stops a stuck command after
+Choose a `TimeoutStartSec` value that gives your largest batch time to finish. This example stops a stuck command after
 15 minutes so that future runs can proceed.
 
 Save the timer as `/etc/systemd/system/yii-send-digests.timer`. The matching filename tells systemd which service to start.
