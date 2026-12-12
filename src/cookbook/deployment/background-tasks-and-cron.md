@@ -11,8 +11,10 @@ Use a lock to prevent overlapping runs, make retries safe, and choose **one** wa
 - If you already use [cron](#run-with-cron), schedule the command directly on the host.
 - With Docker Compose or Swarm, run [Supercronic](#run-with-supercronic-in-docker-compose-or-swarm)
   in a dedicated container.
-- If you want to define schedules in PHP, see the
+- To define schedules in PHP, see [Yii Scheduler](https://github.com/yiisoft/scheduler) or the
   [Symfony Scheduler integration guide](../third-party-integrations/symfony-scheduler-integration-guide.md).
+  Yii Scheduler supports a single cron entry with `schedule:run` or a long-running worker with `schedule:work`.
+  It doesn't have a stable release yet.
 
 ## Make retries safe
 
