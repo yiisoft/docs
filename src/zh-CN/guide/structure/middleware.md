@@ -1,29 +1,39 @@
 # 中间件
 
-Yii 通过基于 [PSR-7 HTTP 消息接口](https://www.php-fig.org/psr/psr-7/) 和 [PSR-15
-请求处理器/中间件接口](https://www.php-fig.org/psr/psr-15/) 构建的抽象层来处理 HTTP。
+Middleware runs after your application receives an HTTP request and before
+it sends the response.  It can inspect or modify the incoming request, the
+outgoing response, or both.
 
-应用程序由一个或多个中间件组成。中间件在请求和响应之间运行。当 URL
-被请求时，请求对象被传递给中间件调度器，后者开始逐个执行中间件。每个中间件在给定请求的情况下可以：
+Yii organizes middleware into a stack. The middleware dispatcher passes the
+request to the first middleware.  Each middleware can do one of two things:
 
-- 将请求传递给下一个中间件，并在其之前/之后执行一些工作。
-- 形成响应并返回它。
-
-根据所使用的中间件，应用程序的行为可能会有很大差异。
+- Pass the request on. Middleware can do work before it delegates, after it
+  receives the response, or both.  For example, it can start a timer before
+  passing the request on and log the elapsed time when the response returns.
+- Return a response directly and skip the rest of the stack.
 
 ![中间件](/images/guide/middleware.svg)
 
-在上图中，每个后续中间件都包裹着前一个中间件。或者，它也可以如下所示：
+Think of middleware as layers that wrap one another. The request travels
+from the outside in, and the response travels from the inside out.
+
+In the diagrams, the first middleware wraps the second, and the second wraps
+the action.  When the action returns a response, the second middleware can
+modify it before the first middleware receives it.
 
 ![中间件](/images/guide/middleware_alternative.svg)
 
 ## 使用中间件
 
-任何与 [PSR-15](https://www.php-fig.org/psr/psr-15/) 兼容的中间件都可以与 Yii
-一起使用，而且有很多。比如，您需要为应用程序的某个 URL 添加基本身份验证。依赖 URL 的中间件使用路由器配置，因此您需要修改路由器工厂。
+You can use any middleware that implements
+[PSR-15](https://www.php-fig.org/psr/psr-15/) with Yii.  To run middleware
+only for requests that match a particular route, add it to the route in the
+router configuration.
 
-身份验证中间件由 `middlewares/http-authentication` 包实现，因此在应用程序根目录中执行 `composer
-require middlewares/http-authentication`。
+For example, the `middlewares/http-authentication` package provides
+middleware for HTTP basic authentication.  To protect the `/basic-auth`
+route, first run `composer require middlewares/http-authentication` in the
+application root directory.
 
 现在在 DI 容器配置 `config/web.php` 中注册中间件：
 
@@ -62,9 +72,15 @@ return [
 ];
 ```
 
-配置路由时，您将 `/basic-auth` URL 绑定到由基本身份验证和操作本身组成的中间件链。链是一种特殊的中间件，它执行其配置的所有中间件。
+The router is part of the application's middleware stack.  When it matches
+`GET /basic-auth`, it passes the request through the route's own middleware
+stack.  Yii treats the action as the last middleware in this stack. The call
+to `prependMiddleware()` puts `BasicAuthentication` before
+`SiteController::auth()`.
 
-操作本身可以如下所示：
+If authentication fails, `BasicAuthentication` returns a response without
+calling the action.  If authentication succeeds, the middleware passes the
+username to the action in the `username` request attribute:
 
 ```php
 public function auth(ServerRequestInterface $request): ResponseInterface
@@ -75,9 +91,10 @@ public function auth(ServerRequestInterface $request): ResponseInterface
 }
 ```
 
-基本身份验证中间件将 `username` 写入请求属性，因此您可以在需要时访问该数据。
-
-要将中间件应用于整个应用程序（不考虑 URL），请调整 `config/application.php`：
+To require authentication for the entire application, register
+`BasicAuthentication` before the router in `config/web/di/application.php`
+instead of adding it to individual routes.  This way, the middleware checks
+credentials even when no route matches the request.
 
 ```php
 return [
@@ -103,17 +120,44 @@ return [
 
 ## 创建自己的中间件
 
-要创建中间件，您需要实现 `Psr\Http\Server\MiddlewareInterface` 的单个 `process` 方法：
+Use middleware to run logic before or after an action, such as checking
+credentials or adding a response header.  Implement
+`Psr\Http\Server\MiddlewareInterface` from
+[PSR-15](https://www.php-fig.org/psr/psr-15/)  and define its `process()`
+method. The request and response use
+[PSR-7](https://www.php-fig.org/psr/psr-7/) interfaces.
 
 ```php
 public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface;
 ```
 
-处理请求有多种方式，选择哪种取决于中间件应实现的目标。
+Yii passes the incoming request and a request handler to `process()`.
+**Your middleware decides whether to continue.** The handler lets you pass
+the request to the rest of the stack without knowing which middleware comes
+next. You don't need to create `$handler` yourself.
+
+For example, authentication middleware can check the credentials and decide
+what to do:
+
+- If the credentials are missing or invalid, return a `401 Unauthorized`
+  response without calling `$handler`.  The action never runs.
+- If the credentials are valid, call `$handler->handle($request)`. Return
+  the response unchanged or modify it first.
+
+Yii wraps each middleware in a request handler. Calling `handle()` invokes
+the next middleware's `process()` method.  If no middleware remains, Yii
+passes the fallback handler as `$handler`.
+
+> [!NOTE]
+> **When would you write a request handler?** For example, to customize the response when no route matches,
+> implement `Psr\Http\Server\RequestHandlerInterface` and register your class as the application's fallback handler.
+> The Yii application template uses `NotFoundHandler` for this purpose. Its `handle()` method receives only the request
+> and returns a `404 Not Found` response. At this point, there's no more middleware to call.
 
 ### 直接形成响应
 
-要直接响应，需要通过构造函数传递响应工厂：
+To create a response without calling the handler, inject a response factory
+through the constructor:
 
 ```php
 <?php
@@ -142,10 +186,12 @@ final readonly class RespondingMiddleware implements MiddlewareInterface
 }
 ```
 
-### 将处理委托给下一个中间件
+### Delegating to the request handler
 
-如果中间件既不打算形成响应或更改请求，也无法在此时执行任何操作，
-则可以将处理留给栈中的下一个中间件：
+If your middleware has nothing to do for a particular request, delegate to
+the supplied request handler and return its response unchanged. For example,
+middleware that checks file uploads can skip its checks when the request
+contains no files.
 
 ```php
 public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
@@ -167,12 +213,65 @@ return $handler->handle($request);
 $answer = $request->getAttribute('answer');
 ```
 
-### 捕获响应以操作它
+### Modifying the response
 
-您可能希望捕获响应以对其进行操作。这对于添加 CORS 标头、gzip 压缩内容等非常有用。
+To modify a response after an action or another middleware creates it, call `$handler->handle($request)`
+and work with the response it returns. For example, you can add CORS headers or compress the body with gzip.
+
+Use `withHeader()` to add or replace a response header.
+
+To tell browsers to respect the declared content type, create
+`src/Web/Middleware/SecurityHeadersMiddleware.php` in the Yii application
+template:
 
 ```php
-$response = $handler->handle($request);
-// extra handing
-return $response;
+<?php
+
+declare(strict_types=1);
+
+namespace App\Web\Middleware;
+
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\MiddlewareInterface;
+use Psr\Http\Server\RequestHandlerInterface;
+
+final readonly class SecurityHeadersMiddleware implements MiddlewareInterface
+{
+    public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
+    {
+        $response = $handler->handle($request);
+
+        return $response->withHeader('X-Content-Type-Options', 'nosniff');
+    }
+}
 ```
+
+PSR-7 responses are immutable. `withHeader()` returns a new response and
+leaves `$response` unchanged.  Return the new response from `process()` to
+keep the header.
+
+In `config/web/di/application.php`, import
+`App\Web\Middleware\SecurityHeadersMiddleware` and add it immediately before
+`Router::class` in the `withMiddlewares()` list:
+
+```php
+// ...
+SecurityHeadersMiddleware::class,
+Router::class,
+```
+
+The request reaches `SecurityHeadersMiddleware` before the router. Once the
+router returns a response, the middleware adds the header. If an earlier
+middleware returns a response without delegating,
+`SecurityHeadersMiddleware` never runs.
+
+To check the result, open the Network tab in your browser’s developer tools
+and reload the page.  Select the page request and look for
+`X-Content-Type-Options: nosniff` in the response headers.
+
+> [!NOTE]
+> If you change the response body, use `withBody()` to supply a new stream. Remove or recalculate headers
+> such as `Content-Length`, `ETag`, and `Content-Digest` that describe the original body.
+> For large responses, process the stream in chunks or let the web server handle compression
+> to avoid loading the entire body into memory.

@@ -1,37 +1,39 @@
 # Middleware
 
-Yii works with HTTP using the abstraction layer built around [PSR-7 HTTP
-message interfaces](https://www.php-fig.org/psr/psr-7/)  and [PSR-15 request
-handler/middleware interfaces](https://www.php-fig.org/psr/psr-15/).
+Middleware runs after your application receives an HTTP request and before
+it sends the response.  It can inspect or modify the incoming request, the
+outgoing response, or both.
 
-The application is composed of one or several middleware. Middleware runs
-between request and response.  When the URL is requested, the request object
-is passed to the middleware dispatcher that starts executing middleware one
-after another.  Each middleware, given the request, can:
+Yii organizes middleware into a stack. The middleware dispatcher passes the
+request to the first middleware.  Each middleware can do one of two things:
 
-- Pass the request to the next middleware performing some work before /
-  after it.
-- Form the response and return it.
-
-Depending on middleware used, application behavior may vary significantly.
+- Pass the request on. Middleware can do work before it delegates, after it
+  receives the response, or both.  For example, it can start a timer before
+  passing the request on and log the elapsed time when the response returns.
+- Return a response directly and skip the rest of the stack.
 
 ![Middleware](/images/guide/middleware.svg)
 
-In the above each next middleware wraps the previous
-middleware. Alternatively, it could be presented as follows:
+Think of middleware as layers that wrap one another. The request travels
+from the outside in, and the response travels from the inside out.
+
+In the diagrams, the first middleware wraps the second, and the second wraps
+the action.  When the action returns a response, the second middleware can
+modify it before the first middleware receives it.
 
 ![Middleware](/images/guide/middleware_alternative.svg)
 
 ## Using middleware
 
-Any [PSR-15](https://www.php-fig.org/psr/psr-15/) compatible middleware
-could be used with Yii, and there are many.  Say, you need to add basic
-authentication to one of the application URLs.  URL-dependent middleware is
-configured using router, so you need to change the router factory.
+You can use any middleware that implements
+[PSR-15](https://www.php-fig.org/psr/psr-15/) with Yii.  To run middleware
+only for requests that match a particular route, add it to the route in the
+router configuration.
 
-Authentication middleware is implemented by
-`middlewares/http-authentication` package so execute `composer require
-middlewares/http-authentication` in the application root directory.
+For example, the `middlewares/http-authentication` package provides
+middleware for HTTP basic authentication.  To protect the `/basic-auth`
+route, first run `composer require middlewares/http-authentication` in the
+application root directory.
 
 Now register the middleware in DI container configuration `config/web.php`:
 
@@ -70,12 +72,15 @@ return [
 ];
 ```
 
-When configuring routing, you're binding `/basic-auth` URL to a chain of
-middleware consisting of basic authentication, and the action itself. A
-chain is a special middleware that executes all the middleware it's
-configured with.
+The router is part of the application's middleware stack.  When it matches
+`GET /basic-auth`, it passes the request through the route's own middleware
+stack.  Yii treats the action as the last middleware in this stack. The call
+to `prependMiddleware()` puts `BasicAuthentication` before
+`SiteController::auth()`.
 
-The action itself could be the following:
+If authentication fails, `BasicAuthentication` returns a response without
+calling the action.  If authentication succeeds, the middleware passes the
+username to the action in the `username` request attribute:
 
 ```php
 public function auth(ServerRequestInterface $request): ResponseInterface
@@ -86,11 +91,10 @@ public function auth(ServerRequestInterface $request): ResponseInterface
 }
 ```
 
-Basic authentication middleware wrote to request `username` attribute, so
-you can access the data if needed.
-
-To apply middleware to application overall regardless of URL, adjust
-`config/application.php`:
+To require authentication for the entire application, register
+`BasicAuthentication` before the router in `config/web/di/application.php`
+instead of adding it to individual routes.  This way, the middleware checks
+credentials even when no route matches the request.
 
 ```php
 return [
@@ -116,19 +120,44 @@ return [
 
 ## Creating your own middleware
 
-To create middleware, you need to implement a single `process` method of
-`Psr\Http\Server\MiddlewareInterface`:
+Use middleware to run logic before or after an action, such as checking
+credentials or adding a response header.  Implement
+`Psr\Http\Server\MiddlewareInterface` from
+[PSR-15](https://www.php-fig.org/psr/psr-15/)  and define its `process()`
+method. The request and response use
+[PSR-7](https://www.php-fig.org/psr/psr-7/) interfaces.
 
 ```php
 public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface;
 ```
 
-There are multiple ways to handle a request, and choosing one depends on
-what the middleware should achieve.
+Yii passes the incoming request and a request handler to `process()`.
+**Your middleware decides whether to continue.** The handler lets you pass
+the request to the rest of the stack without knowing which middleware comes
+next. You don't need to create `$handler` yourself.
+
+For example, authentication middleware can check the credentials and decide
+what to do:
+
+- If the credentials are missing or invalid, return a `401 Unauthorized`
+  response without calling `$handler`.  The action never runs.
+- If the credentials are valid, call `$handler->handle($request)`. Return
+  the response unchanged or modify it first.
+
+Yii wraps each middleware in a request handler. Calling `handle()` invokes
+the next middleware's `process()` method.  If no middleware remains, Yii
+passes the fallback handler as `$handler`.
+
+> [!NOTE]
+> **When would you write a request handler?** For example, to customize the response when no route matches,
+> implement `Psr\Http\Server\RequestHandlerInterface` and register your class as the application's fallback handler.
+> The Yii application template uses `NotFoundHandler` for this purpose. Its `handle()` method receives only the request
+> and returns a `404 Not Found` response. At this point, there's no more middleware to call.
 
 ### Forming a response directly
 
-To respond directly, one needs a response factory passed via constructor:
+To create a response without calling the handler, inject a response factory
+through the constructor:
 
 ```php
 <?php
@@ -157,10 +186,12 @@ final readonly class RespondingMiddleware implements MiddlewareInterface
 }
 ```
 
-### Delegating handling to the next middleware
+### Delegating to the request handler
 
-If middleware either isn't intended to form a response or change the request or can't do anything this time,
-handling could be left to the next middleware in the stack:  
+If your middleware has nothing to do for a particular request, delegate to
+the supplied request handler and return its response unchanged. For example,
+middleware that checks file uploads can skip its checks when the request
+contains no files.
 
 ```php
 public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
@@ -183,13 +214,65 @@ To get it in the next middleware:
 $answer = $request->getAttribute('answer');
 ```
 
-### Capturing response to manipulate it
+### Modifying the response
 
-You may want to capture the response to manipulate it. It could be useful
-for adding CORS headers, gzipping content, etc.
+To modify a response after an action or another middleware creates it, call `$handler->handle($request)`
+and work with the response it returns. For example, you can add CORS headers or compress the body with gzip.
+
+Use `withHeader()` to add or replace a response header.
+
+To tell browsers to respect the declared content type, create
+`src/Web/Middleware/SecurityHeadersMiddleware.php` in the Yii application
+template:
 
 ```php
-$response = $handler->handle($request);
-// extra handing
-return $response;
+<?php
+
+declare(strict_types=1);
+
+namespace App\Web\Middleware;
+
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\MiddlewareInterface;
+use Psr\Http\Server\RequestHandlerInterface;
+
+final readonly class SecurityHeadersMiddleware implements MiddlewareInterface
+{
+    public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
+    {
+        $response = $handler->handle($request);
+
+        return $response->withHeader('X-Content-Type-Options', 'nosniff');
+    }
+}
 ```
+
+PSR-7 responses are immutable. `withHeader()` returns a new response and
+leaves `$response` unchanged.  Return the new response from `process()` to
+keep the header.
+
+In `config/web/di/application.php`, import
+`App\Web\Middleware\SecurityHeadersMiddleware` and add it immediately before
+`Router::class` in the `withMiddlewares()` list:
+
+```php
+// ...
+SecurityHeadersMiddleware::class,
+Router::class,
+```
+
+The request reaches `SecurityHeadersMiddleware` before the router. Once the
+router returns a response, the middleware adds the header. If an earlier
+middleware returns a response without delegating,
+`SecurityHeadersMiddleware` never runs.
+
+To check the result, open the Network tab in your browser’s developer tools
+and reload the page.  Select the page request and look for
+`X-Content-Type-Options: nosniff` in the response headers.
+
+> [!NOTE]
+> If you change the response body, use `withBody()` to supply a new stream. Remove or recalculate headers
+> such as `Content-Length`, `ETag`, and `Content-Digest` that describe the original body.
+> For large responses, process the stream in chunks or let the web server handle compression
+> to avoid loading the entire body into memory.

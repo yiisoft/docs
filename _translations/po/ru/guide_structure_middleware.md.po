@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-29 17:10+0000\n"
+"POT-Creation-Date: 2026-12-12 19:57+0000\n"
 "PO-Revision-Date: 2025-09-04 11:19+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -24,27 +24,22 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/middleware.md
-msgid "Yii works with HTTP using the abstraction layer built around [PSR-7 HTTP message interfaces](https://www.php-fig.org/psr/psr-7/)  and [PSR-15 request handler/middleware interfaces](https://www.php-fig.org/psr/psr-15/)."
+msgid "Middleware runs after your application receives an HTTP request and before it sends the response.  It can inspect or modify the incoming request, the outgoing response, or both."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/middleware.md
-msgid "The application is composed of one or several middleware. Middleware runs between request and response.  When the URL is requested, the request object is passed to the middleware dispatcher that starts executing middleware one after another.  Each middleware, given the request, can:"
+msgid "Yii organizes middleware into a stack. The middleware dispatcher passes the request to the first middleware.  Each middleware can do one of two things:"
 msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/structure/middleware.md
-msgid "Pass the request to the next middleware performing some work before / after it."
+msgid "Pass the request on. Middleware can do work before it delegates, after it receives the response, or both.  For example, it can start a timer before passing the request on and log the elapsed time when the response returns."
 msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/structure/middleware.md
-msgid "Form the response and return it."
-msgstr ""
-
-#. type: Plain text
-#: ../src/guide/structure/middleware.md
-msgid "Depending on middleware used, application behavior may vary significantly."
+msgid "Return a response directly and skip the rest of the stack."
 msgstr ""
 
 #. type: Plain text
@@ -54,7 +49,12 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/middleware.md
-msgid "In the above each next middleware wraps the previous middleware. Alternatively, it could be presented as follows:"
+msgid "Think of middleware as layers that wrap one another. The request travels from the outside in, and the response travels from the inside out."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/structure/middleware.md
+msgid "In the diagrams, the first middleware wraps the second, and the second wraps the action.  When the action returns a response, the second middleware can modify it before the first middleware receives it."
 msgstr ""
 
 #. type: Plain text
@@ -70,12 +70,12 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/middleware.md
-msgid "Any [PSR-15](https://www.php-fig.org/psr/psr-15/) compatible middleware could be used with Yii, and there are many.  Say, you need to add basic authentication to one of the application URLs.  URL-dependent middleware is configured using router, so you need to change the router factory."
+msgid "You can use any middleware that implements [PSR-15](https://www.php-fig.org/psr/psr-15/) with Yii.  To run middleware only for requests that match a particular route, add it to the route in the router configuration."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/middleware.md
-msgid "Authentication middleware is implemented by `middlewares/http-authentication` package so execute `composer require middlewares/http-authentication` in the application root directory."
+msgid "For example, the `middlewares/http-authentication` package provides middleware for HTTP basic authentication.  To protect the `/basic-auth` route, first run `composer require middlewares/http-authentication` in the application root directory."
 msgstr ""
 
 #. type: Plain text
@@ -129,15 +129,13 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/middleware.md
-msgid "When configuring routing, you're binding `/basic-auth` URL to a chain of middleware consisting of basic authentication, and the action itself. A chain is a special middleware that executes all the middleware it's configured with."
+msgid "The router is part of the application's middleware stack.  When it matches `GET /basic-auth`, it passes the request through the route's own middleware stack.  Yii treats the action as the last middleware in this stack. The call to `prependMiddleware()` puts `BasicAuthentication` before `SiteController::auth()`."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/middleware.md
-#, fuzzy
-#| msgid "That's equal to the following:"
-msgid "The action itself could be the following:"
-msgstr "Это соответствует:"
+msgid "If authentication fails, `BasicAuthentication` returns a response without calling the action.  If authentication succeeds, the middleware passes the username to the action in the `username` request attribute:"
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/guide/structure/middleware.md
@@ -153,12 +151,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/middleware.md
-msgid "Basic authentication middleware wrote to request `username` attribute, so you can access the data if needed."
-msgstr ""
-
-#. type: Plain text
-#: ../src/guide/structure/middleware.md
-msgid "To apply middleware to application overall regardless of URL, adjust `config/application.php`:"
+msgid "To require authentication for the entire application, register `BasicAuthentication` before the router in `config/web/di/application.php` instead of adding it to individual routes.  This way, the middleware checks credentials even when no route matches the request."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -231,7 +224,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/middleware.md
-msgid "To create middleware, you need to implement a single `process` method of `Psr\\Http\\Server\\MiddlewareInterface`:"
+msgid "Use middleware to run logic before or after an action, such as checking credentials or adding a response header.  Implement `Psr\\Http\\Server\\MiddlewareInterface` from [PSR-15](https://www.php-fig.org/psr/psr-15/)  and define its `process()` method. The request and response use [PSR-7](https://www.php-fig.org/psr/psr-7/) interfaces."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -242,7 +235,38 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/middleware.md
-msgid "There are multiple ways to handle a request, and choosing one depends on what the middleware should achieve."
+msgid "Yii passes the incoming request and a request handler to `process()`.  **Your middleware decides whether to continue.** The handler lets you pass the request to the rest of the stack without knowing which middleware comes next. You don't need to create `$handler` yourself."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/structure/middleware.md
+msgid "For example, authentication middleware can check the credentials and decide what to do:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/guide/structure/middleware.md
+msgid "If the credentials are missing or invalid, return a `401 Unauthorized` response without calling `$handler`.  The action never runs."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/guide/structure/middleware.md
+msgid "If the credentials are valid, call `$handler->handle($request)`. Return the response unchanged or modify it first."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/structure/middleware.md
+msgid "Yii wraps each middleware in a request handler. Calling `handle()` invokes the next middleware's `process()` method.  If no middleware remains, Yii passes the fallback handler as `$handler`."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/structure/middleware.md
+#, no-wrap
+msgid ""
+"> [!NOTE]\n"
+"> **When would you write a request handler?** For example, to customize the response when no route matches,\n"
+"> implement `Psr\\Http\\Server\\RequestHandlerInterface` and register your class as the application's fallback handler.\n"
+"> The Yii application template uses `NotFoundHandler` for this purpose. Its `handle()` method receives only the request\n"
+"> and returns a `404 Not Found` response. At this point, there's no more middleware to call.\n"
 msgstr ""
 
 #. type: Title ###
@@ -253,7 +277,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/middleware.md
-msgid "To respond directly, one needs a response factory passed via constructor:"
+msgid "To create a response without calling the handler, inject a response factory through the constructor:"
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -289,15 +313,12 @@ msgstr ""
 #. type: Title ###
 #: ../src/guide/structure/middleware.md
 #, no-wrap
-msgid "Delegating handling to the next middleware"
+msgid "Delegating to the request handler"
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/middleware.md
-#, no-wrap
-msgid ""
-"If middleware either isn't intended to form a response or change the request or can't do anything this time,\n"
-"handling could be left to the next middleware in the stack:  \n"
+msgid "If your middleware has nothing to do for a particular request, delegate to the supplied request handler and return its response unchanged. For example, middleware that checks file uploads can skip its checks when the request contains no files."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -337,19 +358,111 @@ msgstr ""
 #. type: Title ###
 #: ../src/guide/structure/middleware.md
 #, no-wrap
-msgid "Capturing response to manipulate it"
+msgid "Modifying the response"
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/middleware.md
-msgid "You may want to capture the response to manipulate it. It could be useful for adding CORS headers, gzipping content, etc."
+#, no-wrap
+msgid ""
+"To modify a response after an action or another middleware creates it, call `$handler->handle($request)`\n"
+"and work with the response it returns. For example, you can add CORS headers or compress the body with gzip.\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/structure/middleware.md
+msgid "Use `withHeader()` to add or replace a response header."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/structure/middleware.md
+msgid "To tell browsers to respect the declared content type, create `src/Web/Middleware/SecurityHeadersMiddleware.php` in the Yii application template:"
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/guide/structure/middleware.md
+#, fuzzy, no-wrap
+#| msgid ""
+#| "final class MyService implements MyServiceInterface\n"
+#| "{\n"
+#| "    public function __construct(int $amount)\n"
+#| "    {\n"
+#| "    }\n"
+#| "\n"
+#| "    public function setDiscount(int $discount): void\n"
+#| "    {\n"
+#| "    \n"
+#| "    }\n"
+#| "}\n"
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"namespace App\\Web\\Middleware;\n"
+"\n"
+"use Psr\\Http\\Message\\ResponseInterface;\n"
+"use Psr\\Http\\Message\\ServerRequestInterface;\n"
+"use Psr\\Http\\Server\\MiddlewareInterface;\n"
+"use Psr\\Http\\Server\\RequestHandlerInterface;\n"
+"\n"
+"final readonly class SecurityHeadersMiddleware implements MiddlewareInterface\n"
+"{\n"
+"    public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface\n"
+"    {\n"
+"        $response = $handler->handle($request);\n"
+"\n"
+"        return $response->withHeader('X-Content-Type-Options', 'nosniff');\n"
+"    }\n"
+"}\n"
+msgstr ""
+"class MyService implements MyServiceInterface\n"
+"{\n"
+"    public function __construct(int $amount)\n"
+"    {\n"
+"    }\n"
+"\n"
+"    public function setDiscount(int $discount): void\n"
+"    {\n"
+"    \n"
+"    }\n"
+
+#. type: Plain text
+#: ../src/guide/structure/middleware.md
+msgid "PSR-7 responses are immutable. `withHeader()` returns a new response and leaves `$response` unchanged.  Return the new response from `process()` to keep the header."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/structure/middleware.md
+msgid "In `config/web/di/application.php`, import `App\\Web\\Middleware\\SecurityHeadersMiddleware` and add it immediately before `Router::class` in the `withMiddlewares()` list:"
 msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/guide/structure/middleware.md
 #, no-wrap
 msgid ""
-"$response = $handler->handle($request);\n"
-"// extra handing\n"
-"return $response;\n"
+"// ...\n"
+"SecurityHeadersMiddleware::class,\n"
+"Router::class,\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/structure/middleware.md
+msgid "The request reaches `SecurityHeadersMiddleware` before the router. Once the router returns a response, the middleware adds the header. If an earlier middleware returns a response without delegating, `SecurityHeadersMiddleware` never runs."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/structure/middleware.md
+msgid "To check the result, open the Network tab in your browser’s developer tools and reload the page.  Select the page request and look for `X-Content-Type-Options: nosniff` in the response headers."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/structure/middleware.md
+#, no-wrap
+msgid ""
+"> [!NOTE]\n"
+"> If you change the response body, use `withBody()` to supply a new stream. Remove or recalculate headers\n"
+"> such as `Content-Length`, `ETag`, and `Content-Digest` that describe the original body.\n"
+"> For large responses, process the stream in chunks or let the web server handle compression\n"
+"> to avoid loading the entire body into memory.\n"
 msgstr ""
