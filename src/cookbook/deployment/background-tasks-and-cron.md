@@ -5,7 +5,7 @@ and a deployment might interrupt a run. Make the command safe to retry, then cho
 
 - On a Linux host with systemd, use a [timer](#run-with-a-systemd-timer). It prevents overlapping runs of the
   same service and sends output to the journal by default.
-- If you already use [cron](#run-with-cron), wrap the command in `flock` to skip a run while the previous one is active.
+- If you already use [cron](#run-with-cron), schedule the command directly on the host or through Docker Compose.
 - If you want to define schedules in PHP, see the
   [Symfony Scheduler integration guide](../third-party-integrations/symfony-scheduler-integration-guide.md).
 
@@ -53,6 +53,16 @@ return [
 ];
 ```
 
+## Prevent overlapping runs
+
+Yii console commands extend Symfony's `Command`. Use Symfony Console's
+[`LockableTrait`](https://symfony.com/doc/current/console/lockable_trait.html) so scheduled and manual runs
+acquire the same lock. Install the Symfony Lock component in your application.
+
+```shell
+composer require symfony/lock
+```
+
 Create `src/Console/SendDigestsCommand.php`.
 
 ```php
@@ -64,6 +74,7 @@ namespace App\Console;
 
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Command\LockableTrait;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Yiisoft\Yii\Console\ExitCode;
@@ -71,6 +82,8 @@ use Yiisoft\Yii\Console\ExitCode;
 #[AsCommand(name: 'app:send-digests', description: 'Sends due email digests.')]
 final class SendDigestsCommand extends Command
 {
+    use LockableTrait;
+
     public function __construct(private readonly DigestSenderInterface $digestSender)
     {
         parent::__construct();
@@ -78,13 +91,31 @@ final class SendDigestsCommand extends Command
 
     protected function execute(InputInterface $_input, OutputInterface $output): int
     {
-        $count = $this->digestSender->sendDueDigests();
-        $output->writeln("Digests sent: $count");
+        if (!$this->lock()) {
+            $output->writeln('Another digest run is still active.');
 
-        return ExitCode::OK;
+            return ExitCode::OK;
+        }
+
+        try {
+            $count = $this->digestSender->sendDueDigests();
+            $output->writeln("Digests sent: $count");
+
+            return ExitCode::OK;
+        } finally {
+            $this->release();
+        }
     }
 }
 ```
+
+By default, `lock()` uses the command name and returns immediately if another run holds the lock.
+The command skips that run and exits with `0`. The `finally` block releases the lock even if sending fails.
+
+The trait uses `SemaphoreStore` when the PHP `sysvsem` extension is available and `FlockStore` otherwise.
+Run the command as the same user with the same PHP configuration and access to the same system semaphores
+or temporary directory. If you host several applications or environments together, pass an application-specific
+name such as `$this->lock('example-prod:send-digests')` to keep their locks separate.
 
 Add the following entry to the array in `config/console/commands.php`. The template already imports
 `App\Console` with `use App\Console;`.
@@ -154,7 +185,7 @@ use `sudo systemctl start yii-send-digests.service` so the same overlap protecti
 
 ## Run with cron
 
-On Linux with util-linux installed, create a directory for the lock and log outside the release directory.
+The command handles locking, so cron can invoke it directly. Keep the log outside the release directory.
 Choose the account that will own the crontab before creating the directory.
 
 - For PHP on the host, use the application account, such as `www-data`.
@@ -173,33 +204,31 @@ In that user's crontab, set the environment explicitly. Adapt the paths to your 
 ```txt
 APP_ENV=prod
 JOBS=/var/www/example.com/shared/jobs
-* * * * * (cd /var/www/example.com/current && /usr/bin/flock -n -E 0 "$JOBS/digests.lock" /usr/bin/php ./yii app:send-digests --no-interaction) >> "$JOBS/digests.log" 2>&1
+* * * * * (cd /var/www/example.com/current && /usr/bin/php ./yii app:send-digests --no-interaction) >> "$JOBS/digests.log" 2>&1
 ```
-
-With `-n -E 0`, [flock](https://man7.org/linux/man-pages/man1/flock.1.html) exits successfully without waiting if
-another process holds the lock. Other lock errors and command failures still produce a non-zero exit code.
-Use the same wrapper for manual runs. Acquiring the same file lock again inside PHP would cause the command to skip
-its own work.
 
 For Docker Compose, use the deployment account's crontab. Keep the environment settings above and replace the
 scheduled line with the following. It assumes the Compose file is in the application root and the running service
-is named `app`. The lock and log stay on the host. Pass the environment into the container and disable terminal
-allocation with `-T`.
+is named `app`. The command acquires its lock inside the container. The shell redirects output to the host log.
+Use `-T` to disable terminal allocation.
 
 ```txt
-* * * * * (cd /var/www/example.com/current && /usr/bin/flock -n -E 0 "$JOBS/digests.lock" /usr/bin/docker compose exec -T -e APP_ENV=prod app php ./yii app:send-digests --no-interaction) >> "$JOBS/digests.log" 2>&1
+* * * * * (cd /var/www/example.com/current && /usr/bin/docker compose exec -T -e APP_ENV=prod app php ./yii app:send-digests --no-interaction) >> "$JOBS/digests.log" 2>&1
 ```
 
 Rotate the log and monitor the time of the last successful run. Cron doesn't automatically alert you about a
 non-zero exit code, and the redirection above sends both output streams to the log.
 
-## Coordinate multiple entry points or servers
+## Coordinate multiple containers or servers
 
-Run the scheduler on one host when possible. A local file lock or systemd service only coordinates runs on that host.
-If several entry points must invoke the command directly, move locking into the application with
-[Yii Mutex](https://github.com/yiisoft/mutex) and remove the cron wrapper's `flock` command.
-Use the same lock name everywhere and choose a backend shared by all callers, such as
-[PostgreSQL](https://github.com/yiisoft/mutex-pdo-pgsql) or [Redis](https://github.com/yiisoft/mutex-redis).
+Run the scheduler on one host when possible. Separate containers can have isolated semaphores and temporary
+directories even on the same host. If multiple containers or servers can run the command, configure the trait's
+`$lockFactory` with a [shared Symfony Lock store](https://symfony.com/doc/current/lock.html#available-stores)
+and use the same lock name on every instance.
+
+If other commands or workers also send digests, put the lock around the shared operation in the mail service
+instead. [Yii Mutex](https://github.com/yiisoft/mutex) provides a `Synchronizer` for this purpose, with drivers for
+[PostgreSQL](https://github.com/yiisoft/mutex-pdo-pgsql) and [Redis](https://github.com/yiisoft/mutex-redis).
 For locks with an expiration time, account for the longest expected run.
 
 Log failures with a digest identifier so you can investigate retries without storing email contents or credentials.
