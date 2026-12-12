@@ -105,7 +105,7 @@ XSS 或跨站脚本攻击发生在向浏览器输出 HTML 时输出未正确转�
 <?= \Yiisoft\Html\Html::encode($username) ?>
 ```
 
-如果它应该是 HTML，您可以从 [HtmlPurifier](http://htmlpurifier.org/)
+如果它应该是 HTML，您可以从 [HtmlPurifier](https://github.com/ezyang/htmlpurifier)
 获得一些帮助。请注意，HtmlPurifier 处理相当繁重，因此请考虑添加缓存。
 
 有关该主题的进一步阅读：
@@ -142,7 +142,13 @@ CSRF 是跨站请求伪造的缩写。其思想是许多应用程序假设来自
    [RFC2616](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html)。
 2. 保持 Yii CSRF 保护启用。
 
-Yii 将 CSRF 保护作为 `Yiisoft\Yii\Web\Middleware\Csrf` 中间件。确保它在您的应用程序中间件堆栈中。
+Yii has CSRF protection via `Yiisoft\Csrf\CsrfTokenMiddleware` from the
+[`yiisoft/csrf`](https://github.com/yiisoft/csrf) package.  Make sure it's
+in your application middleware stack. For AJAX/SPA backends that use
+cookie-based authentication, the same package provides
+`Yiisoft\Csrf\CsrfHeaderMiddleware` — an alternative approach that relies on
+custom request headers and the CORS preflight mechanism instead of
+token-in-form.
 
 有关该主题的进一步阅读：
 
@@ -169,8 +175,8 @@ Yii 将 CSRF 保护作为 `Yiisoft\Yii\Web\Middleware\Csrf` 中间件。确保�
 
 有关该主题的进一步阅读：
 
-- <https://owasp.org/www-project-.net/articles/Exception_Handling.md>
-- <https://owasp.org/www-pdf-archive/OWASP_Top_10_2007.pdf>
+- <https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html>
+- <https://owasp.org/www-project-top-ten/>
 
 
 ## 通过 TLS 使用安全连接

@@ -122,7 +122,7 @@ XSS или кросс-сайтинговый скриптинг становит
 ```
 
 Если нужно вывести HTML, вам лучше воспользоваться
-[HtmlPurifier](http://htmlpurifier.org/).
+[HtmlPurifier](https://github.com/ezyang/htmlpurifier).
 Обратите внимание, что обработка с помощью HtmlPurifier довольно тяжела,
 поэтому рассмотрите возможность использования кеширования.
 
@@ -167,8 +167,13 @@ CSRF — это аббревиатура для межсайтинговой п�
    [RFC2616](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html).
 2. Держите защиту CSRF в Yii включенной.
 
-Yii имеет защиту от CSRF в middleware `Yiisoft\Yii\Web\Middleware\Csrf`.
-Убедитесь, что она используется в вашем приложении.
+Yii has CSRF protection via `Yiisoft\Csrf\CsrfTokenMiddleware` from the
+[`yiisoft/csrf`](https://github.com/yiisoft/csrf) package.  Make sure it's
+in your application middleware stack. For AJAX/SPA backends that use
+cookie-based authentication, the same package provides
+`Yiisoft\Csrf\CsrfHeaderMiddleware` — an alternative approach that relies on
+custom request headers and the CORS preflight mechanism instead of
+token-in-form.
 
 Дополнительная информация по теме:
 
@@ -206,8 +211,8 @@ Yii имеет защиту от CSRF в middleware `Yiisoft\Yii\Web\Middleware\
 
 Дополнительная информация по теме:
 
-- <https://owasp.org/www-project-.net/articles/Exception_Handling.md>
-- <https://owasp.org/www-pdf-archive/OWASP_Top_10_2007.pdf>
+- <https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html>
+- <https://owasp.org/www-project-top-ten/>
 
 
 ## Использование безопасного подключения через TLS

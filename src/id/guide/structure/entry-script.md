@@ -24,7 +24,7 @@ Entry scripts mainly perform the following work with the help of
 * With the help of an emitter that transforms a response object into an
   actual HTTP response that's sent to the client browser.
 
-## Web Applications <span id="web-applications"></span>
+## Web Applications
 
 The following is the code in the entry script for the application template:
 
@@ -56,7 +56,7 @@ $runner->run();
 ```
 
 
-## Console Applications <span id="console-applications"></span>
+## Console Applications
 
 Similarly, the following is the code for the entry script of a console
 application:
@@ -107,9 +107,10 @@ try {
 
 ## Alternative runtimes
 
-For alternative runtimes such as FrankenPHP, RoadRunner, or Swoole, special
-entry scripts should be used. See:
+For alternative runtimes such as FrankenPHP, Rapira, RoadRunner, or Swoole,
+special entry scripts should be used. See:
 
 - [Using Yii with FrankenPHP](../tutorial/using-yii-with-frankenphp.md)
+- [Using Yii with Rapira](../tutorial/using-yii-with-rapira.md)
 - [Using Yii with RoadRunner](../tutorial/using-yii-with-roadrunner.md)
 - [Using Yii with Swoole](../tutorial/using-yii-with-swoole.md)
