@@ -21,23 +21,30 @@ also protects the event ID. An unsigned header can't reliably identify a duplica
 
 ## Route
 
-Add a dedicated route in `config/common/routes.php`:
+Follow [Disabling CSRF protection](disabling-csrf-protection.md) to move `CsrfTokenMiddleware` from the
+global middleware list to your route group. The provider authenticates requests with a signature,
+so skip the group's CSRF check for the webhook route only.
+
+In `config/common/routes.php`, add the route to the group alongside your existing routes:
 
 ```php
 use App\Web\Webhook\IncomingWebhookAction;
+use Yiisoft\Csrf\CsrfTokenMiddleware;
+use Yiisoft\Router\Group;
 use Yiisoft\Router\Route;
 
 return [
-    // ...
-    Route::post('/webhooks/example')
-        ->action(IncomingWebhookAction::class)
-        ->name('webhook/example'),
+    Group::create()
+        ->middleware(CsrfTokenMiddleware::class)
+        ->routes(
+            // Existing routes...
+            Route::post('/webhooks/example')
+                ->disableMiddleware(CsrfTokenMiddleware::class)
+                ->action(IncomingWebhookAction::class)
+                ->name('webhook/example'),
+        ),
 ];
 ```
-
-The provider can't send a browser's CSRF token. In the application template, move `CsrfTokenMiddleware`
-from the global middleware list to the group containing your browser routes. Keep the webhook route outside
-that group. See [Disabling CSRF protection](disabling-csrf-protection.md).
 
 ## Store incoming events
 

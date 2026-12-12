@@ -2,109 +2,68 @@
 
 ## How CSRF protection works {#what-is-csrf-protection}
 
-Cross-Site Request Forgery (CSRF) protection is a security mechanism that prevents malicious websites from making 
-unauthorized requests on behalf of authenticated users. Yii3 includes built-in CSRF protection through 
-the `Yiisoft\Csrf\CsrfTokenMiddleware` middleware.
+A browser can send a user's session cookie with a request that another site initiates.
+To prevent cross-site request forgery (CSRF), Yii's `CsrfTokenMiddleware` checks for a token that
+the other site can't read. By default, the middleware skips this check for `GET`, `HEAD`, and `OPTIONS`.
+Use these methods only for operations that don't change application state.
 
-For a comprehensive understanding of CSRF attacks and protection mechanisms, see
-the [Security best practices](../guide/security/best-practices.md#avoiding-csrf) section in the main guide.
+See [Avoiding CSRF](../guide/security/best-practices.md#avoiding-csrf) for more details.
 
 ## When to disable CSRF protection
 
-Keep CSRF protection on routes that use browser cookies for authentication.
+Keep CSRF protection on browser forms, including login forms, and on any route that accepts credentials
+the browser sends automatically. This includes JSON APIs that accept a session cookie, even if they also
+accept a bearer token.
 
-<a id="when-external-systems-cannot-provide-csrf-tokens"></a>
+You can omit the CSRF token check when the route requires credentials that the client supplies explicitly
+and ignores browser credentials. Examples include:
 
-### Requests from external systems
-
-External services can't send a browser's CSRF token. If a route authenticates requests independently
-of browser cookies, you can exclude it from CSRF protection. Examples include:
-
-- **Third-party integrations**: External services that authenticate with an API key
-- **Mobile applications**: Native mobile apps typically don't use cookies or sessions in the same way as web browsers
-- **Server-to-server communication**: API endpoints designed for machine-to-machine communication
-- **Payment processors**: PayPal, Stripe, and other payment systems send webhook notifications
-- **Version control systems**: GitHub, GitLab webhooks for CI/CD pipelines
-- **Social media platforms**: Twitter, Facebook webhook notifications
-- **Communication services**: Slack, Discord bot integrations
+- An API that requires a bearer token in the `Authorization` header.
+- A server-to-server endpoint that requires an API key in a custom header.
+- A [webhook endpoint](handling-webhooks.md) that verifies the sender's signature.
 
 ## How to disable CSRF protection
 
-First, you need to remove CSRF middleware from your main application middleware list in `config/web/di/application.php`:
+The [Yii application template](https://github.com/yiisoft/app) runs `CsrfTokenMiddleware` before the router.
+A route can't skip middleware that has already run. To make an exception for one route, move the check
+to the router in the same change:
+
+1. In `config/web/di/application.php`, remove `CsrfTokenMiddleware::class` from the `withMiddlewares()` list
+   and remove the unused `use Yiisoft\Csrf\CsrfTokenMiddleware;` import.
+2. In `config/common/routes.php`, apply `CsrfTokenMiddleware` to the group containing your routes.
+   Call `disableMiddleware()` on the route that uses separate authentication.
+
+For example, suppose `UpdateProfileAction` handles a browser form and `ImportAction` requires an API key.
+Replace the example actions with your own.
 
 ```php
-return [
-    Application::class => [
-        '__construct()' => [
-            'dispatcher' => DynamicReference::to([
-                'class' => MiddlewareDispatcher::class,
-                'withMiddlewares()' => [
-                    [
-                        ErrorCatcher::class,
-                        SessionMiddleware::class,
-                        CsrfTokenMiddleware::class, // <- Remove this line                        
-```
+<?php
 
-Now, if you need to leave CSRF on for specific routes or route groups, you can do so by adding the `CsrfTokenMiddleware` 
-middleware to the router configuration in `config/common/routes.php`. For a group that would be the following:
+declare(strict_types=1);
 
-```php
+use App\Web\ImportAction;
+use App\Web\UpdateProfileAction;
+use Yiisoft\Csrf\CsrfTokenMiddleware;
+use Yiisoft\Router\Group;
+use Yiisoft\Router\Route;
+
 return [
     Group::create()
         ->middleware(CsrfTokenMiddleware::class)
         ->routes(
+            Route::post('/profile')
+                ->action(UpdateProfileAction::class)
+                ->name('profile/update'),
+            Route::post('/import')
+                ->disableMiddleware(CsrfTokenMiddleware::class)
+                ->action(ImportAction::class)
+                ->name('import'),
+        ),
+];
 ```
 
-For a single route, you can add the middleware directly to the route:
+New routes in this group inherit CSRF protection. Routes outside the group don't. If you have other
+groups that need protection, add the middleware to each of them.
 
-```php
-Route::methods([Method::GET, Method::POST], '/say[/{test}]')
-    ->action(\App\Controller\Echo\Action::class)
-    ->name('echo/say')
-    ->middleware(CsrfTokenMiddleware::class)
-```
-
-
-## Security considerations
-
-When disabling CSRF protection, keep these security considerations in mind:
-
-### Alternative authentication methods
-
-For API endpoints, implement proper authentication mechanisms:
-
-- **API keys**: Require API keys for authentication
-- **Bearer tokens**: Use JWT or similar token-based authentication
-- **OAuth 2.0**: Implement OAuth 2.0 for third-party access
-- **IP whitelisting**: Restrict access to known IP addresses for webhooks
-
-### Request validation
-
-Implement additional validation for requests without CSRF protection:
-
-- **Signature verification**: Verify the webhook signature with the provider's shared secret
-- **Timestamp validation**: Check request timestamps to prevent replay attacks
-- **Rate limiting**: Implement rate limiting to prevent abuse
-- **Input validation**: Validate all input parameters
-
-### Example: Webhook signature verification
-
-See [Handling webhooks](handling-webhooks.md) for an example that verifies the request signature
-and stores incoming events without creating duplicates.
-
-## Best practices
-
-1. **Minimize exposure**: Only disable CSRF protection where absolutely necessary
-2. **Use HTTPS**: Always use HTTPS for API endpoints and webhooks
-3. **Monitor logs**: Log all requests to API endpoints for security monitoring
-4. **Regular security audits**: Periodically review your API endpoints and their security measures
-5. **Documentation**: Clearly document which endpoints have CSRF protection disabled and why
-
-## Conclusion
-
-While CSRF protection is crucial for web applications, there are legitimate scenarios where it needs to be disabled,
-particularly for external APIs and webhooks. When disabling CSRF protection, always implement alternative security 
-measures and follow security best practices to maintain the overall security of your application.
-
-Remember that disabling CSRF protection increases security risks, so careful consideration and proper implementation
-of alternative security measures are essential.
+Check that a form submission without a CSRF token fails. For the import route, check that a valid session
+cookie alone never grants access and that a valid API key works without a CSRF token.
