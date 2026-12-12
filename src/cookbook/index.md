@@ -6,7 +6,7 @@ PHP framework.
 - The Yii community creates the cookbook.
 - Yii core team members curate and edit it.
 
-Feel free to pull-request your own writings. Team members will review it, give feedback and merge the best possible way.
+To contribute a recipe, open a pull request. The team will review your submission and provide feedback.
 
 This book conforms to the [Terms of Yii Documentation](https://www.yiiframework.com/license#docs).
 
@@ -32,4 +32,5 @@ This book conforms to the [Terms of Yii Documentation](https://www.yiiframework.
 - [Deploying to Docker Swarm](deployment/docker-swarm.md)
 - [Deploying Yii applications with Angie Docker Proxy](deployment/angie-docker-proxy.md)
 - [Configuring an application for autoscaling](deployment/autoscaling.md)
+- [Running background tasks and cron jobs](deployment/background-tasks-and-cron.md)
 - [Applying migrations during rolling updates](deployment/rolling-update-migrations.md)
