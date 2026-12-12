@@ -388,17 +388,32 @@ If you need absolute URL, use `generateAbsolute()` instead.
 
 ### Generating URL from the current route
 
-Use `generateFromCurrent()` when a link should keep the current route and
-most of its arguments.  For example, a detail page can link to another page
-number while keeping the current route name and `id` argument:
+Use `generateFromCurrent()` to change specific values in the current URL.
+The first argument replaces route arguments, and the second adds or replaces
+query parameters.  The method keeps all other route arguments and query
+parameters.
+
+For example, you can link to the next page while keeping the current filters
+and sort order.
+
+If `page` is a query parameter, pass it in the second argument.
 
 ```php
-$url = $urlGenerator->generateFromCurrent(['page' => '2']);
+// Current URL: /articles?tag=yii&sort=created_at&page=1
+$url = $urlGenerator->generateFromCurrent([], ['page' => '2']);
+// /articles?tag=yii&sort=created_at&page=2
 ```
 
-The method also keeps query parameters from the current request.  Pass
-explicit query parameters when a link should replace or add query string
-values.
+If the route pattern is `/articles/page/{page:\d+}`, pass `page` in the
+first argument.
+
+```php
+// Current URL: /articles/page/1?tag=yii&sort=created_at
+$url = $urlGenerator->generateFromCurrent(['page' => '2']);
+// /articles/page/2?tag=yii&sort=created_at
+```
+
+If both URL formats serve the same content, choose one as canonical.
 
 ### Locale-based URLs
 

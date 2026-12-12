@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 19:28+0000\n"
+"POT-Creation-Date: 2026-12-12 20:04+0000\n"
 "PO-Revision-Date: 2026-01-08 08:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -588,18 +588,45 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "Use `generateFromCurrent()` when a link should keep the current route and most of its arguments.  For example, a detail page can link to another page number while keeping the current route name and `id` argument:"
+msgid "Use `generateFromCurrent()` to change specific values in the current URL.  The first argument replaces route arguments, and the second adds or replaces query parameters.  The method keeps all other route arguments and query parameters."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/runtime/routing.md
+msgid "For example, you can link to the next page while keeping the current filters and sort order."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/runtime/routing.md
+msgid "If `page` is a query parameter, pass it in the second argument."
 msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/guide/runtime/routing.md
 #, no-wrap
-msgid "$url = $urlGenerator->generateFromCurrent(['page' => '2']);\n"
+msgid ""
+"// Current URL: /articles?tag=yii&sort=created_at&page=1\n"
+"$url = $urlGenerator->generateFromCurrent([], ['page' => '2']);\n"
+"// /articles?tag=yii&sort=created_at&page=2\n"
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "The method also keeps query parameters from the current request.  Pass explicit query parameters when a link should replace or add query string values."
+msgid "If the route pattern is `/articles/page/{page:\\d+}`, pass `page` in the first argument."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/guide/runtime/routing.md
+#, no-wrap
+msgid ""
+"// Current URL: /articles/page/1?tag=yii&sort=created_at\n"
+"$url = $urlGenerator->generateFromCurrent(['page' => '2']);\n"
+"// /articles/page/2?tag=yii&sort=created_at\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/runtime/routing.md
+msgid "If both URL formats serve the same content, choose one as canonical."
 msgstr ""
 
 #. type: Title ###
