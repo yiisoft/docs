@@ -3,13 +3,17 @@
 A webhook lets another service notify your application about an event. For example, a payment provider
 can send a `POST` request when a customer pays an invoice.
 
-This recipe uses the [Yii application template](https://github.com/yiisoft/app) and SQLite with `pdo_sqlite`.
-The action verifies the request and saves the event for a worker. If the provider sends the same event twice,
-the worker still gets a single record.
+This recipe uses the [Yii application template](https://github.com/yiisoft/app). The action verifies
+the request signature and timestamp, then passes the invoice and event IDs to your application.
 
 ## Request format
 
-The example provider sends a JSON body such as `{"id":"evt_42","type":"invoice.paid"}` over HTTPS.
+The example provider sends a JSON body over HTTPS:
+
+```json
+{"id":"evt_42","type":"invoice.paid","invoice_id":"inv_7"}
+```
+
 The event ID stays the same across retries. The provider sends two headers with each attempt:
 
 - `X-Webhook-Timestamp` contains the current Unix timestamp in seconds.
@@ -46,52 +50,11 @@ return [
 ];
 ```
 
-## Store incoming events
-
-Create a writable SQLite database outside the web root and run this statement once:
-
-```sql
-CREATE TABLE webhook_event (
-    id TEXT PRIMARY KEY NOT NULL,
-    payload TEXT NOT NULL,
-    processed_at TEXT
-);
-```
-
-Create `src/Web/Webhook/WebhookInbox.php`:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\Web\Webhook;
-
-use PDO;
-
-final readonly class WebhookInbox
-{
-    private PDO $database;
-
-    public function __construct(string $databasePath)
-    {
-        $this->database = new PDO('sqlite:' . $databasePath);
-    }
-
-    public function store(string $id, string $payload): void
-    {
-        $statement = $this->database->prepare(
-            'INSERT INTO webhook_event (id, payload) VALUES (:id, :payload) ON CONFLICT (id) DO NOTHING',
-        );
-        $statement->execute(['id' => $id, 'payload' => $payload]);
-    }
-}
-```
-
-The database checks the primary key and inserts the event in one statement. Even if two requests arrive
-at the same time, only one can insert the event. Other database errors still raise an exception.
-
 ## Action
+
+The example assumes your application has an `App\Billing\InvoiceService` with a
+`markPaid(string $invoiceId, string $eventId)` method. Replace this service and method with your own.
+The action ignores events other than `invoice.paid`.
 
 Create `src/Web/Webhook/IncomingWebhookAction.php`:
 
@@ -102,6 +65,7 @@ declare(strict_types=1);
 
 namespace App\Web\Webhook;
 
+use App\Billing\InvoiceService;
 use InvalidArgumentException;
 use JsonException;
 use Psr\Http\Message\ResponseFactoryInterface;
@@ -125,7 +89,7 @@ final readonly class IncomingWebhookAction
 {
     public function __construct(
         private ResponseFactoryInterface $responseFactory,
-        private WebhookInbox $inbox,
+        private InvoiceService $invoiceService,
         private string $webhookSecret,
     ) {
         if ($webhookSecret === '') {
@@ -153,13 +117,21 @@ final readonly class IncomingWebhookAction
             return $this->responseFactory->createResponse(Status::BAD_REQUEST);
         }
 
-        if (!is_array($event) || !is_string($event['id'] ?? null) || $event['id'] === '') {
+        if (!is_array($event) || !is_string($event['type'] ?? null) || $event['type'] === '') {
             return $this->responseFactory->createResponse(Status::BAD_REQUEST);
         }
 
-        $this->inbox->store($event['id'], $payload);
+        if ($event['type'] === 'invoice.paid') {
+            $invoiceId = $event['invoice_id'] ?? null;
+            $eventId = $event['id'] ?? null;
+            if (!is_string($invoiceId) || $invoiceId === '' || !is_string($eventId) || $eventId === '') {
+                return $this->responseFactory->createResponse(Status::BAD_REQUEST);
+            }
 
-        return $this->responseFactory->createResponse(Status::ACCEPTED);
+            $this->invoiceService->markPaid($invoiceId, $eventId);
+        }
+
+        return $this->responseFactory->createResponse(Status::NO_CONTENT);
     }
 
     private function isFreshTimestamp(string $timestamp): bool
@@ -184,15 +156,14 @@ Verify the raw body before decoding JSON. Re-encoding the data can change whites
 invalidate the signature. The five-minute window assumes that the provider signs each retry with a fresh
 timestamp and that both clocks are in sync.
 
-## Configure the services
+## Configure the secret
 
 Set `WEBHOOK_SECRET` to the secret from the provider. Add the following entry to the array returned by
-`config/common/params.php`. Adjust the path to point to the database you created.
+`config/common/params.php`.
 
 ```php
 'app/webhook' => [
     'secret' => $_ENV['WEBHOOK_SECRET'] ?? '',
-    'databasePath' => dirname(__DIR__, 2) . '/runtime/webhooks.sqlite',
 ],
 ```
 
@@ -204,7 +175,6 @@ Create `config/common/di/webhook.php`:
 declare(strict_types=1);
 
 use App\Web\Webhook\IncomingWebhookAction;
-use App\Web\Webhook\WebhookInbox;
 
 /** @var array $params */
 
@@ -214,30 +184,28 @@ return [
             'webhookSecret' => $params['app/webhook']['secret'],
         ],
     ],
-    WebhookInbox::class => [
-        '__construct()' => [
-            'databasePath' => $params['app/webhook']['databasePath'],
-        ],
-    ],
 ];
 ```
 
-## Handle retries and process events
+## Handle retries and duplicates
 
-The action returns `202 Accepted` after SQLite saves the event or confirms that it already exists.
-It returns `400` for an invalid timestamp, malformed JSON, or a missing or invalid event ID, and `403`
-for a missing or invalid signature.
+The action returns `204 No Content` after the service finishes or when the application ignores an event.
+It returns `400` for an invalid timestamp or payload and `403` for a missing or invalid signature.
 
-Let storage failures reach Yii's error handler so the provider receives a `5xx` response. Check your
-provider's retry policy. For example, GitHub doesn't automatically retry failed deliveries.
+A provider might send the same event twice, even if your application processed it successfully.
+For example, the provider might miss the response. The timestamp check still allows both requests
+within the five-minute window.
+
+Make `markPaid()` idempotent so repeating the call has the same effect as calling it once.
+For example, change the invoice status only if the invoice is still unpaid. If you track event IDs
+in a database, record the ID and update the invoice in one transaction. Enforce uniqueness on the ID
+so two concurrent requests can't both apply the change.
+
+If processing takes too long, you can save the event in a durable queue. Return `202 Accepted` only
+after the queue confirms receipt. The consumer must also handle duplicates.
+
+Let unexpected processing failures reach Yii's error handler so the provider receives a `5xx` response.
+Check your provider's retry policy. For example, GitHub doesn't automatically retry failed deliveries.
 See [Redelivering webhooks] for how to request another attempt.
 
 [Redelivering webhooks]: https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks
-
-Run a single worker that reads rows where `processed_at IS NULL`. Validate the event type and data
-before acting on them. Set `processed_at` only after successful processing. Keep the row for at least the provider's
-redelivery period so a late retry can't insert it again.
-
-A worker can stop after applying a change but before marking the event as processed. For changes in the
-same database, apply the change and mark the event in one transaction. For an external service that
-supports idempotency keys, pass the event ID as the key so a retry doesn't repeat the operation.
