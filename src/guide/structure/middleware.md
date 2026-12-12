@@ -1,21 +1,20 @@
 # Middleware
 
-Yii uses [PSR-7](https://www.php-fig.org/psr/psr-7/) interfaces for HTTP requests and responses
-and [PSR-15](https://www.php-fig.org/psr/psr-15/) interfaces for request handlers and middleware.
+Middleware runs after your application receives an HTTP request and before it sends the response.
+It can inspect or modify the incoming request, the outgoing response, or both.
 
-A Yii application handles HTTP requests through a chain of one or more middleware.
-The middleware dispatcher passes the request to the first middleware in the chain.
+Yii organizes middleware into a chain. The middleware dispatcher passes the request to the first middleware.
 Each middleware can do one of two things:
 
-- Pass the request to the next handler and do work before the call, after it, or both.
-  For example, middleware can start a timer before the call and log the elapsed time afterward.
+- Pass the request along the chain. Middleware can do work before passing it on, after receiving the response, or both.
+  For example, it can start a timer before passing the request on and log the elapsed time when the response returns.
 - Return a response directly and skip the rest of the chain.
 
 ![Middleware](/images/guide/middleware.svg)
 
-Each middleware wraps the next handler. The request travels through the chain in order,
-and the response travels back in reverse order. In the diagrams, the first middleware calls the second,
-which calls the action. The second middleware gets the response first.
+The request travels through the chain in order, and the response travels back in reverse order.
+In the diagrams, the first middleware passes the request to the second, which passes it to the action.
+The second middleware can modify the action's response before the first middleware receives it.
 
 ![Middleware](/images/guide/middleware_alternative.svg)
 
@@ -110,13 +109,21 @@ return [
 
 ## Creating your own middleware
 
-To create middleware, you need to implement a single `process` method of `Psr\Http\Server\MiddlewareInterface`:
+Yii uses [PSR-7](https://www.php-fig.org/psr/psr-7/) interfaces for HTTP requests and responses.
+[PSR-15](https://www.php-fig.org/psr/psr-15/) defines two distinct roles:
+
+- A middleware component implements `MiddlewareInterface`. Its `process()` method receives a request and a request handler.
+- A request handler implements `RequestHandlerInterface`. Its `handle()` method takes a request and returns a response.
+
+To create middleware, implement `Psr\Http\Server\MiddlewareInterface::process()`:
 
 ```php
 public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface;
 ```
 
-There are multiple ways to handle a request, and choosing one depends on what the middleware should achieve.
+To continue the chain, call `$handler->handle($request)` from `process()`.
+Yii wraps each middleware in a request handler. The handler you receive invokes the next middleware's `process()` method.
+If no middleware remains, Yii supplies the fallback handler instead.
 
 ### Forming a response directly
 
@@ -149,11 +156,11 @@ final readonly class RespondingMiddleware implements MiddlewareInterface
 }
 ```
 
-### Delegating handling to the next middleware
+### Delegating to the request handler
 
-If your middleware has nothing to do for a particular request, pass it to the next handler.
-For example, middleware that checks file uploads can skip its checks when the request contains no files.
-Return the next handler's response unchanged:
+If your middleware has nothing to do for a particular request, delegate to the supplied request handler
+and return its response unchanged. For example, middleware that checks file uploads can skip its checks
+when the request contains no files.
 
 ```php
 public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
@@ -221,8 +228,8 @@ Router::class,
 ```
 
 The request reaches `SecurityHeadersMiddleware` before the router. Once the router returns a response,
-the middleware adds the header. If an earlier middleware returns a response without calling the next
-handler, the response skips `SecurityHeadersMiddleware`.
+the middleware adds the header. If an earlier middleware returns a response without delegating,
+`SecurityHeadersMiddleware` never runs.
 
 To check the result, open the Network tab in your browser’s developer tools and reload the page.
 Select the page request and look for `X-Content-Type-Options: nosniff` in the response headers.
