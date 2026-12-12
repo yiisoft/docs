@@ -557,10 +557,10 @@ Route::get('/posts[/{id}]')->defaults(['id' => '1']);
 
 Optional parts are only supported in a trailing position, not in the middle of a route.
 
-### Variable number of path segments
+### Variable number of path segments <span id="variable-path-segments"></span>
 
-If the number of path segments is small and known, use nested trailing optional parts. This keeps both matching and URL
-generation predictable:
+Use nested trailing optional parts when you know the maximum number of path segments.
+For example, the following route accepts up to two segments after `/docs`.
 
 ```php
 <?php
@@ -577,7 +577,8 @@ return [
 ];
 ```
 
-This route matches `/docs`, `/docs/guide`, and `/docs/guide/routing`. Generate URLs by passing the arguments you need:
+This route matches `/docs`, `/docs/guide`, and `/docs/guide/routing`.
+To generate these paths, pass `section` whenever you pass `page`.
 
 ```php
 echo $urlGenerator->generate('docs/page');
@@ -593,7 +594,7 @@ echo $urlGenerator->generate('docs/page', [
 // "/docs/guide/routing"
 ```
 
-For arbitrary-depth paths, a regular expression argument can match slashes:
+To match one or more segments, use a regular expression that matches slashes.
 
 ```php
 <?php
@@ -610,14 +611,13 @@ return [
 ];
 ```
 
-The route above matches `/files/2026/report.pdf` with `path` equal to `2026/report.pdf`.
-
-Use this pattern carefully for generated URLs. When generating a URL, the argument value is URL-encoded, so:
+This route matches `/files/2026/report.pdf` and captures `2026/report.pdf` as a single `path` argument.
+When you pass that value to `generate()`, the generator encodes the slash as `%2F`.
 
 ```php
 echo $urlGenerator->generate('files/path', ['path' => '2026/report.pdf']);
 // "/files/2026%2Freport.pdf"
 ```
 
-If you need generated URLs that keep each path segment visible as `/`, prefer a bounded route with optional parts, a
-dedicated route for each public URL shape, or query parameters for arbitrary paths.
+To keep `/` as a separator in generated paths, use a separate argument for each segment.
+You can use nested optional parts or define a route for each path structure.
