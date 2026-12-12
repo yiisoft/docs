@@ -1,10 +1,10 @@
 # Running background tasks and cron jobs
 
-Suppose your application sends each user a daily email digest at 8 AM in their local time zone.
-Every minute, a console command finds and sends the digests that are due.
+Suppose administrators can schedule email newsletters in your application. Every minute, a console command
+checks for newsletters due to go out. Sending one newsletter to thousands of subscribers can take several minutes.
+If a second run starts before the first finishes, some subscribers might receive the newsletter twice.
 
-A large batch might take longer than a minute, and a deployment might interrupt a run.
-Make the command safe to retry, then choose **one** way to schedule it.
+Use a lock to prevent overlapping runs, make retries safe, and choose **one** way to schedule the command.
 
 - On a Linux host with systemd, use a [timer](#run-with-a-systemd-timer). It prevents overlapping runs of the
   same service and sends output to the journal by default.
@@ -14,18 +14,20 @@ Make the command safe to retry, then choose **one** way to schedule it.
 
 ## Make retries safe
 
-Find all unsent digests due **at or before** the current time. If the scheduler misses a run, the next run
-can pick up overdue digests. Store one record per recipient and local delivery date. Enforce a unique key on
-that pair and mark each record as sent after the mail provider accepts it.
+A lock prevents two runs from sending emails at the same time. It can't tell you which subscribers already
+received a newsletter if a deployment interrupts the command halfway through.
 
-The provider might accept a digest just before the command stops. Without a record of that delivery, the next run
-can send a duplicate.
-If your provider supports idempotency keys, reuse the same key for each attempt to send a given record.
+Store one delivery record per newsletter and subscriber. Enforce a unique key on that pair. On each run, find
+newsletters due **at or before** the current time and send only pending deliveries. Mark each delivery as sent
+after the mail provider accepts the message.
+
+If the command stops between those two steps, the next run might send a duplicate. If your provider supports
+idempotency keys, use the same delivery ID for every attempt to send that message.
 
 ## Create the console command
 
 In the [Yii application template](https://github.com/yiisoft/app), define the contract for your mail service in
-`src/Console/DigestSenderInterface.php`.
+`src/Console/NewsletterSenderInterface.php`.
 
 ```php
 <?php
@@ -34,26 +36,26 @@ declare(strict_types=1);
 
 namespace App\Console;
 
-interface DigestSenderInterface
+interface NewsletterSenderInterface
 {
-    /** Returns the number of digests sent. */
-    public function sendDueDigests(): int;
+    /** Returns the number of individual emails sent. */
+    public function sendDueNewsletters(): int;
 }
 ```
 
-Implement this interface in your application, for example in `App\Mail\DigestSender`. Let failures propagate so
-the console application can report them. Bind the implementation in `config/common/di/digests.php`.
+Implement this interface in your application, for example in `App\Mail\NewsletterSender`. Let failures propagate so
+the console application can report them. Bind the implementation in `config/common/di/newsletters.php`.
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-use App\Console\DigestSenderInterface;
-use App\Mail\DigestSender;
+use App\Console\NewsletterSenderInterface;
+use App\Mail\NewsletterSender;
 
 return [
-    DigestSenderInterface::class => DigestSender::class,
+    NewsletterSenderInterface::class => NewsletterSender::class,
 ];
 ```
 
@@ -67,7 +69,7 @@ acquire the same lock. Install the Symfony Lock component in your application.
 composer require symfony/lock
 ```
 
-Create `src/Console/SendDigestsCommand.php`.
+Create `src/Console/SendNewslettersCommand.php`.
 
 ```php
 <?php
@@ -83,12 +85,12 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Yiisoft\Yii\Console\ExitCode;
 
-#[AsCommand(name: 'app:send-digests', description: 'Sends due email digests.')]
-final class SendDigestsCommand extends Command
+#[AsCommand(name: 'app:send-newsletters', description: 'Sends scheduled newsletters.')]
+final class SendNewslettersCommand extends Command
 {
     use LockableTrait;
 
-    public function __construct(private readonly DigestSenderInterface $digestSender)
+    public function __construct(private readonly NewsletterSenderInterface $newsletterSender)
     {
         parent::__construct();
     }
@@ -96,14 +98,14 @@ final class SendDigestsCommand extends Command
     protected function execute(InputInterface $_input, OutputInterface $output): int
     {
         if (!$this->lock()) {
-            $output->writeln('Another digest run is still active.');
+            $output->writeln('Another process is sending newsletters.');
 
             return ExitCode::OK;
         }
 
         try {
-            $count = $this->digestSender->sendDueDigests();
-            $output->writeln("Digests sent: $count");
+            $count = $this->newsletterSender->sendDueNewsletters();
+            $output->writeln("Emails sent: $count");
 
             return ExitCode::OK;
         } finally {
@@ -119,32 +121,32 @@ The command skips that run and exits with `0`. The `finally` block releases the 
 The trait uses `SemaphoreStore` when the PHP `sysvsem` extension is available and `FlockStore` otherwise.
 Run the command as the same user with the same PHP configuration and access to the same system semaphores
 or temporary directory. If you host several applications or environments together, pass an application-specific
-name such as `$this->lock('example-prod:send-digests')` to keep their locks separate.
+name such as `$this->lock('example-prod:send-newsletters')` to keep their locks separate.
 
 Add the following entry to the array in `config/console/commands.php`. The template already imports
 `App\Console` with `use App\Console;`.
 
 ```php
-'app:send-digests' => Console\SendDigestsCommand::class,
+'app:send-newsletters' => Console\SendNewslettersCommand::class,
 ```
 
 Run the command from the application root with a test mail transport before scheduling it.
 
 ```shell
-php ./yii app:send-digests --no-interaction
+php ./yii app:send-newsletters --no-interaction
 ```
 
-A successful run exits with `0`, even when no digests are due. An uncaught exception produces a non-zero exit code.
+A successful run exits with `0`, even when no newsletters are due. An uncaught exception produces a non-zero exit code.
 See [Console applications](../../guide/tutorial/console-applications.md) for more about registering commands.
 
 ## Run with a systemd timer
 
-Save the service as `/etc/systemd/system/yii-send-digests.service`. Adjust the user, application directory, and PHP
+Save the service as `/etc/systemd/system/yii-send-newsletters.service`. Adjust the user, application directory, and PHP
 binary for your installation. The service user needs write access to the application's `runtime` directory.
 
 ```ini
 [Unit]
-Description=Send due Yii digests
+Description=Send scheduled newsletters
 
 [Service]
 Type=oneshot
@@ -152,17 +154,17 @@ TimeoutStartSec=15min
 User=www-data
 WorkingDirectory=/var/www/example.com/current
 Environment=APP_ENV=prod
-ExecStart=/usr/bin/php ./yii app:send-digests --no-interaction
+ExecStart=/usr/bin/php ./yii app:send-newsletters --no-interaction
 ```
 
 Choose a `TimeoutStartSec` value that gives your largest batch time to finish. This example stops a stuck command after
 15 minutes so that future runs can proceed.
 
-Save the timer as `/etc/systemd/system/yii-send-digests.timer`. The matching filename tells systemd which service to start.
+Save the timer as `/etc/systemd/system/yii-send-newsletters.timer`. The matching filename tells systemd which service to start.
 
 ```ini
 [Unit]
-Description=Run the Yii digest sender every minute
+Description=Run the Yii newsletter sender every minute
 
 [Timer]
 OnCalendar=*-*-* *:*:00
@@ -178,14 +180,14 @@ service output.
 
 ```shell
 sudo systemctl daemon-reload
-sudo systemctl enable --now yii-send-digests.timer
-systemctl list-timers yii-send-digests.timer
-journalctl -u yii-send-digests.service
+sudo systemctl enable --now yii-send-newsletters.timer
+systemctl list-timers yii-send-newsletters.timer
+journalctl -u yii-send-newsletters.service
 ```
 
 If the service is still running when the timer fires, systemd leaves it running. If the timer was inactive for one
 or more scheduled runs, `Persistent=true` triggers one catch-up run when the timer starts again. For a manual run,
-use `sudo systemctl start yii-send-digests.service` so the same overlap protection applies.
+use `sudo systemctl start yii-send-newsletters.service` so the same overlap protection applies.
 
 ## Run with cron
 
@@ -208,7 +210,7 @@ Define the environment variables in that user's crontab. Adapt the paths to your
 ```txt
 APP_ENV=prod
 JOBS=/var/www/example.com/shared/jobs
-* * * * * (cd /var/www/example.com/current && /usr/bin/php ./yii app:send-digests --no-interaction) >> "$JOBS/digests.log" 2>&1
+* * * * * (cd /var/www/example.com/current && /usr/bin/php ./yii app:send-newsletters --no-interaction) >> "$JOBS/newsletters.log" 2>&1
 ```
 
 For Docker Compose, keep `APP_ENV` and `JOBS` in the deployment account's crontab and replace the scheduled line
@@ -217,7 +219,7 @@ the `app` service is running. The command acquires its lock inside the container
 to the host log. Use `-T` to disable terminal allocation.
 
 ```txt
-* * * * * (cd /var/www/example.com/current && /usr/bin/docker compose exec -T -e APP_ENV=prod app php ./yii app:send-digests --no-interaction) >> "$JOBS/digests.log" 2>&1
+* * * * * (cd /var/www/example.com/current && /usr/bin/docker compose exec -T -e APP_ENV=prod app php ./yii app:send-newsletters --no-interaction) >> "$JOBS/newsletters.log" 2>&1
 ```
 
 Both examples redirect standard output and standard error to the log. Cron doesn't send a notification
@@ -230,10 +232,10 @@ directories even on the same host. If multiple containers or servers can run the
 `$lockFactory` with a [shared Symfony Lock store](https://symfony.com/doc/current/lock.html#available-stores)
 and use the same lock name on every instance.
 
-If other commands or workers also send digests, put the lock around the shared operation in the mail service
+If other commands or workers also send newsletters, put the lock around the shared operation in the mail service
 instead. [Yii Mutex](https://github.com/yiisoft/mutex) provides a `Synchronizer` for this purpose. It supports
 [PostgreSQL](https://github.com/yiisoft/mutex-pdo-pgsql) and [Redis](https://github.com/yiisoft/mutex-redis).
 For locks with an expiration time, account for the longest expected run.
 
-Log failures with a digest identifier so you can investigate retries without storing email contents or credentials.
+Log failures with a delivery ID so you can investigate retries without storing email contents or credentials.
 For long-running batches, review the [log flush and export intervals](../../guide/runtime/logging.md#message-flushing-and-exporting).
