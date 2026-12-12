@@ -1,7 +1,10 @@
 # Running background tasks and cron jobs
 
-Suppose your application sends email digests every minute. A large batch might take longer than a minute,
-and a deployment might interrupt a run. Make the command safe to retry, then choose **one** way to schedule it.
+Suppose your application sends each user a daily email digest at 8 AM in their local time zone.
+Every minute, a console command finds and sends the digests that are due.
+
+A large batch might take longer than a minute, and a deployment might interrupt a run.
+Make the command safe to retry, then choose **one** way to schedule it.
 
 - On a Linux host with systemd, use a [timer](#run-with-a-systemd-timer). It prevents overlapping runs of the
   same service and sends output to the journal by default.
