@@ -3,18 +3,20 @@
 Middleware runs after your application receives an HTTP request and before it sends the response.
 It can inspect or modify the incoming request, the outgoing response, or both.
 
-Yii organizes middleware into a chain. The middleware dispatcher passes the request to the first middleware.
+Yii organizes middleware into a stack. The middleware dispatcher passes the request to the first middleware.
 Each middleware can do one of two things:
 
-- Pass the request along the chain. Middleware can do work before passing it on, after receiving the response, or both.
+- Pass the request on. Middleware can do work before it delegates, after it receives the response, or both.
   For example, it can start a timer before passing the request on and log the elapsed time when the response returns.
-- Return a response directly and skip the rest of the chain.
+- Return a response directly and skip the rest of the stack.
 
 ![Middleware](/images/guide/middleware.svg)
 
-The request travels through the chain in order, and the response travels back in reverse order.
-In the diagrams, the first middleware passes the request to the second, which passes it to the action.
-The second middleware can modify the action's response before the first middleware receives it.
+Think of middleware as layers that wrap one another. The request travels from the outside in,
+and the response travels from the inside out.
+
+In the diagrams, the first middleware wraps the second, and the second wraps the action.
+When the action returns a response, the second middleware can modify it before the first middleware receives it.
 
 ![Middleware](/images/guide/middleware_alternative.svg)
 
@@ -64,9 +66,9 @@ return [
 ];
 ```
 
-The router itself acts as middleware in the application chain.
-When it matches `GET /basic-auth`, it passes the request through the route's own middleware chain.
-Yii treats the action as the last middleware in this chain. The call to `prependMiddleware()` puts
+The router is part of the application's middleware stack.
+When it matches `GET /basic-auth`, it passes the request through the route's own middleware stack.
+Yii treats the action as the last middleware in this stack. The call to `prependMiddleware()` puts
 `BasicAuthentication` before `SiteController::auth()`.
 
 If authentication fails, `BasicAuthentication` returns a response without calling the action.
@@ -121,7 +123,7 @@ To create middleware, implement `Psr\Http\Server\MiddlewareInterface::process()`
 public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface;
 ```
 
-To continue the chain, call `$handler->handle($request)` from `process()`.
+To pass the request to the next layer, call `$handler->handle($request)` from `process()`.
 Yii wraps each middleware in a request handler. The handler you receive invokes the next middleware's `process()` method.
 If no middleware remains, Yii supplies the fallback handler instead.
 
