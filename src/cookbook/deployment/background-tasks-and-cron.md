@@ -14,12 +14,13 @@ Make the command safe to retry, then choose **one** way to schedule it.
 
 ## Make retries safe
 
-Have the command find all unsent digests due **at or before** the current time. Looking only at the current minute
-would lose work whenever a run is skipped. Store one record per recipient and digest period, enforce a unique key on
-that pair, and mark each record as sent after the mail provider accepts it.
+Find all unsent digests due **at or before** the current time. If the scheduler misses a run, the next run
+can pick up overdue digests. Store one record per recipient and local delivery date. Enforce a unique key on
+that pair and mark each record as sent after the mail provider accepts it.
 
-A crash between delivery and recording success can still cause a duplicate. If your provider supports idempotency
-keys, reuse the same key for each attempt to send a given record. A lock alone can't close this gap.
+The provider might accept a digest just before the command stops. Without a record of that delivery, the next run
+can send a duplicate.
+If your provider supports idempotency keys, reuse the same key for each attempt to send a given record.
 
 ## Create the console command
 
@@ -154,7 +155,7 @@ Environment=APP_ENV=prod
 ExecStart=/usr/bin/php ./yii app:send-digests --no-interaction
 ```
 
-Set `TimeoutStartSec` above the longest expected batch duration. This example stops a stuck command after
+Allow enough time for your largest batch when choosing `TimeoutStartSec`. This example stops a stuck command after
 15 minutes so that future runs can proceed.
 
 Save the timer as `/etc/systemd/system/yii-send-digests.timer`. The matching filename tells systemd which service to start.
@@ -202,7 +203,7 @@ Run this once during deployment, replacing `www-data` with the chosen user and g
 sudo install -d -o www-data -g www-data -m 0750 /var/www/example.com/shared/jobs
 ```
 
-In that user's crontab, set the environment explicitly. Adapt the paths to your server.
+Define the environment variables in that user's crontab. Adapt the paths to your server.
 
 ```txt
 APP_ENV=prod
@@ -210,17 +211,17 @@ JOBS=/var/www/example.com/shared/jobs
 * * * * * (cd /var/www/example.com/current && /usr/bin/php ./yii app:send-digests --no-interaction) >> "$JOBS/digests.log" 2>&1
 ```
 
-For Docker Compose, use the deployment account's crontab. Keep the environment settings above and replace the
-scheduled line with the following. It assumes the Compose file is in the application root and the running service
-is named `app`. The command acquires its lock inside the container. The shell redirects output to the host log.
-Use `-T` to disable terminal allocation.
+For Docker Compose, keep `APP_ENV` and `JOBS` in the deployment account's crontab and replace the scheduled line
+with the following entry. This example assumes that the application root contains the Compose file and that
+the `app` service is running. The command acquires its lock inside the container. The shell redirects output
+to the host log. Use `-T` to disable terminal allocation.
 
 ```txt
 * * * * * (cd /var/www/example.com/current && /usr/bin/docker compose exec -T -e APP_ENV=prod app php ./yii app:send-digests --no-interaction) >> "$JOBS/digests.log" 2>&1
 ```
 
-Rotate the log and monitor the time of the last successful run. Cron doesn't automatically alert you about a
-non-zero exit code, and the redirection above sends both output streams to the log.
+Both examples redirect standard output and standard error to the log. Cron doesn't send a notification
+based on the exit code alone. Rotate the log and monitor the time of the last successful run.
 
 ## Coordinate multiple containers or servers
 
@@ -230,7 +231,7 @@ directories even on the same host. If multiple containers or servers can run the
 and use the same lock name on every instance.
 
 If other commands or workers also send digests, put the lock around the shared operation in the mail service
-instead. [Yii Mutex](https://github.com/yiisoft/mutex) provides a `Synchronizer` for this purpose, with drivers for
+instead. [Yii Mutex](https://github.com/yiisoft/mutex) provides a `Synchronizer` for this purpose. It supports
 [PostgreSQL](https://github.com/yiisoft/mutex-pdo-pgsql) and [Redis](https://github.com/yiisoft/mutex-redis).
 For locks with an expiration time, account for the longest expected run.
 
