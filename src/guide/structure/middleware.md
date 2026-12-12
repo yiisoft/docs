@@ -132,10 +132,11 @@ For example, authentication middleware can check the credentials and decide what
 Yii wraps each middleware in a request handler. Calling `handle()` invokes the next middleware's `process()` method.
 If no middleware remains, Yii passes the fallback handler as `$handler`.
 
-**When would you write a request handler?** For example, to customize the response when no route matches,
-implement `Psr\Http\Server\RequestHandlerInterface` and register your class as the application's fallback handler.
-The Yii application template uses `NotFoundHandler` for this purpose. Its `handle()` method receives only the request
-and returns a `404 Not Found` response. At this point, there's no more middleware to call.
+> [!NOTE]
+> **When would you write a request handler?** For example, to customize the response when no route matches,
+> implement `Psr\Http\Server\RequestHandlerInterface` and register your class as the application's fallback handler.
+> The Yii application template uses `NotFoundHandler` for this purpose. Its `handle()` method receives only the request
+> and returns a `404 Not Found` response. At this point, there's no more middleware to call.
 
 ### Forming a response directly
 
