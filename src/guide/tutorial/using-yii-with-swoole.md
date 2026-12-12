@@ -80,8 +80,13 @@ php server.php
 Open `http://127.0.0.1:9501/` in your browser. Press Ctrl+C to stop the server.
 Restart it after changing application code or configuration.
 
-By default, the server listens on `127.0.0.1` port `9501`. To accept connections from outside a container,
-pass `host: '0.0.0.0'` to `SwooleApplicationRunner` and publish the port.
+By default, the server listens on `127.0.0.1` port `9501`. For local development with Docker, pass
+`host: '0.0.0.0'` to `SwooleApplicationRunner` inside the container and publish the port only on the host's
+loopback interface with `docker run -p 127.0.0.1:9501:9501` followed by the image name.
+
+The example serves plain HTTP. For public access, keep the Swoole listener on a private network behind a
+reverse proxy that terminates TLS, or configure TLS directly on the Swoole listener. Use HTTPS for the entire
+session to protect credentials and session cookies.
 
 ## Worker state
 
