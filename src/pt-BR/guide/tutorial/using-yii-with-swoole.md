@@ -1,51 +1,53 @@
 # Usando o Yii com Swoole
 
-O [Swoole](https://www.swoole.com/) é uma extensão PHP para aplicações de rede orientadas a eventos e baseadas em corrotinas. Ela
-inclui um servidor HTTP, APIs de corrotinas e hooks de runtime para as funções de I/O bloqueantes mais comuns.
-
-O Swoole permite que os handlers de requisição do Yii rodem como
-workers. Cada worker pode atender várias requisições.  Esse modo de operação
-costuma ser chamado de [event loop](using-with-event-loop.md) e evita
-reinicializar o framework a cada requisição, o que melhora bastante o
-desempenho.
+[Swoole](https://www.swoole.com/) is a PHP extension with a built-in HTTP server.
+The [Yii Swoole runner](https://github.com/yiisoft/yii-runner-swoole) starts a Yii application in each worker
+and reuses it across requests. It converts incoming requests to PSR-7, runs the application, and sends the responses
+through Swoole.
 
 ## Instalação
 
-O Swoole suporta Linux, macOS, Cygwin e WSL. Instale a extensão pelo PECL:
+The runner requires PHP 8.2–8.5 CLI and the native Swoole 6 extension
+(`ext-swoole`) version 6.2.0 or later.  For HTTP/2, use Swoole 6.3 or
+later. The runner doesn't support OpenSwoole.
 
-```bash
+Install the extension through PECL.
+
+```shell
 pecl install swoole
 ```
 
-Se o PECL não habilitar a extensão automaticamente, adicione-a ao seu
-`php.ini`:
+If PECL doesn't enable the extension automatically, add the following line
+to the `php.ini` used by the CLI.
 
 ```ini
 extension=swoole.so
 ```
 
-Confira se o PHP carrega a extensão:
+Check which version PHP loads.
 
-```bash
+```shell
 php --ri swoole
 ```
 
-O projeto Swoole também oferece uma [imagem
-Docker](https://github.com/swoole/docker-swoole) e documenta builds a partir
-do código-fonte com recursos opcionais, como hooks para OpenSSL, sockets,
-MySQL, PostgreSQL e curl.
+The Swoole project also provides a [Docker
+image](https://github.com/swoole/docker-swoole).
 
-## Subindo um servidor
-
-O Swoole passa objetos `Swoole\Http\Request` e `Swoole\Http\Response` para
-os callbacks de requisição. O Yii trabalha com requisições e respostas
-PSR-7, então adicione um pacote conversor:
+Until the first stable release, install the development version in your Yii
+application.
 
 ```shell
-composer require ilexn/swoole-convert-psr7
+composer require yiisoft/yii-runner-swoole:dev-master
 ```
 
-Crie um script de entrada, `server.php`:
+Once a stable release is available, use `composer require
+yiisoft/yii-runner-swoole`.
+
+## Creating the server
+
+Create `server.php` in the application root. This example uses
+`App\Environment` and `src/bootstrap.php` from the `yiisoft/app` and
+`yiisoft/app-api` templates.
 
 ```php
 <?php
@@ -53,133 +55,69 @@ Crie um script de entrada, `server.php`:
 declare(strict_types=1);
 
 use App\Environment;
-use Ilex\SwoolePsr7\SwooleResponseConverter;
-use Ilex\SwoolePsr7\SwooleServerRequestConverter;
-use Psr\Http\Message\ServerRequestFactoryInterface;
-use Psr\Http\Message\StreamFactoryInterface;
-use Psr\Http\Message\UploadedFileFactoryInterface;
-use Psr\Http\Message\UriFactoryInterface;
-use Psr\Log\LogLevel;
-use Swoole\Http\Server;
-use Swoole\HTTP\Request;
-use Swoole\HTTP\Response;
-use Yiisoft\Di\StateResetter;
-use Yiisoft\ErrorHandler\ErrorHandler;
-use Yiisoft\ErrorHandler\Middleware\ErrorCatcher;
-use Yiisoft\ErrorHandler\Renderer\HtmlRenderer;
-use Yiisoft\Log\Logger;
-use Yiisoft\Log\StreamTarget;
-use Yiisoft\Yii\Http\Application;
-use Yiisoft\Yii\Http\Handler\ThrowableHandler;
-use Yiisoft\Yii\Runner\Http\HttpApplicationRunner;
-
-ini_set('display_errors', 'stderr');
+use Yiisoft\Yii\Runner\Swoole\SwooleApplicationRunner;
 
 require_once __DIR__ . '/src/bootstrap.php';
 
-$runner = new HttpApplicationRunner(
+$runner = new SwooleApplicationRunner(
     rootPath: __DIR__,
     debug: Environment::appDebug(),
     checkEvents: Environment::appDebug(),
     environment: Environment::appEnv(),
-    temporaryErrorHandler: new ErrorHandler(
-        new Logger(
-            [
-                (new StreamTarget())->setLevels([
-                    LogLevel::EMERGENCY,
-                    LogLevel::ERROR,
-                    LogLevel::WARNING,
-                ]),
-            ],
-        ),
-        new HtmlRenderer(),
-    ),
+    settings: [
+        'worker_num' => 4,
+        'max_request' => 10_000,
+    ],
 );
-
-$container = $runner->getContainer();
-$application = $container->get(Application::class);
-$errorCatcher = $container->get(ErrorCatcher::class);
-$stateResetter = $container->get(StateResetter::class);
-
-$serverRequestFactory = new SwooleServerRequestConverter(
-    $container->get(ServerRequestFactoryInterface::class),
-    $container->get(UriFactoryInterface::class),
-    $container->get(UploadedFileFactoryInterface::class),
-    $container->get(StreamFactoryInterface::class)
-);
-
-$server = new Server('0.0.0.0', 9501);
-
-$server->on('start', static function (Server $server) use ($application) {
-    $application->start();
-    echo "Swoole http server is started at http://127.0.0.1:9501\n";
-});
-
-$server->on('request', static function (
-    Request $request,
-    Response $response,
-) use ($serverRequestFactory, $application, $errorCatcher, $stateResetter): void {
-    try {
-        try {
-            $psr7Request = $serverRequestFactory->createFromSwoole($request);
-        } catch (Throwable $throwable) {
-            error_log($throwable->getMessage());
-            $response->status(500);
-            $response->end('Internal Server Error');
-            return;
-        }
-
-        try {
-            $psr7Response = $application->handle($psr7Request);
-        } catch (Throwable $throwable) {
-            $psr7Response = $errorCatcher->process($psr7Request, new ThrowableHandler($throwable));
-        }
-
-        (new SwooleResponseConverter($response))->send($psr7Response);
-        $application->afterEmit($psr7Response);
-    } finally {
-        $stateResetter->reset();
-    }
-});
-
-$server->on('shutdown', static function (Server $server) use ($application) {
-    $application->shutdown();
-});
-
-$server->start();
+$runner->run();
 ```
 
-## Iniciando o servidor
+This configuration starts four workers. Swoole recycles each worker after
+about 10,000 requests.  The runner passes `settings` to
+`Swoole\Http\Server::set()`.
 
-Para iniciar o servidor, execute o seguinte comando:
+## Starting the server
 
-```
+Run the following command from the application root.
+
+```shell
 php server.php
 ```
 
-## Sobre o escopo
+Open `http://127.0.0.1:9501/` in your browser. Press Ctrl+C to stop the
+server.  Restart it after changing application code or configuration.
 
-O escopo é compartilhado, então a cada iteração do event loop todo serviço
-que depende de estado deve ser redefinido.
+By default, the server listens on `127.0.0.1` port `9501`. For local
+development with Docker, pass `host: '0.0.0.0'` to `SwooleApplicationRunner`
+inside the container and publish the port only on the host's loopback
+interface with `docker run -p 127.0.0.1:9501:9501` followed by the image
+name.
+
+The example serves plain HTTP. For public access, keep the Swoole listener
+on a private network behind a reverse proxy that terminates TLS, or
+configure TLS directly on the Swoole listener. Use HTTPS for the entire
+session to protect credentials and session cookies.
+
+## Worker state
+
+Each worker handles one request at a time. The runner disables coroutine
+request handling because overlapping requests would share the same Yii
+container. Increase `worker_num` to handle more requests concurrently.
+
+After each request, the runner calls `Yiisoft\Di\StateResetter::reset()`,
+even if request handling fails.  Keep request-specific data out of shared
+services or configure those services to reset their state.  See [Using Yii
+with an event loop](using-with-event-loop.md) for examples.
 
 ## Sessões
 
-Evite as sessões nativas do PHP, incluindo `Yiisoft\Session\Session`, quando
-corrotinas do Swoole atendem requisições simultâneas dentro de um mesmo
-worker: elas compartilham o estado da sessão e podem expor os dados de um
-usuário a outra requisição.
+If you use sessions, close the session before the request ends and reset any
+services that retain session data.  Native PHP sessions share state within a
+worker. If you start your own coroutines, avoid accessing sessions from
+overlapping coroutines. Changing the session storage handler to Redis
+doesn't isolate that state.
 
-Para requisições atendidas uma por vez, feche a sessão e redefina os
-serviços entre as requisições. O `yiisoft/session` impede o reuso de IDs de
-sessão antigos, mas não isola corrotinas simultâneas.
-
-Para autenticação, considere tokens como [JWT](https://jwt.io/introduction)
-em vez de sessões nativas, principalmente em APIs. Se você precisa de
-recursos de sessão, use uma implementação que isole os dados de sessão de
-cada corrotina; trocar o handler de armazenamento nativo para Redis não
-basta.
-
-Veja as [orientações do
-Swoole](https://github.com/swoole/swoole-src/issues/4478#issuecomment-962840796)
-e a [discussão sobre sessões no
-Yii](https://github.com/yiisoft/session/issues/25).
+See the [Swoole
+guidance](https://github.com/swoole/swoole-src/issues/4478#issuecomment-962840796)
+and the [Yii session
+discussion](https://github.com/yiisoft/session/issues/25).
