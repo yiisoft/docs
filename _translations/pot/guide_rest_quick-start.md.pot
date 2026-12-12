@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-29 09:35+0000\n"
+"POT-Creation-Date: 2026-12-12 18:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -286,6 +286,24 @@ msgid ""
 "json).  For APIs, prefer [yiisoft/data-response](https://github.com/yiisoft/"
 "data-response), which formats response data and sets the `Content-Type` "
 "header."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/rest/quick-start.md
+msgid ""
+"The API application template already [configures "
+"`ContentNegotiatorDataResponseMiddleware`](https://github.com/yiisoft/app-"
+"api/blob/master/config/web/di/application.php)  to format responses created "
+"by the default implementation of `DataResponseFactoryInterface`.  The "
+"middleware selects a formatter based on the request's `Accept` header and "
+"falls back to JSON."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/rest/quick-start.md
+msgid ""
+"If your API always returns JSON, you can use `JsonResponseFactory` directly "
+"without content negotiation middleware."
 msgstr ""
 
 #. type: Plain text

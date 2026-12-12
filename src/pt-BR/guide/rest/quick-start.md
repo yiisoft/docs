@@ -174,6 +174,15 @@ JSON](../runtime/response.md#respondendo-com-json).  Para APIs, prefira o
 [yiisoft/data-response](https://github.com/yiisoft/data-response), que
 formata os dados da resposta e define o header `Content-Type`.
 
+The API application template already [configures
+`ContentNegotiatorDataResponseMiddleware`](https://github.com/yiisoft/app-api/blob/master/config/web/di/application.php)
+to format responses created by the default implementation of
+`DataResponseFactoryInterface`.  The middleware selects a formatter based on
+the request's `Accept` header and falls back to JSON.
+
+If your API always returns JSON, you can use `JsonResponseFactory` directly
+without content negotiation middleware.
+
 O template de aplicação API mantém a formatação das respostas em
 `src/Api/Shared/ResponseFactory.php`:
 

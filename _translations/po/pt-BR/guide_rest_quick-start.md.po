@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-29 09:35+0000\n"
+"POT-Creation-Date: 2026-12-12 18:22+0000\n"
 "PO-Revision-Date: 2026-05-29 09:35+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -356,6 +356,18 @@ msgstr "Retornando respostas JSON"
 #: ../src/guide/rest/quick-start.md
 msgid "For small endpoints, you can write JSON to a PSR-7 response manually as shown in [Responding with JSON](../runtime/response.md#responding-with-json).  For APIs, prefer [yiisoft/data-response](https://github.com/yiisoft/data-response), which formats response data and sets the `Content-Type` header."
 msgstr "Para endpoints pequenos, você pode escrever o JSON em uma resposta PSR-7 manualmente, como mostrado em [Respondendo com JSON](../runtime/response.md#respondendo-com-json).  Para APIs, prefira o [yiisoft/data-response](https://github.com/yiisoft/data-response), que formata os dados da resposta e define o header `Content-Type`."
+
+#. type: Plain text
+#: ../src/guide/rest/quick-start.md
+#, fuzzy
+#| msgid "Use the [API application template configuration](https://github.com/yiisoft/app-api/blob/master/config/web/di/application.php)  as the complete reference for middleware order and resolver setup."
+msgid "The API application template already [configures `ContentNegotiatorDataResponseMiddleware`](https://github.com/yiisoft/app-api/blob/master/config/web/di/application.php)  to format responses created by the default implementation of `DataResponseFactoryInterface`.  The middleware selects a formatter based on the request's `Accept` header and falls back to JSON."
+msgstr "Use a [configuração do template de aplicação API](https://github.com/yiisoft/app-api/blob/master/config/web/di/application.php)  como referência completa para a ordem dos middlewares e a configuração dos resolvedores."
+
+#. type: Plain text
+#: ../src/guide/rest/quick-start.md
+msgid "If your API always returns JSON, you can use `JsonResponseFactory` directly without content negotiation middleware."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/rest/quick-start.md
