@@ -16,8 +16,8 @@ The event ID stays the same across retries. The provider sends two headers with 
 - `X-Webhook-Signature` contains `sha256=` followed by the hexadecimal HMAC-SHA256 digest of the timestamp,
   a period, and the exact request body. The provider and your application share a secret key.
 
-Use your provider's verification library or follow its signing instructions. In this example, the signature
-covers the event ID because it is part of the body. An unsigned header cannot reliably identify a duplicate.
+Use your provider's verification library or follow its signing instructions. In this example, signing the body
+also protects the event ID. An unsigned header can't reliably identify a duplicate.
 
 ## Route
 
@@ -35,7 +35,7 @@ return [
 ];
 ```
 
-The provider cannot send a browser's CSRF token. In the application template, move `CsrfTokenMiddleware`
+The provider can't send a browser's CSRF token. In the application template, move `CsrfTokenMiddleware`
 from the global middleware list to the group containing your browser routes. Keep the webhook route outside
 that group. See [Disabling CSRF protection](disabling-csrf-protection.md).
 
@@ -222,15 +222,15 @@ It returns `400` for an invalid timestamp, malformed JSON, or a missing or inval
 for a missing or invalid signature.
 
 Let storage failures reach Yii's error handler so the provider receives a `5xx` response. Check your
-provider's retry policy. For example, GitHub does not automatically retry failed deliveries.
+provider's retry policy. For example, GitHub doesn't automatically retry failed deliveries.
 See [Redelivering webhooks] for how to request another attempt.
 
 [Redelivering webhooks]: https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks
 
 Run a single worker that reads rows where `processed_at IS NULL`. Validate the event type and data
 before acting on them. Set `processed_at` only after successful processing. Keep the row for at least the provider's
-redelivery period so a late retry cannot insert it again.
+redelivery period so a late retry can't insert it again.
 
 A worker can stop after applying a change but before marking the event as processed. For changes in the
 same database, apply the change and mark the event in one transaction. For an external service that
-supports idempotency keys, pass the event ID as the key so a retry does not repeat the operation.
+supports idempotency keys, pass the event ID as the key so a retry doesn't repeat the operation.

@@ -1,25 +1,26 @@
 # Disabling CSRF protection
 
-## What is CSRF protection?
+## How CSRF protection works {#what-is-csrf-protection}
 
 Cross-Site Request Forgery (CSRF) protection is a security mechanism that prevents malicious websites from making 
 unauthorized requests on behalf of authenticated users. Yii3 includes built-in CSRF protection through 
-the `Yiisoft\Yii\Web\Middleware\CsrfTokenMiddleware` middleware.
+the `Yiisoft\Csrf\CsrfTokenMiddleware` middleware.
 
 For a comprehensive understanding of CSRF attacks and protection mechanisms, see
 the [Security best practices](../guide/security/best-practices.md#avoiding-csrf) section in the main guide.
 
 ## When to disable CSRF protection
 
-While CSRF protection should generally remain enabled for web applications, there are specific scenarios where you might 
-need to disable it:
+Keep CSRF protection on routes that use browser cookies for authentication.
 
-### When external systems cannot provide CSRF tokens
+<a id="when-external-systems-cannot-provide-csrf-tokens"></a>
 
-When building APIs or handling automated requests from external systems, CSRF protection can interfere with legitimate
-requests since these systems cannot provide valid CSRF tokens:
+### Requests from external systems
 
-- **Third-party integrations**: External services cannot provide valid CSRF tokens
+External services can't send a browser's CSRF token. If a route authenticates requests independently
+of browser cookies, you can exclude it from CSRF protection. Examples include:
+
+- **Third-party integrations**: External services that authenticate with an API key
 - **Mobile applications**: Native mobile apps typically don't use cookies or sessions in the same way as web browsers
 - **Server-to-server communication**: API endpoints designed for machine-to-machine communication
 - **Payment processors**: PayPal, Stripe, and other payment systems send webhook notifications
@@ -81,10 +82,10 @@ For API endpoints, implement proper authentication mechanisms:
 
 Implement additional validation for requests without CSRF protection:
 
-- **Signature verification**: Verify webhook signatures (e.g., GitHub's X-Hub-Signature)
+- **Signature verification**: Verify the webhook signature with the provider's shared secret
 - **Timestamp validation**: Check request timestamps to prevent replay attacks
 - **Rate limiting**: Implement rate limiting to prevent abuse
-- **Input validation**: Strictly validate all input parameters
+- **Input validation**: Validate all input parameters
 
 ### Example: Webhook signature verification
 
