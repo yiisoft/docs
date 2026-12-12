@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-09-25 14:35+0000\n"
+"POT-Creation-Date: 2026-12-12 12:37+0000\n"
 "PO-Revision-Date: 2026-09-25 14:35+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -19,7 +19,9 @@ msgstr ""
 #: ../src/cookbook/making-http-requests.md
 #: ../src/cookbook/sentry-integration.md
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
 #: ../src/guide/views/view.md ../src/guide/views/widget.md
@@ -41,24 +43,28 @@ msgstr ""
 
 #. type: Fenced code block (shell)
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, fuzzy, no-wrap
 msgid "composer require symfony/messenger\n"
 msgstr "composer require yiisoft/yii-sentry --prefer-dist\n"
 
 #. type: Title ##
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid "How to use with Yii"
 msgstr ""
 
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, fuzzy, no-wrap
 msgid "1. Create a Message and Handler."
 msgstr "创建消息"
 
 #. type: Fenced code block (php)
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid ""
 "namespace App\\Messages;\n"
@@ -73,6 +79,7 @@ msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid ""
 "namespace App\\Messages;\n"
@@ -105,6 +112,7 @@ msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid ""
 "namespace App\\Services;\n"
@@ -172,7 +180,7 @@ msgid ""
 "    // ...\n"
 "    \"require\": {\n"
 "        // ...\n"
-"        \"doctrine/orm\": \"^3\",\n"
+"        \"doctrine/orm\": \"^3.5\",\n"
 "        \"doctrine/dbal\": \"^4\",\n"
 "        \"symfony/cache\": \"^7\"\n"
 "    },\n"
@@ -285,15 +293,24 @@ msgid ""
 "return [\n"
 "    // ...\n"
 "    CacheItemPoolInterface::class => static function (ContainerInterface $container) {\n"
-"        return new FilesystemAdapter(directory: $container->get(Aliases::class)->get('@runtime'));\n"
+"        return new FilesystemAdapter(directory: $container->get(Aliases::class)->get('@runtime/cache/doctrine'));\n"
 "    }, //One of the following adapters can be used instead: Psr16Adapter, RedisAdapter, MemcachedAdapter, DoctrineDbalAdapter, and so forth.\n"
 "\n"
 "    Configuration::class => static function (ContainerInterface $container) use ($params) {\n"
-"        $config = ORMSetup::createAttributeMetadataConfiguration( // on PHP >= 8.4, use ORMSetup::createAttributeMetadataConfig()\n"
-"            paths: $params['doctrine']['paths'],\n"
-"            isDevMode: $params['doctrine']['isDevMode'],\n"
-"            cache: $container->get(CacheItemPoolInterface::class));\n"
-"        $config->setAutoGenerateProxyClasses(ProxyFactory::AUTOGENERATE_FILE_NOT_EXISTS_OR_CHANGED);\n"
+"        $arguments = [\n"
+"            'paths' => $params['doctrine']['paths'],\n"
+"            'isDevMode' => $params['doctrine']['isDevMode'],\n"
+"            'cache' => $container->get(CacheItemPoolInterface::class),\n"
+"        ];\n"
+"\n"
+"        if (PHP_VERSION_ID >= 80400) {\n"
+"            $config = ORMSetup::createAttributeMetadataConfig(...$arguments);\n"
+"            $config->enableNativeLazyObjects(true);\n"
+"        } else {\n"
+"            $config = ORMSetup::createAttributeMetadataConfiguration(...$arguments);\n"
+"            $config->setAutoGenerateProxyClasses(ProxyFactory::AUTOGENERATE_FILE_NOT_EXISTS_OR_CHANGED);\n"
+"        }\n"
+"\n"
 "        return $config;\n"
 "    },\n"
 "\n"
@@ -398,18 +415,21 @@ msgstr ""
 
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid "4. Integrate the Symfony Messenger commands into the Yii console."
 msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, fuzzy
 msgid "Add the commands to `config/console/commands.php`:"
 msgstr "将命令添加到 `config/console/commands.php`："
 
 #. type: Fenced code block (php)
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid ""
 "use Symfony\\Component\\Messenger\\Command\\ConsumeMessagesCommand;\n"
@@ -442,6 +462,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, fuzzy
 msgid "Example:"
 msgstr "示例"

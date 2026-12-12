@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-09-25 14:35+0000\n"
+"POT-Creation-Date: 2026-12-12 12:37+0000\n"
 "PO-Revision-Date: 2026-09-25 14:35+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,7 +16,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/cookbook/making-http-requests.md ../src/cookbook/sentry-integration.md ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md ../src/guide/views/view.md ../src/guide/views/widget.md
+#: ../src/cookbook/making-http-requests.md
+#: ../src/cookbook/sentry-integration.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
+#: ../src/guide/views/view.md ../src/guide/views/widget.md
 #, no-wrap
 msgid "Installation"
 msgstr "Instalação"
@@ -34,24 +42,28 @@ msgstr "O componente [Symfony Messenger](https://symfony.com/doc/current/compone
 
 #. type: Fenced code block (shell)
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid "composer require symfony/messenger\n"
 msgstr "composer require symfony/messenger\n"
 
 #. type: Title ##
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid "How to use with Yii"
 msgstr "Como usar com o Yii"
 
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid "1. Create a Message and Handler."
 msgstr "1. Crie uma Message e um Handler."
 
 #. type: Fenced code block (php)
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid ""
 "namespace App\\Messages;\n"
@@ -74,6 +86,7 @@ msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid ""
 "namespace App\\Messages;\n"
@@ -121,6 +134,7 @@ msgstr "Essa instância da ServiceProviderInterface é usada para configurar alg
 
 #. type: Fenced code block (php)
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid ""
 "namespace App\\Services;\n"
@@ -219,13 +233,23 @@ msgstr "Adicione os pacotes do Doctrine ao `composer.json`:"
 
 #. type: Fenced code block (json)
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "{\n"
+#| "    // ...\n"
+#| "    \"require\": {\n"
+#| "        // ...\n"
+#| "        \"doctrine/orm\": \"^3\",\n"
+#| "        \"doctrine/dbal\": \"^4\",\n"
+#| "        \"symfony/cache\": \"^7\"\n"
+#| "    },\n"
+#| "}\n"
 msgid ""
 "{\n"
 "    // ...\n"
 "    \"require\": {\n"
 "        // ...\n"
-"        \"doctrine/orm\": \"^3\",\n"
+"        \"doctrine/orm\": \"^3.5\",\n"
 "        \"doctrine/dbal\": \"^4\",\n"
 "        \"symfony/cache\": \"^7\"\n"
 "    },\n"
@@ -309,7 +333,161 @@ msgstr "Configure as dependências do Doctrine e do Symfony Messenger em `config
 
 #. type: Fenced code block (php)
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "use App\\Messages\\MyMessage;\n"
+#| "use App\\Messages\\MyMessageHandler;\n"
+#| "use App\\Services\\ServiceProvider;\n"
+#| "use Doctrine\\DBAL\\DriverManager;\n"
+#| "use Doctrine\\ORM\\Configuration;\n"
+#| "use Doctrine\\ORM\\EntityManager;\n"
+#| "use Doctrine\\ORM\\EntityManagerInterface;\n"
+#| "use Doctrine\\ORM\\ORMSetup;\n"
+#| "use Doctrine\\ORM\\Proxy\\ProxyFactory;\n"
+#| "use Doctrine\\ORM\\Tools\\Console\\EntityManagerProvider;\n"
+#| "use Doctrine\\ORM\\Tools\\Console\\EntityManagerProvider\\SingleManagerProvider;\n"
+#| "use Psr\\Cache\\CacheItemPoolInterface;\n"
+#| "use Psr\\Container\\ContainerInterface;\n"
+#| "use Psr\\Log\\LoggerInterface;\n"
+#| "use Symfony\\Component\\Cache\\Adapter\\FilesystemAdapter;\n"
+#| "use Symfony\\Component\\EventDispatcher\\EventDispatcher;\n"
+#| "use Symfony\\Component\\EventDispatcher\\EventDispatcherInterface;\n"
+#| "use Symfony\\Component\\Messenger\\Bridge\\Doctrine\\Transport\\Connection;\n"
+#| "use Symfony\\Component\\Messenger\\Bridge\\Doctrine\\Transport\\DoctrineTransport;\n"
+#| "use Symfony\\Component\\Messenger\\Command\\ConsumeMessagesCommand;\n"
+#| "use Symfony\\Component\\Messenger\\Command\\DebugCommand;\n"
+#| "use Symfony\\Component\\Messenger\\Command\\FailedMessagesRemoveCommand;\n"
+#| "use Symfony\\Component\\Messenger\\Command\\FailedMessagesRetryCommand;\n"
+#| "use Symfony\\Component\\Messenger\\Command\\FailedMessagesShowCommand;\n"
+#| "use Symfony\\Component\\Messenger\\Command\\SetupTransportsCommand;\n"
+#| "use Symfony\\Component\\Messenger\\Command\\StatsCommand;\n"
+#| "use Symfony\\Component\\Messenger\\EventListener\\StopWorkerOnRestartSignalListener;\n"
+#| "use Symfony\\Component\\Messenger\\Handler\\HandlersLocator;\n"
+#| "use Symfony\\Component\\Messenger\\MessageBus;\n"
+#| "use Symfony\\Component\\Messenger\\Middleware\\HandleMessageMiddleware;\n"
+#| "use Symfony\\Component\\Messenger\\Middleware\\SendMessageMiddleware;\n"
+#| "use Symfony\\Component\\Messenger\\RoutableMessageBus;\n"
+#| "use Symfony\\Component\\Messenger\\Transport\\Sender\\SendersLocator;\n"
+#| "use Symfony\\Component\\Messenger\\Transport\\Serialization\\PhpSerializer;\n"
+#| "use Symfony\\Component\\Messenger\\Transport\\Serialization\\SerializerInterface;\n"
+#| "use Symfony\\Contracts\\Service\\ServiceProviderInterface;\n"
+#| "use Yiisoft\\Aliases\\Aliases;\n"
+#| "use Yiisoft\\Definitions\\Reference;\n"
+#| "\n"
+#| "class_alias(MessageBus::class, 'MyMessageBus');\n"
+#| "\n"
+#| "return [\n"
+#| "    // ...\n"
+#| "    CacheItemPoolInterface::class => static function (ContainerInterface $container) {\n"
+#| "        return new FilesystemAdapter(directory: $container->get(Aliases::class)->get('@runtime'));\n"
+#| "    }, //One of the following adapters can be used instead: Psr16Adapter, RedisAdapter, MemcachedAdapter, DoctrineDbalAdapter, and so forth.\n"
+#| "\n"
+#| "    Configuration::class => static function (ContainerInterface $container) use ($params) {\n"
+#| "        $config = ORMSetup::createAttributeMetadataConfiguration( // on PHP >= 8.4, use ORMSetup::createAttributeMetadataConfig()\n"
+#| "            paths: $params['doctrine']['paths'],\n"
+#| "            isDevMode: $params['doctrine']['isDevMode'],\n"
+#| "            cache: $container->get(CacheItemPoolInterface::class));\n"
+#| "        $config->setAutoGenerateProxyClasses(ProxyFactory::AUTOGENERATE_FILE_NOT_EXISTS_OR_CHANGED);\n"
+#| "        return $config;\n"
+#| "    },\n"
+#| "\n"
+#| "    EntityManagerInterface::class => static function (ContainerInterface $container) use ($params) {\n"
+#| "        $configuration = $container->get(Configuration::class);\n"
+#| "        return new EntityManager(\n"
+#| "            DriverManager::getConnection(\n"
+#| "                $params['doctrine']['connection'],\n"
+#| "                $configuration\n"
+#| "            ),\n"
+#| "            $configuration);\n"
+#| "    },\n"
+#| "    EntityManagerProvider::class => SingleManagerProvider::class,\n"
+#| "\n"
+#| "    SerializerInterface::class => PhpSerializer::class,\n"
+#| "    'DoctrineTransport' => static function (ContainerInterface $container) use ($params) {\n"
+#| "        $configuration = $container->get(Configuration::class);\n"
+#| "        $connection = new Connection([], DriverManager::getConnection(\n"
+#| "            $params['doctrine']['connection'],\n"
+#| "            $configuration\n"
+#| "        ));\n"
+#| "        return new DoctrineTransport($connection, $container->get(SerializerInterface::class));\n"
+#| "    },\n"
+#| "\n"
+#| "    MyMessageBus::class => static function (ContainerInterface $container) {\n"
+#| "        return new MyMessageBus([\n"
+#| "            new SendMessageMiddleware(sendersLocator: new SendersLocator([\n"
+#| "                MyMessage::class => ['DoctrineTransport']\n"
+#| "            ], $container)),\n"
+#| "            new HandleMessageMiddleware(new HandlersLocator([\n"
+#| "                MyMessage::class => [$container->get(MyMessageHandler::class)]\n"
+#| "            ])),\n"
+#| "        ]);\n"
+#| "    },\n"
+#| "\n"
+#| "    EventDispatcherInterface::class => static function (ContainerInterface $container) {\n"
+#| "        $eventDispatcher = new EventDispatcher();\n"
+#| "        $eventDispatcher->addSubscriber($container->get(StopWorkerOnRestartSignalListener::class));\n"
+#| "        return $eventDispatcher;\n"
+#| "    },\n"
+#| "    ServiceProviderInterface::class => [\n"
+#| "        'class' => ServiceProvider::class,\n"
+#| "        '__construct()' => [\n"
+#| "            'container' => Reference::to(ContainerInterface::class),\n"
+#| "            'serviceMap' => [\n"
+#| "                'DoctrineTransport' => DoctrineTransport::class\n"
+#| "            ]\n"
+#| "        ],\n"
+#| "    ],\n"
+#| "\n"
+#| "    ConsumeMessagesCommand::class => static function (ContainerInterface $container) {\n"
+#| "        return new ConsumeMessagesCommand(\n"
+#| "            $container->get(RoutableMessageBus::class),\n"
+#| "            $container,\n"
+#| "            $container->get(EventDispatcherInterface::class),\n"
+#| "            $container->get(LoggerInterface::class),\n"
+#| "            array_keys($container->get(ServiceProviderInterface::class)->getProvidedServices())\n"
+#| "        );\n"
+#| "    },\n"
+#| "    DebugCommand::class => [\n"
+#| "        '__construct()' => [\n"
+#| "            'mapping' => [\n"
+#| "                MyMessageBus::class => [Reference::to(MyMessageHandler::class)]\n"
+#| "            ]\n"
+#| "        ],\n"
+#| "    ],\n"
+#| "    FailedMessagesRemoveCommand::class => [\n"
+#| "        '__construct()' => [\n"
+#| "            'globalFailureReceiverName' => null,\n"
+#| "            'failureTransports' => Reference::to(ServiceProviderInterface::class)\n"
+#| "        ],\n"
+#| "    ],\n"
+#| "    FailedMessagesRetryCommand::class => [\n"
+#| "        '__construct()' => [\n"
+#| "            'globalReceiverName' => null,\n"
+#| "            'failureTransports' => Reference::to(ServiceProviderInterface::class),\n"
+#| "            'messageBus' => Reference::to(MyMessageBus::class),\n"
+#| "            'eventDispatcher' => Reference::to(EventDispatcherInterface::class),\n"
+#| "            'logger' => Reference::to(LoggerInterface::class),\n"
+#| "        ],\n"
+#| "    ],\n"
+#| "    FailedMessagesShowCommand::class => [\n"
+#| "        '__construct()' => [\n"
+#| "            'globalFailureReceiverName' => null,\n"
+#| "            'failureTransports' => Reference::to(ServiceProviderInterface::class)\n"
+#| "        ],\n"
+#| "    ],\n"
+#| "    SetupTransportsCommand::class => static function (ContainerInterface $container) {\n"
+#| "        return new SetupTransportsCommand(\n"
+#| "            $container,\n"
+#| "            array_keys($container->get(ServiceProviderInterface::class)->getProvidedServices())\n"
+#| "        );\n"
+#| "    },\n"
+#| "    StatsCommand::class => static function (ContainerInterface $container) {\n"
+#| "        return new StatsCommand(\n"
+#| "            $container,\n"
+#| "            array_keys($container->get(ServiceProviderInterface::class)->getProvidedServices())\n"
+#| "        );\n"
+#| "    },\n"
+#| "];\n"
 msgid ""
 "use App\\Messages\\MyMessage;\n"
 "use App\\Messages\\MyMessageHandler;\n"
@@ -355,15 +533,24 @@ msgid ""
 "return [\n"
 "    // ...\n"
 "    CacheItemPoolInterface::class => static function (ContainerInterface $container) {\n"
-"        return new FilesystemAdapter(directory: $container->get(Aliases::class)->get('@runtime'));\n"
+"        return new FilesystemAdapter(directory: $container->get(Aliases::class)->get('@runtime/cache/doctrine'));\n"
 "    }, //One of the following adapters can be used instead: Psr16Adapter, RedisAdapter, MemcachedAdapter, DoctrineDbalAdapter, and so forth.\n"
 "\n"
 "    Configuration::class => static function (ContainerInterface $container) use ($params) {\n"
-"        $config = ORMSetup::createAttributeMetadataConfiguration( // on PHP >= 8.4, use ORMSetup::createAttributeMetadataConfig()\n"
-"            paths: $params['doctrine']['paths'],\n"
-"            isDevMode: $params['doctrine']['isDevMode'],\n"
-"            cache: $container->get(CacheItemPoolInterface::class));\n"
-"        $config->setAutoGenerateProxyClasses(ProxyFactory::AUTOGENERATE_FILE_NOT_EXISTS_OR_CHANGED);\n"
+"        $arguments = [\n"
+"            'paths' => $params['doctrine']['paths'],\n"
+"            'isDevMode' => $params['doctrine']['isDevMode'],\n"
+"            'cache' => $container->get(CacheItemPoolInterface::class),\n"
+"        ];\n"
+"\n"
+"        if (PHP_VERSION_ID >= 80400) {\n"
+"            $config = ORMSetup::createAttributeMetadataConfig(...$arguments);\n"
+"            $config->enableNativeLazyObjects(true);\n"
+"        } else {\n"
+"            $config = ORMSetup::createAttributeMetadataConfiguration(...$arguments);\n"
+"            $config->setAutoGenerateProxyClasses(ProxyFactory::AUTOGENERATE_FILE_NOT_EXISTS_OR_CHANGED);\n"
+"        }\n"
+"\n"
 "        return $config;\n"
 "    },\n"
 "\n"
@@ -621,17 +808,20 @@ msgstr ""
 
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid "4. Integrate the Symfony Messenger commands into the Yii console."
 msgstr "4. Integre os comandos do Symfony Messenger ao console do Yii."
 
 #. type: Plain text
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 msgid "Add the commands to `config/console/commands.php`:"
 msgstr "Adicione os comandos em `config/console/commands.php`:"
 
 #. type: Fenced code block (php)
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid ""
 "use Symfony\\Component\\Messenger\\Command\\ConsumeMessagesCommand;\n"
@@ -684,6 +874,7 @@ msgstr "5. Despache uma mensagem."
 
 #. type: Plain text
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 msgid "Example:"
 msgstr "Exemplo:"
 
