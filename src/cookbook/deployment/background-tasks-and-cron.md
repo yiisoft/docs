@@ -8,7 +8,8 @@ Use a lock to prevent overlapping runs, make retries safe, and choose **one** wa
 
 - On a Linux host with systemd, use a [timer](#run-with-a-systemd-timer). It prevents overlapping runs of the
   same service and sends output to the journal by default.
-- If you already use [cron](#run-with-cron), schedule the command directly on the host or through Docker Compose.
+- If you already use [cron](#run-with-cron), schedule the command directly on the host.
+- With Docker Compose, run [Supercronic](#run-with-supercronic-in-docker-compose) in a dedicated container.
 - If you want to define schedules in PHP, see the
   [Symfony Scheduler integration guide](../third-party-integrations/symfony-scheduler-integration-guide.md).
 
@@ -192,14 +193,7 @@ use `sudo systemctl start yii-send-newsletters.service` so the same overlap prot
 ## Run with cron
 
 The command handles locking, so cron can invoke it directly. Keep the log outside the release directory.
-Choose the account that will own the crontab before creating the directory.
-
-- For PHP on the host, use the application account, such as `www-data`.
-- For Docker Compose, use a separate deployment account that can already run Docker and read the Compose project.
-  Keep the web server account out of the [Docker group](https://docs.docker.com/engine/install/linux-postinstall/),
-  which grants root-level privileges on a host running the standard Docker daemon.
-
-Run this once during deployment, replacing `www-data` with the chosen user and group.
+Create the log directory once during deployment. Replace `www-data` with the user and group that run the command.
 
 ```shell
 sudo install -d -o www-data -g www-data -m 0750 /var/www/example.com/shared/jobs
@@ -213,17 +207,68 @@ JOBS=/var/www/example.com/shared/jobs
 * * * * * (cd /var/www/example.com/current && /usr/bin/php ./yii app:send-newsletters --no-interaction) >> "$JOBS/newsletters.log" 2>&1
 ```
 
-For Docker Compose, keep `APP_ENV` and `JOBS` in the deployment account's crontab and replace the scheduled line
-with the following entry. This example assumes that the application root contains the Compose file and that
-the `app` service is running. The command acquires its lock inside the container. The shell redirects output
-to the host log. Use `-T` to disable terminal allocation.
+This entry redirects standard output and standard error to the log. Cron doesn't send a notification
+based on the exit code alone. Rotate the log and monitor the time of the last successful run.
+
+## Run with Supercronic in Docker Compose
+
+Run one [Supercronic](https://github.com/aptible/supercronic) service alongside your web containers.
+Use the same application image for both services so they run the same code. You can then scale the web service
+without starting more schedulers.
+
+Create `docker/crontab` in the application repository. Supercronic runs the command as the container user,
+inherits the container environment, and writes job output to the container logs.
 
 ```txt
-* * * * * (cd /var/www/example.com/current && /usr/bin/docker compose exec -T -e APP_ENV=prod app php ./yii app:send-newsletters --no-interaction) >> "$JOBS/newsletters.log" 2>&1
+* * * * * php ./yii app:send-newsletters --no-interaction
 ```
 
-Both examples redirect standard output and standard error to the log. Cron doesn't send a notification
-based on the exit code alone. Rotate the log and monitor the time of the last successful run.
+The Yii application template excludes most files from the Docker build context. Add this line to `.dockerignore`
+so Docker can copy the crontab.
+
+```txt
+!/docker/crontab
+```
+
+In `docker/Dockerfile`, add the following instructions to the `prod` stage before `USER www-data`.
+This example pins the Linux AMD64 binary and verifies its checksum. For another architecture, use the matching
+binary and SHA-256 checksum from the [Supercronic releases](https://github.com/aptible/supercronic/releases).
+The `-test` flag checks the crontab syntax during the build without running the job.
+
+```dockerfile
+ADD --chmod=0755 --checksum=sha256:e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f \
+    https://github.com/aptible/supercronic/releases/download/v0.2.52/supercronic-linux-amd64 \
+    /usr/local/bin/supercronic
+COPY docker/crontab /etc/supercronic.crontab
+RUN supercronic -test /etc/supercronic.crontab
+```
+
+Rebuild the application image. Add the `scheduler` service to your Compose file, using the same `IMAGE` and
+`IMAGE_TAG` values as the web service. Give the scheduler access to the environment variables, secrets, and
+networks it needs to reach your database and mail provider.
+
+```yaml
+services:
+  scheduler:
+    image: ${IMAGE}:${IMAGE_TAG}
+    working_dir: /app
+    entrypoint: ["/usr/local/bin/supercronic", "/etc/supercronic.crontab"]
+    environment:
+      APP_ENV: prod
+    restart: unless-stopped
+    stop_grace_period: 15m
+```
+
+Start the scheduler and follow its logs.
+
+```shell
+docker compose up -d scheduler
+docker compose logs -f scheduler
+```
+
+By default, Supercronic waits for the previous run of a job to finish before starting the next one.
+Keep the command lock to cover manual runs in the same container. During shutdown, Supercronic waits for
+active jobs to finish. Choose a `stop_grace_period` long enough for your largest batch.
 
 ## Coordinate multiple containers or servers
 
