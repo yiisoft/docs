@@ -76,20 +76,21 @@ final class SendDigestsCommand extends Command
         parent::__construct();
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output): int
+    protected function execute(InputInterface $_input, OutputInterface $output): int
     {
         $count = $this->digestSender->sendDueDigests();
-        $output->writeln(sprintf('Digests sent: %d', $count));
+        $output->writeln("Digests sent: $count");
 
         return ExitCode::OK;
     }
 }
 ```
 
-Add the following entry to the array in `config/console/commands.php`.
+Add the following entry to the array in `config/console/commands.php`. The template already imports
+`App\Console` with `use App\Console;`.
 
 ```php
-'app:send-digests' => \App\Console\SendDigestsCommand::class,
+'app:send-digests' => Console\SendDigestsCommand::class,
 ```
 
 Run the command from the application root with a test mail transport before scheduling it.
@@ -112,11 +113,15 @@ Description=Send due Yii digests
 
 [Service]
 Type=oneshot
+TimeoutStartSec=15min
 User=www-data
 WorkingDirectory=/var/www/example.com/current
 Environment=APP_ENV=prod
 ExecStart=/usr/bin/php ./yii app:send-digests --no-interaction
 ```
+
+Set `TimeoutStartSec` above the longest expected batch duration. This example stops a stuck command after
+15 minutes so that future runs can proceed.
 
 Save the timer as `/etc/systemd/system/yii-send-digests.timer`. The matching filename tells systemd which service to start.
 
@@ -126,13 +131,15 @@ Description=Run the Yii digest sender every minute
 
 [Timer]
 OnCalendar=*-*-* *:*:00
+AccuracySec=1s
 Persistent=true
 
 [Install]
 WantedBy=timers.target
 ```
 
-Enable the timer and inspect the schedule and service output.
+`AccuracySec=1s` narrows the scheduling window to one second. Enable the timer and inspect the schedule and
+service output.
 
 ```shell
 sudo systemctl daemon-reload
@@ -148,7 +155,14 @@ use `sudo systemctl start yii-send-digests.service` so the same overlap protecti
 ## Run with cron
 
 On Linux with util-linux installed, create a directory for the lock and log outside the release directory.
-Run this once during deployment, replacing `www-data` with the account that owns the crontab.
+Choose the account that will own the crontab before creating the directory.
+
+- For PHP on the host, use the application account, such as `www-data`.
+- For Docker Compose, use a separate deployment account that can already run Docker and read the Compose project.
+  Keep the web server account out of the [Docker group](https://docs.docker.com/engine/install/linux-postinstall/),
+  which grants root-level privileges on a host running the standard Docker daemon.
+
+Run this once during deployment, replacing `www-data` with the chosen user and group.
 
 ```shell
 sudo install -d -o www-data -g www-data -m 0750 /var/www/example.com/shared/jobs
@@ -167,9 +181,10 @@ another process holds the lock. Other lock errors and command failures still pro
 Use the same wrapper for manual runs. Acquiring the same file lock again inside PHP would cause the command to skip
 its own work.
 
-For Docker Compose, replace the cron line above with the following if your Compose file is in the application root
-and the running service is named `app`. The lock and log stay on the host. Pass the environment into the container
-and disable terminal allocation with `-T`.
+For Docker Compose, use the deployment account's crontab. Keep the environment settings above and replace the
+scheduled line with the following. It assumes the Compose file is in the application root and the running service
+is named `app`. The lock and log stay on the host. Pass the environment into the container and disable terminal
+allocation with `-T`.
 
 ```txt
 * * * * * (cd /var/www/example.com/current && /usr/bin/flock -n -E 0 "$JOBS/digests.lock" /usr/bin/docker compose exec -T -e APP_ENV=prod app php ./yii app:send-digests --no-interaction) >> "$JOBS/digests.log" 2>&1
