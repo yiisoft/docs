@@ -581,3 +581,72 @@ Route::get('/posts[/{id}]')->defaults(['id' => '1']);
 ```
 
 Partes opcionais só são suportadas no final da rota, não no meio dela.
+
+### Variable number of path segments <span id="variable-path-segments"></span>
+
+Use nested trailing optional parts when you know the maximum number of path
+segments.  For example, the following route accepts up to two segments after
+`/docs`.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use App\Web\Docs\PageAction;
+use Yiisoft\Router\Route;
+
+return [
+    Route::get('/docs[/{section}[/{page}]]')
+        ->action(PageAction::class)
+        ->name('docs/page'),
+];
+```
+
+This route matches `/docs`, `/docs/guide`, and `/docs/guide/routing`.  To
+generate these paths, pass `section` whenever you pass `page`.
+
+```php
+echo $urlGenerator->generate('docs/page');
+// "/docs"
+
+echo $urlGenerator->generate('docs/page', ['section' => 'guide']);
+// "/docs/guide"
+
+echo $urlGenerator->generate('docs/page', [
+    'section' => 'guide',
+    'page' => 'routing',
+]);
+// "/docs/guide/routing"
+```
+
+To match one or more segments, use a regular expression that matches
+slashes.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use App\Web\File\ViewAction;
+use Yiisoft\Router\Route;
+
+return [
+    Route::get('/files/{path:.+}')
+        ->action(ViewAction::class)
+        ->name('files/path'),
+];
+```
+
+This route matches `/files/2026/report.pdf` and captures `2026/report.pdf`
+as a single `path` argument.  When you pass that value to `generate()`, the
+generator encodes the slash as `%2F`.
+
+```php
+echo $urlGenerator->generate('files/path', ['path' => '2026/report.pdf']);
+// "/files/2026%2Freport.pdf"
+```
+
+To keep `/` as a separator in generated paths, use a separate argument for
+each segment.  You can use nested optional parts or define a route for each
+path structure.

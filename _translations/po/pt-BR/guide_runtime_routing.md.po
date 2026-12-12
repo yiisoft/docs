@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-12 19:28+0000\n"
 "PO-Revision-Date: 2026-06-05 20:33+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -1143,3 +1143,145 @@ msgstr ""
 #: ../src/guide/runtime/routing.md
 msgid "Optional parts are only supported in a trailing position, not in the middle of a route."
 msgstr "Partes opcionais só são suportadas no final da rota, não no meio dela."
+
+#. type: Title ###
+#: ../src/guide/runtime/routing.md
+#, no-wrap
+msgid "Variable number of path segments <span id=\"variable-path-segments\"></span>"
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/runtime/routing.md
+msgid "Use nested trailing optional parts when you know the maximum number of path segments.  For example, the following route accepts up to two segments after `/docs`."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/guide/runtime/routing.md
+#, fuzzy, no-wrap
+#| msgid ""
+#| "<?php\n"
+#| "\n"
+#| "declare(strict_types=1);\n"
+#| "\n"
+#| "use App\\Controller\\SiteController;\n"
+#| "use Yiisoft\\Router\\Route;\n"
+#| "\n"
+#| "return [\n"
+#| "    Route::get('/')\n"
+#| "        ->action([SiteController::class, 'index'])\n"
+#| "        ->name('site/index')\n"
+#| "];\n"
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use App\\Web\\Docs\\PageAction;\n"
+"use Yiisoft\\Router\\Route;\n"
+"\n"
+"return [\n"
+"    Route::get('/docs[/{section}[/{page}]]')\n"
+"        ->action(PageAction::class)\n"
+"        ->name('docs/page'),\n"
+"];\n"
+msgstr ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use App\\Controller\\SiteController;\n"
+"use Yiisoft\\Router\\Route;\n"
+"\n"
+"return [\n"
+"    Route::get('/')\n"
+"        ->action([SiteController::class, 'index'])\n"
+"        ->name('site/index')\n"
+"];\n"
+
+#. type: Plain text
+#: ../src/guide/runtime/routing.md
+msgid "This route matches `/docs`, `/docs/guide`, and `/docs/guide/routing`.  To generate these paths, pass `section` whenever you pass `page`."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/guide/runtime/routing.md
+#, no-wrap
+msgid ""
+"echo $urlGenerator->generate('docs/page');\n"
+"// \"/docs\"\n"
+"\n"
+"echo $urlGenerator->generate('docs/page', ['section' => 'guide']);\n"
+"// \"/docs/guide\"\n"
+"\n"
+"echo $urlGenerator->generate('docs/page', [\n"
+"    'section' => 'guide',\n"
+"    'page' => 'routing',\n"
+"]);\n"
+"// \"/docs/guide/routing\"\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/runtime/routing.md
+msgid "To match one or more segments, use a regular expression that matches slashes."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/guide/runtime/routing.md
+#, fuzzy, no-wrap
+#| msgid ""
+#| "<?php\n"
+#| "\n"
+#| "declare(strict_types=1);\n"
+#| "\n"
+#| "use App\\Controller\\SiteController;\n"
+#| "use Yiisoft\\Router\\Route;\n"
+#| "\n"
+#| "return [\n"
+#| "    Route::get('/')\n"
+#| "        ->action([SiteController::class, 'index'])\n"
+#| "        ->name('site/index')\n"
+#| "];\n"
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use App\\Web\\File\\ViewAction;\n"
+"use Yiisoft\\Router\\Route;\n"
+"\n"
+"return [\n"
+"    Route::get('/files/{path:.+}')\n"
+"        ->action(ViewAction::class)\n"
+"        ->name('files/path'),\n"
+"];\n"
+msgstr ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use App\\Controller\\SiteController;\n"
+"use Yiisoft\\Router\\Route;\n"
+"\n"
+"return [\n"
+"    Route::get('/')\n"
+"        ->action([SiteController::class, 'index'])\n"
+"        ->name('site/index')\n"
+"];\n"
+
+#. type: Plain text
+#: ../src/guide/runtime/routing.md
+msgid "This route matches `/files/2026/report.pdf` and captures `2026/report.pdf` as a single `path` argument.  When you pass that value to `generate()`, the generator encodes the slash as `%2F`."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/guide/runtime/routing.md
+#, no-wrap
+msgid ""
+"echo $urlGenerator->generate('files/path', ['path' => '2026/report.pdf']);\n"
+"// \"/files/2026%2Freport.pdf\"\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/runtime/routing.md
+msgid "To keep `/` as a separator in generated paths, use a separate argument for each segment.  You can use nested optional parts or define a route for each path structure."
+msgstr ""
