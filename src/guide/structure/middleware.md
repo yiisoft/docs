@@ -111,25 +111,35 @@ return [
 
 ## Creating your own middleware
 
-Yii uses [PSR-7](https://www.php-fig.org/psr/psr-7/) interfaces for HTTP requests and responses.
-[PSR-15](https://www.php-fig.org/psr/psr-15/) defines two distinct roles:
-
-- A middleware component implements `MiddlewareInterface`. Its `process()` method receives a request and a request handler.
-- A request handler implements `RequestHandlerInterface`. Its `handle()` method takes a request and returns a response.
-
-To create middleware, implement `Psr\Http\Server\MiddlewareInterface::process()`:
+Use middleware to run logic before or after an action, such as checking credentials or adding a response header.
+Implement `Psr\Http\Server\MiddlewareInterface` from [PSR-15](https://www.php-fig.org/psr/psr-15/)
+and define its `process()` method. The request and response use [PSR-7](https://www.php-fig.org/psr/psr-7/) interfaces.
 
 ```php
 public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface;
 ```
 
-To pass the request to the next layer, call `$handler->handle($request)` from `process()`.
-Yii wraps each middleware in a request handler. The handler you receive invokes the next middleware's `process()` method.
-If no middleware remains, Yii supplies the fallback handler instead.
+Yii passes the incoming request and a request handler to `process()`.
+**Your middleware decides whether to continue.** The handler lets you pass the request to the rest of the stack
+without knowing which middleware comes next. You don't need to create `$handler` yourself.
+
+For example, authentication middleware can check the credentials and decide what to do:
+
+- If the credentials are missing or invalid, return a `401 Unauthorized` response without calling `$handler`.
+  The action never runs.
+- If the credentials are valid, call `$handler->handle($request)`. Return the response unchanged or modify it first.
+
+Yii wraps each middleware in a request handler. Calling `handle()` invokes the next middleware's `process()` method.
+If no middleware remains, Yii passes the fallback handler as `$handler`.
+
+**When would you write a request handler?** For example, to customize the response when no route matches,
+implement `Psr\Http\Server\RequestHandlerInterface` and register your class as the application's fallback handler.
+The Yii application template uses `NotFoundHandler` for this purpose. Its `handle()` method receives only the request
+and returns a `404 Not Found` response. At this point, there's no more middleware to call.
 
 ### Forming a response directly
 
-To respond directly, one needs a response factory passed via constructor:
+To create a response without calling the handler, inject a response factory through the constructor:
 
 ```php
 <?php
