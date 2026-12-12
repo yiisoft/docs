@@ -61,6 +61,9 @@ http {
 
         location / {
             proxy_set_header Host $server_name;
+            proxy_set_header Forwarded "";
+            proxy_set_header X-Forwarded-Host $server_name;
+            proxy_set_header X-Forwarded-Port $server_port;
             proxy_set_header X-Forwarded-Proto $scheme;
             proxy_set_header X-Forwarded-For $remote_addr;
             proxy_pass http://yii;
@@ -73,10 +76,23 @@ The [Docker module](https://en.angie.software/angie/docs/configuration/modules/h
 memory zone in `upstream yii` to update the backend list across workers. The group starts empty.
 Docker's embedded DNS server at `127.0.0.11` resolves names for Angie.
 
-The [ACME client](https://en.angie.software/angie/docs/configuration/acme/) handles the challenge on port 80
-before Angie redirects other requests to HTTPS. The suffix in both
+The `acme letsencrypt` directive in the HTTPS server tells Angie which domain to include in the certificate.
+Angie's built-in [HTTP-01 handler](https://en.angie.software/angie/docs/configuration/acme/) answers challenges
+on port 80 before the redirect in `location /` runs. The suffix in both
 [certificate variables](https://en.angie.software/angie/docs/configuration/modules/http/http_acme/)
 matches the client name, `letsencrypt`.
+
+## Configure Yii to trust Angie
+
+Yii sees an HTTP connection from Angie. To recover the original client IP and HTTPS scheme, install
+[`yiisoft/proxy-middleware`](https://github.com/yiisoft/proxy-middleware) and add
+`Yiisoft\ProxyMiddleware\TrustedHostsNetworkResolver` to your [middleware stack](../../guide/structure/middleware.md).
+Use `withTrustedIps()` to trust only Angie's IP address on the `web` network. Update it if Swarm assigns a new
+address when replacing the Angie task.
+
+Angie overwrites `X-Forwarded-For`, `X-Forwarded-Proto`, `X-Forwarded-Host` and `X-Forwarded-Port` and removes
+the `Forwarded` header so clients can't supply their own values. See the
+[trusted request guide](../../guide/security/trusted-request.md) for background.
 
 ## Define the stack
 
@@ -92,7 +108,13 @@ services:
       - /bin/sh
       - -ec
       - |
-        until wget -q -T 2 -O /dev/null http://socket:2375/_ping; do sleep 1; done
+        echo "Waiting for the Docker socket proxy"
+        timeout 30 sh -c '
+          until wget -q -T 2 -O /dev/null http://socket:2375/_ping; do sleep 1; done
+        ' || {
+          echo "Docker socket proxy unavailable after 30 seconds" >&2
+          exit 1
+        }
         exec angie -g "daemon off;"
     ports:
       - target: 80
@@ -112,6 +134,7 @@ services:
     image: tecnativa/docker-socket-proxy:3.4
     environment:
       CONTAINERS: "1"
+      EVENTS: "1"
       POST: "0"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
@@ -144,7 +167,10 @@ so Angie can't discover containers through them. The `yii` in the label matches 
 
 Only Angie publishes ports. The application shares the `web` network with Angie. A separate internal network
 connects Angie to the [Docker socket proxy](https://github.com/Tecnativa/docker-socket-proxy).
-Swarm starts services independently, so Angie waits for the proxy to answer before loading its configuration.
+Angie uses `CONTAINERS` to discover running containers and `EVENTS` to track changes as replicas start and stop.
+
+Swarm starts services independently. If the socket proxy doesn't respond within 30 seconds, the Angie task
+logs an error and exits so Swarm can restart it. Check `docker service logs yii_socket` if this keeps happening.
 
 > [!WARNING]
 > Keep the socket proxy private. The container API can expose sensitive information about other containers
