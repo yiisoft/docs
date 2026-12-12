@@ -14,7 +14,29 @@ Yii
 
 本节重点介绍前两个步骤。
 
-## 日志消息 <span id="log-messages"></span>
+## Default log destination
+
+Yii3 application templates
+([web](https://github.com/yiisoft/app/blob/master/config/common/di/logger.php)
+and
+[API](https://github.com/yiisoft/app-api/blob/master/config/common/di/logger.php))
+configure `Yiisoft\Log\StreamTarget`, which writes to standard output
+(`stdout`, or `php://stdout`) by default.  They don't create application log
+files, such as `runtime/logs/app.log`.  `StreamTarget` also supports
+standard error (`stderr`, or `php://stderr`), but you must configure it
+explicitly.
+
+This works well with Docker, which [collects container output](https://docs.docker.com/engine/logging/).
+Use `docker logs <container>` to read it when the container's logging driver supports that command.
+
+Without containers, the destination depends on how you start PHP and capture
+its output.  For example, PHP-FPM discards worker output by default unless
+you enable `catch_workers_output`.  See [web server logging
+configuration](../../cookbook/configuring-webservers/general.md#application-logs).
+To have Yii write application log files directly, configure a [file
+target](#logging-to-files).
+
+## Log Messages
 
 要记录日志消息，您需要一个 PSR-3 日志记录器实例。需要写入日志消息的类应通过依赖注入的方式接收它：
 
@@ -75,7 +97,7 @@ final readonly class MyService
 ($logger !== null)` 检查日志记录器是否已配置，而可以始终假定日志记录器存在。
 
 
-## 日志目标 <span id="log-targets"></span>
+## Log targets
 
 日志目标是继承自 [[\Yiisoft\Log\Target]]
 的类的实例。它按严重级别和分类过滤日志消息，然后将其导出到某种介质。例如，[[\Yiisoft\Log\Target\File\FileTarget|文件目标]]将过滤后的日志消息导出到文件，而
@@ -115,10 +137,71 @@ Yii 内置了以下日志目标。请参阅这些类的 API 文档了解如何�
 * [[\Yiisoft\Log\Target\Syslog\SyslogTarget]]：通过调用 PHP 函数 `syslog()`
   将日志消息保存到系统日志。
 
+### Logging to files
+
+To write application logs to a file, install the file target package:
+
+```shell
+composer require yiisoft/log-target-file
+```
+
+In your application's `config/common/di/logger.php`, replace the
+`StreamTarget` reference with `FileTarget`:
+
+```php
+use Psr\Log\LoggerInterface;
+use Yiisoft\Definitions\ReferencesArray;
+use Yiisoft\Log\Logger;
+use Yiisoft\Log\Target\File\FileTarget;
+
+return [
+    LoggerInterface::class => [
+        'class' => Logger::class,
+        '__construct()' => [
+            'targets' => ReferencesArray::from([
+                FileTarget::class,
+            ]),
+        ],
+    ],
+];
+```
+
+The package's default configuration writes to `@runtime/logs/app.log` and
+enables log rotation.  To change the path, set
+`$params['yiisoft/log-target-file']['fileTarget']['file']` in
+`config/common/params.php`.  Ensure that the PHP process can write to the
+log directory, and keep it outside the web server's document root.
+
+The file target package's default configuration also filters out `alert`,
+`critical`, and `notice` messages.  The templates' `StreamTarget` accepts
+all eight log levels. To keep that behavior, add the following entry to the
+array that `config/common/params.php` returns:
+
+```php
+use Psr\Log\LogLevel;
+
+return [
+    // Other application parameters...
+    'yiisoft/log-target-file' => [
+        'fileTarget' => [
+            'levels' => [
+                LogLevel::EMERGENCY,
+                LogLevel::ALERT,
+                LogLevel::CRITICAL,
+                LogLevel::ERROR,
+                LogLevel::WARNING,
+                LogLevel::NOTICE,
+                LogLevel::INFO,
+                LogLevel::DEBUG,
+            ],
+        ],
+    ],
+];
+```
+
 下面将介绍所有日志目标共有的功能。
 
-
-### 消息过滤 <span id="message-filtering"></span>
+### Message Filtering
 
 对于每个日志目标，您可以配置其级别和分类，以指定该目标应处理哪些严重级别和分类的消息。
 
@@ -146,7 +229,7 @@ $fileTarget->setCategories(['Yiisoft\Cache\*', 'App\Exceptions\HttpException:*']
 $fileTarget->setExcept(['App\Exceptions\HttpException:404']);
 ```
 
-### 消息格式化 <span id="message-formatting"></span>
+### Message Formatting
 
 日志目标以特定格式导出过滤后的日志消息。例如，如果安装了 [[\Yiisoft\Log\Target\File\FileTarget]]
 类的日志目标，可以在日志文件中找到类似如下的日志消息：
@@ -226,7 +309,7 @@ $fileTarget->setCommonContext(['server' => $_SERVER]);
 ```
 
 
-### 消息追踪级别 <span id="trace-level"></span>
+### Message Trace Level
 
 在开发过程中，了解每条日志消息的来源通常很有必要。您可以通过如下方式调用
 [[\Yiisoft\Log\Logger::setTraceLevel()|setTraceLevel()]] 方法来实现：
@@ -250,7 +333,7 @@ $logger->setExcludedTracePaths(['/path/to/file', '/path/to/folder']);
 或调试应用程序时使用此功能。
 
 
-### 消息刷新与导出 <span id="flushing-exporting"></span>
+### Message flushing and exporting
 
 如前所述，日志消息由 [[\Yiisoft\Log\Logger|日志对象]]
 维护在一个数组中。为限制该数组的内存占用，每当数组累积到一定数量的日志消息时，日志记录器会将已记录的消息刷新到[日志目标](#log-targets)。您可以通过调用
@@ -292,7 +375,7 @@ $logger->setFlushInterval(1);
 > 频繁的消息刷新和导出会降低应用程序的性能。
 
 
-### 启用/禁用日志目标 <span id="toggling-log-targets"></span>
+### Toggling log targets
 
 您可以通过调用日志目标的 [[\Yiisoft\Log\Target::enable()|enable()]] 和
 [[\Yiisoft\Log\Target::disable()|disable()]] 方法来启用或禁用它。您可以通过日志目标配置或在代码中使用以下
@@ -313,7 +396,7 @@ foreach ($logger->getTargets() as $target) {
 [[\Yiisoft\Log\Target::setEnabled()|setEnabled()]] 传入可调用对象，以动态定义日志目标的启用条件。
 
 
-### 创建新目标 <span id="new-targets"></span>
+### Creating new targets
 
 创建新的日志目标类非常简单。您主要需要实现 [[\Yii\Log\Target::export()]]
 抽象方法，该方法负责将所有累积的日志消息发送到指定的介质。

@@ -1,6 +1,6 @@
 # Configuring web servers: Nginx
 
-To use [Nginx](https://wiki.nginx.org/), install PHP as an [FPM SAPI](https://secure.php.net/install.fpm).
+To use [Nginx](https:/nginx.org/), install PHP as an [FPM SAPI](https://secure.php.net/install.fpm).
 Use the following Nginx configuration, replacing `path/to/app/public` with the actual path for
 `app/public` and `mysite.test` with the actual hostname to serve.
 
@@ -56,5 +56,8 @@ to avoid many unnecessary system `stat()` calls.
 Also, note that when running an HTTPS server, you need to add `fastcgi_param HTTPS on;` so that Yii
 can detect if a connection is secure.
 
-In the above, note the usage of `fastcgi_param APP_ENV`. Since the Yii3 application template is using environment variables,
+In the above, note the usage of `fastcgi_param APP_ENV`. Since Yii3 application templates use environment variables,
 this is a possible place to set them. In production environment remember to set `APP_ENV` to `prod`.
+
+The Nginx `access_log` and `error_log` directives above don't capture PHP-FPM worker output.
+See [application logs](general.md#application-logs) for logging configuration.

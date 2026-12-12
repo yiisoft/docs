@@ -18,7 +18,7 @@ Web 服务器能够找到即可。
 * 将请求传递给 `Application` 处理并获取响应。
 * 借助发射器将响应对象转换为实际的 HTTP 响应并发送给客户端浏览器。
 
-## Web 应用程序 <span id="web-applications"></span>
+## Web Applications
 
 以下是应用程序模板中入口脚本的代码：
 
@@ -50,7 +50,7 @@ $runner->run();
 ```
 
 
-## 控制台应用程序 <span id="console-applications"></span>
+## Console Applications
 
 类似地，以下是控制台应用程序入口脚本的代码：
 
@@ -100,9 +100,10 @@ try {
 
 ## 其他运行时
 
-For alternative runtimes such as FrankenPHP, RoadRunner, or Swoole, special
-entry scripts should be used. See:
+For alternative runtimes such as FrankenPHP, Rapira, RoadRunner, or Swoole,
+special entry scripts should be used. See:
 
 - [Using Yii with FrankenPHP](../tutorial/using-yii-with-frankenphp.md)
+- [Using Yii with Rapira](../tutorial/using-yii-with-rapira.md)
 - [在 RoadRunner 中使用 Yii](../tutorial/using-yii-with-roadrunner.md)
 - [在 Swoole 中使用 Yii](../tutorial/using-yii-with-swoole.md)

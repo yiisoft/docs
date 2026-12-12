@@ -1,34 +1,35 @@
-# Working with forms
+# Trabajar con formularios
 
-This section continues to improve on "Saying Hello." Instead of using URL,
-you will now ask a user for a message via form.
+Esta sección sigue mejorando el ejemplo de "Decir hola". En lugar de usar la
+URL, ahora pedirás al usuario un mensaje mediante un formulario.
 
-Through this tutorial, you will learn how to:
+Con este tutorial aprenderás a:
 
-* Create a form model to represent the data entered by a user through a
-  form.
-* Declare rules to validate the data entered.
-* Build an HTML form in a view.
+* Crear un modelo de formulario que represente los datos que introduce un
+  usuario a través de un formulario.
+* Declarar reglas para validar los datos introducidos.
+* Construir un formulario HTML en una vista.
 
-## Installing form package
+## Instalar el paquete de formularios
 
-To install form package, issue the following command in your application
-directory:
+Para instalar el paquete de formularios, ejecuta el siguiente comando en el
+directorio de tu aplicación:
 
 ```
 composer require yiisoft/form-model
 ```
 
-For Docker that would be:
+Con Docker sería:
 
 ```
 make composer require yiisoft/form-model
 ```
 
-## Creating a form <span id="creating-form"></span>
+## Crear un formulario
 
-The data to be requested from the user will be represented by a `Form` class
-as shown below and saved in the file `/src/Web/Echo/Form.php`:
+Los datos que se pedirán al usuario se representarán mediante una clase
+`Form`, como la que se muestra a continuación, guardada en el archivo
+`/src/Web/Echo/Form.php`:
 
 ```php
 <?php
@@ -49,16 +50,225 @@ final class Form extends FormModel
 }
 ```
 
-In the above example, the `Form` has a single string property `$message`
-which length should be at least of two characters. There's also a custom
-label for the property.
+En el ejemplo anterior, `Form` tiene una única propiedad de tipo cadena,
+`$message`, cuya longitud debe ser de al menos dos caracteres. También hay
+una etiqueta personalizada para la propiedad.
 
-## Using the form <span id="using-form"></span> 
+> Nota: los atributos de validación son reglas de Yii Validator. Para las comprobaciones habituales, busca primero una regla existente. Si un campo
+> necesita además una validación específica de la aplicación, usa `Callback` para esa lógica de dominio. Con atributos de PHP, usa la opción `method`,
+> porque los atributos de PHP no pueden contener closures. Por ejemplo, valida la sintaxis del UUID con `Uuid` y añade
+> `#[Callback(method: 'validateUuidV7', skipOnError: true)]` solo cuando tu dominio requiera específicamente la versión 7 de UUID.
 
-Now that you have a form, use it in your action from "[Saying
-Hello](hello.md)".
+```php
+use Yiisoft\Validator\Result;
+use Yiisoft\Validator\Rule\Callback;
+use Yiisoft\Validator\Rule\Uuid;
 
-Here's what you end up with in `/src/Web/Echo/Action.php`:
+#[Uuid(skipOnError: true)]
+#[Callback(method: 'validateUuidV7', skipOnError: true)]
+public string $id = '';
+
+private function validateUuidV7(mixed $value): Result
+{
+    return \App\Support\Uuid::isVersion7($value)
+        ? new Result()
+        : (new Result())->addError('ID must be a UUID version 7.');
+}
+```
+
+El método callback devuelve un `Result`: devuelve un resultado vacío cuando
+el valor es válido o añade un error cuando no lo es. El cuerpo del método
+puede llamar a cualquier código de validación que tu aplicación ya use, como
+`App\Support\Uuid::isValid($value, 'v7')`. Consulta los [detalles de la
+regla
+Callback](https://github.com/yiisoft/validator/blob/master/docs/guide/en/built-in-rules-callback.md)
+para ver ejemplos completos y las firmas de método disponibles.
+
+Para la lógica de validación que se reutiliza en varios formularios, crea
+una regla y un manejador personalizados de Yii Validator en lugar de copiar
+métodos callback. Consulta la [guía de reglas
+personalizadas](https://github.com/yiisoft/validator/blob/master/docs/guide/en/creating-custom-rules.md)
+para ver la estructura de regla y manejador.
+
+## Validación personalizada
+
+Los atributos de validación son reglas de Yii Validator. Para las
+comprobaciones habituales, busca primero una regla existente. Por ejemplo,
+para validar una cadena UUID, usa `Uuid`:
+
+```php
+use Yiisoft\FormModel\FormModel;
+use Yiisoft\Validator\Rule\Uuid;
+
+final class Form extends FormModel
+{
+    #[Uuid]
+    public string $id = '';
+}
+```
+
+Cuando un campo necesita una validación específica de la aplicación que no
+cubre ninguna regla integrada, usa `Callback`. Es útil para comprobaciones
+puntuales o para delegar en un método del dominio o de una biblioteca. Con
+atributos de PHP, usa la opción `method`, porque los atributos de PHP no
+pueden contener closures. Por ejemplo, el siguiente formulario valida la
+suma de verificación de un número de tarjeta:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Web\Echo;
+
+use Yiisoft\FormModel\FormModel;
+use Yiisoft\Validator\Label;
+use Yiisoft\Validator\Result;
+use Yiisoft\Validator\Rule\Callback;
+use Yiisoft\Validator\Rule\Required;
+use Yiisoft\Validator\ValidationContext;
+
+final class Form extends FormModel
+{
+    #[Label('Card number')]
+    #[Required]
+    #[Callback(method: 'validateCardNumberChecksum', skipOnError: true)]
+    public string $cardNumber = '';
+
+    private function validateCardNumberChecksum(mixed $value, Callback $rule, ValidationContext $context): Result
+    {
+        if (!is_string($value)) {
+            return (new Result())->addError('Card number must be a string.');
+        }
+
+        $digits = str_replace([' ', '-'], '', $value);
+
+        if ($digits === '' || !ctype_digit($digits)) {
+            return (new Result())->addError('Card number must contain digits only.');
+        }
+
+        $sum = 0;
+        $double = false;
+
+        foreach (array_reverse(str_split($digits)) as $digit) {
+            $number = (int) $digit;
+
+            if ($double) {
+                $number *= 2;
+                if ($number > 9) {
+                    $number -= 9;
+                }
+            }
+
+            $sum += $number;
+            $double = !$double;
+        }
+
+        if ($sum % 10 !== 0) {
+            return (new Result())->addError('Card number checksum is invalid.');
+        }
+
+        return new Result();
+    }
+}
+```
+
+El método callback devuelve un `Result`: devuelve un resultado vacío cuando
+el valor es válido o añade un error cuando no lo es. El cuerpo del método
+puede llamar a cualquier código de validación que tu aplicación ya use, como
+`App\Payment\CardNumber::hasValidChecksum($value)`.
+
+Para la lógica de validación que se reutiliza en varios formularios, crea
+una regla y un manejador personalizados de Yii Validator en lugar de copiar
+métodos callback. Consulta la [guía de reglas
+personalizadas](https://github.com/yiisoft/validator/blob/master/docs/guide/en/creating-custom-rules.md)
+para ver la estructura de regla y manejador.
+
+## Validar varios campos a la vez
+
+Los atributos de propiedad bastan cuando cada campo puede validarse de forma
+independiente. Cuando una regla depende de varios campos, pon una regla
+`Callback` en la clase del modelo de formulario y asocia el error al campo
+que debe mostrarlo.
+
+Por ejemplo, un filtro de informes puede exigir que la fecha de inicio sea
+anterior o igual a la fecha de fin:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Web\Report;
+
+use DateTimeImmutable;
+use Yiisoft\FormModel\FormModel;
+use Yiisoft\Validator\Result;
+use Yiisoft\Validator\Rule\Callback;
+use Yiisoft\Validator\Rule\Date\Date;
+use Yiisoft\Validator\Rule\Required;
+use Yiisoft\Validator\ValidationContext;
+
+#[Callback(method: 'validateDateRange')]
+final class ReportFilterForm extends FormModel
+{
+    #[Required]
+    #[Date(format: 'php:Y-m-d')]
+    public string $dateFrom = '';
+
+    #[Required]
+    #[Date(format: 'php:Y-m-d')]
+    public string $dateTo = '';
+
+    public function validateDateRange(mixed $value, Callback $rule, ValidationContext $context): Result
+    {
+        $result = new Result();
+
+        if ($this->dateFrom === '' || $this->dateTo === '') {
+            return $result;
+        }
+
+        $dateFrom = $this->parseDate($this->dateFrom);
+        $dateTo = $this->parseDate($this->dateTo);
+
+        if ($dateFrom === null || $dateTo === null) {
+            return $result;
+        }
+
+        if ($dateFrom > $dateTo) {
+            $result->addError('The start date must be earlier than or equal to the end date.', [], ['dateFrom']);
+        }
+
+        return $result;
+    }
+
+    private function parseDate(string $value): ?DateTimeImmutable
+    {
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+        $errors = DateTimeImmutable::getLastErrors();
+
+        if ($date === false || ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0))) {
+            return null;
+        }
+
+        return $date;
+    }
+}
+```
+
+El `Callback` a nivel de clase recibe el objeto completo como `$value`, pero
+en un método del modelo de formulario suele ser más claro usar
+`$this`. Devolver un `Result` vacío significa que la regla entre campos se
+ha cumplido. El tercer argumento de `addError()` es la ruta del valor:
+`['dateFrom']` hace que el error aparezca en el campo `dateFrom` al
+renderizar el formulario.
+
+## Usar el formulario
+
+Ahora que tienes un formulario, úsalo en tu acción de "[Decir
+hola](hello.md)".
+
+Este es el resultado final en `/src/Web/Echo/Action.php`:
 
 ```php
 <?php
@@ -92,12 +302,13 @@ final readonly class Action
 }
 ```
 
-Instead of reading from route, you fill your form from request's POST data
-and validate it with the help of `FormHydrator`. Next you pass the form to
-the view.
+En lugar de leer de la ruta, rellenas el formulario con los datos POST de la
+solicitud y lo validas con la ayuda de `FormHydrator`. Después pasas el
+formulario a la vista.
 
-For the form to function we need to allow both GET to render the form and
-POST to send the data.  Adjust your route in `config/common/routes.php`:
+Para que el formulario funcione, hay que permitir tanto GET, para mostrar el
+formulario, como POST, para enviar los datos. Ajusta tu ruta en
+`config/common/routes.php`:
 
 ```php
 <?php
@@ -122,9 +333,10 @@ return [
 ];
 ```
 
-## Adjusting view
+## Ajustar la vista
 
-To render a form, you need to change your view, `src/Web/Echo/template.php`:
+Para renderizar un formulario, tienes que cambiar la vista,
+`src/Web/Echo/template.php`:
 
 ```php
 <?php
@@ -156,14 +368,14 @@ $htmlForm = Html::form()
 <?php endif ?>
 ```
 
-If the form is valid, you display a message. The rest initializes and
-renders the form.
+Si el formulario es válido, muestras un mensaje. El resto inicializa y
+renderiza el formulario.
 
-First, you initialize `$htmlForm` with the POST type and the action URL
-generated with the help from the URL generator.  You can access it as
-`$urlGenerator` in all views. You also need to pass the CSRF token to the
-form, which is also available in every view as `$csrf` thanks to the view
-injections listed in `config/common/params.php`:
+Primero, inicializas `$htmlForm` con el tipo POST y la URL de acción
+generada con la ayuda del generador de URL, al que puedes acceder como
+`$urlGenerator` en todas las vistas. También tienes que pasar el token CSRF
+al formulario; está disponible en todas las vistas como `$csrf` gracias a
+las inyecciones de vista indicadas en `config/common/params.php`:
 
 ```php
 'yiisoft/yii-view-renderer' => [
@@ -173,47 +385,49 @@ injections listed in `config/common/params.php`:
 ],
 ```
 
-The template renders the CSRF token value as a hidden input to ensure that
-the request originates from the form page and not from another website. It
-will be submitted along with POST form data. Omitting it would result in
-[HTTP response code 422](https://tools.ietf.org/html/rfc4918#section-11.2).
+La plantilla renderiza el valor del token CSRF como un campo oculto para
+garantizar que la solicitud procede de la página del formulario y no de otro
+sitio web. Se enviará junto con los datos POST del formulario. Si se omite,
+se obtiene un [código de respuesta HTTP
+422](https://tools.ietf.org/html/rfc4918#section-11.2).
 
-You use `Field::text()` to output "message" field, so it takes care about
-filling the value, escaping it, rendering field label and validation errors.
+Usas `Field::text()` para mostrar el campo "message", que se encarga de
+rellenar el valor, escaparlo y renderizar la etiqueta del campo y los
+errores de validación.
 
-Now, in case you submit an empty message, you will get a validation error:
-"The message to be echoed must contain at least 2 characters."
+Ahora, si envías un mensaje vacío, obtendrás un error de validación: "The
+message to be echoed must contain at least 2 characters."
 
-## Trying it Out <span id="trying-it-out"></span>
+## Probarlo
 
-To see how it works, use your browser to access the following URL:
+Para ver cómo funciona, accede con tu navegador a la siguiente URL:
 
 ```
 http://localhost:8080/say
 ```
 
-You will see a page with a form input field and a label that indicates what
-data to enter.  Also, the form has a "submit" button labeled "Say". If you
-click the "submit" button without entering anything, you will see that the
-field is required. If you enter a single character, the form displays an
-error message next to the problematic input field.
+Verás una página con un campo de formulario y una etiqueta que indica qué
+datos introducir. Además, el formulario tiene un botón de envío con el texto
+"Say". Si pulsas el botón de envío sin introducir nada, verás que el campo
+es obligatorio. Si introduces un solo carácter, el formulario mostrará un
+mensaje de error junto al campo problemático.
 
-![Form with a validation error](/images/guide/start/form-error.png)
+![Formulario con un error de validación](/images/guide/start/form-error.png)
 
-After you enter a valid message and click the "submit" button, the page
-echoes the data that you entered.
+Después de introducir un mensaje válido y pulsar el botón de envío, la
+página repite los datos que has introducido.
 
-![Form with a success message](/images/guide/start/form-success.png)
+![Formulario con un mensaje de éxito](/images/guide/start/form-success.png)
 
-## Summary <span id="summary"></span>
+## Resumen
 
-In this section of the guide, you've learned how to create a form model
-class to represent the user data and validate said data.
+En esta sección de la guía has aprendido a crear una clase de modelo de
+formulario para representar los datos del usuario y validarlos.
 
-You've also learned how to get data from users and how to display data back
-in the browser.  This is a task that could take you a lot of time when
-developing an application, but Yii provides powerful widgets to make this
-task easy.
+También has aprendido a obtener datos de los usuarios y a mostrarlos de
+nuevo en el navegador. Es una tarea que podría llevarte mucho tiempo al
+desarrollar una aplicación, pero Yii proporciona widgets potentes que la
+facilitan.
 
-In the next section, you will learn how to work with databases, which are
-needed in nearly every application.
+En la siguiente sección aprenderás a trabajar con bases de datos, que se
+necesitan en casi todas las aplicaciones.

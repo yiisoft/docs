@@ -165,6 +165,12 @@ For small endpoints, you can write JSON to a PSR-7 response manually as shown in
 For APIs, prefer [yiisoft/data-response](https://github.com/yiisoft/data-response), which formats response data and
 sets the `Content-Type` header.
 
+The API application template already [configures `ContentNegotiatorDataResponseMiddleware`](https://github.com/yiisoft/app-api/blob/master/config/web/di/application.php)
+to format responses created by the default implementation of `DataResponseFactoryInterface`.
+The middleware selects a formatter based on the request's `Accept` header and falls back to JSON.
+
+If your API always returns JSON, you can use `JsonResponseFactory` directly without content negotiation middleware.
+
 The API application template keeps response formatting in `src/Api/Shared/ResponseFactory.php`:
 
 ```php

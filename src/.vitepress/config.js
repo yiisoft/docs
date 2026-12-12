@@ -1,5 +1,8 @@
 import taskLists from 'markdown-it-task-lists'
 
+// Based on https://github.com/caddyserver/vscode-caddyfile (MIT), with fixes for placeholders, IPv6 and global options
+import caddyfileGrammar from './grammars/caddyfile.tmLanguage.json'
+
 let currentYear = new Date().getFullYear();
 
 export default {
@@ -26,6 +29,7 @@ export default {
         ]
     },
     markdown: {
+        languages: [{...caddyfileGrammar, name: 'caddyfile', aliases: ['caddy']}],
         config: (md) => {
             md.use(taskLists)
         }
@@ -87,9 +91,7 @@ export default {
                                 {text: 'Application', link: '/guide/structure/application'},
                                 {text: 'Module', link: '/guide/structure/module'},
                                 {text: 'Action', link: '/guide/structure/action'},
-                                {text: 'Middleware', link: '/guide/structure/middleware'},
-                                {text: 'Domain', link: '/guide/structure/domain'},
-                                {text: 'Service', link: '/guide/structure/service'}
+                                {text: 'Middleware', link: '/guide/structure/middleware'}
                             ]
                         },
                         {
@@ -174,6 +176,7 @@ export default {
                                 {text: 'Performance Tuning', link: '/guide/tutorial/performance-tuning'},
                                 {text: 'Using with Event Loop', link: '/guide/tutorial/using-with-event-loop'},
                                 {text: 'Using Yii with FrankenPHP', link: '/guide/tutorial/using-yii-with-frankenphp'},
+                                {text: 'Using Yii with Rapira', link: '/guide/tutorial/using-yii-with-rapira'},
                                 {text: 'Using Yii with RoadRunner', link: '/guide/tutorial/using-yii-with-roadrunner'},
                                 {text: 'Using Yii with Swoole', link: '/guide/tutorial/using-yii-with-swoole'},
                                 {text: 'Docker in Application Templates', link: '/guide/tutorial/docker'},
@@ -203,10 +206,14 @@ export default {
                             items: [
                                 {text: 'Preface', link: '/cookbook/preface'},
                                 {text: 'Making HTTP Requests', link: '/cookbook/making-http-requests'},
+                                {text: 'Handling Webhooks', link: '/cookbook/handling-webhooks'},
                                 {text: 'Using htmx for Partial Page Reloads', link: '/cookbook/using-htmx-for-partial-reloads'},
                                 {text: 'Disabling CSRF Protection', link: '/cookbook/disabling-csrf-protection'},
                                 {text: 'Sentry Integration', link: '/cookbook/sentry-integration'},
-                                {text: 'Running Background Tasks and Cron Jobs', link: '/cookbook/background-tasks-and-cron'}
+                                {text: 'Using a Custom Migration Template', link: '/cookbook/custom-migration-template'},
+                                {text: 'Custom Hydrator Type Casters', link: '/cookbook/custom-hydrator-type-casters'},
+                                {text: 'Using Yii in Third-Party Applications', link: '/cookbook/using-yii-in-third-party-apps'},
+                                {text: 'Third-Party Integrations', link: '/cookbook/third-party-integrations/'}
                             ]
                         },
                         {
@@ -233,13 +240,18 @@ export default {
                         {
                             text: 'Organizing Code',
                             items: [
-                                {text: 'Vertical Slices', link: '/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'}
+                                {text: 'Vertical Slices', link: '/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'},
+                                {text: 'Domain', link: '/cookbook/organizing-code/domain'},
+                                {text: 'Service', link: '/cookbook/organizing-code/service'}
                             ]
                         },
                         {
                             text: 'Deployment',
                             items: [
                                 {text: 'Docker Swarm', link: '/cookbook/deployment/docker-swarm'},
+                                {text: 'Angie Docker Proxy', link: '/cookbook/deployment/angie-docker-proxy'},
+                                {text: 'Autoscaling', link: '/cookbook/deployment/autoscaling'},
+                                {text: 'Running Background Tasks and Cron Jobs', link: '/cookbook/deployment/background-tasks-and-cron'},
                                 {text: 'Rolling Update Migrations', link: '/cookbook/deployment/rolling-update-migrations'}
                             ]
                         }
@@ -283,6 +295,7 @@ export default {
             }
         },
         es: {
+            title: 'Documentación de Yii3',
             label: 'Español',
             lang: 'es',
             link: '/es/',
@@ -299,20 +312,21 @@ export default {
                             text: 'Introducción',
                             items: [
                                 {text: 'Acerca de Yii', link: '/es/guide/intro/what-is-yii'},
-                                {text: 'Actualización desde la versión 2', link: '/es/guide/intro/upgrade-from-v2'}
+                                {text: 'Actualizar desde la versión 1.1', link: '/es/guide/intro/upgrade-from-v1'},
+                                {text: 'Actualizar desde la versión 2.0', link: '/es/guide/intro/upgrade-from-v2'}
                             ]
                         },
                         {
                             text: 'Primeros pasos',
                             items: [
-                                {text: 'Prerrequisitos', link: '/es/guide/start/prerequisites'},
-                                {text: 'Creando un proyecto', link: '/es/guide/start/creating-project'},
-                                {text: 'Diciendo Hola', link: '/es/guide/start/hello'},
-                                {text: 'Trabajando con formularios', link: '/es/guide/start/forms'},
-                                {text: 'Trabajando con bases de datos', link: '/es/guide/start/databases'},
-                                {text: 'Generando código con Gii', link: '/es/guide/start/gii'},
-                                {text: 'Mirando hacia adelante', link: '/es/guide/start/looking-ahead'},
+                                {text: '¿Qué necesitas saber?', link: '/es/guide/start/prerequisites'},
+                                {text: 'Crear un proyecto', link: '/es/guide/start/creating-project'},
                                 {text: 'Flujo de trabajo de la aplicación', link: '/es/guide/start/workflow'},
+                                {text: 'Decir hola', link: '/es/guide/start/hello'},
+                                {text: 'Trabajar con formularios', link: '/es/guide/start/forms'},
+                                {text: 'Trabajar con bases de datos', link: '/es/guide/start/databases'},
+                                {text: 'Generar código con Gii', link: '/es/guide/start/gii'},
+                                {text: 'Próximos pasos', link: '/es/guide/start/looking-ahead'},
                                 {text: 'Aplicaciones de demostración', link: '/es/guide/start/demo-apps'}
                             ]
                         },
@@ -333,11 +347,16 @@ export default {
                                 {text: 'Resumen', link: '/es/guide/structure/overview'},
                                 {text: 'Script de entrada', link: '/es/guide/structure/entry-script'},
                                 {text: 'Aplicación', link: '/es/guide/structure/application'},
+                                {text: 'Módulo', link: '/es/guide/structure/module'},
                                 {text: 'Acción', link: '/es/guide/structure/action'},
-                                {text: 'Middleware', link: '/es/guide/structure/middleware'},
-                                {text: 'Dominio', link: '/es/guide/structure/domain'},
-                                {text: 'Servicio', link: '/es/guide/structure/service'},
-                                {text: 'Paquete', link: '/es/guide/structure/package'}
+                                {text: 'Middleware', link: '/es/guide/structure/middleware'}
+                            ]
+                        },
+                        {
+                            text: 'Paquetes',
+                            items: [
+                                {text: 'Usar paquetes', link: '/es/guide/structure/package'},
+                                {text: 'Diseñar paquetes', link: '/es/guide/structure/designing-packages'}
                             ]
                         },
                         {
@@ -353,15 +372,21 @@ export default {
                             ]
                         },
                         {
+                            text: 'API REST',
+                            items: [
+                                {text: 'Inicio rápido', link: '/es/guide/rest/quick-start'}
+                            ]
+                        },
+                        {
                             text: 'Seguridad',
                             items: [
                                 {text: 'Resumen', link: '/es/guide/security/overview'},
                                 {text: 'Autenticación', link: '/es/guide/security/authentication'},
                                 {text: 'Autorización', link: '/es/guide/security/authorization'},
-                                {text: 'Trabajando con contraseñas', link: '/es/guide/security/passwords'},
+                                {text: 'Trabajar con contraseñas', link: '/es/guide/security/passwords'},
                                 {text: 'Criptografía', link: '/es/guide/security/cryptography'},
-                                {text: 'Solicitud confiable', link: '/es/guide/security/trusted-request'},
-                                {text: 'Mejores prácticas', link: '/es/guide/security/best-practices'}
+                                {text: 'Solicitud de confianza', link: '/es/guide/security/trusted-request'},
+                                {text: 'Buenas prácticas', link: '/es/guide/security/best-practices'}
                             ]
                         },
                         {
@@ -372,8 +397,10 @@ export default {
                             ]
                         },
                         {
-                            text: 'Trabajando con bases de datos',
+                            text: 'Trabajar con bases de datos',
                             items: [
+                                {text: 'Yii DB', link: 'https://github.com/yiisoft/db/blob/master/docs/guide/en/README.md'},
+                                {text: 'Active Record', link: 'https://github.com/yiisoft/active-record/blob/master/README.md'},
                                 {text: 'Migraciones de base de datos', link: '/es/guide/databases/db-migrations'}
                             ]
                         },
@@ -382,10 +409,21 @@ export default {
                             items: [
                                 {text: 'Vistas', link: '/es/guide/views/view'},
                                 {text: 'Assets', link: '/es/guide/views/asset'},
-                                {text: 'Scripts, estilos y meta tags', link: '/es/guide/views/script-style-meta'},
+                                {text: 'Scripts, estilos y metaetiquetas', link: '/es/guide/views/script-style-meta'},
                                 {text: 'Motores de plantillas', link: '/es/guide/views/template-engines'},
                                 {text: 'Inyecciones de vista', link: '/es/guide/views/view-injections'},
                                 {text: 'Widgets', link: '/es/guide/views/widget'}
+                            ]
+                        },
+                        {
+                            text: 'Pruebas',
+                            items: [
+                                {text: 'Resumen de las pruebas', link: '/es/guide/testing/overview'},
+                                {text: 'Configuración del entorno de pruebas', link: '/es/guide/testing/environment-setup'},
+                                {text: 'Pruebas unitarias', link: '/es/guide/testing/unit'},
+                                {text: 'Pruebas funcionales', link: '/es/guide/testing/functional'},
+                                {text: 'Pruebas de extremo a extremo', link: '/es/guide/testing/end-to-end'},
+                                {text: 'Análisis estático y pruebas de mutación', link: '/es/guide/testing/quality-tools'}
                             ]
                         },
                         {
@@ -394,9 +432,25 @@ export default {
                                 {text: 'Aplicaciones de consola', link: '/es/guide/tutorial/console-applications'},
                                 {text: 'Envío de correo', link: '/es/guide/tutorial/mailing'},
                                 {text: 'Optimización del rendimiento', link: '/es/guide/tutorial/performance-tuning'},
-                                {text: 'Usando con bucle de eventos', link: '/es/guide/tutorial/using-with-event-loop'},
-                                {text: 'Usando Yii con RoadRunner', link: '/es/guide/tutorial/using-yii-with-roadrunner'},
-                                {text: 'Usando Yii con Swoole', link: '/es/guide/tutorial/using-yii-with-swoole'}
+                                {text: 'Usar Yii con un bucle de eventos', link: '/es/guide/tutorial/using-with-event-loop'},
+                                {text: 'Usar Yii con FrankenPHP', link: '/es/guide/tutorial/using-yii-with-frankenphp'},
+                                {text: 'Usar Yii con Rapira', link: '/es/guide/tutorial/using-yii-with-rapira'},
+                                {text: 'Usar Yii con RoadRunner', link: '/es/guide/tutorial/using-yii-with-roadrunner'},
+                                {text: 'Usar Yii con Swoole', link: '/es/guide/tutorial/using-yii-with-swoole'},
+                                {text: 'Docker en las plantillas de aplicación', link: '/es/guide/tutorial/docker'},
+                                {text: 'Internacionalización', link: '/es/guide/tutorial/i18n'}
+                            ]
+                        },
+                        {
+                            text: 'Helpers',
+                            items: [
+                                {text: 'Arrays', link: 'https://github.com/yiisoft/arrays/'},
+                                {text: 'Archivos', link: 'https://github.com/yiisoft/files/'},
+                                {text: 'Html', link: 'https://github.com/yiisoft/html/'},
+                                {text: 'Json', link: 'https://github.com/yiisoft/json'},
+                                {text: 'Utilidades de red', link: 'https://github.com/yiisoft/network-utilities/'},
+                                {text: 'VarDumper', link: 'https://github.com/yiisoft/var-dumper'},
+                                {text: 'Cadenas', link: 'https://github.com/yiisoft/strings'}
                             ]
                         },
                         {
@@ -409,13 +463,27 @@ export default {
                             text: 'Recetario',
                             items: [
                                 {text: 'Prefacio', link: '/es/cookbook/preface'},
-                                {text: 'Haciendo solicitudes HTTP', link: '/es/cookbook/making-http-requests'},
-                                {text: 'Deshabilitando la protección CSRF', link: '/es/cookbook/disabling-csrf-protection'},
-                                {text: 'Integración con Sentry', link: '/es/cookbook/sentry-integration'}
+                                {text: 'Hacer solicitudes HTTP', link: '/es/cookbook/making-http-requests'},
+                                {text: 'Usar htmx para recargas parciales de página', link: '/es/cookbook/using-htmx-for-partial-reloads'},
+                                {text: 'Desactivar la protección CSRF', link: '/es/cookbook/disabling-csrf-protection'},
+                                {text: 'Integración con Sentry', link: '/es/cookbook/sentry-integration'},
+                                {text: 'Usar una plantilla de migración personalizada', link: '/es/cookbook/custom-migration-template'},
+                                {text: 'Type casters personalizados del hidratador', link: '/es/cookbook/custom-hydrator-type-casters'},
+                                {text: 'Usar Yii en aplicaciones de terceros', link: '/es/cookbook/using-yii-in-third-party-apps'},
+                                {text: 'Integraciones de terceros', link: '/es/cookbook/third-party-integrations/'}
                             ]
                         },
                         {
-                            text: 'Configurando servidores web',
+                            text: 'Entorno del desarrollador',
+                            collapsed: false,
+                            items: [
+                                {text: 'Trabajar en Windows', link: '/es/cookbook/working-on-windows'},
+                                {text: 'Abrir archivos en PhpStorm', link: '/es/cookbook/opening-files-in-phpstorm'},
+                                {text: 'Configurar Xdebug', link: '/es/cookbook/configuring-xdebug'}
+                            ]
+                        },
+                        {
+                            text: 'Configurar servidores web',
                             collapsed: false,
                             items: [
                                 {text: 'General', link: '/es/cookbook/configuring-webservers/general'},
@@ -427,15 +495,20 @@ export default {
                             ]
                         },
                         {
-                            text: 'Organizando código',
+                            text: 'Organizar el código',
                             items: [
-                                {text: 'Rebanadas verticales', link: '/es/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'}
+                                {text: 'Porciones verticales', link: '/es/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'},
+                                {text: 'Dominio', link: '/es/cookbook/organizing-code/domain'},
+                                {text: 'Servicio', link: '/es/cookbook/organizing-code/service'}
                             ]
                         },
                         {
                             text: 'Despliegue',
                             items: [
-                                {text: 'Docker Swarm', link: '/es/cookbook/deployment/docker-swarm'}
+                                {text: 'Docker Swarm', link: '/es/cookbook/deployment/docker-swarm'},
+                                {text: 'Angie Docker Proxy', link: '/es/cookbook/deployment/angie-docker-proxy'},
+                                {text: 'Autoescalado', link: '/es/cookbook/deployment/autoscaling'},
+                                {text: 'Migraciones con actualizaciones continuas', link: '/es/cookbook/deployment/rolling-update-migrations'}
                             ]
                         }
                     ],
@@ -465,7 +538,8 @@ export default {
                                 {text: 'Estilo de código de vista', link: '/es/internals/019-view-code-style'},
                                 {text: 'Lanzamiento de paquete', link: '/es/internals/020-package-release'},
                                 {text: 'Registro de cambios y actualización', link: '/es/internals/021-changelog-upgrade'},
-                                {text: 'Grupos de configuración', link: '/es/internals/022-config-groups'}
+                                {text: 'Grupos de configuración', link: '/es/internals/022-config-groups'},
+                                {text: 'GitHub Actions', link: '/es/internals/023-github-actions'}
                             ]
                         }
                     ]
@@ -473,6 +547,35 @@ export default {
                 footer: {
                     message: 'Publicado bajo la <a href="https://github.com/yiisoft/docs/blob/master/LICENSE.md">Licencia BSD-3-Clause</a>.',
                     copyright: `Copyright © 2008-${currentYear} <a href="https://www.yiiframework.com/">Yii</a>`
+                },
+                docFooter: {
+                    prev: 'Página anterior',
+                    next: 'Página siguiente',
+                },
+                outline: {
+                    label: 'En esta página'
+                },
+                lastUpdated: {
+                    text: 'Última actualización'
+                },
+                search: {
+                    options: {
+                        translations: {
+                            button: {
+                                buttonText: 'Buscar',
+                                buttonAriaLabel: 'Buscar'
+                            },
+                            modal: {
+                                noResultsText: 'No hay resultados para',
+                                resetButtonTitle: 'Borrar la búsqueda',
+                                footer: {
+                                    selectText: 'seleccionar',
+                                    navigateText: 'navegar',
+                                    closeText: 'cerrar'
+                                }
+                            }
+                        }
+                    }
                 }
             }
         },
@@ -1304,6 +1407,291 @@ export default {
                                     selectText: '选择',
                                     navigateText: '切换',
                                     closeText: '关闭'
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        'pt-BR': {
+            title: 'Documentação do Yii3',
+            label: 'Português (Brasil)',
+            lang: 'pt-BR',
+            link: '/pt-BR/',
+            themeConfig: {
+                nav: [
+                    {text: 'Guia', link: '/pt-BR/guide/'},
+                    {text: 'Cookbook', link: '/pt-BR/cookbook/'},
+                    {text: 'Detalhes internos', link: '/pt-BR/internals/'},
+                    {text: 'Site', link: 'https://www.yiiframework.com'}
+                ],
+                sidebar: {
+                    '/pt-BR/guide/': [
+                        {
+                            text: 'Introdução',
+                            items: [
+                                {text: 'Sobre o Yii', link: '/pt-BR/guide/intro/what-is-yii'},
+                                {text: 'Migrando da versão 1.1', link: '/pt-BR/guide/intro/upgrade-from-v1'},
+                                {text: 'Migrando da versão 2.0', link: '/pt-BR/guide/intro/upgrade-from-v2'}
+                            ]
+                        },
+                        {
+                            text: 'Primeiros passos',
+                            items: [
+                                {text: 'O que você precisa saber', link: '/pt-BR/guide/start/prerequisites'},
+                                {text: 'Criando um projeto', link: '/pt-BR/guide/start/creating-project'},
+                                {text: 'Fluxo da aplicação', link: '/pt-BR/guide/start/workflow'},
+                                {text: 'Dizendo olá', link: '/pt-BR/guide/start/hello'},
+                                {text: 'Trabalhando com formulários', link: '/pt-BR/guide/start/forms'},
+                                {text: 'Trabalhando com bancos de dados', link: '/pt-BR/guide/start/databases'},
+                                {text: 'Gerando código com o Gii', link: '/pt-BR/guide/start/gii'},
+                                {text: 'Seguindo em frente', link: '/pt-BR/guide/start/looking-ahead'},
+                                {text: 'Aplicações de demonstração', link: '/pt-BR/guide/start/demo-apps'}
+                            ]
+                        },
+                        {
+                            text: 'Conceitos principais',
+                            items: [
+                                {text: 'Aliases', link: '/pt-BR/guide/concept/aliases'},
+                                {text: 'Autoload', link: '/pt-BR/guide/concept/autoloading'},
+                                {text: 'Configuração', link: '/pt-BR/guide/concept/configuration'},
+                                {text: 'Container de DI', link: '/pt-BR/guide/concept/di-container'},
+                                {text: 'Eventos', link: '/pt-BR/guide/concept/events'},
+                                {text: 'Imutabilidade', link: '/pt-BR/guide/concept/immutability'}
+                            ]
+                        },
+                        {
+                            text: 'Estrutura da aplicação',
+                            items: [
+                                {text: 'Visão geral', link: '/pt-BR/guide/structure/overview'},
+                                {text: 'Script de entrada', link: '/pt-BR/guide/structure/entry-script'},
+                                {text: 'Aplicação', link: '/pt-BR/guide/structure/application'},
+                                {text: 'Módulo', link: '/pt-BR/guide/structure/module'},
+                                {text: 'Action', link: '/pt-BR/guide/structure/action'},
+                                {text: 'Middleware', link: '/pt-BR/guide/structure/middleware'}
+                            ]
+                        },
+                        {
+                            text: 'Pacotes',
+                            items: [
+                                {text: 'Usando pacotes', link: '/pt-BR/guide/structure/package'},
+                                {text: 'Projetando pacotes', link: '/pt-BR/guide/structure/designing-packages'}
+                            ]
+                        },
+                        {
+                            text: 'Tratando requisições',
+                            items: [
+                                {text: 'Roteamento', link: '/pt-BR/guide/runtime/routing'},
+                                {text: 'Requisição', link: '/pt-BR/guide/runtime/request'},
+                                {text: 'Resposta', link: '/pt-BR/guide/runtime/response'},
+                                {text: 'Sessões', link: '/pt-BR/guide/runtime/sessions'},
+                                {text: 'Cookies', link: '/pt-BR/guide/runtime/cookies'},
+                                {text: 'Tratamento de erros', link: '/pt-BR/guide/runtime/handling-errors'},
+                                {text: 'Logs', link: '/pt-BR/guide/runtime/logging'}
+                            ]
+                        },
+                        {
+                            text: 'APIs REST',
+                            items: [
+                                {text: 'Início rápido', link: '/pt-BR/guide/rest/quick-start'}
+                            ]
+                        },
+                        {
+                            text: 'Segurança',
+                            items: [
+                                {text: 'Visão geral', link: '/pt-BR/guide/security/overview'},
+                                {text: 'Autenticação', link: '/pt-BR/guide/security/authentication'},
+                                {text: 'Autorização', link: '/pt-BR/guide/security/authorization'},
+                                {text: 'Trabalhando com senhas', link: '/pt-BR/guide/security/passwords'},
+                                {text: 'Criptografia', link: '/pt-BR/guide/security/cryptography'},
+                                {text: 'Requisição confiável', link: '/pt-BR/guide/security/trusted-request'},
+                                {text: 'Boas práticas', link: '/pt-BR/guide/security/best-practices'}
+                            ]
+                        },
+                        {
+                            text: 'Cache',
+                            items: [
+                                {text: 'Visão geral', link: '/pt-BR/guide/caching/overview'},
+                                {text: 'Cache de dados', link: '/pt-BR/guide/caching/data'}
+                            ]
+                        },
+                        {
+                            text: 'Trabalhando com bancos de dados',
+                            items: [
+                                {text: 'Yii DB', link: 'https://github.com/yiisoft/db/blob/master/docs/guide/en/README.md'},
+                                {text: 'Active Record', link: 'https://github.com/yiisoft/active-record/blob/master/README.md'},
+                                {text: 'Migrations de banco de dados', link: '/pt-BR/guide/databases/db-migrations'}
+                            ]
+                        },
+                        {
+                            text: 'Views',
+                            items: [
+                                {text: 'Views', link: '/pt-BR/guide/views/view'},
+                                {text: 'Assets', link: '/pt-BR/guide/views/asset'},
+                                {text: 'Scripts, estilos e meta tags', link: '/pt-BR/guide/views/script-style-meta'},
+                                {text: 'Template engines', link: '/pt-BR/guide/views/template-engines'},
+                                {text: 'Injeções de view', link: '/pt-BR/guide/views/view-injections'},
+                                {text: 'Widgets', link: '/pt-BR/guide/views/widget'}
+                            ]
+                        },
+                        {
+                            text: 'Testes',
+                            items: [
+                                {text: 'Visão geral de testes', link: '/pt-BR/guide/testing/overview'},
+                                {text: 'Configuração do ambiente de testes', link: '/pt-BR/guide/testing/environment-setup'},
+                                {text: 'Testes unitários', link: '/pt-BR/guide/testing/unit'},
+                                {text: 'Testes funcionais', link: '/pt-BR/guide/testing/functional'},
+                                {text: 'Testes end-to-end', link: '/pt-BR/guide/testing/end-to-end'},
+                                {text: 'Análise estática e testes de mutação', link: '/pt-BR/guide/testing/quality-tools'}
+                            ]
+                        },
+                        {
+                            text: 'Tutorial',
+                            items: [
+                                {text: 'Aplicações de console', link: '/pt-BR/guide/tutorial/console-applications'},
+                                {text: 'Envio de e-mails', link: '/pt-BR/guide/tutorial/mailing'},
+                                {text: 'Ajuste de desempenho', link: '/pt-BR/guide/tutorial/performance-tuning'},
+                                {text: 'Usando com event loop', link: '/pt-BR/guide/tutorial/using-with-event-loop'},
+                                {text: 'Usando o Yii com FrankenPHP', link: '/pt-BR/guide/tutorial/using-yii-with-frankenphp'},
+                                {text: 'Usando o Yii com Rapira', link: '/pt-BR/guide/tutorial/using-yii-with-rapira'},
+                                {text: 'Usando o Yii com RoadRunner', link: '/pt-BR/guide/tutorial/using-yii-with-roadrunner'},
+                                {text: 'Usando o Yii com Swoole', link: '/pt-BR/guide/tutorial/using-yii-with-swoole'},
+                                {text: 'Docker nos templates de aplicação', link: '/pt-BR/guide/tutorial/docker'},
+                                {text: 'Internacionalização', link: '/pt-BR/guide/tutorial/i18n'}
+                            ]
+                        },
+                        {
+                            text: 'Helpers',
+                            items: [
+                                {text: 'Arrays', link: 'https://github.com/yiisoft/arrays/'},
+                                {text: 'Arquivos', link: 'https://github.com/yiisoft/files/'},
+                                {text: 'Html', link: 'https://github.com/yiisoft/html/'},
+                                {text: 'Json', link: 'https://github.com/yiisoft/json'},
+                                {text: 'Utilitários de rede', link: 'https://github.com/yiisoft/network-utilities/'},
+                                {text: 'VarDumper', link: 'https://github.com/yiisoft/var-dumper'},
+                                {text: 'Strings', link: 'https://github.com/yiisoft/strings'}
+                            ]
+                        },
+                        {
+                            text: 'Glossário',
+                            link: '/pt-BR/guide/glossary'
+                        }
+                    ],
+                    '/pt-BR/cookbook/': [
+                        {
+                            text: 'Cookbook',
+                            items: [
+                                {text: 'Prefácio', link: '/pt-BR/cookbook/preface'},
+                                {text: 'Fazendo requisições HTTP', link: '/pt-BR/cookbook/making-http-requests'},
+                                {text: 'Usando htmx para recarregar partes da página', link: '/pt-BR/cookbook/using-htmx-for-partial-reloads'},
+                                {text: 'Desativando a proteção CSRF', link: '/pt-BR/cookbook/disabling-csrf-protection'},
+                                {text: 'Integração com o Sentry', link: '/pt-BR/cookbook/sentry-integration'},
+                                {text: 'Usando um template de migration personalizado', link: '/pt-BR/cookbook/custom-migration-template'},
+                                {text: 'Type casters personalizados para o hydrator', link: '/pt-BR/cookbook/custom-hydrator-type-casters'},
+                                {text: 'Usando o Yii em aplicações de terceiros', link: '/pt-BR/cookbook/using-yii-in-third-party-apps'},
+                                {text: 'Integrações de terceiros', link: '/pt-BR/cookbook/third-party-integrations/'}
+                            ]
+                        },
+                        {
+                            text: 'Ambiente de desenvolvimento',
+                            collapsed: false,
+                            items: [
+                                {text: 'Trabalhando no Windows', link: '/pt-BR/cookbook/working-on-windows'},
+                                {text: 'Abrindo arquivos no PhpStorm', link: '/pt-BR/cookbook/opening-files-in-phpstorm'},
+                                {text: 'Configurando o Xdebug', link: '/pt-BR/cookbook/configuring-xdebug'}
+                            ]
+                        },
+                        {
+                            text: 'Configurando servidores web',
+                            collapsed: false,
+                            items: [
+                                {text: 'Geral', link: '/pt-BR/cookbook/configuring-webservers/general'},
+                                {text: 'Apache', link: '/pt-BR/cookbook/configuring-webservers/apache'},
+                                {text: 'Nginx', link: '/pt-BR/cookbook/configuring-webservers/nginx'},
+                                {text: 'Nginx Unit', link: '/pt-BR/cookbook/configuring-webservers/nginx-unit'},
+                                {text: 'IIS', link: '/pt-BR/cookbook/configuring-webservers/iis'},
+                                {text: 'Lighttpd', link: '/pt-BR/cookbook/configuring-webservers/lighttpd'}
+                            ]
+                        },
+                        {
+                            text: 'Organizando o código',
+                            items: [
+                                {text: 'Vertical slices', link: '/pt-BR/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'},
+                                {text: 'Domínio', link: '/pt-BR/cookbook/organizing-code/domain'},
+                                {text: 'Serviço', link: '/pt-BR/cookbook/organizing-code/service'}
+                            ]
+                        },
+                        {
+                            text: 'Deploy',
+                            items: [
+                                {text: 'Docker Swarm', link: '/pt-BR/cookbook/deployment/docker-swarm'},
+                                {text: 'Angie Docker Proxy', link: '/pt-BR/cookbook/deployment/angie-docker-proxy'},
+                                {text: 'Autoscaling', link: '/pt-BR/cookbook/deployment/autoscaling'},
+                                {text: 'Migrations em rolling updates', link: '/pt-BR/cookbook/deployment/rolling-update-migrations'}
+                            ]
+                        }
+                    ],
+                    '/pt-BR/internals/': [
+                        {
+                            text: 'Detalhes internos',
+                            items: [
+                                {text: 'Pacotes', link: '/pt-BR/internals/000-packages'},
+                                {text: 'Valores do Yii', link: '/pt-BR/internals/001-yii-values'},
+                                {text: 'Fluxo de issues', link: '/pt-BR/internals/002-issue-workflow'},
+                                {text: 'Roadmap', link: '/pt-BR/internals/003-roadmap'},
+                                {text: 'Namespaces', link: '/pt-BR/internals/004-namespaces'},
+                                {text: 'Ferramenta de desenvolvimento', link: '/pt-BR/internals/005-development-tool'},
+                                {text: 'Mensagens de commit do Git', link: '/pt-BR/internals/006-git-commit-messages'},
+                                {text: 'Exceções', link: '/pt-BR/internals/007-exceptions'},
+                                {text: 'Interfaces', link: '/pt-BR/internals/008-interfaces'},
+                                {text: 'Decisões de design', link: '/pt-BR/internals/009-design-decisions'},
+                                {text: 'Estilo de código', link: '/pt-BR/internals/010-code-style'},
+                                {text: 'Correção de erros', link: '/pt-BR/internals/011-error-correction'},
+                                {text: 'Testes', link: '/pt-BR/internals/012-tests'},
+                                {text: 'Code review', link: '/pt-BR/internals/013-code-review'},
+                                {text: 'Documentação', link: '/pt-BR/internals/014-docs'},
+                                {text: 'PHPStorm', link: '/pt-BR/internals/015-phpstorm'},
+                                {text: 'Fluxo de segurança', link: '/pt-BR/internals/016-security-workflow'},
+                                {text: 'Tags', link: '/pt-BR/internals/017-tags'},
+                                {text: 'Widgets', link: '/pt-BR/internals/018-widgets'},
+                                {text: 'Estilo de código das views', link: '/pt-BR/internals/019-view-code-style'},
+                                {text: 'Release de pacotes', link: '/pt-BR/internals/020-package-release'},
+                                {text: 'Changelog e upgrade', link: '/pt-BR/internals/021-changelog-upgrade'},
+                                {text: 'Grupos de configuração', link: '/pt-BR/internals/022-config-groups'},
+                                {text: 'GitHub Actions', link: '/pt-BR/internals/023-github-actions'}
+                            ]
+                        }
+                    ]
+                },
+                footer: {
+                    message: 'Publicado sob a <a href="https://github.com/yiisoft/docs/blob/master/LICENSE.md">Licença BSD-3-Clause</a>.',
+                    copyright: `Copyright © 2008-${currentYear} <a href="https://www.yiiframework.com/">Yii</a>`
+                },
+                docFooter: {
+                    prev: 'Página anterior',
+                    next: 'Próxima página',
+                },
+                outline: {
+                    label: 'Nesta página'
+                },
+                lastUpdated: {
+                    text: 'Atualizado em'
+                },
+                search: {
+                    options: {
+                        translations: {
+                            button: {
+                                buttonText: 'Pesquisar',
+                                buttonAriaLabel: 'Pesquisar'
+                            },
+                            modal: {
+                                noResultsText: 'Nenhum resultado para',
+                                resetButtonTitle: 'Limpar pesquisa',
+                                footer: {
+                                    selectText: 'selecionar',
+                                    navigateText: 'navegar',
+                                    closeText: 'fechar'
                                 }
                             }
                         }

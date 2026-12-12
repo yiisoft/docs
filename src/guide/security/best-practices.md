@@ -112,7 +112,7 @@ If all you need is plain text, then escaping is as easy as the following:
 <?= \Yiisoft\Html\Html::encode($username) ?>
 ```
 
-If it should be HTML, you could get some help from [HtmlPurifier](http://htmlpurifier.org/).
+If it should be HTML, you could get some help from [HtmlPurifier](https://github.com/ezyang/htmlpurifier).
 Note that HtmlPurifier processing is quite heavy, so consider adding caching.
 
 Further reading on the topic:
@@ -150,8 +150,10 @@ To avoid CSRF, you should always:
    See [RFC2616](https://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html) for more details.
 2. Keep Yii CSRF protection enabled.
 
-Yii has CSRF protection as `Yiisoft\Yii\Web\Middleware\Csrf` middleware.
-Make sure it's in your application middleware stack.
+Yii has CSRF protection via `Yiisoft\Csrf\CsrfTokenMiddleware` from the [`yiisoft/csrf`](https://github.com/yiisoft/csrf) package.
+Make sure it's in your application middleware stack. For AJAX/SPA backends that use cookie-based authentication,
+the same package provides `Yiisoft\Csrf\CsrfHeaderMiddleware` — an alternative approach that relies on custom request 
+headers and the CORS preflight mechanism instead of token-in-form.
 
 Further reading on the topic:
 
@@ -184,8 +186,8 @@ If you absolutely need it, check twice you restrict access to your IP only.
 
 Further reading on the topic:
 
-- <https://owasp.org/www-project-.net/articles/Exception_Handling.md>
-- <https://owasp.org/www-pdf-archive/OWASP_Top_10_2007.pdf>
+- <https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html>
+- <https://owasp.org/www-project-top-ten/>
 
 
 ## Using secure connection over TLS

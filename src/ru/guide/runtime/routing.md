@@ -256,7 +256,7 @@ second case it will be `123`.
 In cause URL should be valid for a single host, you can specify it with
 `host()`.
 
-## Routing <span id="routing"></span>
+## Маршрутизация
 
 Yii routing is flexible, and internally it may use different routing
 implementations.  The actual matching algorithm may vary, but the basic idea
@@ -312,7 +312,7 @@ return [
 ];
 ```
 
-## Generating URLs <span id="generating-urls"></span>
+## Generating URLs
 
 To generate URL based on a route, a route should have a name:
 
@@ -388,17 +388,32 @@ If you need absolute URL, use `generateAbsolute()` instead.
 
 ### Generating URL from the current route
 
-Use `generateFromCurrent()` when a link should keep the current route and
-most of its arguments.  For example, a detail page can link to another page
-number while keeping the current route name and `id` argument:
+Use `generateFromCurrent()` to change specific values in the current URL.
+The first argument replaces route arguments, and the second adds or replaces
+query parameters.  The method keeps all other route arguments and query
+parameters.
+
+For example, you can link to the next page while keeping the current filters
+and sort order.
+
+If `page` is a query parameter, pass it in the second argument.
 
 ```php
-$url = $urlGenerator->generateFromCurrent(['page' => '2']);
+// Current URL: /articles?tag=yii&sort=created_at&page=1
+$url = $urlGenerator->generateFromCurrent([], ['page' => '2']);
+// /articles?tag=yii&sort=created_at&page=2
 ```
 
-The method also keeps query parameters from the current request.  Pass
-explicit query parameters when a link should replace or add query string
-values.
+If the route pattern is `/articles/page/{page:\d+}`, pass `page` in the
+first argument.
+
+```php
+// Current URL: /articles/page/1?tag=yii&sort=created_at
+$url = $urlGenerator->generateFromCurrent(['page' => '2']);
+// /articles/page/2?tag=yii&sort=created_at
+```
+
+If both URL formats serve the same content, choose one as canonical.
 
 ### Locale-based URLs
 
@@ -513,7 +528,7 @@ $url = $urlGenerator->generateFromCurrent(
 );
 ```
 
-## Route patterns <span id="route-patterns"></span>
+## Route patterns
 
 Route patterns used depend on the underlying implementation used.  The
 default implementation is
@@ -522,7 +537,7 @@ default implementation is
 Basic patterns are static like `/test`. That means they must match exactly
 in order for a route match.
 
-### Named Parameters <span id="named-parameters"></span>
+### Named Parameters
 
 A pattern can include one or more named parameters which are specified in
 the pattern in the format of `{ParamName:RegExp}`, where `ParamName`
@@ -564,7 +579,7 @@ echo $url->generate('second');
 echo $url->generate('third', ['id' => '42']);
 ```
 
-### Optional parts <span id="optional-parts"></span>
+### Optional parts
 
 You should wrap optional pattern parts with `[` and `]`.  For example,
 `/posts[/{id}]` pattern would match both `http://example.com/posts` and
@@ -580,3 +595,72 @@ Route::get('/posts[/{id}]')->defaults(['id' => '1']);
 
 Optional parts are only supported in a trailing position, not in the middle
 of a route.
+
+### Variable number of path segments <span id="variable-path-segments"></span>
+
+Use nested trailing optional parts when you know the maximum number of path
+segments.  For example, the following route accepts up to two segments after
+`/docs`.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use App\Web\Docs\PageAction;
+use Yiisoft\Router\Route;
+
+return [
+    Route::get('/docs[/{section}[/{page}]]')
+        ->action(PageAction::class)
+        ->name('docs/page'),
+];
+```
+
+This route matches `/docs`, `/docs/guide`, and `/docs/guide/routing`.  To
+generate these paths, pass `section` whenever you pass `page`.
+
+```php
+echo $urlGenerator->generate('docs/page');
+// "/docs"
+
+echo $urlGenerator->generate('docs/page', ['section' => 'guide']);
+// "/docs/guide"
+
+echo $urlGenerator->generate('docs/page', [
+    'section' => 'guide',
+    'page' => 'routing',
+]);
+// "/docs/guide/routing"
+```
+
+To match one or more segments, use a regular expression that matches
+slashes.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use App\Web\File\ViewAction;
+use Yiisoft\Router\Route;
+
+return [
+    Route::get('/files/{path:.+}')
+        ->action(ViewAction::class)
+        ->name('files/path'),
+];
+```
+
+This route matches `/files/2026/report.pdf` and captures `2026/report.pdf`
+as a single `path` argument.  When you pass that value to `generate()`, the
+generator encodes the slash as `%2F`.
+
+```php
+echo $urlGenerator->generate('files/path', ['path' => '2026/report.pdf']);
+// "/files/2026%2Freport.pdf"
+```
+
+To keep `/` as a separator in generated paths, use a separate argument for
+each segment.  You can use nested optional parts or define a route for each
+path structure.

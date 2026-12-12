@@ -243,7 +243,7 @@ return [
 
 如果 URL 只对特定主机有效，可以使用 `host()` 指定主机。
 
-## 路由 <span id="routing"></span>
+## 路由
 
 Yii 路由非常灵活，内部可以使用不同的路由实现。实际的匹配算法可能有所不同，但基本思路是一致的。
 
@@ -293,7 +293,7 @@ return [
 ];
 ```
 
-## 生成 URL <span id="generating-urls"></span>
+## Generating URLs
 
 要根据路由生成 URL，路由必须有名称：
 
@@ -367,17 +367,32 @@ If you need absolute URL, use `generateAbsolute()` instead.
 
 ### Generating URL from the current route
 
-Use `generateFromCurrent()` when a link should keep the current route and
-most of its arguments.  For example, a detail page can link to another page
-number while keeping the current route name and `id` argument:
+Use `generateFromCurrent()` to change specific values in the current URL.
+The first argument replaces route arguments, and the second adds or replaces
+query parameters.  The method keeps all other route arguments and query
+parameters.
+
+For example, you can link to the next page while keeping the current filters
+and sort order.
+
+If `page` is a query parameter, pass it in the second argument.
 
 ```php
-$url = $urlGenerator->generateFromCurrent(['page' => '2']);
+// Current URL: /articles?tag=yii&sort=created_at&page=1
+$url = $urlGenerator->generateFromCurrent([], ['page' => '2']);
+// /articles?tag=yii&sort=created_at&page=2
 ```
 
-The method also keeps query parameters from the current request.  Pass
-explicit query parameters when a link should replace or add query string
-values.
+If the route pattern is `/articles/page/{page:\d+}`, pass `page` in the
+first argument.
+
+```php
+// Current URL: /articles/page/1?tag=yii&sort=created_at
+$url = $urlGenerator->generateFromCurrent(['page' => '2']);
+// /articles/page/2?tag=yii&sort=created_at
+```
+
+If both URL formats serve the same content, choose one as canonical.
 
 ### Locale-based URLs
 
@@ -492,13 +507,13 @@ $url = $urlGenerator->generateFromCurrent(
 );
 ```
 
-## 路由模式 <span id="route-patterns"></span>
+## Route patterns
 
 所使用的路由模式取决于底层实现。默认实现为 [nikic/FastRoute](https://github.com/nikic/FastRoute)。
 
 基本模式是静态的，如 `/test`，这意味着必须完全匹配才能成功路由。
 
-### 命名参数 <span id="named-parameters"></span>
+### Named Parameters
 
 模式中可以包含一个或多个命名参数，格式为 `{ParamName:RegExp}`，其中 `ParamName` 指定参数名称，`RegExp`
 是用于匹配参数值的可选正则表达式。如果未指定 `RegExp`，则表示参数值应为不含斜杠的字符串。
@@ -534,7 +549,7 @@ echo $url->generate('second');
 echo $url->generate('third', ['id' => '42']);
 ```
 
-### 可选部分 <span id="optional-parts"></span>
+### Optional parts
 
 可选模式部分应用 `[` 和 `]` 包裹。例如，`/posts[/{id}]` 模式可以同时匹配 `http://example.com/posts`
 和 `http://example.com/posts/42`。路由器只在第二种情况下填充 `CurrentRoute` 服务的 `id`
@@ -547,3 +562,72 @@ Route::get('/posts[/{id}]')->defaults(['id' => '1']);
 ```
 
 可选部分只支持在路由末尾，不支持在路由中间。
+
+### Variable number of path segments <span id="variable-path-segments"></span>
+
+Use nested trailing optional parts when you know the maximum number of path
+segments.  For example, the following route accepts up to two segments after
+`/docs`.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use App\Web\Docs\PageAction;
+use Yiisoft\Router\Route;
+
+return [
+    Route::get('/docs[/{section}[/{page}]]')
+        ->action(PageAction::class)
+        ->name('docs/page'),
+];
+```
+
+This route matches `/docs`, `/docs/guide`, and `/docs/guide/routing`.  To
+generate these paths, pass `section` whenever you pass `page`.
+
+```php
+echo $urlGenerator->generate('docs/page');
+// "/docs"
+
+echo $urlGenerator->generate('docs/page', ['section' => 'guide']);
+// "/docs/guide"
+
+echo $urlGenerator->generate('docs/page', [
+    'section' => 'guide',
+    'page' => 'routing',
+]);
+// "/docs/guide/routing"
+```
+
+To match one or more segments, use a regular expression that matches
+slashes.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use App\Web\File\ViewAction;
+use Yiisoft\Router\Route;
+
+return [
+    Route::get('/files/{path:.+}')
+        ->action(ViewAction::class)
+        ->name('files/path'),
+];
+```
+
+This route matches `/files/2026/report.pdf` and captures `2026/report.pdf`
+as a single `path` argument.  When you pass that value to `generate()`, the
+generator encodes the slash as `%2F`.
+
+```php
+echo $urlGenerator->generate('files/path', ['path' => '2026/report.pdf']);
+// "/files/2026%2Freport.pdf"
+```
+
+To keep `/` as a separator in generated paths, use a separate argument for
+each segment.  You can use nested optional parts or define a route for each
+path structure.

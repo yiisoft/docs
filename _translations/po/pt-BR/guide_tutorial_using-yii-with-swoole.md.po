@@ -1,0 +1,263 @@
+# Language pt-BR translations for PACKAGE package
+# Copyright (C) 2026 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-12 18:01+0000\n"
+"PO-Revision-Date: 2026-10-07 20:23+0000\n"
+"Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt-BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. type: Title ##
+#: ../src/cookbook/making-http-requests.md
+#: ../src/cookbook/sentry-integration.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
+#: ../src/guide/views/view.md ../src/guide/views/widget.md
+#, no-wrap
+msgid "Installation"
+msgstr "Instalação"
+
+#. type: Title ##
+#: ../src/guide/runtime/sessions.md
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, no-wrap
+msgid "Sessions"
+msgstr "Sessões"
+
+#. type: Title #
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, no-wrap
+msgid "Using Yii with Swoole"
+msgstr "Usando o Yii com Swoole"
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, no-wrap
+msgid ""
+"[Swoole](https://www.swoole.com/) is a PHP extension with a built-in HTTP server.\n"
+"The [Yii Swoole runner](https://github.com/yiisoft/yii-runner-swoole) starts a Yii application in each worker\n"
+"and reuses it across requests. It converts incoming requests to PSR-7, runs the application, and sends the responses\n"
+"through Swoole.\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+msgid "The runner requires PHP 8.2–8.5 CLI and the native Swoole 6 extension (`ext-swoole`) version 6.2.0 or later.  For HTTP/2, use Swoole 6.3 or later. The runner doesn't support OpenSwoole."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+msgid "Install the extension through PECL."
+msgstr ""
+
+#. type: Fenced code block (shell)
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, no-wrap
+msgid "pecl install swoole\n"
+msgstr "pecl install swoole\n"
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, fuzzy
+#| msgid "If PECL doesn't enable the extension automatically, add it to your `php.ini`:"
+msgid "If PECL doesn't enable the extension automatically, add the following line to the `php.ini` used by the CLI."
+msgstr "Se o PECL não habilitar a extensão automaticamente, adicione-a ao seu `php.ini`:"
+
+#. type: Fenced code block (ini)
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, no-wrap
+msgid "extension=swoole.so\n"
+msgstr "extension=swoole.so\n"
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+msgid "Check which version PHP loads."
+msgstr ""
+
+#. type: Fenced code block (shell)
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, no-wrap
+msgid "php --ri swoole\n"
+msgstr "php --ri swoole\n"
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, fuzzy
+#| msgid "The Swoole project also provides a [Docker image](https://github.com/swoole/docker-swoole) and documents source builds with optional features such as OpenSSL, sockets, MySQL, PostgreSQL, and curl hooks."
+msgid "The Swoole project also provides a [Docker image](https://github.com/swoole/docker-swoole)."
+msgstr "O projeto Swoole também oferece uma [imagem Docker](https://github.com/swoole/docker-swoole) e documenta builds a partir do código-fonte com recursos opcionais, como hooks para OpenSSL, sockets, MySQL, PostgreSQL e curl."
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, fuzzy
+#| msgid "These stability flags allow the development versions used by the runner's installation instructions."
+msgid "Until the first stable release, install the development version in your Yii application."
+msgstr "Essas flags de estabilidade permitem as versões de desenvolvimento usadas nas instruções de instalação do runner."
+
+#. type: Fenced code block (shell)
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, fuzzy, no-wrap
+#| msgid "composer require yiisoft/yii-runner-roadrunner\n"
+msgid "composer require yiisoft/yii-runner-swoole:dev-master\n"
+msgstr "composer require yiisoft/yii-runner-roadrunner\n"
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+msgid "Once a stable release is available, use `composer require yiisoft/yii-runner-swoole`."
+msgstr ""
+
+#. type: Title ##
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, fuzzy, no-wrap
+#| msgid "Starting the services"
+msgid "Creating the server"
+msgstr "Subindo os serviços"
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+msgid "Create `server.php` in the application root. This example uses `App\\Environment` and `src/bootstrap.php` from the `yiisoft/app` and `yiisoft/app-api` templates."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, fuzzy, no-wrap
+#| msgid ""
+#| "<?php\n"
+#| "\n"
+#| "declare(strict_types=1);\n"
+#| "\n"
+#| "use App\\Environment;\n"
+#| "use Yiisoft\\Yii\\Runner\\RoadRunner\\RoadRunnerHttpApplicationRunner;\n"
+#| "\n"
+#| "ini_set('display_errors', 'stderr');\n"
+#| "\n"
+#| "require_once __DIR__ . '/src/bootstrap.php';\n"
+#| "\n"
+#| "(new RoadRunnerHttpApplicationRunner(\n"
+#| "    rootPath: __DIR__, \n"
+#| "    debug: Environment::appDebug(),\n"
+#| "    checkEvents: Environment::appDebug(),\n"
+#| "    environment: Environment::appEnv()\n"
+#| "))->run();\n"
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use App\\Environment;\n"
+"use Yiisoft\\Yii\\Runner\\Swoole\\SwooleApplicationRunner;\n"
+"\n"
+"require_once __DIR__ . '/src/bootstrap.php';\n"
+"\n"
+"$runner = new SwooleApplicationRunner(\n"
+"    rootPath: __DIR__,\n"
+"    debug: Environment::appDebug(),\n"
+"    checkEvents: Environment::appDebug(),\n"
+"    environment: Environment::appEnv(),\n"
+"    settings: [\n"
+"        'worker_num' => 4,\n"
+"        'max_request' => 10_000,\n"
+"    ],\n"
+");\n"
+"$runner->run();\n"
+msgstr ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use App\\Environment;\n"
+"use Yiisoft\\Yii\\Runner\\RoadRunner\\RoadRunnerHttpApplicationRunner;\n"
+"\n"
+"ini_set('display_errors', 'stderr');\n"
+"\n"
+"require_once __DIR__ . '/src/bootstrap.php';\n"
+"\n"
+"(new RoadRunnerHttpApplicationRunner(\n"
+"    rootPath: __DIR__, \n"
+"    debug: Environment::appDebug(),\n"
+"    checkEvents: Environment::appDebug(),\n"
+"    environment: Environment::appEnv()\n"
+"))->run();\n"
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+msgid "This configuration starts four workers. Swoole recycles each worker after about 10,000 requests.  The runner passes `settings` to `Swoole\\Http\\Server::set()`."
+msgstr ""
+
+#. type: Title ##
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, fuzzy, no-wrap
+#| msgid "Starting the services"
+msgid "Starting the server"
+msgstr "Subindo os serviços"
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, fuzzy
+#| msgid "Run the following command from the application root:"
+msgid "Run the following command from the application root."
+msgstr "Execute o seguinte comando na raiz da aplicação:"
+
+#. type: Fenced code block (shell)
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, no-wrap
+msgid "php server.php\n"
+msgstr "php server.php\n"
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, fuzzy
+#| msgid "Open `http://127.0.0.1:8000` to access the application. Restart the server after changing application code or configuration."
+msgid "Open `http://127.0.0.1:9501/` in your browser. Press Ctrl+C to stop the server.  Restart it after changing application code or configuration."
+msgstr "Abra `http://127.0.0.1:8000` para acessar a aplicação. Reinicie o servidor depois de alterar o código ou a configuração da aplicação."
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+msgid "By default, the server listens on `127.0.0.1` port `9501`. For local development with Docker, pass `host: '0.0.0.0'` to `SwooleApplicationRunner` inside the container and publish the port only on the host's loopback interface with `docker run -p 127.0.0.1:9501:9501` followed by the image name."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+msgid "The example serves plain HTTP. For public access, keep the Swoole listener on a private network behind a reverse proxy that terminates TLS, or configure TLS directly on the Swoole listener. Use HTTPS for the entire session to protect credentials and session cookies."
+msgstr ""
+
+#. type: Title ##
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, fuzzy, no-wrap
+#| msgid "Worker mode notes"
+msgid "Worker state"
+msgstr "Notas sobre o modo worker"
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+msgid "Each worker handles one request at a time. The runner disables coroutine request handling because overlapping requests would share the same Yii container. Increase `worker_num` to handle more requests concurrently."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+msgid "After each request, the runner calls `Yiisoft\\Di\\StateResetter::reset()`, even if request handling fails.  Keep request-specific data out of shared services or configure those services to reset their state.  See [Using Yii with an event loop](using-with-event-loop.md) for examples."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+msgid "If you use sessions, close the session before the request ends and reset any services that retain session data.  Native PHP sessions share state within a worker. If you start your own coroutines, avoid accessing sessions from overlapping coroutines. Changing the session storage handler to Redis doesn't isolate that state."
+msgstr ""
+
+#. type: Plain text
+#: ../src/guide/tutorial/using-yii-with-swoole.md
+#, fuzzy
+#| msgid "See the [Swoole guidance](https://github.com/swoole/swoole-src/issues/4478#issuecomment-962840796) and [Yii session discussion](https://github.com/yiisoft/session/issues/25)."
+msgid "See the [Swoole guidance](https://github.com/swoole/swoole-src/issues/4478#issuecomment-962840796)  and the [Yii session discussion](https://github.com/yiisoft/session/issues/25)."
+msgstr "Veja as [orientações do Swoole](https://github.com/swoole/swoole-src/issues/4478#issuecomment-962840796) e a [discussão sobre sessões no Yii](https://github.com/yiisoft/session/issues/25)."

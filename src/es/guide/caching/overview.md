@@ -1,4 +1,4 @@
-# Caching
+# Caché
 
 Caching is an inexpensive and effective way to improve the performance of an
 application.  By storing relatively static data in cache and serving it from
@@ -16,6 +16,6 @@ content in the browser cache.
 Yii supports all these caching mechanisms:
 
 * [Data caching](data.md)
-* [Fragment caching](fragment.md)
-* [Page caching](page.md)
-* [HTTP caching](http.md)
+* Fragment caching
+* Page caching
+* HTTP caching
