@@ -1,8 +1,8 @@
 # Deploying Yii applications to Docker Swarm with Angie
 
 On a single-node Swarm, [Angie](https://en.angie.software/angie/docs/installation/docker/) can route HTTPS requests
-directly to your Yii containers. Its Docker module watches container labels and updates the list of backends as
-Swarm starts and stops replicas. Its ACME client obtains and renews a certificate from Let's Encrypt.
+directly to your Yii containers. Its Docker module watches container labels and updates the upstream group as
+Swarm starts and stops replicas. Its ACME client obtains and renews a certificate from Let’s Encrypt.
 
 This setup assumes all replicas run on the same host. The Docker API on that host only lists local containers.
 For a project running under Docker Compose, see [Angie Docker Proxy](angie-docker-proxy.md).
@@ -10,8 +10,8 @@ For a project running under Docker Compose, see [Angie Docker Proxy](angie-docke
 ## Prepare the server
 
 You'll need a Linux server with Docker Engine, a domain pointing to the server, and a Yii application image
-that serves HTTP on port 80. Allow incoming TCP connections on ports 80 and 443 and make sure both ports are free.
-Let's Encrypt needs port 80 for the HTTP-01 challenge.
+that serves HTTP on port 80. Make sure ports 80 and 443 are free and open to incoming TCP connections.
+Angie uses port 80 for the HTTP-01 challenge and port 443 for HTTPS.
 
 If the server isn't already part of a Swarm, initialize one:
 
@@ -73,7 +73,7 @@ http {
 ```
 
 The [Docker module](https://en.angie.software/angie/docs/configuration/modules/http/http_docker/) uses the shared
-memory zone in `upstream yii` to update the backend list across workers. The group starts empty.
+memory zone in `upstream yii` to share the list of container addresses across workers. The group starts empty.
 Docker's embedded DNS server at `127.0.0.11` resolves names for Angie.
 
 The `acme letsencrypt` directive in the HTTPS server tells Angie which domain to include in the certificate.
@@ -209,7 +209,7 @@ docker service scale yii_app=1
 ```
 
 Look for a second peer address in the log. If you get a `502 Bad Gateway`, check the label placement, upstream
-name and HTTP port. Use `docker service ps yii_app --no-trunc` to check whether the application started.
+name, and HTTP port. Use `docker service ps yii_app --no-trunc` to check whether the application started.
 
 To change `angie.conf`, increment both occurrences of `angie_v1` in `stack.yml` to `angie_v2` and deploy again.
-Swarm configs are immutable. Replacing the single Angie task briefly interrupts requests.
+Swarm configs are immutable. Expect a short interruption while Swarm replaces the single Angie task.
