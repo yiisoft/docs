@@ -99,6 +99,7 @@ $runner = new HttpApplicationRunner(
 $container = $runner->getContainer();
 $application = $container->get(Application::class);
 $errorCatcher = $container->get(ErrorCatcher::class);
+$stateResetter = $container->get(StateResetter::class);
 
 $serverRequestFactory = new SwooleServerRequestConverter(
     $container->get(ServerRequestFactoryInterface::class),
@@ -115,20 +116,30 @@ $server->on('start', static function (Server $server) use ($application) {
 });
 
 $server->on('request', static function (
-    Request  $request,
-    Response $response
-) use ($serverRequestFactory, $application, $errorCatcher, $container) {
+    Request $request,
+    Response $response,
+) use ($serverRequestFactory, $application, $errorCatcher, $stateResetter): void {
     try {
-        $psr7Request = $serverRequestFactory->createFromSwoole($request);
-        $psr7Response = $application->handle($psr7Request);
+        try {
+            $psr7Request = $serverRequestFactory->createFromSwoole($request);
+        } catch (Throwable $throwable) {
+            error_log($throwable->getMessage());
+            $response->status(500);
+            $response->end('Internal Server Error');
+            return;
+        }
+
+        try {
+            $psr7Response = $application->handle($psr7Request);
+        } catch (Throwable $throwable) {
+            $psr7Response = $errorCatcher->process($psr7Request, new ThrowableHandler($throwable));
+        }
+
         (new SwooleResponseConverter($response))->send($psr7Response);
-    } catch (Throwable $throwable) {
-        $handler = new ThrowableHandler($throwable);
-        $psr7Response = $errorCatcher->process($request, $handler);
-        (new SwooleResponseConverter($response))->send($psr7Response);
+        $application->afterEmit($psr7Response);
+    } finally {
+        $stateResetter->reset();
     }
-    $application->afterEmit($psr7Response);
-    $container->get(StateResetter::class)->reset();
 });
 
 $server->on('shutdown', static function (Server $server) use ($application) {
