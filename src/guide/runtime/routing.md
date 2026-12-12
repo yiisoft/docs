@@ -377,86 +377,29 @@ If you need absolute URL, use `generateAbsolute()` instead.
 
 ### Generating URL from the current route
 
-Use `generateFromCurrent()` when a link should keep the current route and most of its arguments.
-For example, if the route pattern is `/posts/{id}/page/{page}`, change the `page` route argument and keep `id`:
+Use `generateFromCurrent()` to change specific values in the current URL.
+The first argument replaces route arguments, and the second adds or replaces query parameters.
+The method keeps all other route arguments and query parameters.
+
+For example, you can link to the next page while keeping the current filters and sort order.
+
+If `page` is a query parameter, pass it in the second argument.
 
 ```php
+// Current URL: /articles?tag=yii&sort=created_at&page=1
+$url = $urlGenerator->generateFromCurrent([], ['page' => '2']);
+// /articles?tag=yii&sort=created_at&page=2
+```
+
+If the route pattern is `/articles/page/{page:\d+}`, pass `page` in the first argument.
+
+```php
+// Current URL: /articles/page/1?tag=yii&sort=created_at
 $url = $urlGenerator->generateFromCurrent(['page' => '2']);
+// /articles/page/2?tag=yii&sort=created_at
 ```
 
-The method also keeps query parameters from the current request.
-To add or replace query parameters, pass them as the second argument to `generateFromCurrent()`.
-
-### Pagination URLs
-
-For most lists, keep the page number in the query string. This works well when the same list also has filters, sorting,
-or search terms because all list state stays in one place:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-use App\Web\Article\IndexAction;
-use Yiisoft\Router\Route;
-
-return [
-    Route::get('/articles')
-        ->action(IndexAction::class)
-        ->name('article/index'),
-];
-```
-
-Generate pagination links by passing the page number as a query parameter:
-
-```php
-$url = $urlGenerator->generate('article/index', [], [
-    'page' => '2',
-    'tag' => 'yii',
-]);
-// $url is "/articles?page=2&tag=yii".
-```
-
-On the article list, pass an empty array for route arguments and replace only the `page` query parameter.
-This keeps the current filters and sort order:
-
-```php
-$url = $urlGenerator->generateFromCurrent([], [
-    'page' => (string) $nextPage,
-]);
-// For "/articles?tag=yii&sort=created_at&page=1" and $nextPage = 3,
-// $url is "/articles?tag=yii&sort=created_at&page=3".
-```
-
-If page URLs are part of a public archive structure and don't need many other list parameters, put the page number in
-the route path:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-use App\Web\Article\IndexAction;
-use Yiisoft\Router\Route;
-
-return [
-    Route::get('/articles/page/{page:\d+}')
-        ->action(IndexAction::class)
-        ->name('article/page'),
-];
-```
-
-Then generate the URL with `page` as a route argument:
-
-```php
-$url = $urlGenerator->generate('article/page', ['page' => '2'], [
-    'tag' => 'yii',
-]);
-// $url is "/articles/page/2?tag=yii".
-```
-
-Choose one canonical URL shape for the same list. If both `/articles?page=2` and `/articles/page/2` render identical
-content, redirect one form to the other or add a canonical link in the page head.
+If both URL formats serve the same content, choose one as canonical.
 
 ### Locale-based URLs
 
