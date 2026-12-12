@@ -88,32 +88,8 @@ Implement additional validation for requests without CSRF protection:
 
 ### Example: Webhook signature verification
 
-```php
-<?php
-
-declare(strict_types=1);
-
-use Psr\Http\Message\ResponseInterface;
-use Psr\Http\Message\ServerRequestInterface;
-
-final class WebhookController
-{
-    public function payment(ServerRequestInterface $request): ResponseInterface
-    {
-        // Verify webhook signature
-        $signature = $request->getHeaderLine('X-Webhook-Signature');
-        $payload = (string) $request->getBody();
-        $expectedSignature = hash_hmac('sha256', $payload, $this->webhookSecret);
-        
-        if (!hash_equals($signature, $expectedSignature)) {
-            throw new \RuntimeException('Invalid webhook signature');
-        }
-        
-        // Process webhook payload
-        // ...
-    }
-}
-```
+See [Handling webhooks](handling-webhooks.md) for an example that verifies the request signature
+and stores incoming events without creating duplicates.
 
 ## Best practices
 

@@ -1,16 +1,23 @@
 # Handling webhooks
 
-Webhooks are incoming HTTP requests from a third-party system. Treat them differently from browser form submissions:
-they usually can't send your CSRF token, they often retry failed deliveries, and their signature must be checked against
-the exact raw request body.
+A webhook lets another service notify your application about an event. For example, a payment provider
+can send a `POST` request when a customer pays an invoice.
 
-This recipe shows a route and an action that:
+This recipe uses the [Yii application template](https://github.com/yiisoft/app) and SQLite with `pdo_sqlite`.
+The action verifies the request and saves the event for a worker. If the provider sends the same event twice,
+the worker still gets a single record.
 
-- accepts only `POST` requests;
-- reads the raw request body for signature verification;
-- checks a timestamp to limit replay attacks;
-- ignores duplicate deliveries by delivery ID;
-- returns status codes that work well with webhook retries.
+## Request format
+
+The example provider sends a JSON body such as `{"id":"evt_42","type":"invoice.paid"}` over HTTPS.
+The event ID stays the same across retries. The provider sends two headers with each attempt:
+
+- `X-Webhook-Timestamp` contains the current Unix timestamp in seconds.
+- `X-Webhook-Signature` contains `sha256=` followed by the hexadecimal HMAC-SHA256 digest of the timestamp,
+  a period, and the exact request body. The provider and your application share a secret key.
+
+Use your provider's verification library or follow its signing instructions. In this example, the signature
+covers the event ID because it is part of the body. An unsigned header cannot reliably identify a duplicate.
 
 ## Route
 
@@ -28,9 +35,54 @@ return [
 ];
 ```
 
-If your application enables CSRF middleware globally, exclude webhook routes from that middleware or move CSRF protection
-to the route groups that serve browser forms. See [Disabling CSRF protection](disabling-csrf-protection.md) for details.
-Do not leave a webhook endpoint unauthenticated because CSRF is disabled. Use the provider's signature mechanism.
+The provider cannot send a browser's CSRF token. In the application template, move `CsrfTokenMiddleware`
+from the global middleware list to the group containing your browser routes. Keep the webhook route outside
+that group. See [Disabling CSRF protection](disabling-csrf-protection.md).
+
+## Store incoming events
+
+Create a writable SQLite database outside the web root and run this statement once:
+
+```sql
+CREATE TABLE webhook_event (
+    id TEXT PRIMARY KEY NOT NULL,
+    payload TEXT NOT NULL,
+    processed_at TEXT
+);
+```
+
+Create `src/Web/Webhook/WebhookInbox.php`:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Web\Webhook;
+
+use PDO;
+
+final readonly class WebhookInbox
+{
+    private PDO $database;
+
+    public function __construct(string $databasePath)
+    {
+        $this->database = new PDO('sqlite:' . $databasePath);
+    }
+
+    public function store(string $id, string $payload): void
+    {
+        $statement = $this->database->prepare(
+            'INSERT INTO webhook_event (id, payload) VALUES (:id, :payload) ON CONFLICT (id) DO NOTHING',
+        );
+        $statement->execute(['id' => $id, 'payload' => $payload]);
+    }
+}
+```
+
+The database checks the primary key and inserts the event in one statement. Even if two requests arrive
+at the same time, only one can insert the event. Other database errors still raise an exception.
 
 ## Action
 
@@ -43,20 +95,35 @@ declare(strict_types=1);
 
 namespace App\Web\Webhook;
 
+use InvalidArgumentException;
 use JsonException;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Yiisoft\Http\Status;
 
+use function abs;
+use function ctype_digit;
+use function hash_equals;
+use function hash_hmac;
+use function is_array;
+use function is_string;
+use function json_decode;
+use function str_starts_with;
+use function time;
+
+use const JSON_THROW_ON_ERROR;
+
 final readonly class IncomingWebhookAction
 {
     public function __construct(
         private ResponseFactoryInterface $responseFactory,
-        private ProcessedWebhookRepository $processedWebhooks,
-        private WebhookProcessor $processor,
+        private WebhookInbox $inbox,
         private string $webhookSecret,
     ) {
+        if ($webhookSecret === '') {
+            throw new InvalidArgumentException('Set the webhook secret.');
+        }
     }
 
     public function __invoke(ServerRequestInterface $request): ResponseInterface
@@ -64,18 +131,13 @@ final readonly class IncomingWebhookAction
         $payload = (string) $request->getBody();
         $signature = $request->getHeaderLine('X-Webhook-Signature');
         $timestamp = $request->getHeaderLine('X-Webhook-Timestamp');
-        $deliveryId = $request->getHeaderLine('X-Webhook-Delivery');
 
-        if ($deliveryId === '' || $timestamp === '' || !$this->isFreshTimestamp($timestamp)) {
+        if (!$this->isFreshTimestamp($timestamp)) {
             return $this->responseFactory->createResponse(Status::BAD_REQUEST);
         }
 
         if (!$this->isValidSignature($payload, $timestamp, $signature)) {
-            return $this->responseFactory->createResponse(Status::UNAUTHORIZED);
-        }
-
-        if ($this->processedWebhooks->wasProcessed($deliveryId)) {
-            return $this->responseFactory->createResponse(Status::NO_CONTENT);
+            return $this->responseFactory->createResponse(Status::FORBIDDEN);
         }
 
         try {
@@ -84,12 +146,11 @@ final readonly class IncomingWebhookAction
             return $this->responseFactory->createResponse(Status::BAD_REQUEST);
         }
 
-        if (!is_array($event)) {
+        if (!is_array($event) || !is_string($event['id'] ?? null) || $event['id'] === '') {
             return $this->responseFactory->createResponse(Status::BAD_REQUEST);
         }
 
-        $this->processor->process($deliveryId, $event);
-        $this->processedWebhooks->markProcessed($deliveryId);
+        $this->inbox->store($event['id'], $payload);
 
         return $this->responseFactory->createResponse(Status::ACCEPTED);
     }
@@ -112,46 +173,23 @@ final readonly class IncomingWebhookAction
 }
 ```
 
-This example signs `timestamp.payload`. Adjust the header names and signature base string to match the provider's
-documentation. For example, GitHub, Stripe, Slack, and payment providers all use slightly different header names and
-signature formats.
+Verify the raw body before decoding JSON. Re-encoding the data can change whitespace or escaping and
+invalidate the signature. The five-minute window assumes that the provider signs each retry with a fresh
+timestamp and that both clocks are in sync.
 
-The repository and processor are application services:
+## Configure the services
 
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\Web\Webhook;
-
-interface ProcessedWebhookRepository
-{
-    public function wasProcessed(string $deliveryId): bool;
-    public function markProcessed(string $deliveryId): void;
-}
-```
+Set `WEBHOOK_SECRET` to the secret from the provider. Add the following entry to the array returned by
+`config/common/params.php`. Adjust the path to point to the database you created.
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\Web\Webhook;
-
-interface WebhookProcessor
-{
-    /**
-     * @param array<array-key, mixed> $event
-     */
-    public function process(string $deliveryId, array $event): void;
-}
+'app/webhook' => [
+    'secret' => $_ENV['WEBHOOK_SECRET'] ?? '',
+    'databasePath' => dirname(__DIR__, 2) . '/runtime/webhooks.sqlite',
+],
 ```
 
-Use a database table with a unique index on the delivery ID for `ProcessedWebhookRepository`. The unique index is
-important because webhook providers may retry quickly or send the same delivery more than once.
-
-Configure the secret in DI, for example in `config/common/di/webhook.php`:
+Create `config/common/di/webhook.php`:
 
 ```php
 <?php
@@ -159,31 +197,40 @@ Configure the secret in DI, for example in `config/common/di/webhook.php`:
 declare(strict_types=1);
 
 use App\Web\Webhook\IncomingWebhookAction;
+use App\Web\Webhook\WebhookInbox;
+
+/** @var array $params */
 
 return [
     IncomingWebhookAction::class => [
         '__construct()' => [
-            'webhookSecret' => $_ENV['WEBHOOK_SECRET'],
+            'webhookSecret' => $params['app/webhook']['secret'],
+        ],
+    ],
+    WebhookInbox::class => [
+        '__construct()' => [
+            'databasePath' => $params['app/webhook']['databasePath'],
         ],
     ],
 ];
 ```
 
-Bind `ProcessedWebhookRepository` and `WebhookProcessor` to your concrete application services in the same config file.
+## Handle retries and process events
 
-## Response codes
+The action returns `202 Accepted` after SQLite saves the event or confirms that it already exists.
+It returns `400` for an invalid timestamp, malformed JSON, or a missing or invalid event ID, and `403`
+for a missing or invalid signature.
 
-Return a `2xx` response only after the delivery is accepted or confirmed as a duplicate. Return `400` for malformed
-payloads, missing delivery headers, or stale timestamps. Return `401` for invalid signatures.
+Let storage failures reach Yii's error handler so the provider receives a `5xx` response. Check your
+provider's retry policy. For example, GitHub does not automatically retry failed deliveries.
+See [Redelivering webhooks] for how to request another attempt.
 
-Let unexpected infrastructure failures become `5xx` responses so the provider retries later. If processing is slow,
-store the delivery in a queue and return `202 Accepted` after it is persisted.
+[Redelivering webhooks]: https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks
 
-## Operational checklist
+Run a single worker that reads rows where `processed_at IS NULL`. Validate the event type and data
+before acting on them. Set `processed_at` only after successful processing. Keep the row for at least the provider's
+redelivery period so a late retry cannot insert it again.
 
-- Use HTTPS.
-- Keep the endpoint route narrow and accept only the required HTTP method.
-- Verify the signature against the raw body before parsing or normalizing JSON.
-- Check the provider's timestamp or nonce header when it is available.
-- Make processing idempotent with a stored delivery ID.
-- Log rejected deliveries without logging secrets or full payment/customer payloads.
+A worker can stop after applying a change but before marking the event as processed. For changes in the
+same database, apply the change and mark the event in one transaction. For an external service that
+supports idempotency keys, pass the event ID as the key so a retry does not repeat the operation.
