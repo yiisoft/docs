@@ -6,9 +6,8 @@ truques sobre o framework PHP [Yii3](https://www.yiiframework.com/).
 - A comunidade Yii escreve o cookbook.
 - Membros do time principal do Yii fazem a curadoria e a edição.
 
-Fique à vontade para enviar seus próprios textos via pull request. Os
-membros do time vão revisar, dar feedback e fazer o merge da melhor forma
-possível.
+To contribute a recipe, open a pull request. The team will review your
+submission and provide feedback.
 
 Este livro segue os [Termos da documentação do
 Yii](https://www.yiiframework.com/license#docs).
@@ -41,5 +40,7 @@ Yii](https://www.yiiframework.com/license#docs).
 - [Fazendo deploy de aplicações Yii com o Angie Docker
   Proxy](deployment/angie-docker-proxy.md)
 - [Configurando uma aplicação para autoscaling](deployment/autoscaling.md)
+- [Running background tasks and cron
+  jobs](deployment/background-tasks-and-cron.md)
 - [Aplicando migrations durante rolling
   updates](deployment/rolling-update-migrations.md)

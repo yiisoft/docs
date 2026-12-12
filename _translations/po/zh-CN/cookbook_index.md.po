@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 19:03+0000\n"
+"POT-Creation-Date: 2026-12-12 23:04+0000\n"
 "PO-Revision-Date: 2026-01-08 08:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -37,9 +37,9 @@ msgid "Yii core team members curate and edit it."
 msgstr "Yii 核心团队成员负责策划和编辑。"
 
 #. type: Plain text
-#: ../src/cookbook/index.md ../src/cookbook/third-party-integrations/index.md
-msgid "Feel free to pull-request your own writings. Team members will review it, give feedback and merge the best possible way."
-msgstr "欢迎提交你自己的文章。团队成员将审查它，提供反馈并以最佳方式合并。"
+#: ../src/cookbook/index.md
+msgid "To contribute a recipe, open a pull request. The team will review your submission and provide feedback."
+msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/index.md
@@ -156,6 +156,11 @@ msgstr "[部署到 Docker Swarm](deployment/docker-swarm.md)"
 #. type: Bullet: '- '
 #: ../src/cookbook/index.md
 msgid "[Configuring an application for autoscaling](deployment/autoscaling.md)"
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/cookbook/index.md
+msgid "[Running background tasks and cron jobs](deployment/background-tasks-and-cron.md)"
 msgstr ""
 
 #. type: Bullet: '- '

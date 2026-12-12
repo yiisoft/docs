@@ -1,0 +1,514 @@
+# Language zh-CN translations for PACKAGE package
+# Copyright (C) 2026 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-12 23:04+0000\n"
+"PO-Revision-Date: 2026-12-12 23:04+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: zh-CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. type: Title #
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid "Running background tasks and cron jobs"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Suppose administrators can schedule email newsletters in your application. Every minute, a console command checks for newsletters due to go out. Sending one newsletter to thousands of subscribers can take several minutes.  If a second run starts before the first finishes, some subscribers might receive the newsletter twice."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Use a lock to prevent overlapping runs, make retries safe, and choose **one** way to schedule the command."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "On a Linux host with systemd, use a [timer](#run-with-a-systemd-timer). It prevents overlapping runs of the same service and sends output to the journal by default."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "If you already use [cron](#run-with-cron), schedule the command directly on the host."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "With Docker Compose or Swarm, run [Supercronic](#run-with-supercronic-in-docker-compose-or-swarm)  in a dedicated container."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "To define schedules in PHP, see [Yii Scheduler](https://github.com/yiisoft/scheduler) or the [Symfony Scheduler integration guide](../third-party-integrations/symfony-scheduler-integration-guide.md).  Yii Scheduler supports a single cron entry with `schedule:run` or a long-running worker with `schedule:work`.  It doesn't have a stable release yet."
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid "Make retries safe"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "A lock prevents two runs from sending emails at the same time. It can't tell you which subscribers already received a newsletter if a deployment interrupts the command halfway through."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Store one delivery record per newsletter and subscriber. Enforce a unique key on that pair. On each run, find newsletters due **at or before** the current time and send only pending deliveries. Mark each delivery as sent after the mail provider accepts the message."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "If the command stops between those two steps, the next run might send a duplicate. If your provider supports idempotency keys, use the same delivery ID for every attempt to send that message."
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, fuzzy, no-wrap
+#| msgid "Using console command"
+msgid "Create the console command"
+msgstr "使用控制台命令"
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, fuzzy
+#| msgid "The [Yii application template](https://github.com/yiisoft/app) includes a Makefile with deployment commands. Update the `docker/.env` file in your project:"
+msgid "In the [Yii application template](https://github.com/yiisoft/app), define the contract for your mail service in `src/Console/NewsletterSenderInterface.php`."
+msgstr "[Yii 应用程序模板](https://github.com/yiisoft/app)包含一个带有部署命令的 Makefile。更新项目中的 `docker/.env` 文件："
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"namespace App\\Console;\n"
+"\n"
+"interface NewsletterSenderInterface\n"
+"{\n"
+"    /** Returns the number of individual emails sent. */\n"
+"    public function sendDueNewsletters(): int;\n"
+"}\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Implement this interface in your application, for example in `App\\Mail\\NewsletterSender`. Let failures propagate so the console application can report them. Bind the implementation in `config/common/di/newsletters.php`."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use App\\Console\\NewsletterSenderInterface;\n"
+"use App\\Mail\\NewsletterSender;\n"
+"\n"
+"return [\n"
+"    NewsletterSenderInterface::class => NewsletterSender::class,\n"
+"];\n"
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid "Prevent overlapping runs"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Yii console commands extend Symfony's `Command`. Use Symfony Console's [`LockableTrait`](https://symfony.com/doc/current/console/lockable_trait.html) so scheduled and manual runs acquire the same lock. Install the Symfony Lock component in your application."
+msgstr ""
+
+#. type: Fenced code block (shell)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, fuzzy, no-wrap
+#| msgid "composer require yiisoft/yii-sentry --prefer-dist\n"
+msgid "composer require symfony/lock\n"
+msgstr "composer require yiisoft/yii-sentry --prefer-dist\n"
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, fuzzy
+#| msgid "Create `src/Web/Page/DeleteAction.php`:"
+msgid "Create `src/Console/SendNewslettersCommand.php`."
+msgstr "创建 `src/Web/Page/DeleteAction.php`："
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"namespace App\\Console;\n"
+"\n"
+"use Symfony\\Component\\Console\\Attribute\\AsCommand;\n"
+"use Symfony\\Component\\Console\\Command\\Command;\n"
+"use Symfony\\Component\\Console\\Command\\LockableTrait;\n"
+"use Symfony\\Component\\Console\\Input\\InputInterface;\n"
+"use Symfony\\Component\\Console\\Output\\OutputInterface;\n"
+"use Yiisoft\\Yii\\Console\\ExitCode;\n"
+"\n"
+"#[AsCommand(name: 'app:send-newsletters', description: 'Sends scheduled newsletters.')]\n"
+"final class SendNewslettersCommand extends Command\n"
+"{\n"
+"    use LockableTrait;\n"
+"\n"
+"    public function __construct(private readonly NewsletterSenderInterface $newsletterSender)\n"
+"    {\n"
+"        parent::__construct();\n"
+"    }\n"
+"\n"
+"    protected function execute(InputInterface $_input, OutputInterface $output): int\n"
+"    {\n"
+"        if (!$this->lock()) {\n"
+"            $output->writeln('Another process is sending newsletters.');\n"
+"\n"
+"            return ExitCode::OK;\n"
+"        }\n"
+"\n"
+"        try {\n"
+"            $count = $this->newsletterSender->sendDueNewsletters();\n"
+"            $output->writeln(\"Emails sent: $count\");\n"
+"\n"
+"            return ExitCode::OK;\n"
+"        } finally {\n"
+"            $this->release();\n"
+"        }\n"
+"    }\n"
+"}\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "By default, `lock()` uses the command name and returns immediately if another run holds the lock.  The command skips that run and exits with `0`. The `finally` block releases the lock even if sending fails."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid ""
+"The trait uses `SemaphoreStore` when the PHP `sysvsem` extension is available and `FlockStore` otherwise.\n"
+"Run the command as the same user with the same PHP configuration and access to the same system semaphores\n"
+"or temporary directory. If you host several applications or environments together, pass an application-specific\n"
+"name such as `$this->lock('example-prod:send-newsletters')` to keep their locks separate.\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Add the following entry to the array in `config/console/commands.php`. The template already imports `App\\Console` with `use App\\Console;`."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid "'app:send-newsletters' => Console\\SendNewslettersCommand::class,\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Run the command from the application root with a test mail transport before scheduling it."
+msgstr ""
+
+#. type: Fenced code block (shell)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid "php ./yii app:send-newsletters --no-interaction\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "A successful run exits with `0`, even when no newsletters are due. An uncaught exception produces a non-zero exit code.  See [Console applications](../../guide/tutorial/console-applications.md) for more about registering commands."
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid "Run with a systemd timer"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Save the service as `/etc/systemd/system/yii-send-newsletters.service`. Adjust the user, application directory, and PHP binary for your installation. The service user needs write access to the application's `runtime` directory."
+msgstr ""
+
+#. type: Fenced code block (ini)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid ""
+"[Unit]\n"
+"Description=Send scheduled newsletters\n"
+"\n"
+"[Service]\n"
+"Type=oneshot\n"
+"TimeoutStartSec=15min\n"
+"User=www-data\n"
+"WorkingDirectory=/var/www/example.com/current\n"
+"Environment=APP_ENV=prod\n"
+"ExecStart=/usr/bin/php ./yii app:send-newsletters --no-interaction\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Choose a `TimeoutStartSec` value that gives your largest batch time to finish. This example stops a stuck command after 15 minutes so that future runs can proceed."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Save the timer as `/etc/systemd/system/yii-send-newsletters.timer`. The matching filename tells systemd which service to start."
+msgstr ""
+
+#. type: Fenced code block (ini)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid ""
+"[Unit]\n"
+"Description=Run the Yii newsletter sender every minute\n"
+"\n"
+"[Timer]\n"
+"OnCalendar=*-*-* *:*:00\n"
+"AccuracySec=1s\n"
+"Persistent=true\n"
+"\n"
+"[Install]\n"
+"WantedBy=timers.target\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "`AccuracySec=1s` narrows the scheduling window to one second. Enable the timer and inspect the schedule and service output."
+msgstr ""
+
+#. type: Fenced code block (shell)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid ""
+"sudo systemctl daemon-reload\n"
+"sudo systemctl enable --now yii-send-newsletters.timer\n"
+"systemctl list-timers yii-send-newsletters.timer\n"
+"journalctl -u yii-send-newsletters.service\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "If the service is still running when the timer fires, systemd leaves it running. If the timer was inactive for one or more scheduled runs, `Persistent=true` triggers one catch-up run when the timer starts again. For a manual run, use `sudo systemctl start yii-send-newsletters.service` so the same overlap protection applies."
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, fuzzy, no-wrap
+#| msgid "Docker"
+msgid "Run with cron"
+msgstr "Docker"
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "The command handles locking, so cron can invoke it directly. Keep the log outside the release directory.  Create the log directory once during deployment. Replace `www-data` with the user and group that run the command."
+msgstr ""
+
+#. type: Fenced code block (shell)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid "sudo install -d -o www-data -g www-data -m 0750 /var/www/example.com/shared/jobs\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Define the environment variables in that user's crontab. Adapt the paths to your server."
+msgstr ""
+
+#. type: Fenced code block (txt)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid ""
+"APP_ENV=prod\n"
+"JOBS=/var/www/example.com/shared/jobs\n"
+"* * * * * (cd /var/www/example.com/current && /usr/bin/php ./yii app:send-newsletters --no-interaction) >> \"$JOBS/newsletters.log\" 2>&1\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "This entry redirects standard output and standard error to the log. Cron doesn't send a notification based on the exit code alone. Rotate the log and monitor the time of the last successful run."
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, fuzzy, no-wrap
+#| msgid "Review the production Docker Compose configuration"
+msgid "Run with Supercronic in Docker Compose or Swarm"
+msgstr "查看生产环境 Docker Compose 配置"
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Run one [Supercronic](https://github.com/aptible/supercronic) service alongside your web containers.  Use the same application image for both services so they run the same code. You can then scale the web service without starting more schedulers."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Create `docker/crontab` in the application repository. Supercronic runs the command as the container user, inherits the container environment, and writes job output to the container logs."
+msgstr ""
+
+#. type: Fenced code block (txt)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid "* * * * * php ./yii app:send-newsletters --no-interaction\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "The Yii application template excludes most files from the Docker build context. Add this line to `.dockerignore` so Docker can copy the crontab."
+msgstr ""
+
+#. type: Fenced code block (txt)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid "!/docker/crontab\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "In `docker/Dockerfile`, add the following instructions to the `prod` stage before `USER www-data`.  This example pins the Linux AMD64 binary and verifies its checksum. For another architecture, use the matching binary and SHA-256 checksum from the [Supercronic releases](https://github.com/aptible/supercronic/releases).  The `-test` flag checks the crontab syntax during the build without running the job."
+msgstr ""
+
+#. type: Fenced code block (dockerfile)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid ""
+"ADD --chmod=0755 --checksum=sha256:e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f \\\n"
+"    https://github.com/aptible/supercronic/releases/download/v0.2.52/supercronic-linux-amd64 \\\n"
+"    /usr/local/bin/supercronic\n"
+"COPY docker/crontab /etc/supercronic.crontab\n"
+"RUN supercronic -test /etc/supercronic.crontab\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Rebuild the application image. Add the `scheduler` service to your Compose file, using the same `IMAGE` and `IMAGE_TAG` values as the web service. Give the scheduler access to the environment variables, secrets, and networks it needs to reach your database and mail provider."
+msgstr ""
+
+#. type: Fenced code block (yaml)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid ""
+"services:\n"
+"  scheduler:\n"
+"    image: ${IMAGE}:${IMAGE_TAG}\n"
+"    working_dir: /app\n"
+"    entrypoint: [\"/usr/local/bin/supercronic\", \"/etc/supercronic.crontab\"]\n"
+"    environment:\n"
+"      APP_ENV: prod\n"
+"    restart: unless-stopped\n"
+"    stop_grace_period: 15m\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "By default, Supercronic waits for the previous run of a job to finish before starting the next one.  Keep the command lock to cover manual runs in the same container. During shutdown, Supercronic waits for active jobs to finish. Choose a `stop_grace_period` long enough for your largest batch."
+msgstr ""
+
+#. type: Title ###
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, fuzzy, no-wrap
+#| msgid "Update `docker/prod/compose.yml`:"
+msgid "Docker Compose"
+msgstr "更新 `docker/prod/compose.yml`："
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Start the scheduler and follow its logs."
+msgstr ""
+
+#. type: Fenced code block (shell)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid ""
+"docker compose up -d scheduler\n"
+"docker compose logs -f scheduler\n"
+msgstr ""
+
+#. type: Title ###
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, fuzzy, no-wrap
+#| msgid "Initialize Docker Swarm"
+msgid "Docker Swarm"
+msgstr "初始化 Docker Swarm"
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "For [Docker Swarm](docker-swarm.md), include the same `scheduler` service in your stack file.  Replace `restart: unless-stopped` with this `deploy` block under `services.scheduler`. Keep `stop_grace_period` at the service level."
+msgstr ""
+
+#. type: Fenced code block (yaml)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid ""
+"deploy:\n"
+"  replicas: 1\n"
+"  restart_policy:\n"
+"    condition: any\n"
+"  update_config:\n"
+"    order: stop-first\n"
+"  rollback_config:\n"
+"    order: stop-first\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Keep one scheduler replica regardless of how many web replicas you run. With `stop-first`, Swarm stops the old scheduler before starting its replacement during an update or rollback. The new scheduler picks up any overdue newsletters on its next run."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Push the image to a registry that all eligible nodes can access. Export `IMAGE` and `IMAGE_TAG` in your shell and run the following commands on a Swarm manager. Replace `stack.yml` and `example` with your stack file and name."
+msgstr ""
+
+#. type: Fenced code block (shell)
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid ""
+"docker stack deploy -c stack.yml example\n"
+"docker service logs -f example_scheduler\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "A single replica doesn't guarantee exclusive access during a network partition. Use a [shared lock](#coordinate-multiple-containers-or-servers) if two nodes could send the same newsletter."
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+#, no-wrap
+msgid "Coordinate multiple containers or servers"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Run the scheduler on one host when possible. Separate containers can have isolated semaphores and temporary directories even on the same host. If multiple containers or servers can run the command, configure the trait's `$lockFactory` with a [shared Symfony Lock store](https://symfony.com/doc/current/lock.html#available-stores)  and use the same lock name on every instance."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "If other commands or workers also send newsletters, put the lock around the shared operation in the mail service instead. [Yii Mutex](https://github.com/yiisoft/mutex) provides a `Synchronizer` for this purpose. It supports [PostgreSQL](https://github.com/yiisoft/mutex-pdo-pgsql) and [Redis](https://github.com/yiisoft/mutex-redis).  For locks with an expiration time, account for the longest expected run."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/background-tasks-and-cron.md
+msgid "Log failures with a delivery ID so you can investigate retries without storing email contents or credentials.  For long-running batches, review the [log flush and export intervals](../../guide/runtime/logging.md#message-flushing-and-exporting)."
+msgstr ""

@@ -5,7 +5,8 @@ Yii3 社区手册是一本开源书籍，包含了关于 [Yii3](https://www.yiif
 - Yii 社区创建了这本手册。
 - Yii 核心团队成员负责策划和编辑。
 
-欢迎提交你自己的文章。团队成员将审查它，提供反馈并以最佳方式合并。
+To contribute a recipe, open a pull request. The team will review your
+submission and provide feedback.
 
 本书遵循 [Yii 文档条款](https://www.yiiframework.com/license#docs)。
 
@@ -32,5 +33,7 @@ Yii3 社区手册是一本开源书籍，包含了关于 [Yii3](https://www.yiif
 - [Deploying Yii applications with Angie Docker
   Proxy](deployment/angie-docker-proxy.md)
 - [Configuring an application for autoscaling](deployment/autoscaling.md)
+- [Running background tasks and cron
+  jobs](deployment/background-tasks-and-cron.md)
 - [Applying migrations during rolling
   updates](deployment/rolling-update-migrations.md)
