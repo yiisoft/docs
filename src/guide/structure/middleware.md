@@ -82,7 +82,7 @@ public function auth(ServerRequestInterface $request): ResponseInterface
 
 Basic authentication middleware wrote to request `username` attribute, so you can access the data if needed.
 
-To apply middleware to application overall regardless of URL, adjust `config/application.php`:
+To apply middleware to all routes, add it to the middleware list in `config/web/di/application.php`:
 
 ```php
 return [
@@ -172,18 +172,13 @@ To get it in the next middleware:
 $answer = $request->getAttribute('answer');
 ```
 
-### Capturing response to manipulate it
+### Modifying the response
 
-You may want to capture the response to manipulate it after the action or next middleware has handled the request.
-This is useful for adding headers, applying security policy, or transforming a response body.
+To add a header to responses from your routes, call `$handler->handle($request)` first.
+When the handler returns a response, use `withHeader()` to set the header.
 
-```php
-$response = $handler->handle($request);
-// extra handling
-return $response;
-```
-
-For example, a middleware can add security headers to every response it wraps:
+For example, to tell browsers to respect the declared content type, create
+`src/Web/Middleware/SecurityHeadersMiddleware.php` in the Yii application template:
 
 ```php
 <?php
@@ -203,58 +198,28 @@ final readonly class SecurityHeadersMiddleware implements MiddlewareInterface
     {
         $response = $handler->handle($request);
 
-        return $response
-            ->withHeader('X-Frame-Options', 'DENY')
-            ->withHeader('X-Content-Type-Options', 'nosniff')
-            ->withHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+        return $response->withHeader('X-Content-Type-Options', 'nosniff');
     }
 }
 ```
 
-Because PSR-7 responses are immutable, every `withHeader()` call returns a new response instance. Always return the
-last response value.
+PSR-7 responses are immutable. `withHeader()` returns a new response, so return that response from `process()`.
+If you return `$response` instead, the header change is lost.
 
-If middleware changes the response body, create a new stream and remove headers that are no longer correct. The same
-principle applies to compression, minification, or other body transformations: the body bytes change, so a previously
-set `Content-Length`, `ETag`, or digest header may become stale.
+In `config/web/di/application.php`, import `App\Web\Middleware\SecurityHeadersMiddleware` and add it
+immediately before `Router::class` in the `withMiddlewares()` list:
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-namespace App\Web\Middleware;
-
-use Psr\Http\Message\ResponseInterface;
-use Psr\Http\Message\ServerRequestInterface;
-use Psr\Http\Message\StreamFactoryInterface;
-use Psr\Http\Server\MiddlewareInterface;
-use Psr\Http\Server\RequestHandlerInterface;
-
-final readonly class TextResponseTransformMiddleware implements MiddlewareInterface
-{
-    public function __construct(
-        private StreamFactoryInterface $streamFactory,
-    ) {
-    }
-
-    public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
-    {
-        $response = $handler->handle($request);
-
-        if (!str_starts_with($response->getHeaderLine('Content-Type'), 'text/plain')) {
-            return $response;
-        }
-
-        $body = (string) $response->getBody();
-        $stream = $this->streamFactory->createStream(strtoupper($body));
-
-        return $response
-            ->withBody($stream)
-            ->withoutHeader('Content-Length');
-    }
-}
+// ...
+SecurityHeadersMiddleware::class,
+Router::class,
 ```
 
-For large responses, avoid reading the whole body into memory in application middleware. Prefer web server compression
-or a streaming implementation that works chunk by chunk.
+The request reaches `SecurityHeadersMiddleware` before the router. Once the router returns a response,
+the middleware adds the header. If an earlier middleware returns a response without calling the next
+handler, the response skips `SecurityHeadersMiddleware`.
+
+> [!NOTE]
+> If you change the response body, use `withBody()` to supply a new stream. Remove or recalculate headers
+> such as `Content-Length` and `ETag` that describe the original body. For large responses, process the
+> stream in chunks to avoid loading the entire body into memory.
