@@ -9,7 +9,8 @@ Use a lock to prevent overlapping runs, make retries safe, and choose **one** wa
 - On a Linux host with systemd, use a [timer](#run-with-a-systemd-timer). It prevents overlapping runs of the
   same service and sends output to the journal by default.
 - If you already use [cron](#run-with-cron), schedule the command directly on the host.
-- With Docker Compose, run [Supercronic](#run-with-supercronic-in-docker-compose) in a dedicated container.
+- With Docker Compose or Swarm, run [Supercronic](#run-with-supercronic-in-docker-compose-or-swarm)
+  in a dedicated container.
 - If you want to define schedules in PHP, see the
   [Symfony Scheduler integration guide](../third-party-integrations/symfony-scheduler-integration-guide.md).
 
@@ -210,7 +211,7 @@ JOBS=/var/www/example.com/shared/jobs
 This entry redirects standard output and standard error to the log. Cron doesn't send a notification
 based on the exit code alone. Rotate the log and monitor the time of the last successful run.
 
-## Run with Supercronic in Docker Compose
+## Run with Supercronic in Docker Compose or Swarm
 
 Run one [Supercronic](https://github.com/aptible/supercronic) service alongside your web containers.
 Use the same application image for both services so they run the same code. You can then scale the web service
@@ -259,6 +260,12 @@ services:
     stop_grace_period: 15m
 ```
 
+By default, Supercronic waits for the previous run of a job to finish before starting the next one.
+Keep the command lock to cover manual runs in the same container. During shutdown, Supercronic waits for
+active jobs to finish. Choose a `stop_grace_period` long enough for your largest batch.
+
+### Docker Compose
+
 Start the scheduler and follow its logs.
 
 ```shell
@@ -266,9 +273,37 @@ docker compose up -d scheduler
 docker compose logs -f scheduler
 ```
 
-By default, Supercronic waits for the previous run of a job to finish before starting the next one.
-Keep the command lock to cover manual runs in the same container. During shutdown, Supercronic waits for
-active jobs to finish. Choose a `stop_grace_period` long enough for your largest batch.
+### Docker Swarm
+
+For [Docker Swarm](docker-swarm.md), include the same `scheduler` service in your stack file.
+Replace `restart: unless-stopped` with this `deploy` block under `services.scheduler`. Keep `stop_grace_period`
+at the service level.
+
+```yaml
+deploy:
+  replicas: 1
+  restart_policy:
+    condition: any
+  update_config:
+    order: stop-first
+  rollback_config:
+    order: stop-first
+```
+
+Keep one scheduler replica regardless of how many web replicas you run. With `stop-first`, Swarm stops the old
+scheduler before starting its replacement during an update or rollback. The new scheduler picks up any overdue
+newsletters on its next run.
+
+Push the image to a registry that all eligible nodes can access. Export `IMAGE` and `IMAGE_TAG` in your shell
+and run the following commands on a Swarm manager. Replace `stack.yml` and `example` with your stack file and name.
+
+```shell
+docker stack deploy -c stack.yml example
+docker service logs -f example_scheduler
+```
+
+A single replica doesn't guarantee exclusive access during a network partition. Use a
+[shared lock](#coordinate-multiple-containers-or-servers) if two nodes could send the same newsletter.
 
 ## Coordinate multiple containers or servers
 
