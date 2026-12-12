@@ -1,32 +1,26 @@
 # Middleware
 
-Yii works with HTTP using the abstraction layer built around [PSR-7 HTTP message interfaces](https://www.php-fig.org/psr/psr-7/)
-and [PSR-15 request handler/middleware interfaces](https://www.php-fig.org/psr/psr-15/).
+Yii uses [PSR-7](https://www.php-fig.org/psr/psr-7/) interfaces for HTTP requests and responses
+and [PSR-15](https://www.php-fig.org/psr/psr-15/) interfaces for request handlers and middleware.
 
-The application is composed of one or several middleware. Middleware runs between request and response. 
-When the URL is requested, the request object is passed to the middleware dispatcher that starts executing middleware one after another.
-Each middleware, given the request, can:
+When your application receives a request, the middleware dispatcher calls the first middleware in the chain.
+Each middleware can do one of two things:
 
-- Pass the request to the next middleware performing some work before / after it.
-- Form the response and return it.
-
-Depending on middleware used, application behavior may vary significantly.
+- Pass the request to the next handler. The middleware can modify the request before the call or the response afterward.
+- Return a response directly and skip the rest of the chain.
 
 ![Middleware](/images/guide/middleware.svg)
 
-In the above each next middleware wraps the previous middleware. Alternatively, it could be presented
-as follows:
+The next diagram shows the same chain from another perspective. Each middleware wraps the next handler.
 
 ![Middleware](/images/guide/middleware_alternative.svg)
 
 ## Using middleware
 
-Any [PSR-15](https://www.php-fig.org/psr/psr-15/) compatible middleware could be used with Yii, and there are many.
-Say, you need to add basic authentication to one of the application URLs. 
-URL-dependent middleware is configured using router, so you need to change the router factory. 
+You can use any middleware that implements [PSR-15](https://www.php-fig.org/psr/psr-15/) with Yii.
+For example, to protect a single route with HTTP basic authentication, attach the middleware to that route.
 
-Authentication middleware is implemented by `middlewares/http-authentication` package so execute
-`composer require middlewares/http-authentication` in the application root directory.
+First, run `composer require middlewares/http-authentication` in the application root directory.
 
 Now register the middleware in DI container configuration `config/web.php`:
 
@@ -65,11 +59,8 @@ return [
 ];
 ```
 
-When configuring routing, you're binding `/basic-auth` URL to a chain of middleware consisting of basic
-authentication, and the action itself. A chain is a special middleware that executes all the middleware it's configured
-with.
-
-The action itself could be the following:
+When a client requests `/basic-auth`, the middleware checks the credentials before the router calls the action.
+If authentication succeeds, the action can read the username from the request:
 
 ```php
 public function auth(ServerRequestInterface $request): ResponseInterface
@@ -80,7 +71,7 @@ public function auth(ServerRequestInterface $request): ResponseInterface
 }
 ```
 
-Basic authentication middleware wrote to request `username` attribute, so you can access the data if needed.
+The middleware stores the username in the `username` request attribute.
 
 To apply middleware to all routes, add it to the middleware list in `config/web/di/application.php`:
 
@@ -149,8 +140,7 @@ final readonly class RespondingMiddleware implements MiddlewareInterface
 
 ### Delegating handling to the next middleware
 
-If middleware either isn't intended to form a response or change the request or can't do anything this time,
-handling could be left to the next middleware in the stack:  
+To pass the request along without changing it, return the response from the next handler:
 
 ```php
 public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
@@ -174,8 +164,8 @@ $answer = $request->getAttribute('answer');
 
 ### Modifying the response
 
-To add a header to responses from your routes, call `$handler->handle($request)` first.
-When the handler returns a response, use `withHeader()` to set the header.
+Call `$handler->handle($request)` to get the response from the next handler.
+Then use `withHeader()` to add or replace a response header.
 
 For example, to tell browsers to respect the declared content type, create
 `src/Web/Middleware/SecurityHeadersMiddleware.php` in the Yii application template:
@@ -203,8 +193,8 @@ final readonly class SecurityHeadersMiddleware implements MiddlewareInterface
 }
 ```
 
-PSR-7 responses are immutable. `withHeader()` returns a new response, so return that response from `process()`.
-If you return `$response` instead, the header change is lost.
+PSR-7 responses are immutable. `withHeader()` returns a new response and leaves `$response` unchanged.
+Return the new response from `process()` to keep the header.
 
 In `config/web/di/application.php`, import `App\Web\Middleware\SecurityHeadersMiddleware` and add it
 immediately before `Router::class` in the `withMiddlewares()` list:
@@ -218,6 +208,9 @@ Router::class,
 The request reaches `SecurityHeadersMiddleware` before the router. Once the router returns a response,
 the middleware adds the header. If an earlier middleware returns a response without calling the next
 handler, the response skips `SecurityHeadersMiddleware`.
+
+To check the result, open the Network tab in your browser’s developer tools and reload the page.
+Select the page request and look for `X-Content-Type-Options: nosniff` in the response headers.
 
 > [!NOTE]
 > If you change the response body, use `withBody()` to supply a new stream. Remove or recalculate headers
