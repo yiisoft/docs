@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-15 11:09+0000\n"
+"POT-Creation-Date: 2026-12-12 19:03+0000\n"
 "PO-Revision-Date: 2026-10-15 11:09+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -55,6 +55,13 @@ msgstr "[Prefácio](preface.md)"
 #: ../src/cookbook/index.md
 msgid "[Making HTTP requests](making-http-requests.md)"
 msgstr "[Fazendo requisições HTTP](making-http-requests.md)"
+
+#. type: Bullet: '- '
+#: ../src/cookbook/index.md
+#, fuzzy
+#| msgid "[Handling errors](runtime/handling-errors.md)"
+msgid "[Handling webhooks](handling-webhooks.md)"
+msgstr "[Tratamento de erros](runtime/handling-errors.md)"
 
 #. type: Bullet: '- '
 #: ../src/cookbook/index.md

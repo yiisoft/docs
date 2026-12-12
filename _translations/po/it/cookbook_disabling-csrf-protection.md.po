@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-29 17:10+0000\n"
+"POT-Creation-Date: 2026-12-12 19:03+0000\n"
 "PO-Revision-Date: 2026-01-02 23:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -15,14 +15,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
-#. type: Title ##
-#: ../src/cookbook/deployment/docker-swarm-caddy.md
-#: ../src/cookbook/deployment/docker-swarm-traefik.md
-#: ../src/cookbook/disabling-csrf-protection.md
-#, no-wrap
-msgid "Security considerations"
-msgstr ""
 
 #. type: Title #
 #: ../src/cookbook/disabling-csrf-protection.md
@@ -33,17 +25,17 @@ msgstr ""
 #. type: Title ##
 #: ../src/cookbook/disabling-csrf-protection.md
 #, no-wrap
-msgid "What is CSRF protection?"
+msgid "How CSRF protection works {#what-is-csrf-protection}"
 msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/disabling-csrf-protection.md
-msgid "Cross-Site Request Forgery (CSRF) protection is a security mechanism that prevents malicious websites from making unauthorized requests on behalf of authenticated users. Yii3 includes built-in CSRF protection through the `Yiisoft\\Yii\\Web\\Middleware\\CsrfTokenMiddleware` middleware."
+msgid "A browser can send a user's session cookie with a request that another site initiates.  To prevent cross-site request forgery (CSRF), Yii's `CsrfTokenMiddleware` checks for a token that the other site can't read. By default, the middleware skips this check for `GET`, `HEAD`, and `OPTIONS`.  Use these methods only for operations that don't change application state."
 msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/disabling-csrf-protection.md
-msgid "For a comprehensive understanding of CSRF attacks and protection mechanisms, see the [Security best practices](../guide/security/best-practices.md#avoiding-csrf) section in the main guide."
+msgid "See [Avoiding CSRF](../guide/security/best-practices.md#avoiding-csrf) for more details."
 msgstr ""
 
 #. type: Title ##
@@ -54,53 +46,27 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/disabling-csrf-protection.md
-msgid "While CSRF protection should generally remain enabled for web applications, there are specific scenarios where you might need to disable it:"
-msgstr ""
-
-#. type: Title ###
-#: ../src/cookbook/disabling-csrf-protection.md
-#, no-wrap
-msgid "When external systems cannot provide CSRF tokens"
+msgid "Keep CSRF protection on browser forms, including login forms, and on any route that accepts credentials the browser sends automatically. This includes JSON APIs that accept a session cookie, even if they also accept a bearer token."
 msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/disabling-csrf-protection.md
-msgid "When building APIs or handling automated requests from external systems, CSRF protection can interfere with legitimate requests since these systems cannot provide valid CSRF tokens:"
+msgid "You can omit the CSRF token check when the route requires credentials that the client supplies explicitly and ignores browser credentials. Examples include:"
 msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Third-party integrations**: External services cannot provide valid CSRF tokens"
+msgid "An API that requires a bearer token in the `Authorization` header."
 msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Mobile applications**: Native mobile apps typically don't use cookies or sessions in the same way as web browsers"
+msgid "A server-to-server endpoint that requires an API key in a custom header."
 msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Server-to-server communication**: API endpoints designed for machine-to-machine communication"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Payment processors**: PayPal, Stripe, and other payment systems send webhook notifications"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Version control systems**: GitHub, GitLab webhooks for CI/CD pipelines"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Social media platforms**: Twitter, Facebook webhook notifications"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Communication services**: Slack, Discord bot integrations"
+msgid "A [webhook endpoint](handling-webhooks.md) that verifies the sender's signature."
 msgstr ""
 
 #. type: Title ##
@@ -111,202 +77,98 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/disabling-csrf-protection.md
-msgid "First, you need to remove CSRF middleware from your main application middleware list in `config/web/di/application.php`:"
+msgid "The [Yii application template](https://github.com/yiisoft/app) runs `CsrfTokenMiddleware` before the router.  A route can't skip middleware that has already run. To make an exception for one route, move the check to the router in the same change:"
 msgstr ""
 
-#. type: Fenced code block (php)
+#. type: Bullet: '1. '
 #: ../src/cookbook/disabling-csrf-protection.md
-#, no-wrap
-msgid ""
-"return [\n"
-"    Application::class => [\n"
-"        '__construct()' => [\n"
-"            'dispatcher' => DynamicReference::to([\n"
-"                'class' => MiddlewareDispatcher::class,\n"
-"                'withMiddlewares()' => [\n"
-"                    [\n"
-"                        ErrorCatcher::class,\n"
-"                        SessionMiddleware::class,\n"
-"                        CsrfTokenMiddleware::class, // <- Remove this line                        \n"
+msgid "In `config/web/di/application.php`, remove `CsrfTokenMiddleware::class` from the `withMiddlewares()` list and remove the unused `use Yiisoft\\Csrf\\CsrfTokenMiddleware;` import."
+msgstr ""
+
+#. type: Bullet: '2. '
+#: ../src/cookbook/disabling-csrf-protection.md
+msgid "In `config/common/routes.php`, apply `CsrfTokenMiddleware` to the group containing your routes.  Call `disableMiddleware()` on the route that uses separate authentication."
 msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/disabling-csrf-protection.md
-msgid "Now, if you need to leave CSRF on for specific routes or route groups, you can do so by adding the `CsrfTokenMiddleware` middleware to the router configuration in `config/common/routes.php`. For a group that would be the following:"
+msgid "For example, suppose `UpdateProfileAction` handles a browser form and `ImportAction` requires an API key.  Replace the example actions with your own."
 msgstr ""
 
 #. type: Fenced code block (php)
-#: ../src/cookbook/disabling-csrf-protection.md
-#, no-wrap
-msgid ""
-"return [\n"
-"    Group::create()\n"
-"        ->middleware(CsrfTokenMiddleware::class)\n"
-"        ->routes(\n"
-msgstr ""
-
-#. type: Plain text
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "For a single route, you can add the middleware directly to the route:"
-msgstr ""
-
-#. type: Fenced code block (php)
-#: ../src/cookbook/disabling-csrf-protection.md
-#, no-wrap
-msgid ""
-"Route::methods([Method::GET, Method::POST], '/say[/{test}]')\n"
-"    ->action(\\App\\Controller\\Echo\\Action::class)\n"
-"    ->name('echo/say')\n"
-"    ->middleware(CsrfTokenMiddleware::class)\n"
-msgstr ""
-
-#. type: Plain text
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "When disabling CSRF protection, keep these security considerations in mind:"
-msgstr ""
-
-#. type: Title ###
 #: ../src/cookbook/disabling-csrf-protection.md
 #, fuzzy, no-wrap
-#| msgid "[Authentication](security/authentication.md)"
-msgid "Alternative authentication methods"
-msgstr "[Autenticazione](security/authentication.md)"
-
-#. type: Plain text
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "For API endpoints, implement proper authentication mechanisms:"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**API keys**: Require API keys for authentication"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Bearer tokens**: Use JWT or similar token-based authentication"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**OAuth 2.0**: Implement OAuth 2.0 for third-party access"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**IP whitelisting**: Restrict access to known IP addresses for webhooks"
-msgstr ""
-
-#. type: Title ###
-#: ../src/cookbook/disabling-csrf-protection.md
-#, no-wrap
-msgid "Request validation"
-msgstr ""
-
-#. type: Plain text
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "Implement additional validation for requests without CSRF protection:"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Signature verification**: Verify webhook signatures (e.g., GitHub's X-Hub-Signature)"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Timestamp validation**: Check request timestamps to prevent replay attacks"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Rate limiting**: Implement rate limiting to prevent abuse"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Input validation**: Strictly validate all input parameters"
-msgstr ""
-
-#. type: Title ###
-#: ../src/cookbook/disabling-csrf-protection.md
-#, no-wrap
-msgid "Example: Webhook signature verification"
-msgstr ""
-
-#. type: Fenced code block (php)
-#: ../src/cookbook/disabling-csrf-protection.md
-#, no-wrap
+#| msgid ""
+#| "<?php\n"
+#| "\n"
+#| "declare(strict_types=1);\n"
+#| "\n"
+#| "use App\\Web;\n"
+#| "use Yiisoft\\Router\\Group;\n"
+#| "use Yiisoft\\Router\\Route;\n"
+#| "\n"
+#| "return [\n"
+#| "    Group::create()\n"
+#| "        ->routes(\n"
+#| "            Route::get('/')\n"
+#| "                ->action(Web\\HomePage\\Action::class)\n"
+#| "                ->name('home'),\n"
+#| "            Route::get('/say[/{message}]')\n"
+#| "                ->action(Web\\Echo\\Action::class)\n"
+#| "                ->name('echo/say'),\n"
+#| "        ),\n"
+#| "];\n"
 msgid ""
 "<?php\n"
 "\n"
 "declare(strict_types=1);\n"
 "\n"
-"use Psr\\Http\\Message\\ResponseInterface;\n"
-"use Psr\\Http\\Message\\ServerRequestInterface;\n"
+"use App\\Web\\ImportAction;\n"
+"use App\\Web\\UpdateProfileAction;\n"
+"use Yiisoft\\Csrf\\CsrfTokenMiddleware;\n"
+"use Yiisoft\\Router\\Group;\n"
+"use Yiisoft\\Router\\Route;\n"
 "\n"
-"final class WebhookController\n"
-"{\n"
-"    public function payment(ServerRequestInterface $request): ResponseInterface\n"
-"    {\n"
-"        // Verify webhook signature\n"
-"        $signature = $request->getHeaderLine('X-Webhook-Signature');\n"
-"        $payload = (string) $request->getBody();\n"
-"        $expectedSignature = hash_hmac('sha256', $payload, $this->webhookSecret);\n"
-"        \n"
-"        if (!hash_equals($signature, $expectedSignature)) {\n"
-"            throw new \\RuntimeException('Invalid webhook signature');\n"
-"        }\n"
-"        \n"
-"        // Process webhook payload\n"
-"        // ...\n"
-"    }\n"
-"}\n"
+"return [\n"
+"    Group::create()\n"
+"        ->middleware(CsrfTokenMiddleware::class)\n"
+"        ->routes(\n"
+"            Route::post('/profile')\n"
+"                ->action(UpdateProfileAction::class)\n"
+"                ->name('profile/update'),\n"
+"            Route::post('/import')\n"
+"                ->disableMiddleware(CsrfTokenMiddleware::class)\n"
+"                ->action(ImportAction::class)\n"
+"                ->name('import'),\n"
+"        ),\n"
+"];\n"
 msgstr ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use App\\Web;\n"
+"use Yiisoft\\Router\\Group;\n"
+"use Yiisoft\\Router\\Route;\n"
+"\n"
+"return [\n"
+"    Group::create()\n"
+"        ->routes(\n"
+"            Route::get('/')\n"
+"                ->action(Web\\HomePage\\Action::class)\n"
+"                ->name('home'),\n"
+"            Route::get('/say[/{message}]')\n"
+"                ->action(Web\\Echo\\Action::class)\n"
+"                ->name('echo/say'),\n"
+"        ),\n"
+"];\n"
 
-#. type: Title ##
+#. type: Plain text
 #: ../src/cookbook/disabling-csrf-protection.md
-#, no-wrap
-msgid "Best practices"
-msgstr ""
-
-#. type: Bullet: '1. '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Minimize exposure**: Only disable CSRF protection where absolutely necessary"
-msgstr ""
-
-#. type: Bullet: '2. '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Use HTTPS**: Always use HTTPS for API endpoints and webhooks"
-msgstr ""
-
-#. type: Bullet: '3. '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Monitor logs**: Log all requests to API endpoints for security monitoring"
-msgstr ""
-
-#. type: Bullet: '4. '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Regular security audits**: Periodically review your API endpoints and their security measures"
-msgstr ""
-
-#. type: Bullet: '5. '
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "**Documentation**: Clearly document which endpoints have CSRF protection disabled and why"
-msgstr ""
-
-#. type: Title ##
-#: ../src/cookbook/disabling-csrf-protection.md
-#, no-wrap
-msgid "Conclusion"
+msgid "New routes in this group inherit CSRF protection. Routes outside the group don't. If you have other groups that need protection, add the middleware to each of them."
 msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/disabling-csrf-protection.md
-msgid "While CSRF protection is crucial for web applications, there are legitimate scenarios where it needs to be disabled, particularly for external APIs and webhooks. When disabling CSRF protection, always implement alternative security measures and follow security best practices to maintain the overall security of your application."
-msgstr ""
-
-#. type: Plain text
-#: ../src/cookbook/disabling-csrf-protection.md
-msgid "Remember that disabling CSRF protection increases security risks, so careful consideration and proper implementation of alternative security measures are essential."
+msgid "Check that a form submission without a CSRF token fails. For the import route, check that a valid session cookie alone never grants access and that a valid API key works without a CSRF token."
 msgstr ""

@@ -1,0 +1,354 @@
+# Italian translations for PACKAGE package
+# Copyright (C) 2026 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-12 19:03+0000\n"
+"PO-Revision-Date: 2026-12-12 19:03+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. type: Title #
+#: ../src/cookbook/handling-webhooks.md
+#, fuzzy, no-wrap
+#| msgid "Handling requests"
+msgid "Handling webhooks"
+msgstr "Gestione delle richieste"
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "A webhook lets another service notify your application about an event. For example, a payment provider can send a `POST` request when a customer pays an invoice."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "This recipe uses the [Yii application template](https://github.com/yiisoft/app). The action verifies the request signature and timestamp, then passes the invoice and event IDs to your application."
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/handling-webhooks.md
+#, fuzzy, no-wrap
+#| msgid "Handling requests"
+msgid "Request format"
+msgstr "Gestione delle richieste"
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "The example provider sends a JSON body over HTTPS:"
+msgstr ""
+
+#. type: Fenced code block (json)
+#: ../src/cookbook/handling-webhooks.md
+#, no-wrap
+msgid "{\"id\":\"evt_42\",\"type\":\"invoice.paid\",\"invoice_id\":\"inv_7\"}\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "The event ID stays the same across retries. The provider sends two headers with each attempt:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/cookbook/handling-webhooks.md
+msgid "`X-Webhook-Timestamp` contains the current Unix timestamp in seconds."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/cookbook/handling-webhooks.md
+msgid "`X-Webhook-Signature` contains `sha256=` followed by the hexadecimal HMAC-SHA256 digest of the timestamp, a period, and the exact request body. The provider and your application share a secret key."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "Use your provider's verification library or follow its signing instructions. In this example, signing the body also protects the event ID. An unsigned header can't reliably identify a duplicate."
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/handling-webhooks.md
+#, no-wrap
+msgid "Route"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "Follow [Disabling CSRF protection](disabling-csrf-protection.md) to move `CsrfTokenMiddleware` from the global middleware list to your route group. The provider authenticates requests with a signature, so skip the group's CSRF check for the webhook route only."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "In `config/common/routes.php`, add the route to the group alongside your existing routes:"
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/handling-webhooks.md
+#, fuzzy, no-wrap
+#| msgid ""
+#| "<?php\n"
+#| "\n"
+#| "declare(strict_types=1);\n"
+#| "\n"
+#| "use App\\Web;\n"
+#| "use Yiisoft\\Router\\Group;\n"
+#| "use Yiisoft\\Router\\Route;\n"
+#| "\n"
+#| "return [\n"
+#| "    Group::create()\n"
+#| "        ->routes(\n"
+#| "            Route::get('/')\n"
+#| "                ->action(Web\\HomePage\\Action::class)\n"
+#| "                ->name('home'),\n"
+#| "            Route::get('/say[/{message}]')\n"
+#| "                ->action(Web\\Echo\\Action::class)\n"
+#| "                ->name('echo/say'),\n"
+#| "        ),\n"
+#| "];\n"
+msgid ""
+"use App\\Web\\Webhook\\IncomingWebhookAction;\n"
+"use Yiisoft\\Csrf\\CsrfTokenMiddleware;\n"
+"use Yiisoft\\Router\\Group;\n"
+"use Yiisoft\\Router\\Route;\n"
+"\n"
+"return [\n"
+"    Group::create()\n"
+"        ->middleware(CsrfTokenMiddleware::class)\n"
+"        ->routes(\n"
+"            // Existing routes...\n"
+"            Route::post('/webhooks/example')\n"
+"                ->disableMiddleware(CsrfTokenMiddleware::class)\n"
+"                ->action(IncomingWebhookAction::class)\n"
+"                ->name('webhook/example'),\n"
+"        ),\n"
+"];\n"
+msgstr ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use App\\Web;\n"
+"use Yiisoft\\Router\\Group;\n"
+"use Yiisoft\\Router\\Route;\n"
+"\n"
+"return [\n"
+"    Group::create()\n"
+"        ->routes(\n"
+"            Route::get('/')\n"
+"                ->action(Web\\HomePage\\Action::class)\n"
+"                ->name('home'),\n"
+"            Route::get('/say[/{message}]')\n"
+"                ->action(Web\\Echo\\Action::class)\n"
+"                ->name('echo/say'),\n"
+"        ),\n"
+"];\n"
+
+#. type: Title ##
+#: ../src/cookbook/handling-webhooks.md
+#, fuzzy, no-wrap
+#| msgid "Actions"
+msgid "Action"
+msgstr "Azioni"
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "The example assumes your application has an `App\\Billing\\InvoiceService` with a `markPaid(string $invoiceId, string $eventId)` method. Replace this service and method with your own.  The action ignores events other than `invoice.paid`."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+#, fuzzy
+#| msgid "Create `src/Web/Echo/Action.php`:"
+msgid "Create `src/Web/Webhook/IncomingWebhookAction.php`:"
+msgstr "Crea `src/Web/Echo/Action.php`:"
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/handling-webhooks.md
+#, no-wrap
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"namespace App\\Web\\Webhook;\n"
+"\n"
+"use App\\Billing\\InvoiceService;\n"
+"use InvalidArgumentException;\n"
+"use JsonException;\n"
+"use Psr\\Http\\Message\\ResponseFactoryInterface;\n"
+"use Psr\\Http\\Message\\ResponseInterface;\n"
+"use Psr\\Http\\Message\\ServerRequestInterface;\n"
+"use Yiisoft\\Http\\Status;\n"
+"\n"
+"use function abs;\n"
+"use function ctype_digit;\n"
+"use function hash_equals;\n"
+"use function hash_hmac;\n"
+"use function is_array;\n"
+"use function is_string;\n"
+"use function json_decode;\n"
+"use function str_starts_with;\n"
+"use function time;\n"
+"\n"
+"use const JSON_THROW_ON_ERROR;\n"
+"\n"
+"final readonly class IncomingWebhookAction\n"
+"{\n"
+"    public function __construct(\n"
+"        private ResponseFactoryInterface $responseFactory,\n"
+"        private InvoiceService $invoiceService,\n"
+"        private string $webhookSecret,\n"
+"    ) {\n"
+"        if ($webhookSecret === '') {\n"
+"            throw new InvalidArgumentException('Set the webhook secret.');\n"
+"        }\n"
+"    }\n"
+"\n"
+"    public function __invoke(ServerRequestInterface $request): ResponseInterface\n"
+"    {\n"
+"        $payload = (string) $request->getBody();\n"
+"        $signature = $request->getHeaderLine('X-Webhook-Signature');\n"
+"        $timestamp = $request->getHeaderLine('X-Webhook-Timestamp');\n"
+"\n"
+"        if (!$this->isFreshTimestamp($timestamp)) {\n"
+"            return $this->responseFactory->createResponse(Status::BAD_REQUEST);\n"
+"        }\n"
+"\n"
+"        if (!$this->isValidSignature($payload, $timestamp, $signature)) {\n"
+"            return $this->responseFactory->createResponse(Status::FORBIDDEN);\n"
+"        }\n"
+"\n"
+"        try {\n"
+"            $event = json_decode($payload, true, 512, JSON_THROW_ON_ERROR);\n"
+"        } catch (JsonException) {\n"
+"            return $this->responseFactory->createResponse(Status::BAD_REQUEST);\n"
+"        }\n"
+"\n"
+"        if (!is_array($event) || !is_string($event['type'] ?? null) || $event['type'] === '') {\n"
+"            return $this->responseFactory->createResponse(Status::BAD_REQUEST);\n"
+"        }\n"
+"\n"
+"        if ($event['type'] === 'invoice.paid') {\n"
+"            $invoiceId = $event['invoice_id'] ?? null;\n"
+"            $eventId = $event['id'] ?? null;\n"
+"            if (!is_string($invoiceId) || $invoiceId === '' || !is_string($eventId) || $eventId === '') {\n"
+"                return $this->responseFactory->createResponse(Status::BAD_REQUEST);\n"
+"            }\n"
+"\n"
+"            $this->invoiceService->markPaid($invoiceId, $eventId);\n"
+"        }\n"
+"\n"
+"        return $this->responseFactory->createResponse(Status::NO_CONTENT);\n"
+"    }\n"
+"\n"
+"    private function isFreshTimestamp(string $timestamp): bool\n"
+"    {\n"
+"        return ctype_digit($timestamp) && abs(time() - (int) $timestamp) <= 300;\n"
+"    }\n"
+"\n"
+"    private function isValidSignature(string $payload, string $timestamp, string $signature): bool\n"
+"    {\n"
+"        if (!str_starts_with($signature, 'sha256=')) {\n"
+"            return false;\n"
+"        }\n"
+"\n"
+"        $expected = 'sha256=' . hash_hmac('sha256', $timestamp . '.' . $payload, $this->webhookSecret);\n"
+"\n"
+"        return hash_equals($expected, $signature);\n"
+"    }\n"
+"}\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "Verify the raw body before decoding JSON. Re-encoding the data can change whitespace or escaping and invalidate the signature. The five-minute window assumes that the provider signs each retry with a fresh timestamp and that both clocks are in sync."
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/handling-webhooks.md
+#, fuzzy, no-wrap
+#| msgid "[Configuration](concept/configuration.md)"
+msgid "Configure the secret"
+msgstr "[Configurazione](concept/configuration.md)"
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "Set `WEBHOOK_SECRET` to the secret from the provider. Add the following entry to the array returned by `config/common/params.php`."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/handling-webhooks.md
+#, no-wrap
+msgid ""
+"'app/webhook' => [\n"
+"    'secret' => $_ENV['WEBHOOK_SECRET'] ?? '',\n"
+"],\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "Create `config/common/di/webhook.php`:"
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/handling-webhooks.md
+#, no-wrap
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use App\\Web\\Webhook\\IncomingWebhookAction;\n"
+"\n"
+"/** @var array $params */\n"
+"\n"
+"return [\n"
+"    IncomingWebhookAction::class => [\n"
+"        '__construct()' => [\n"
+"            'webhookSecret' => $params['app/webhook']['secret'],\n"
+"        ],\n"
+"    ],\n"
+"];\n"
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/handling-webhooks.md
+#, no-wrap
+msgid "Handle retries and duplicates"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "The action returns `204 No Content` after the service finishes or when the application ignores an event.  It returns `400` for an invalid timestamp or payload and `403` for a missing or invalid signature."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "A provider might send the same event twice, even if your application processed it successfully.  For example, the provider might miss the response. The timestamp check still allows both requests within the five-minute window."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "Make `markPaid()` idempotent so repeating the call has the same effect as calling it once.  For example, change the invoice status only if the invoice is still unpaid. If you track event IDs in a database, record the ID and update the invoice in one transaction. Enforce uniqueness on the ID so two concurrent requests can't both apply the change."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "If processing takes too long, you can save the event in a durable queue. Return `202 Accepted` only after the queue confirms receipt. The consumer must also handle duplicates."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/handling-webhooks.md
+msgid "Let unexpected processing failures reach Yii's error handler so the provider receives a `5xx` response.  Check your provider's retry policy. For example, GitHub doesn't automatically retry failed deliveries.  See [Redelivering webhooks] for how to request another attempt."
+msgstr ""
+
+#. type: Link reference
+#: ../src/cookbook/handling-webhooks.md
+#, no-wrap
+msgid "[Redelivering webhooks]: https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks"
+msgstr ""

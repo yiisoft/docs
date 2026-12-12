@@ -17,6 +17,7 @@ Yii](https://www.yiiframework.com/license#docs).
 
 - [Prefácio](preface.md)
 - [Fazendo requisições HTTP](making-http-requests.md)
+- [Handling webhooks](handling-webhooks.md)
 - [Usando htmx para recarregar partes da
   página](using-htmx-for-partial-reloads.md)
 - [Desativando a proteção CSRF](disabling-csrf-protection.md)
