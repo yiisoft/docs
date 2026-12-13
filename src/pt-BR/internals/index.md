@@ -46,3 +46,4 @@ desenvolver os pacotes do Yii.
   grupos de configuração
 - [023 - GitHub Actions](023-github-actions.md) - Configuração do GitHub
   Actions
+- [024 — Middleware](024-middleware.md) - Middleware failure handlers

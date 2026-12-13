@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-04-05 07:15+0000\n"
+"POT-Creation-Date: 2026-12-13 08:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -178,4 +178,9 @@ msgstr ""
 #: ../src/internals/index.md
 msgid ""
 "[023 - GitHub Actions](023-github-actions.md) - GitHub actions configuration"
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/internals/index.md
+msgid "[024 — Middleware](024-middleware.md) - Middleware failure handlers"
 msgstr ""

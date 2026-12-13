@@ -44,3 +44,4 @@ maintaining and developing Yii packages.
   organization
 - [023 - GitHub Actions](023-github-actions.md) - GitHub actions
   configuration
+- [024 — Middleware](024-middleware.md) - Middleware failure handlers

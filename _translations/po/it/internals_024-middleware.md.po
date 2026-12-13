@@ -1,0 +1,75 @@
+# Italian translations for PACKAGE package
+# Copyright (C) 2026 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-13 08:00+0000\n"
+"PO-Revision-Date: 2026-12-13 08:00+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. type: Title #
+#: ../src/internals/024-middleware.md
+#, no-wrap
+msgid "024 — Middleware"
+msgstr ""
+
+#. type: Title ##
+#: ../src/internals/024-middleware.md
+#, no-wrap
+msgid "Failure handlers"
+msgstr ""
+
+#. type: Plain text
+#: ../src/internals/024-middleware.md
+msgid "When developing HTTP middleware for a Yii package, define a dedicated interface for each middleware that delegates failure handling. The failure handler should implement this interface instead of `Psr\\Http\\Server\\RequestHandlerInterface`, which the middleware uses to delegate to the next handler."
+msgstr ""
+
+#. type: Plain text
+#: ../src/internals/024-middleware.md
+msgid "A dedicated interface lets applications configure the failure handler for each middleware independently in the dependency injection container. For example, an application can customize the response to an authentication failure without changing how it handles an invalid CSRF token."
+msgstr ""
+
+#. type: Plain text
+#: ../src/internals/024-middleware.md
+msgid "The following interface illustrates the [proposed change to yiisoft/auth](https://github.com/yiisoft/auth/pull/101)."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/internals/024-middleware.md
+#, no-wrap
+msgid ""
+"use Psr\\Http\\Message\\ResponseInterface;\n"
+"use Psr\\Http\\Message\\ServerRequestInterface;\n"
+"\n"
+"interface AuthenticationFailureHandlerInterface\n"
+"{\n"
+"    public function handle(ServerRequestInterface $request): ResponseInterface;\n"
+"}\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/internals/024-middleware.md
+msgid "If the failure handler needs additional context, pass it as the second argument to `handle()`.  For example, middleware that catches an exception can pass it directly to the handler."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/internals/024-middleware.md
+#, no-wrap
+msgid ""
+"use Psr\\Http\\Message\\ResponseInterface;\n"
+"use Psr\\Http\\Message\\ServerRequestInterface;\n"
+"\n"
+"interface ThrowableHandlerInterface\n"
+"{\n"
+"    public function handle(ServerRequestInterface $request, \\Throwable $throwable): ResponseInterface;\n"
+"}\n"
+msgstr ""
