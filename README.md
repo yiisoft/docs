@@ -24,8 +24,8 @@ directly.
 ## Contributing
 
 We welcome contributions to improve the documentation, including translations.
-Please see the [Documentation Guidelines](https://yiisoft.github.io/docs/internals/014-docs.html) for information
-on how to contribute.
+See the [documentation guidelines](src/internals/014-docs.md) for writing in English or
+[Translation](src/internals/025-translation.md) for translating existing pages.
 
 ## License
 

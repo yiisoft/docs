@@ -25,30 +25,7 @@ The guide should follow [Microsoft style guide](https://learn.microsoft.com/en-u
 
 ### Translation
 
-The definitive guide uses [po4a](https://github.com/mquinson/po4a) in GitHub Action for translations.  
-
-Translation algorithm:
-
-- Install an application for working with `.po` translation files. For example, [Poedit](https://poedit.net/), [Lokalize](https://apps.kde.org/ru/lokalize/),
-  [Gtranslator](https://wiki.gnome.org/Apps/Gtranslator) or another.
-- Find file what you want to translate in `_translations/guide/{lang}`. Note that if the source file
-  is in a subfolder, the subfolder name is appended to the file name and separated by an underscore, for example,
-  for translating `guide/en/concept/aliases.md` file find `_translations/guide/{lang}/concept_aliases.md.po` file.
-- Open the file with the `.po` extension in `Poedit` from the folder with the desired localization,
-  for example `_translations/guide/ru/intro_what-is-yii.md.po`. If there is no localization yet,
-  create an issue.
-- Translate necessary strings and push the changes
-- Open a pull request to the main repository
-
-> [!CAUTION]
-> Do not change the translation in files in `/guide/{lang}` manually.
-
-If you have changed English and want to update translations:
-
-- Open a pull request to the main repository
-- Pull updated branch after successful completion of workflow `Update docs translation` in GitHub Action
-- Update translation in `.po` files by `Poedit`
-- Push changes
+See [Translation](025-translation.md) for instructions on translating the guide, cookbook, and internals.
 
 ## Blocks
 
@@ -69,21 +46,6 @@ Blocks are in the [GitHub Alerts format](https://docs.github.com/en/get-started/
 
 > [!CAUTION]
 > Advises about risks or negative outcomes of certain actions.
-```
-
-When translating documentation, these Block indicators should not be translated.
-Keeps them intact as they are and only translate the block content.
-For translating the label for the block, each guide translation should have a `blocktypes.json` file
-containing the translations. The following shows an example for German:
-
-```json
-{
-    "Note": "Hinweis",
-    "Tip": "Tipp",
-    "Important": "Wichtig",
-    "Warning": "Achtung",
-    "Caution": "Vorsicht"
-}
 ```
 
 ## PHPDoc

@@ -284,7 +284,8 @@ export default {
                                 {text: 'Changelog & Upgrade', link: '/internals/021-changelog-upgrade'},
                                 {text: 'Config Groups', link: '/internals/022-config-groups'},
                                 {text: 'GitHub Actions', link: '/internals/023-github-actions'},
-                                {text: 'Middleware', link: '/internals/024-middleware'}
+                                {text: 'Middleware', link: '/internals/024-middleware'},
+                                {text: 'Translation', link: '/internals/025-translation'}
                             ]
                         }
                     ]
