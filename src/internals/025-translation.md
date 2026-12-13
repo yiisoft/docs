@@ -1,7 +1,7 @@
 # 025 — Translation
 
 To translate a page, edit its `.po` file in `_translations/po/<language>/`.
-[po4a](https://github.com/mquinson/po4a) combines the English Markdown with your translations to generate
+The [po4a](https://github.com/mquinson/po4a) tool combines the English Markdown with your translations to generate
 the pages in `src/<language>/`. The next run overwrites any changes you make directly to those pages.
 
 ## Find the translation file
@@ -23,13 +23,14 @@ to request it.
 
 1. Open the `.po` file in a translation editor such as [Poedit](https://poedit.net/).
 2. For each English string (`msgid`), enter the translation in `msgstr`. Leave `msgid` unchanged.
-   If a translation is marked as fuzzy, review it against the current English text and clear the flag when it's accurate.
-3. Preserve Markdown formatting, link destinations, and code. In [alert blocks](014-docs.md#blocks),
+   Compare each translation that has the fuzzy flag with the current English text.
+   Update the translation if needed, then clear the fuzzy flag.
+3. Preserve Markdown formatting, link destinations, and code. In [GitHub alerts](014-docs.md#blocks),
    keep the marker and translate the message. To translate the label too, add it after the marker on the same line.
    For example, use `> [!NOTE] Примечание` for a Russian note. Otherwise, VitePress displays the English label.
 4. Save the `.po` file. If you work from a fork, [regenerate the pages locally](#generate-translations-locally)
    and include the generated changes in `_translations/` and `src/` with your edits.
-5. Commit your changes, push your branch and open a pull request against `yiisoft/docs`.
+5. Commit your changes, push your branch, and open a pull request in `yiisoft/docs`.
 
 The [Update translations workflow](https://github.com/yiisoft/docs/actions/workflows/translate.yml)
 runs on pull requests that change files in `_translations/`. It can push generated changes to branches in
