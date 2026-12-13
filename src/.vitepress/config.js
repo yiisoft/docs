@@ -541,7 +541,8 @@ export default {
                                 {text: 'Lanzamiento de paquete', link: '/es/internals/020-package-release'},
                                 {text: 'Registro de cambios y actualización', link: '/es/internals/021-changelog-upgrade'},
                                 {text: 'Grupos de configuración', link: '/es/internals/022-config-groups'},
-                                {text: 'GitHub Actions', link: '/es/internals/023-github-actions'}
+                                {text: 'GitHub Actions', link: '/es/internals/023-github-actions'},
+                                {text: 'Traducción', link: '/es/internals/025-translation'}
                             ]
                         }
                     ]
@@ -764,7 +765,8 @@ export default {
                                 {text: 'View Code Style', link: '/id/internals/019-view-code-style'},
                                 {text: 'Package Release', link: '/id/internals/020-package-release'},
                                 {text: 'Changelog & Upgrade', link: '/id/internals/021-changelog-upgrade'},
-                                {text: 'Config Groups', link: '/id/internals/022-config-groups'}
+                                {text: 'Config Groups', link: '/id/internals/022-config-groups'},
+                                {text: 'Terjemahan', link: '/id/internals/025-translation'}
                             ]
                         }
                     ]
@@ -974,7 +976,8 @@ export default {
                                     text: 'Registro delle modifiche e aggiornamenti',
                                     link: '/it/internals/021-changelog-upgrade'
                                 },
-                                {text: 'Gruppi di configurazione', link: '/it/internals/022-config-groups'}
+                                {text: 'Gruppi di configurazione', link: '/it/internals/022-config-groups'},
+                                {text: 'Traduzione', link: '/it/internals/025-translation'}
                             ]
                         }
                     ]
@@ -1175,7 +1178,8 @@ export default {
                                 {text: 'Стиль кода представлений', link: '/ru/internals/019-view-code-style'},
                                 {text: 'Релиз пакета', link: '/ru/internals/020-package-release'},
                                 {text: 'Журнал изменений и обновление', link: '/ru/internals/021-changelog-upgrade'},
-                                {text: 'Группы конфигурации', link: '/ru/internals/022-config-groups'}
+                                {text: 'Группы конфигурации', link: '/ru/internals/022-config-groups'},
+                                {text: 'Перевод', link: '/ru/internals/025-translation'}
                             ]
                         }
                     ]
@@ -1376,7 +1380,8 @@ export default {
                                 {text: '视图代码风格', link: '/zh-CN/internals/019-view-code-style'},
                                 {text: '包发布', link: '/zh-CN/internals/020-package-release'},
                                 {text: '变更日志和升级', link: '/zh-CN/internals/021-changelog-upgrade'},
-                                {text: '配置组', link: '/zh-CN/internals/022-config-groups'}
+                                {text: '配置组', link: '/zh-CN/internals/022-config-groups'},
+                                {text: '翻译', link: '/zh-CN/internals/025-translation'}
                             ]
                         }
                     ]
@@ -1661,7 +1666,8 @@ export default {
                                 {text: 'Release de pacotes', link: '/pt-BR/internals/020-package-release'},
                                 {text: 'Changelog e upgrade', link: '/pt-BR/internals/021-changelog-upgrade'},
                                 {text: 'Grupos de configuração', link: '/pt-BR/internals/022-config-groups'},
-                                {text: 'GitHub Actions', link: '/pt-BR/internals/023-github-actions'}
+                                {text: 'GitHub Actions', link: '/pt-BR/internals/023-github-actions'},
+                                {text: 'Tradução', link: '/pt-BR/internals/025-translation'}
                             ]
                         }
                     ]

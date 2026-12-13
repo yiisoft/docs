@@ -25,17 +25,30 @@ to request it.
 2. For each English string (`msgid`), enter the translation in `msgstr`. Leave `msgid` unchanged.
    If a translation is marked as fuzzy, review it against the current English text and clear the flag when it's accurate.
 3. Preserve Markdown formatting, link destinations, and code. In [alert blocks](014-docs.md#blocks),
-   keep markers such as `[!NOTE]` and translate the message.
-4. Save the `.po` file, commit it, and open a pull request against `yiisoft/docs`.
+   keep the marker and translate the message. To translate the label too, add it after the marker on the same line.
+   For example, use `> [!NOTE] Примечание` for a Russian note. Otherwise, VitePress displays the English label.
+4. Save the `.po` file. If you work from a fork, [regenerate the pages locally](#generate-translations-locally)
+   and include the generated changes in `_translations/` and `src/` with your edits.
+5. Commit your changes, push your branch and open a pull request against `yiisoft/docs`.
 
 The [Update translations workflow](https://github.com/yiisoft/docs/actions/workflows/translate.yml)
-runs on pull requests that change files in `_translations/`. It also runs when changes to `src/` or
-`_translations/` reach `master`.
+runs on pull requests that change files in `_translations/`. It can push generated changes to branches in
+`yiisoft/docs`, but usually has read-only access to forks. If it tries to push changes to a fork, the job can fail.
+The workflow also runs when changes to `src/` or `_translations/` reach `master`.
 
 ## Translate changes to the English source
 
 If your pull request changes only English Markdown, the workflow updates the `.po` files after the merge.
 Wait for the workflow to finish, pull the latest `master`, and submit the translations in a separate pull request.
 
-To include both changes in one pull request, run `make po4a` from the repository root after editing the English source.
-This requires Docker and Make. Edit the updated `.po` files and run `make po4a` again to regenerate the translated pages.
+To include both changes in one pull request, generate the translations locally after editing the English source.
+Edit the updated `.po` files, then generate the translations again and commit the results.
+
+## Generate translations locally
+
+You need Docker, Make, Bash, and a version of `readlink` that supports `-f`.
+From the repository root, run `readlink -f .` and check that it prints the absolute path to the repository.
+If your version of macOS lacks this option, install GNU Coreutils with `brew install coreutils` and run
+`export PATH="$(brew --prefix coreutils)/libexec/gnubin:$PATH"` in the same terminal.
+
+With Docker running, run `make po4a` from the repository root. Review the generated changes with `git status`.
