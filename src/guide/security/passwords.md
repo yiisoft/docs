@@ -1,8 +1,8 @@
 # Working with passwords
 
-Most developers know that passwords can't be stored in plain text, but many developers believe it's still safe to hash
-passwords using `md5`, `sha1` or `sha256` etc. There was a time when using the aforementioned hashing algorithms was enough,
-but modern hardware makes it possible to reverse such hashes and even stronger ones using brute force attacks.
+Most developers know they shouldn't store passwords in plain text. Many still think it's safe to hash passwords
+with algorithms such as `md5`, `sha1`, or `sha256`. These algorithms once offered enough protection.
+Modern hardware makes brute force attacks practical against these hashes and even stronger ones.
 
 Use a password hashing algorithm that resists brute force attacks.
 This helps protect passwords even if someone breaches your application.
@@ -26,7 +26,7 @@ $hash = (new PasswordHasher())->hash($password);
 saveHash($hash); 
 ```
 
-When a user attempts to log in, the submitted password must be verified against the previously hashed and stored password:
+When a user attempts to log in, you must verify the submitted password against the hash you stored earlier.
 
 
 ```php

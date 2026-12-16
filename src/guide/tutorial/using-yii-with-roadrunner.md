@@ -13,7 +13,7 @@ RoadRunner works on Linux, macOS, and Windows. We recommend installing it with C
 composer require yiisoft/yii-runner-roadrunner
 ```
 
-After installation is done, run
+After installation, run
 
 ```
 ./vendor/bin/rr get
@@ -56,9 +56,9 @@ logs:
 > [!INFO]
 > Read more about TLS, HTTP/2, HTTP/3 configuration and other middleware [on the RoadRunner docs](https://docs.roadrunner.dev/docs/http/http).
 
-We're specifying that the entry script is `worker.php`, the server listens on port 8080, `public` directory
-files are served statically except `.php` and `.htaccess`. The `max_worker_memory` is a soft limit: if a worker
-exceeds 192 MB, it will restart after finishing its current request. Also, we're sending an additional header.
+This configuration sets `worker.php` as the entry script. The server listens on port 8080 and serves files from
+`public` as static files except for `.php` and `.htaccess`. The `max_worker_memory` setting is a soft limit.
+If a worker exceeds 192 MB, it restarts after finishing its current request. We also send an additional header.
 
 ## KV cache
 
@@ -81,7 +81,7 @@ kv:
       interval: 60
 ```
 
-The `memory` driver stores values inside the RoadRunner process, so its data is lost when RoadRunner stops.
+The `memory` driver stores values inside the RoadRunner process, so stopping RoadRunner clears the data.
 For persistent cache storage, use another KV driver from the RoadRunner documentation.
 
 Create `config/common/di/roadrunner-kv.php`:
@@ -166,6 +166,6 @@ To start a server, execute the following command:
 
 ## On worker scope
 
-- Each worker's scope is isolated from other workers. Memory isn't shared.
-- A single worker serves multiple requests where the scope is shared.
+- Each worker has its own scope and memory. Workers don't share memory.
+- A single worker shares its scope across the multiple requests it handles.
 - At each iteration of the event loop, every service that depends on state should be reset.

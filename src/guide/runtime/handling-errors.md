@@ -25,9 +25,8 @@ Another part is the error handler itself, `Yiisoft\ErrorHandler\ErrorHandler`, t
 outside the middleware stack and fatal errors. The handler also converts warnings and notices to exceptions and does
 more handy things.
 
-Error handler is registered in the application itself. Usually it happens in `ApplicationRunner`. By default, the handler 
-configuration comes from the container. You may configure it in the application configuration, 
-`config/web.php` like the following:
+The application registers the error handler, usually in `ApplicationRunner`. By default, the container provides
+the handler configuration. You can configure the handler in the application configuration file `config/web.php`.
 
 ```php
 use Psr\Log\LoggerInterface;

@@ -52,11 +52,11 @@ class MyService
 Recording a log message is as simple as calling one of the following logging methods that correspond to log levels:
 
 - `emergency` - System is unusable.
-- `alert` - Action must be taken immediately.
+- `alert` - Act immediately.
   Example: Entire website down, database unavailable, etc.
   This should trigger the SMS alerts and wake you up.
 - `critical` - Critical conditions. Example: Application component unavailable, unexpected exception.
-- `error` - Runtime errors that don't require immediate action but should typically be logged and monitored.
+- `error` - Runtime errors that don't require immediate action. You should normally log and monitor them.
 - `warning` - Exceptional occurrences that aren't errors. Example: Use of deprecated APIs, poor use of an API,
   undesirable things that aren't necessarily wrong.
 - `notice` - Normal but significant events.
@@ -95,15 +95,14 @@ Yii framework code.
 
 The `__METHOD__` constant evaluates as the name of the method (prefixed with the fully qualified class name) where 
 the constant appears.
-For example, it's equal to the string `'App\\Service\\MyService::serve'` if the above line of code is called within
-this method.
+For example, if you run the preceding line inside the `serve` method of `App\Service\MyService`,
+the constant equals `'App\\Service\\MyService::serve'`.
 
 > [!IMPORTANT]
 > The logging methods described above are actually shortcuts to the [[\Psr\Log\LoggerInterface::log()]].
 
-Note that PSR-3 package provides `\Psr\Log\NullLogger` class that provides the same set of methods but doesn't log
-anything. That means that you don't have to check if logger is configured with `if ($logger !== null)` and, instead,
-can assume that logger is always present.
+The PSR-3 package provides `\Psr\Log\NullLogger`, which has the same methods but logs nothing.
+With this logger, you can always assume a logger is present and omit the `if ($logger !== null)` check.
 
 
 ## Log targets
@@ -131,7 +130,7 @@ $logger = new \Yiisoft\Log\Logger([
 ]);
 ```
 
-In the above code, two log targets are registered: 
+This example registers two log targets.
 
 * the first target selects error and warning messages and writes them to `/path/to/app.log` file;
 * the second target selects emergency, alert, and critical messages under the categories whose names start with
@@ -217,7 +216,7 @@ The target `setLevels()` method takes an array consisting of one or several of `
 By default, the target will process messages of *any* severity level.
 
 The target `setCategories()` method takes an array consisting of message category names or patterns.
-A target will only process messages whose category can be found or match one of the patterns in this array.
+The target processes a message only if its category matches a name or pattern in this array.
 A category pattern is a category name prefix with an asterisk `*` at its end. A category name matches a category pattern
 if it starts with the same prefix of the pattern. For example, `Yiisoft\Cache\Cache::set` and `Yiisoft\Cache\Cache::get`
 both match the pattern `Yiisoft\Cache\*`.
@@ -226,8 +225,7 @@ By default, the target will process messages of *any* category.
 
 Besides allowing the categories by the `setCategories()` method, you may also
 deny certain categories by the `setExcept()` method.
-If the category of a message is found or matches one of the patterns in this property,
-the target will NOT process it.
+The target skips a message if its category matches a name or pattern in this property.
  
 The following target configuration specifies that the target should only process error and warning messages
 under the categories whose names match either `Yiisoft\Cache\*` or `App\Exceptions\HttpException:*`,
@@ -314,8 +312,8 @@ function (\Yiisoft\Log\Message $message, array $commonContext): string;
 Besides message prefixes, log targets also append some common context information to each of the log messages.
 You may adjust this behavior by calling target [[\Yiisoft\Log\Target::setCommonContext()|setCommonContext()]]
 method, passing an array of data in the `key => value` format that you want to include.
-For example, the following log target configuration specifies that only the
-value of the `$_SERVER` variable will be appended to the log messages.
+For example, the following configuration tells the log target to append only the value of the
+`$_SERVER` variable to log messages.
 
 ```php
 $fileTarget = new \Yiisoft\Log\Target\File\FileTarget('/path/to/app.log');
@@ -349,7 +347,7 @@ or when debugging an application.
 
 ### Message flushing and exporting
 
-As aforementioned, log messages are maintained in an array by [[\Yiisoft\Log\Logger|logger object]]. To limit the
+The [[\Yiisoft\Log\Logger|logger object]] keeps log messages in an array. To limit the
 memory consumption by this array, the logger will flush the recorded messages to the [log targets](#log-targets)
 each time the array accumulates a certain number of log messages. You can customize this number by calling
 the [[\Yiisoft\Log\Logger::setFlushInterval()]] method:
@@ -410,8 +408,8 @@ foreach ($logger->getTargets() as $target) {
 ```
 
 To check whether the log target is enabled, call the `isEnabled()` method.
-You also may pass callable to [[\Yiisoft\Log\Target::setEnabled()|setEnabled()]]
-to define a dynamic condition for whether the log target should be enabled or not.
+You can also pass a callable to [[\Yiisoft\Log\Target::setEnabled()|setEnabled()]]
+to decide dynamically whether to enable the log target.
 
 
 ### Creating new targets

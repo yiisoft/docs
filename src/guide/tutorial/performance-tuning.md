@@ -1,8 +1,7 @@
 # Performance tuning
 
-There are many factors affecting the performance of your application. Some are environmental, some are related 
-to your code, while some others are related to Yii itself. In this section, we will count most of these
-factors and explain how you can improve your application performance by adjusting these factors.
+Your environment, your code, and Yii itself all affect application performance.
+This section covers the main factors and explains how to adjust them to improve performance.
 
 
 ## Optimizing your PHP Environment
@@ -34,8 +33,8 @@ Beyond environment configuration, there are code-level optimizations that can im
   This optimization is best implemented automatically
   using tools like [PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) with the `native_function_invocation` rule.
 
-The above optimizations would give you a significant performance boost only if the code in question is executed
-frequently. That is usually the case for big loops or batch processing.
+These optimizations make a significant difference only when the code runs frequently,
+as in large loops or batch processing.
 
 ## Using caching techniques
 
@@ -46,13 +45,13 @@ See the [Caching](../caching/overview.md) section to learn about the caching sup
 
 ## Optimizing session storage
 
-By default, session data is stored in files. The implementation is locking a file from opening a session to the point it's
-closed either by `$session->close()` or at the end of request.
-While the session file is locked, all other requests that are trying to use the same session are blocked. That's waiting for the
-initial request to release a session file. This is fine for development and probably small projects. But when it comes 
-to handling massive concurrent requests, it's better to use more sophisticated storage, such as Redis.
+By default, PHP stores session data in files. It locks the session file when it opens the session and releases
+the lock when you call `$session->close()` or the request ends. Other requests that need the same session must
+wait for the first request to release the lock. File storage works well for development and may suit small projects.
+For large numbers of concurrent requests, consider a storage system such as Redis.
 
-It could be done either by [configuring PHP via php.ini](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-redis-server-as-a-session-handler-for-php-on-ubuntu-14-04)
+You can do this by
+[configuring PHP via php.ini](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-redis-server-as-a-session-handler-for-php-on-ubuntu-14-04)
 or [implementing SessionHandlerInterface](https://www.sitepoint.com/saving-php-sessions-in-redis/) and configuring
 session service as follows:
 
@@ -70,8 +69,8 @@ a Web application. Although using [data caching](../caching/data.md) techniques 
 it doesn't fully solve the problem. When the database has enormous amounts of data and the cached data are invalid, 
 fetching the latest data could be prohibitively expensive without a proper database and query design.
 
-A general technique to improve the performance of DB queries is to create indices for table columns that
-need to be filtered by. For example, if you need to look for a user record by `username`, you should create an index
+To improve query performance, create indexes on the table columns you filter by.
+For example, if you look up user records by `username`, create an index
 on `username`. An index can make SELECT queries much faster, but it slows down INSERT, UPDATE, and DELETE queries.
 
 For complex DB queries, it's recommended that you create database views to save the query parsing and preparation time.
@@ -82,8 +81,7 @@ and exhausting the memory allocated to PHP.
 
 ## Optimizing composer autoloader
 
-Because Composer autoloader is used to include most third-party class files, you should consider optimizing it
-by executing the following command:
+The Composer autoloader loads most third-party class files. Consider optimizing it with the following command.
 
 ```
 composer dumpautoload -o
@@ -104,16 +102,15 @@ There are two methods to process data offline: pull and push.
 
 In the pull method, whenever a request involves some complex operation, you create a task and save it in a persistent 
 storage, such as a database. You then use a separate process (such as a cron job) to pull the tasks and process them.
-This method is straightforward to implement, but it has some drawbacks. For example, the task process needs to periodically pull
-from the task storage. If the pull frequency is too low, the tasks may be processed with great delay, but if the frequency
-is too high, it will introduce high overhead.
+This method is straightforward to implement, but the process must poll the task storage periodically.
+Polling too infrequently can delay processing significantly. Polling too often adds substantial overhead.
 
 The push method uses a message queue such as RabbitMQ, ActiveMQ, or Amazon SQS to manage tasks.
-Whenever a new task is put in the queue, it will initiate or notify the task handling process to trigger the task processing.
+Adding a task to the queue starts the process that handles tasks or notifies it that work is available.
 
 ## Using preloading
 
-As of PHP 7.4.0, PHP can be configured to preload scripts into the opcache when the engine starts.
+Since PHP 7.4.0, you can configure PHP to preload scripts into the opcache when the engine starts.
 You can read more in the [documentation](https://www.php.net/manual/en/opcache.preloading.php)
 and the corresponding [RFC](https://wiki.php.net/rfc/preload).
 
@@ -127,21 +124,21 @@ Without preloading and with preloading of the entire composer class map.
 
 The application template benchmark includes configuring classes to injected dependencies in the bootstrap script.
 
-For both variants, [ApacheBench](https://httpd.apache.org/docs/2.4/programs/ab.html)
-was used with the following run parameters:
+For both variants, we ran [ApacheBench](https://httpd.apache.org/docs/2.4/programs/ab.html)
+with the following parameters.
 
 ```shell
 ab -n 1000 -c 10 -t 10
 ```
 
-Also, the debug mode was disabled. And an optimized autoloader of the [Composer](https://getcomposer.org) was used, 
-and development dependencies weren't used:
+We also turned off debug mode, used an optimized [Composer](https://getcomposer.org) autoloader,
+and omitted development dependencies.
 
 ```shell
 composer install --optimize-autoloader --no-dev
 ```
 
-With preloading enabled, the entire composer class map (825 files) was used:
+For the preloading variant, we preloaded the entire Composer class map (825 files).
 
 ```php
 $files = require 'vendor/composer/autoload_classmap.php';
@@ -159,8 +156,8 @@ foreach (array_unique($files) as $file) {
 | With preloading    | 825             | 17.86 MB            | 1.82 MB                 | 26.21 ms         | 38.42 rq/s          |
 
 As you can see, the test results aren't much different, since this is just a clean application template
-that contains a few classes. More discussion of preloading, including benchmarks,
-can be found in the [composer's issue](https://github.com/composer/composer/issues/7777).
+that contains a few classes. See the [Composer issue](https://github.com/composer/composer/issues/7777)
+for more discussion of preloading, including benchmarks.
 
 ## Performance profiling
 

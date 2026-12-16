@@ -22,8 +22,8 @@ Read more in [Assets](views/asset.md).
 
 ## asset bundle
 
-Asset bundle is a PHP class that declares a group of CSS, JavaScript, image, or font files that should be published
-and registered together.
+An asset bundle is a PHP class that declares a group of CSS, JavaScript, image, or font files
+that you should publish and register together.
 Read more in [Asset Bundles](views/asset.md#asset-bundles).
 
 ## authentication
@@ -33,7 +33,7 @@ Read more in [Authentication](security/authentication.md).
 
 ## authorization
 
-Authorization is the process of checking whether an authenticated or anonymous user is allowed to perform an action.
+Authorization checks whether an authenticated or anonymous user has permission to perform an action.
 Read more in [Authorization](security/authorization.md).
 
 ## autoloading
@@ -93,7 +93,7 @@ Read more in [Entry scripts](structure/entry-script.md).
 
 ## event
 
-Event is an object that represents something that happened and can be passed to listeners.
+An event is an object that represents something that happened. You can pass it to listeners.
 Read more in [Events](concept/events.md).
 
 # H
@@ -181,7 +181,7 @@ Read more in [Response](runtime/response.md).
 
 ## route
 
-Route describes which request method and URL pattern should be handled by which action or middleware.
+A route specifies which action or middleware should handle a given request method and URL pattern.
 Read more in [Routing and URL generation](runtime/routing.md).
 
 ## rule

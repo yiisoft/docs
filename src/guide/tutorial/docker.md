@@ -55,7 +55,7 @@ Copy it to create your local configuration file:
 cp .env.example .env
 ```
 
-The `.env` file is loaded automatically by `src/bootstrap.php` using
+`src/bootstrap.php` automatically loads the `.env` file using
 [phpdotenv](https://github.com/vlucas/phpdotenv) only when `APP_ENV` is not already present in the
 process environment. This means **Docker-provided environment variables always take precedence** over
 the root `.env` file — both workflows can coexist safely in the same project directory.
@@ -157,13 +157,13 @@ APP_DEBUG=false
 SERVER_NAME=:80
 ```
 
-The production environment intentionally uses a minimal configuration. Secrets and host-specific overrides
-should be managed through deployment tooling and never committed to version control.
+The production environment intentionally uses a minimal configuration. Manage secrets and host-specific overrides
+with deployment tools. Never commit them to version control.
 
 ### Override env files
 
 Each environment directory contains a `.gitignore` that excludes an `override.env` file.
-This file is optional and, when present, is merged on top of the main `.env` for that environment:
+If you supply this optional file, its values override those in the environment's main `.env` file.
 
 ```
 # docker/dev/override.env.example
@@ -176,12 +176,12 @@ Copy the example file to create your local overrides:
 cp docker/dev/override.env.example docker/dev/override.env
 ```
 
-Use override files for developer-specific settings such as Xdebug IDE keys or local bind paths that should
-not be shared with the team.
+Use override files for developer-specific settings that you shouldn't share with the team, such as Xdebug IDE keys
+or local bind paths.
 
 ## Compose files
 
-The Compose configuration is split across multiple files that Docker Compose merges at runtime.
+Docker Compose merges several configuration files at runtime.
 This approach avoids duplicating shared settings and keeps each environment's file focused and small.
 
 ### docker/compose.yml (base)
@@ -241,7 +241,7 @@ Key points:
   preventing file permission issues on Linux.
 - **`env_file`** — Loads `docker/dev/.env` and, optionally, the developer's local `override.env`.
 - **`ports`** — Exposes port 80 (or `DEV_PORT` from `docker/.env`) on the host.
-- **`volumes`** — Mounts the entire project into `/app` so code changes are reflected immediately
+- **`volumes`** — Mounts the entire project into `/app` so you see code changes immediately
   without rebuilding the image.
 
 ### docker/test/compose.yml
@@ -297,9 +297,8 @@ networks:
 
 Instead of building an image, the production file references a pre-built image (`${IMAGE}:${IMAGE_TAG}`).
 The `deploy` block configures Docker Swarm behaviour: two replicas with a rolling `start-first` update
-strategy and automatic rollback on failure. The `caddy` labels are picked up by a
-[Caddy Docker Proxy](https://github.com/lucaslorentz/caddy-docker-proxy) running in the same Swarm to
-configure automatic HTTPS routing.
+strategy and automatic rollback on failure. A [Caddy Docker Proxy](https://github.com/lucaslorentz/caddy-docker-proxy)
+in the same Swarm reads the `caddy` labels to configure automatic HTTPS routing.
 
 > [!NOTE]
 > The `caddy_public` network must already exist on the Swarm before deploying.
@@ -376,7 +375,7 @@ The Dockerfile defines four stages:
 > When building the production image you select a specific stage with `--target prod`. The `prod-builder`
 > stage is an intermediate step and is never pushed to a registry.
 
-The `dev` target is selected when running `make up` or `make build`, while `make prod-build` targets `prod`.
+Both `make up` and `make build` select the `dev` target, while `make prod-build` selects `prod`.
 
 ## make commands
 

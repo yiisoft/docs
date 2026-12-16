@@ -95,9 +95,9 @@ $cookie = $signer->validate($signedCookie);
 $cookie = $encryptor->decrypt($encryptedCookie);
 ```
 
-If the cookie value is tampered with or hasn't been signed/encrypted before, a `\RuntimeException` will be thrown.
-Therefore, if you aren't sure that the cookie value was signed/encrypted earlier,
-first use the `isSigned()` and `isEncrypted()` methods, respectively.
+These methods throw a `\RuntimeException` if someone has tampered with the cookie value or if the value lacks
+the expected signature or encryption. If you don't know which format to expect, use `isSigned()` or `isEncrypted()`
+to check the format before you try to validate or decrypt the value.
 
 ```php
 if ($signer->isSigned($cookie)) {
@@ -119,12 +119,11 @@ To automate the encryption/signing and decryption/validation of cookie values, u
 This middleware provides the following features:
 
 - Validates and decrypts the cookie parameter values from the request.
-- Excludes the cookie parameter from the request if it was tampered with and logs information about it.
+- Removes the cookie parameter from the request if it detects tampering and logs the incident.
 - Encrypts/signs cookie values and replaces their clean values in the `Set-Cookie` headers in the response.
 
-In order for the middleware to know which values of which cookies need to be encrypted/signed,
-an array of settings must be passed to its constructor. The array keys are cookie name patterns
-and values are constant values of `CookieMiddleware::ENCRYPT` or `CookieMiddleware::SIGN`.
+Pass an array of settings to the middleware constructor to specify which cookie values to encrypt or sign.
+Use cookie name patterns as keys and either `CookieMiddleware::ENCRYPT` or `CookieMiddleware::SIGN` as values.
 
 ```php
 use Yiisoft\Cookies\CookieMiddleware;
@@ -174,15 +173,15 @@ $middleware = new \Yiisoft\Cookies\CookieMiddleware(
 $response = $middleware->process($request, $handler);
 ```
 
-If the `$cookiesSettings` array is empty, no cookies will be encrypted and signed.
+If the `$cookiesSettings` array is empty, the middleware neither encrypts nor signs any cookies.
 
 ## Cookies security
 
 You should configure each cookie to be secure. Important security settings are:
 
 - `httpOnly`. Setting it to `true` would prevent JavaScript to access cookie value.
-- `secure`. Setting it to `true` would prevent sending cookie via `HTTP`. It will be sent via `HTTPS` only.
+- `secure`. If you set it to `true`, the browser sends the cookie only over `HTTPS` and never over `HTTP`.
 - `sameSite`, if set to either `SAME_SITE_LAX` or `SAME_SITE_STRICT` would prevent sending a cookie in cross-site
   browsing context. `SAME_SITE_LAX` would prevent cookie sending during CSRF-prone request methods such as POST,
   PUT, and PATCH. `SAME_SITE_STRICT` would prevent cookies sending for all methods.
-- Sign or encrypt the value of the cookie to prevent spoofing of values if the data in the value shouldn't be tampered with.
+- If you need to prevent spoofing of a cookie value, sign or encrypt it to protect it from tampering.

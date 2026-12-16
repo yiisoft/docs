@@ -24,8 +24,8 @@ make composer require yiisoft/form-model
 
 ## Creating a form
 
-The data to be requested from the user will be represented by a `Form` class as shown below and
-saved in the file `/src/Web/Echo/Form.php`:
+Define a `Form` class to represent the data you request from the user.
+Save the following class in `/src/Web/Echo/Form.php`.
 
 ```php
 <?php
@@ -170,7 +170,7 @@ for the rule/handler structure.
 
 ## Validating several fields together
 
-Property attributes are enough when each field can be validated independently. When a rule depends on several fields,
+Property attributes suffice when you can validate each field independently. When a rule depends on several fields,
 put a `Callback` rule on the form model class and attach an error to the field that should display it.
 
 For example, a report filter may require the start date to be earlier than or equal to the end date:
@@ -357,7 +357,7 @@ available in every view as `$csrf` thanks to the view injections listed in `conf
 ```
 
 The template renders the CSRF token value as a hidden input to ensure that the request originates from
-the form page and not from another website. It will be submitted along with POST form data. Omitting it would result in
+the form page and not from another website. The browser submits it with the POST form data. Omitting it would result in
 [HTTP response code 422](https://tools.ietf.org/html/rfc4918#section-11.2).
 
 You use `Field::text()` to render the "message" field. It fills in the value, escapes it, and renders the label
@@ -393,4 +393,4 @@ You've also learned how to get data from users and how to display data back in t
 This is a task that could take you a lot of time when developing an application, but Yii provides powerful widgets
 to make this task easy.
 
-In the next section, you will learn how to work with databases, which are needed in nearly every application.
+In the next section, you will learn how to work with databases. Nearly every application needs one.

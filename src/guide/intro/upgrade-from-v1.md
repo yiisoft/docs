@@ -28,7 +28,7 @@ Choose one of these paths:
 
 For most long-lived applications, the third option is the least risky. Create a Yii3 application, connect it to the
 same database, and build vertical slices: route, action, input validation, persistence, view, assets, and tests.
-Each slice should be idiomatic Yii3, even when it is based on behavior from the Yii 1.1 application.
+Follow Yii3 conventions in each slice, even when you reproduce behavior from the Yii 1.1 application.
 
 ## Prepare the Yii 1.1 application
 
@@ -44,7 +44,7 @@ understand and reduce the amount of Yii 1.1 framework state that crosses into th
 - Separate business rules from framework infrastructure. Code that does not extend `CComponent`, read global
   application state, or render views is easier to reuse as a specification for Yii3 code.
 - Move reusable behavior out of large controllers and Active Record classes into Yii 1.1 application components or
-  plain services. Yii3 services are configured and injected differently, but the responsibility boundary is similar.
+  plain services. You configure and inject services differently in Yii3, but the responsibility boundary is similar.
 - Add tests or characterization checks around routes and workflows you plan to rebuild first. They become the
   executable specification for the Yii3 slice.
 
@@ -73,10 +73,10 @@ point is that controllers and views no longer need to know that detail.
 
 Some Yii3 application-template choices are likely to be new in a Yii 1.1 codebase:
 
-- [Composer](https://getcomposer.org/). Yii3 applications and packages are installed through Composer and loaded with
+- [Composer](https://getcomposer.org/). Composer installs Yii3 applications and packages and loads classes through
   PSR-4 autoloading.
-- [Namespaces](https://www.php.net/manual/en/language.namespaces.php). Yii3 classes are namespaced instead of using
-  Yii 1.1-style class prefixes and path aliases for class loading.
+- [Namespaces](https://www.php.net/manual/en/language.namespaces.php). Yii3 uses namespaces for class loading
+  in place of Yii 1.1-style class prefixes and path aliases.
 - [Docker](https://www.docker.com/get-started/). The default Yii3 application template includes Docker configuration.
   Using it gives each application its own repeatable environment and reduces differences between local development and
   production.
@@ -204,7 +204,7 @@ return [
 ];
 ```
 
-In Yii3, configuration is split by purpose and services are wired through the container:
+In Yii3, organize configuration by purpose and use the container to wire services together.
 
 - aliases in `config/common/aliases.php`;
 - parameters in `config/common/params.php` and environment files;
@@ -338,8 +338,7 @@ See [Request](../runtime/request.md), [Response](../runtime/response.md), [Sessi
 
 ## Views and layouts
 
-Yii 1.1 views use `$this` as the controller or widget context. Layouts and partials are rendered through controller
-methods:
+Yii 1.1 views use `$this` as the controller or widget context. Controller methods render layouts and partials.
 
 ```php
 <?php
@@ -408,7 +407,7 @@ See [Assets](../views/asset.md) and [Scripts, styles and metatags](../views/scri
 Yii 1.1 has `CModel`, `CFormModel`, and `CActiveRecord`. It is common for one model class to contain input data,
 labels, validation rules, database persistence, and business logic.
 
-Yii3 works better when these responsibilities are split:
+Yii3 works better when you separate these responsibilities.
 
 - form data and labels: `yiisoft/form-model`;
 - validation rules: `yiisoft/validator`;
@@ -666,9 +665,9 @@ See [Console applications](../tutorial/console-applications.md).
 
 ## Internationalization
 
-Yii 1.1 message files under `protected/messages` can usually be kept conceptually, but configuration changes. Yii3 uses
-translator packages and explicit message sources. Move message files into the structure expected by the selected
-translator message package and inject translation services where needed.
+You can usually keep the approach you used for Yii 1.1 message files under `protected/messages`, but the
+configuration changes. Yii3 uses translator packages and explicit message sources. Move message files into
+the structure your chosen translator message package expects and inject translation services where needed.
 
 See [Internationalization](../tutorial/i18n.md).
 

@@ -23,7 +23,7 @@ new package ecosystem, stricter typing, PSR middleware, and a more explicit arch
 
 ## Recommended approach
 
-Think of the work as building a Yii3 application that is informed by the old one. The old project tells you which
+Use the old application to guide the design of your new Yii3 application. The old project tells you which
 routes, forms, database tables, business rules, and user workflows matter. The Yii3 project should decide again where
 these responsibilities belong.
 
@@ -33,7 +33,7 @@ Build it in vertical slices:
 2. Configure Composer autoloading and add only the code needed for the slice you are building.
 3. Define configuration and routes before writing actions.
 4. Build one request flow at a time: route, action, input model, service, persistence, view, assets, tests.
-5. Keep the Yii 2.0 application running until each flow is verified in Yii3.
+5. Keep the Yii 2.0 application running until you verify each flow in Yii3.
 
 Avoid moving the whole directory tree first. Yii3's defaults are intentionally different, and a mechanical copy tends
 to preserve Yii 2.0 service-locator assumptions. Prefer small, reviewed decisions over carrying old structure forward
@@ -53,7 +53,7 @@ itself and make the later rewrite less dependent on hidden framework state:
 - Separate business rules from framework infrastructure. Domain code that does not extend Yii classes, read global
   application state, or render views is much easier to reuse or rewrite.
 - Move reusable behavior into Yii 2.0 components or services instead of keeping it inside large controllers and Active
-  Record classes. Yii3 services are configured and injected differently, but the responsibility boundary is similar.
+  Record classes. You configure and inject services differently in Yii3, but the responsibility boundary is similar.
 - Add tests around routes and workflows you plan to rebuild first. They become the executable specification for the
   Yii3 slice.
 
@@ -139,7 +139,7 @@ console/
 frontend/
 ```
 
-The current Yii3 application template is organized around source code, configuration, public files, and runtime files:
+The current Yii3 application template groups files into source code, configuration, public files, and runtime files.
 
 ```text
 assets/
@@ -190,12 +190,12 @@ Then rebuild Composer autoload files:
 composer dump-autoload
 ```
 
-Install Yii3 packages intentionally. Yii3 is split into focused packages, so features such as database access, forms,
+Install Yii3 packages intentionally. Yii3 consists of focused packages, so features such as database access, forms,
 validation, assets, data widgets, authentication, and caching are separate Composer dependencies.
 
 ## Configuration and services
 
-In Yii 2.0, many services are configured as application components and accessed through the service locator:
+In Yii 2.0, you configure many services as application components and access them through the service locator.
 
 ```php
 $cache = Yii::$app->cache;
@@ -203,7 +203,7 @@ $db = Yii::$app->db;
 $url = Yii::$app->urlManager->createUrl(['post/view', 'id' => $id]);
 ```
 
-In Yii3, services are configured for the container and injected where they are needed:
+In Yii3, you configure services for the container and inject them where you need them.
 
 ```php
 use Psr\SimpleCache\CacheInterface;
@@ -495,8 +495,8 @@ See [Working with forms](../start/forms.md), [Validating input](https://github.c
 There are two common Yii3 choices for code that used Yii 2.0 Active Record classes.
 
 The first path is architectural: move business logic to services and domain objects, then use repositories for
-persistence. This is recommended when the Yii 2.0 model contains validation, form scenarios, authorization checks,
-mailing, file uploads, and database access in the same class.
+persistence. We recommend this approach when the Yii 2.0 model combines validation, form scenarios,
+authorization checks, mailing, file uploads, and database access in the same class.
 
 The second path is incremental: represent the database model with
 [yiisoft/active-record](https://github.com/yiisoft/active-record). This is closer to Yii 2.0 and can be significantly
@@ -753,7 +753,7 @@ See [Response](../runtime/response.md), [Authentication](../security/authenticat
 
 ## Testing
 
-Do not postpone tests until the whole Yii3 application is done. For each new request flow, add:
+Do not wait until you finish the entire Yii3 application to write tests. For each new request flow, add:
 
 - unit tests for services and validators;
 - functional tests for actions and middleware;
@@ -778,5 +778,5 @@ These changes are useful even if the old application stays on Yii 2.0 for a whil
 - Replace route arrays scattered in views with named route constants or helper methods.
 - Add tests around each flow before rebuilding it in Yii3.
 
-The less framework state your Yii 2.0 code assumes, the easier it is to understand what should be reused and what
-should be redesigned for Yii3.
+The less framework state your Yii 2.0 code assumes, the easier it is to decide what to reuse and what to
+redesign for Yii3.

@@ -41,8 +41,7 @@ App/
       CheckoutController.php
 ```
 
-A context may include sub-contexts. If a class is shared by multiple contexts, it's moved to the ancestor of
-both contexts.
+A context may include sub-contexts. If several contexts share a class, move it to their common ancestor.
 
 A context may have [an entry point called an action or a controller](action.md). Its job is to take [a request
 instance](../runtime/request.md), pass it to [domain layer](../../cookbook/organizing-code/domain.md) in a suitable format, and create
@@ -55,5 +54,4 @@ Besides, Yii applications also have the following:
   the whole application.
 * [services](../../cookbook/organizing-code/service.md): they're typically stateless objects registered within dependency container and
   provide various action methods.
-* [middleware](middleware.md): they represent a code that needs to be invoked before and after the actual
-  handling of each request by action handlers.
+* [middleware](middleware.md) runs code before and after action handlers process each request.

@@ -6,8 +6,8 @@ content composition functionality and a basic interface for sending emails. By d
 mailer that writes email contents into a file instead of sending them. This is particularly useful during the initial
 stages of application development.
 
-To send actual emails, you can use the [Symfony Mailer](https://github.com/yiisoft/mailer-symfony) implementation, which
-is used in the examples below.
+To send emails, you can use the [Symfony Mailer](https://github.com/yiisoft/mailer-symfony) implementation.
+The following examples use this implementation.
 
 ## Configuring the Mailer
 

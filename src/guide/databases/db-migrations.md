@@ -134,9 +134,9 @@ final class M251225221906CreateNewsTable implements RevertibleMigrationInterface
 }
 ```
 
-In the migration class, you are expected to write code in the `up()` method that makes changes to the database structure.
-You may also want to write code in the `down()` method to revert the changes made by `up()`. The `up()` method is invoked
-when you upgrade the database with this migration, while the `down()` method is invoked when you downgrade the database.
+In the migration class, put the code that changes the database structure in `up()`.
+You can also implement `down()` to undo the changes that `up()` makes.
+Yii calls `up()` when you upgrade the database with this migration and `down()` when you downgrade it.
 The following code shows how you may implement the migration class to create a `news` table:
 
 ```php
@@ -170,8 +170,8 @@ final class M251225221906CreateNewsTable implements RevertibleMigrationInterface
 ```
 
 Migration builder `$b` in the above manages database schema while the column builder `$cb` manages column types. Both
-allow using *abstract types*. When a migration is applied to a particular database, the abstract types will
-be translated into the corresponding database physical types and corresponding SQL to define them.
+support *abstract types*. When you apply a migration, Yii translates each abstract type into the corresponding
+physical type for that database and generates the SQL to define it.
 
 Methods available in migration builder belong to the following types:
 
@@ -195,8 +195,8 @@ Methods available in migration builder belong to the following types:
   - addForeignKey / dropForeignKey
   - createIndex / dropIndex
 
-Additionally, there's a `columnBuilder()` which is used to obtain a column builder as in example above. The builder
-has static methods that define various column types:
+Use `columnBuilder()` to get a column builder, as in the preceding example.
+The builder provides static methods for defining different column types.
 
 - Keys
     - primaryKey
@@ -234,7 +234,7 @@ has static methods that define various column types:
   - json
 - enum
 
-All the above methods create a base type which could be adjusted with additional methods:
+Each of these methods creates a base type. You can adjust it with additional methods.
 
 - null / notNull
 - defaultValue
@@ -261,10 +261,10 @@ To maintain database integrity and consistency, each complex migration should su
 Add `TransactionalMigrationInterface` to the list of interfaces your migration class declares with `implements`.
 Yii then automatically wraps the database operations of that migration in a transaction.
 
-As a result, if any operation in the `up()` or `down()` method fails, all prior operations will
-be rolled back automatically.
+If any operation in `up()` or `down()` fails, the transaction automatically rolls back all previous operations
+in that migration.
 
-> Note: Not all DBMS support transactions. And some DB queries cannot be put into a transaction. For some examples,
+> Note: Not all DBMS support transactions. Some queries cannot run inside a transaction. For examples,
 please refer to [implicit commit](https://dev.mysql.com/doc/refman/5.7/en/implicit-commit.html).
 
 ## Generating a migration
@@ -317,7 +317,7 @@ final class M251227095006CreateMyFirstTableTable implements RevertibleMigrationI
 Commands available are:
 
 - create - empty migration. 
-- table - creating a table. Use `--fields` specify a list of fields to use. Types could be specified as well such as
+- table - Create a table. Use `--fields` to list the fields. You can also specify their types, for example,
   `id:primaryKey,name:string:defaultValue("Alex"),user_id:integer:foreignKey,category_id2:integer:foreignKey(category id2)`.
 - dropTable - dropping a table.
 - addColumn - adding a column.
@@ -332,14 +332,11 @@ To upgrade a database to its latest structure, you should apply all available ne
 ./yii migrate:up
 ```
 
-This command will list all migrations that have not been applied so far. If you confirm that you want to apply
-these migrations, it will run the `up()` method in every new migration class, one after another,
-in the order of their timestamp values. If any of the migrations fails, the command will quit without applying
-the rest of the migrations.
+This command lists pending migrations. If you confirm, it calls `up()` on each new migration class in timestamp order.
+If a migration fails, the command stops without applying the remaining migrations.
 
-For each migration that has been successfully applied, the command will insert a row into a database table named
-`migration` to record the successful application of the migration. This will allow the migration tool to identify
-which migrations have been applied and which have not.
+After each successful migration, the command inserts a row into the `migration` table.
+The migration tool uses these records to distinguish completed migrations from pending ones.
 
 Sometimes, you may only want to apply one or a few new migrations, instead of all available migrations.
 You can do so by specifying the number of migrations that you want to apply when running the command.
@@ -351,7 +348,7 @@ For example, the following command will try to apply the next three available mi
 
 ## Reverting Migrations
 
-To revert (undo) one or multiple migrations that have been applied before, you can run the following command:
+To undo one or more migrations that you previously applied, run the following command.
 
 ```
 ./yii migrate:down            # revert the most recently applied migration
@@ -365,8 +362,7 @@ entire reverting process.
 
 ## Redoing Migrations
 
-Redoing migrations means first reverting the specified migrations and then applying again. This can be done
-as follows:
+To redo migrations, use the following command. It first reverts the specified migrations and then applies them again.
 
 ```
 ./yii migrate:redo            # redo the last applied migration
@@ -378,7 +374,7 @@ as follows:
 
 ## Listing Migrations
 
-To list which migrations have been applied and which are not, you may use the following commands:
+Use the following commands to list the migrations you have applied and those still pending.
 
 ```
 ./yii migrate/history            # showing the last 10 applied migrations
@@ -395,6 +391,6 @@ To list which migrations have been applied and which are not, you may use the fo
 Migrations in Yii 2.0 and the [yiisoft/db-migration](https://github.com/yiisoft/db-migration/) package are not compatible,
 and the `migration` table is also not compatible.
 
-A probable solution is to use structure dumps and rename the old `migration` table. Upon the initial execution of
-migrations, a new `migration` table with new fields will be created. All further changes in the database schema are
-applied using the new `migration` component and recorded in the new migration table.
+One possible solution is to use structure dumps and rename the old `migration` table. The first time you run
+migrations, Yii creates a new `migration` table with new fields. The new `migration` component applies all subsequent
+schema changes and records them in the new migration table.

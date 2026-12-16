@@ -32,7 +32,7 @@ For web applications, you should also install the `yiisoft/yii-view-renderer` pa
 composer require yiisoft/yii-view-renderer
 ```
 
-These packages are included by default in the `yiisoft/app` application template.
+The `yiisoft/app` application template includes these packages by default.
 
 ## Basic Concepts
 
@@ -49,8 +49,8 @@ use Yiisoft\Html\Html;
 <p>The message is: <?= Html::encode($message) ?></p>
 ```
 
-Here `$message` is a view data that is passed when you render a template with the help of  `WebViewRenderer`. For
-example, `src/Web/Echo/Action.php`:
+Here, `$message` is part of the data you pass to the template when you render it with `WebViewRenderer`.
+For example, consider `src/Web/Echo/Action.php`.
 
 ```php
 <?php
@@ -81,14 +81,13 @@ final readonly class Action
 }
 ```
 
-First argument of the `render()` method is a path to the template file. In the `yiisoft/app`, template files
-are typically stored alongside their actions. The result is ready to be rendered to the browser so we return it
-immediately.
+The first argument of `render()` is the path to the template file. In `yiisoft/app`, template files typically
+reside alongside their actions. We return the result immediately because it is ready to send to the browser.
 
 ## Working with layouts
 
 Most web applications use a common layout for all pages. In the `yiisoft/app` template,
-layouts are stored in `src/Web/Shared/Layout/Main/` directory. You can set a default layout in `config/common/params.php`:
+you can find layouts in `src/Web/Shared/Layout/Main/`. You can set a default layout in `config/common/params.php`.
 
 ```php
 return [
@@ -164,8 +163,8 @@ $this->beginPage()
 
 In the template above `$applicationParams` is an array of parameters from `config/common/application.php`. 
 
-`$aliases` refers to [aliases component](../concept/aliases.md) that is used to get the base URL of
-the application at the server for URLs. 
+`$aliases` refers to the [aliases component](../concept/aliases.md). The template uses it to get
+the application's base URL on the server when building URLs.
 
 `$this` is an instance of the view that we use to get page title and output assets. Both standard and custom. 
 
@@ -174,10 +173,9 @@ automatically copied to `public/assets` on first use. It is not very useful for 
 the number of assets grows.
 
 > [!IMPORTANT]
-> No output in plain PHP templates is encoded you should not forget to use `Html::encode()` to prevent
-XSS security vulnerabilities.
+> Plain PHP templates don't encode output automatically. Use `Html::encode()` to prevent XSS vulnerabilities.
 
-More about what's available in layout could be read in [yiisoft/view](https://github.com/yiisoft/view) documentation.
+See the [yiisoft/view](https://github.com/yiisoft/view) documentation for more about what you can use in a layout.
 
 ### Rendering without layout
 

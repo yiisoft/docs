@@ -1,10 +1,10 @@
 # Template engines
 
-Yii3 supports multiple template engines through a flexible renderer system. By default, PHP is used as the
-template engine, but you can easily add support for other engines like Twig and [Blade](https://github.com/lee-to/yii-blade),
-or create your own custom renderers.
+Yii3 supports multiple template engines through a flexible renderer system. It uses PHP by default.
+You can add support for other engines such as Twig and [Blade](https://github.com/lee-to/yii-blade)
+or create your own renderers.
 
-PHP templates were described in the "[View](view.md)" guide section. 
+The [View](view.md) section of the guide describes PHP templates.
 
 ## Twig Template Engine
 
@@ -179,7 +179,7 @@ This is a Markdown template with **bold** and *italic* text.
 - You need maximum flexibility and performance
 - Your team is comfortable with PHP
 - You want to use your existing PHP knowledge
-- You need complex logic in templates (though this should be minimized)
+- You need complex logic in templates (though you should keep it to a minimum)
 
 **Use Twig templates when:**
 - You want stricter separation between logic and presentation

@@ -439,7 +439,7 @@ return [
 ```
 
 Themes replace view paths according to a path map. Document which application view paths your theme replaces and which
-asset URL must be published or exposed by the application.
+asset URL the application must publish or expose.
 
 Do not set `yiisoft/view.theme` directly in vendor package configuration. `yiisoft/view` already defines that key, and
 duplicate keys in the same configuration layer are not allowed.
@@ -478,8 +478,8 @@ Design for that:
 - Keep default configuration small and documented.
 - Avoid doing irreversible work during service registration.
 - Put optional integrations in separate config files or providers when they require optional Composer packages.
-- Test the package inside a minimal Yii application so the config plugin, DI container, routes, console commands,
-  migrations, translations, and assets are exercised together.
+- Test the package inside a minimal Yii application to exercise the config plugin, DI container, routes, console
+  commands, migrations, translations, and assets together.
 
 When a user needs to customize package configuration, they usually do not need to copy the package config file. They can
 partially redefine the needed keys in the application configuration.

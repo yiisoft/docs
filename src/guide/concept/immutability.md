@@ -1,6 +1,6 @@
 # Immutability
 
-Immutability means an object's state cannot change after it has been created. 
+An immutable object's state cannot change after creation.
 Instead of modifying an instance, you create a new instance with the desired changes. 
 This approach is common for value objects such as Money, IDs, and DTOs. It helps to avoid accidental side effects:
 methods cannot silently change shared state, which makes code easier to reason about.
@@ -103,8 +103,8 @@ $discounted = $price->withAmount(800);
 - Validate in the constructor and `with*` methods so every instance is always valid.
 
 > [!TIP]
-> If you define a simple DTO, you can use modern PHP `readonly` and leave properties `public`. The `readonly` keyword
-> would ensure that the properties cannot be modified after the object is created.
+> For a simple DTO, you can use the `readonly` keyword in modern PHP and leave properties `public`.
+> With `readonly`, you cannot modify the properties after you create the object.
 
 ## Using clone (and why it is inexpensive)
 
@@ -112,7 +112,7 @@ PHP's clone performs a shallow copy of the object. For immutable value objects t
 or other immutable objects, shallow cloning is enough and fast. In modern PHP, cloning small value objects is 
 inexpensive in both time and memory.
 
-If your object holds mutable sub-objects that must also be copied, implement `__clone` to deep-clone them:
+If you also need to copy mutable objects inside your object, implement `__clone` to deep-clone them.
 
 ```php
 final class Order

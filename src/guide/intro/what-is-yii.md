@@ -33,11 +33,11 @@ If you're already familiar with another framework, you may appreciate knowing ho
   take advantage of Yii's solid architecture to use or develop redistributable packages.
 - High performance is always a primary goal of Yii.
 
-Yii is backed up by a [strong core developer team](https://www.yiiframework.com/team/) financially backed from an
-[OpenCollective foundation](https://opencollective.com/yiisoft), as well as a large community of professionals constantly
-contributing to Yii's development. The Yii developer team keeps a close eye on the latest Web development trends and
-on the best practices and features found in other frameworks and projects. The most relevant best practices and features
-found elsewhere are incorporated into the core framework and exposed via simple and elegant interfaces.
+A [strong core developer team](https://www.yiiframework.com/team/) supports Yii with funding from the
+[OpenCollective foundation](https://opencollective.com/yiisoft). A large community of professionals also
+contributes to Yii's ongoing development. The team follows web development trends and studies the best practices
+and features of other frameworks and projects. It incorporates the most relevant ones into the core framework
+and makes them available through simple, elegant interfaces.
 
 
 ## Yii versions

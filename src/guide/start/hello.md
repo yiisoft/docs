@@ -51,9 +51,9 @@ final readonly class Action
 }
 ```
 
-In your example, the `__invoke` method receives the `$message` parameter that with the help of `RouteArgument` attribute
-gets the message from URL. The value defaults to `"Hello!"`. If the request is made to `/say/Goodbye`,
-the action assigns the value "Goodbye" to the `$message` variable.
+In this example, the `RouteArgument` attribute supplies the message from the URL to the `$message` parameter
+of `__invoke`. The default value is `"Hello!"`. When you request `/say/Goodbye`, the action assigns "Goodbye"
+to `$message`.
 
 The application passes the response through the [middleware stack](../structure/middleware.md) to the emitter that
 sends the response to the user.
@@ -163,7 +163,7 @@ it helps a lot to deal with complexity.
 
 In this section, you've touched the handler and template parts of the typical web application.
 You created a handler as part of a class to handle a specific request. You also created a view
-to compose the response's content. In this simple example, no data source was involved as the only data used was
+to compose the response's content. This example didn't need a separate data source because it used only
 the `message` parameter.
 
 You've also learned about routing in Yii, which acts as the bridge between user requests and handlers.

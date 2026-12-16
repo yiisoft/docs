@@ -99,7 +99,7 @@ Open `http://127.0.0.1:8000` to access the application. Restart the server after
 
 ## Execution modes
 
-Set `mode` in the `[http.pool]` section of `rapira.toml` to choose how requests are processed:
+Set `mode` in the `[http.pool]` section of `rapira.toml` to choose how Rapira processes requests.
 
 - `classic` initializes the application for each request, similarly to PHP-FPM.
 - `worker` keeps the application in memory and receives requests through PHP's SAPI superglobals.

@@ -66,22 +66,22 @@ final readonly class CachedWidget
 ```
 
 We've avoided unnecessary inheritance and used `CacheInterface` in the `CacheWidget` to reduce coupling.
-You can replace cache implementation without changing `CachedWidget` so it's becoming more stable. The less
-edits are made to the code, the less chance of breaking it.
+You can replace the cache implementation without changing `CachedWidget`. The fewer changes you make to
+`CachedWidget`, the less likely you are to break it.
 
 The `CacheInterface` here is a dependency: a contract our object needs to function. In other words, our object
 depends on the contract.
 
-The process of putting an instance of a contract into an object (`CachedWidget`) is called dependency injection.
+Passing an object that implements a contract to another object (`CachedWidget`) is a form of dependency injection.
 There are many ways to perform it:
 
 - Constructor injection. Best for mandatory dependencies.
 - Method injection. Best for optional dependencies.
-- Property injection. Better to be avoided in PHP except maybe data transfer objects.
+- Property injection. Avoid it in PHP, except possibly for data transfer objects.
 
 ### Why use private properties
 
-In the composition example above, note that the `$cache` property is declared as `private`.
+In the composition example, the class declares the `$cache` property as `private`.
 
 With composition, objects interact through well-defined interfaces. Keeping properties private prevents direct
 access from other objects, which makes the code easier to maintain and helps prevent mistakes.
@@ -199,8 +199,8 @@ final class MyAction
 
 There are extra methods of declaring dependency configuration.
 
-For simplest cases where there are no custom values needed and all the constructor dependencies could be obtained
-from a container, you can use a class name as a value.
+You can use a class name as the value if you don't need custom values and the container can provide
+all the constructor dependencies.
 
 ```php
 interface EngineInterface
@@ -215,7 +215,7 @@ final class EngineMarkOne implements EngineInterface
 }
 ```
 
-In the above example, if we already have cache defined in the container, nothing besides the class name is needed:
+In this example, if the container already has a cache definition, you only need to specify the class name.
 
 ```php
 return [

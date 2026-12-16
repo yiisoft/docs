@@ -80,9 +80,7 @@ While a role can contain a permission, it isn't `true` vice versa.
 
 ### Configuring RBAC
 
-Yii RBAC requires storage to be provided.
-
-One of the following storages could be installed:
+Yii RBAC requires storage. You can install one of the following storage implementations.
 
 - [PHP storage](https://github.com/yiisoft/rbac-php) - PHP file storage;
 - [DB storage](https://github.com/yiisoft/rbac-db) - database storage based on [Yii DB](https://github.com/yiisoft/db);
@@ -473,7 +471,7 @@ Now you've got the following hierarchy:
 
 ### Access check
 
-The check is done similarly to how it was done in the first section of this guide:
+Check access as you did in the first section of this guide.
 
 ```php
 namespace App\Blog\Post;

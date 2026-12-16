@@ -1,8 +1,7 @@
 # Application Workflow
 
 After installing Yii, you have a working Yii application.
-This section introduces the application's built-in functionality,
-how the code is organized, and how the application handles requests in general.
+This section introduces the application's built-in functionality, code structure, and request handling.
 
 Note that unlike the framework itself, after you install a project template, it's all yours.
 You're free to add or delete code and overall change it as you need.

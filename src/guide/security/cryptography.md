@@ -35,8 +35,7 @@ If you need bytes or integers, use PHP functions directly:
 ## Encryption and decryption
 
 Yii provides convenient helper functions to encrypt and decrypt data using a secret key.
-The data is passed through the encryption function so that only the person who has the secret key will be able
-to decrypt it.
+The encryption function protects the data so that only someone with the secret key can decrypt it.
 For example, suppose you want to store information in a database.
 Only the user with the secret key should be able to read it, even if someone compromises the database.
 
@@ -76,8 +75,8 @@ $data = (new \Yiisoft\Security\Crypt())->decryptByKey($encryptedData, $key);
 
 ## Confirming data integrity
 
-There are situations in which you need to verify that your data hasn't been tampered with by a third party or even
-corrupted in some way. Yii provides a way to confirm data integrity by MAC signing.
+You may need to check whether a third party has tampered with your data or whether corruption has occurred.
+Yii provides MAC signing to verify data integrity.
 
 The `$key` should be present at both sending and receiving sides. On the sending side:
 

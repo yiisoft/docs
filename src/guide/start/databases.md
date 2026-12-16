@@ -21,7 +21,7 @@ or a built-in Active Record layer automatically, so choose the package and bound
 
 If you used Yii 2.0 database access layer, `yiisoft/db` is the closest Yii3 equivalent. It provides database
 connections, commands, schema support, and a query builder. Instead of calling `Yii::$app->db`, configure a
-connection as a service and inject `ConnectionInterface` where the database is needed.
+connection as a service and inject `ConnectionInterface` wherever you need database access.
 
 If you used Yii 2.0 Active Record, you can install `yiisoft/active-record`. It is useful when your model classes
 mostly describe tables and relations. Your Yii 2.0 Active Record classes might also handle
@@ -32,8 +32,8 @@ For most application code, put a repository or query service between the action/
 
 - actions and application services depend on repository methods such as `findOneBySlug()`, `findAll()`, `save()`,
   and `deleteBySlug()`;
-- the repository hides whether persistence is implemented with `yiisoft/db`, Active Record, Cycle, Doctrine, or
-  another storage;
+- the repository hides whether the application uses `yiisoft/db`, Active Record, Cycle, Doctrine, or
+  another storage system for persistence;
 - the repository is the place to map raw database rows or records to typed objects used by the rest of the code.
 
 Small CRUD applications can start with a concrete repository class. Larger applications usually benefit from a
@@ -127,7 +127,7 @@ make build && make down && make up
 
 Now that we have the database, it's time to define the connection.
 
-First we need a package to be installed:
+First, install the following package.
 
 ```sh
 make composer require yiisoft/db-pgsql:2.*
@@ -173,7 +173,7 @@ return [
 ];
 ```
 
-`db` host is resolved automatically within the Docker network.
+Docker automatically resolves the host name `db` within its network.
 
 For local installation without Docker the host in Dsn would be `localhost`. You'll have to adjust the rest to match
 how you configured the database.
@@ -224,7 +224,7 @@ return [
 ];
 ```
 
-The alias class names are used as service IDs and type hints. They don't need PHP files of their own.
+Use the alias class names as service IDs and type hints. They don't need PHP files of their own.
 
 Define matching parameters:
 
@@ -271,8 +271,8 @@ final readonly class ReportRepository
 ## Creating and applying migrations
 
 For the initial state of the application and for further database changes, it is a good idea to use migrations.
-These are files that create database changes. Applied migrations are tracked in the database, allowing us to know
-the current state and which migrations remain to be applied.
+These files change the database. Yii tracks the migrations it applies in the database, so you can see
+the current state and identify pending migrations.
 
 To use migrations we need another package installed:
 
@@ -326,7 +326,8 @@ final class M251102141707Page implements RevertibleMigrationInterface
 }
 ```
 
-The `M251102141707Page` name of the migration class is generated so replace the `Page` suffix with the actual migration name. The `M251102141707` prefix is needed to find and sort migrations in the order they were added.
+The generator names the migration class `M251102141707Page`. Replace the `Page` suffix with the actual migration name.
+Keep the `M251102141707` prefix so Yii can find migrations and sort them in the order you added them.
 
 Note that we use UUID as the primary key. We are going to generate these IDs ourselves instead of relying on database
 so we'll need an extra compose package for that.

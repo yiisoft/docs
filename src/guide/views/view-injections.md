@@ -1,10 +1,9 @@
 # View injections
 
-The view injections are designed to provide a standardized way to pass parameters to the common layer
-of views in an application. It allows developers to manage the data that will be available
-across various views, ensuring flexibility and reusability of code.
+View injections provide a standard way to pass parameters to the common view layer of an application.
+You can manage which data different views share, making your code more flexible and reusable.
 
-The view injections could be used if you require `yiisoft/yii-view-renderer` package:
+To use view injections, require the `yiisoft/yii-view-renderer` package.
 
 
 ```sh

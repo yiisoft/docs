@@ -8,8 +8,8 @@ You shouldn't blindly trust headers provided by proxies unless you explicitly tr
 Yii supports configuring trusted proxies via the `Yiisoft\Yii\Web\Middleware\TrustedHostsNetworkResolver`.
 You should add it to [middleware stack](../structure/middleware.md).
 
-The following is a request config for an application that runs behind an array of reverse proxies,
-which are located in the `10.0.2.0/24` IP network:
+The following example configures requests for an application behind several reverse proxies
+in the `10.0.2.0/24` IP network.
 
 ```php
 /** @var \Yiisoft\Yii\Web\Middleware\TrustedHostsNetworkResolver $trustedHostsNetworkResolver */
@@ -34,4 +34,4 @@ $trustedHostsNetworkResolver = $trustedHostsNetworkResolver
     );
 ```
 
-With the above configuration, `X-ProxyUser-Ip` and `Front-End-Https` headers are used to get user IP and protocol.
+With this configuration, Yii reads the user's IP address from `X-ProxyUser-Ip` and the protocol from `Front-End-Https`.

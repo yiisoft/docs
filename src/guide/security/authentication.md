@@ -51,7 +51,7 @@ The identity class must implement the `\Yiisoft\Auth\IdentityInterface` which ha
 
 * [[yii\web\IdentityInterface::getId()|getId()]]: it returns the ID of the user represented by this identity instance.
 
-In the following example, an identity class is implemented as a pure PHP object.
+The following example uses a plain PHP object to represent an identity.
 
 ```php
 <?php
@@ -80,9 +80,9 @@ The identity repository class must implement the `\Yiisoft\Auth\IdentityReposito
 the following methods:
 
 * `findIdentity(string $id): ?IdentityInterface`: it looks for an instance of the identity
-  class using the specified ID. This method is used when you need to keep the login status via session.
+  class using the specified ID. Use this method to maintain the login status across requests through a session.
 * `findIdentityByToken(string $token, string $type): ?IdentityInterface`: it looks for
-  an instance of the identity class using the specified access token. This method is used when you need
+  an instance of the identity class using the specified access token. Use this method when you need
   to authenticate a user by a single secret token (for example, in a stateless REST API).
   
 A dummy implementation may look like the following:
@@ -156,7 +156,7 @@ final readonly class SiteController
 }
 ```
 
-`isGuest()` determines if user is logged in or not. `getIdentity()` returns an instance of identity.
+`isGuest()` tells you whether the user is a guest. `getIdentity()` returns the user's identity object.
 
 To log in a user, you may use the following code:
 
@@ -168,7 +168,7 @@ $user->login($identity);
 ```
 
 The `login()` method sets the identity to the User service.
-It stores identity into session so user authentication status is maintained.
+It stores the identity in the session to maintain the user's authentication status.
 
 To log out a user, call
 
@@ -227,10 +227,10 @@ The user service raises a few events during the login and logout processes.
 
 
 * `\Yiisoft\User\Event\BeforeLogin`: raised at the beginning of `login()`.
-  If the event handler calls `invalidate()` on an event object, the login process will be canceled.
+  The event handler can cancel login by calling `invalidate()` on the event object.
 * `\Yiisoft\User\Event\AfterLogin`: raised after a successful login.
 * `\Yiisoft\User\Event\BeforeLogout`: raised at the beginning of `logout()`.
-  If the event handler calls `invalidate()` on an event object, the logout process will be canceled.
+  The event handler can cancel logout by calling `invalidate()` on the event object.
 * `\Yiisoft\User\Event\AfterLogout`: raised after a successful logout.
 
 You may respond to these events to implement features such as login audit, online user statistics. For example,
