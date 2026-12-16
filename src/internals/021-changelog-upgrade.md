@@ -4,7 +4,7 @@ For all released packages, we've a detailed changelog and upgrade guide.
 
 ## Changelog
 
-Changelog is written for each version released. The file name is `CHANGELOG.md`. The format is the following:
+Write a changelog entry for each release in `CHANGELOG.md`. Use the following format.
 
 ```markdown
 # My package Change Log
@@ -25,21 +25,21 @@ Changelog is written for each version released. The file name is `CHANGELOG.md`.
 In this example, `My package` is the package name. The release date follows the version number `1.0.1`.
 For each version, there are a number of lines listing the changes.
 "Bug" refers to a change type.
-The following types are used:
+Use the following change types.
 
 - New — New features.
 - Chg — General changes.
 - Enh — Existing feature enhancements.
 - Bug — Bug fixes.
 
-In the changelog file lines should be ordered as New, Chg, Enh, Bug.
+List changes in the changelog in this order — New, Chg, Enh, Bug.
 
 "#42" above is the number of issue or pull requests corresponding to the change. "author1" is the GitHub nickname of the
-code author. "author2" is an additional author. An author's nickname MUST be prefixed with `@`.
+code author. "author2" is an additional author. You MUST prefix each author's nickname with `@`.
 
 ## Upgrade
 
-Upgrade guide is created when there is a new major version that isn't compatible with the previous one.
+Create an upgrade guide for each new major version that breaks compatibility with the previous version.
 It describes steps necessary to upgrade application code.
 
 The file name is `UPGRADE.md`. The format is the following:

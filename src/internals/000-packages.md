@@ -30,7 +30,7 @@ The following applies to both Yii-specific packages and general purpose packages
 
 - Package may have `config` directory with Yii-specific defaults.
 - Package may have "config-plugin" in "extra" section of `composer.json`.  
-- Package mustn't have dependencies in `require` section of `composer.json` that are used in `config` only.
+- Do not list dependencies you use only in `config` in the `require` section of `composer.json`.
 - You should namespace parameters with `vendor/package-name`:
 
 ```php

@@ -26,8 +26,8 @@ outside Yii, and most of the "external" code wasn't useful in Yii without
 wrappers. Other communities often praised the design and unique features of many parts of Yii.
 They wanted to use these parts as standalone packages.
 
-As part of Yii 3 packages such as cache, RBAC, view, etc. were extracted into
-framework-independent packages. Benefits are:
+For Yii 3, the team extracted components such as cache, RBAC, and view into framework-independent packages.
+This has several benefits.
 
 - Increased usage and contribution
 - Yii team could delegate maintenance
@@ -36,8 +36,8 @@ framework-independent packages. Benefits are:
 ## Adopt PSRs
 
 The team adopted some PSRs in Yii 2, such as PSR-4 and PSR-2.
-Interfaces in general weren't, although Yii is part of PHP-FIG.
-Mainly because when Yii 2 was released, these were either in the making or not adopted enough.
+Although Yii is part of PHP-FIG, the team generally didn't adopt PSR interfaces at the time.
+When Yii 2 came out, these interfaces were still in development or lacked widespread adoption.
 
 Yii3 benefits from PSRs since there are nowadays many ready-to-use libraries
 that one can get via Composer: cache backends, middleware, loggers, DI containers,
@@ -56,7 +56,7 @@ usages of Composer packages.
 
 ## Adopt strict types
 
-Strict types were introduced because:
+We introduced strict types for the following reasons.
 
 - PHP 7 is now mainstream
 - While they solve no significant Yii 2 problems, they help to avoid many day-to-day

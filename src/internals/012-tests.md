@@ -1,7 +1,7 @@
 # 012 — Tests
 
-For each package, we're adding unit-tests that are run via [PHPUnit](https://phpunit.de/).
-When designing tests, the following guidelines should be taken into account.
+We use [PHPUnit](https://phpunit.de/) to run unit tests for each package.
+Follow these guidelines when designing tests.
 
 - Mark test classes as `final` by default.
 - Prefix test methods with `test`. Do not use the `@test` annotation.
@@ -10,7 +10,6 @@ When designing tests, the following guidelines should be taken into account.
 - If necessary, the test method phpdoc may describe the desired behavior.
 - The test must follow AAA: first arrange the necessary preconditions, then act, then assert expected results.
 - There must be one test case per test method that's a single AAA.
-- Test must use public API.
-  Private properties or methods shouldn't be accessed, assumptions on internals
-  of the class tested shouldn't be made.
+- Test the public API. Avoid accessing private properties or methods and making assumptions about
+  the internals of the class you test.
 - Tests shouldn't rely on composer-config-plugin and DI container unless necessary.

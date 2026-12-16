@@ -1,7 +1,7 @@
 # 010 — Code style
 
-Code formatting used in Yii 3 packages is based on [PER Coding Style 3.0](https://www.php-fig.org/per/coding-style/)
-with extra rules added on top of it.
+Yii 3 packages follow [PER Coding Style 3.0](https://www.php-fig.org/per/coding-style/)
+with the additional rules in this document.
 
 ## Names
 
@@ -20,7 +20,7 @@ with extra rules added on top of it.
 
 ## Comments
 
-Inline comments are to be avoided unless code couldn't be understood without them.
+Avoid inline comments unless readers would have trouble understanding the code without them.
 A good example is a workaround for a bug in a certain PHP version.
 
 Method comment is necessary except it adds nothing to what method name and signature already has.
@@ -46,8 +46,8 @@ $this->assertSame(
 
 ### No alignment
 
-Property, variable and constant value assignments shouldn't be aligned.
-The same applies to phpdoc tags. The reason is that aligned statements often cause larger diff and even conflicts.
+Do not align assignments to properties, variables, or constants. Do not align PHPDoc tags either.
+Alignment often makes diffs larger and can cause merge conflicts.
 
 ```php
 final class X
@@ -72,8 +72,7 @@ final class X
 
 ### Chain calls
 
-Chained calls should be formatted for better readability.
-If it's a long chain that doesn't fit the line length of 120 characters, then each call should on a new line:
+Format chained calls for readability. If a chain exceeds the 120-character line limit, put each call on a new line.
 
 ```php
 $object
@@ -117,7 +116,7 @@ Order should be the following:
 - Properties
 - Methods
 
-Within each category, items should be sorted by visibility:
+Within each category, sort items by visibility.
 
 - public
 - protected
@@ -125,7 +124,7 @@ Within each category, items should be sorted by visibility:
 
 ### Abstract classes
 
-Abstract classes *shouldn't* be prefixed or postfixed with `Abstract`.
+Do *not* use `Abstract` as a prefix or suffix for abstract class names.
 
 #### Immutable methods
 
@@ -145,7 +144,7 @@ public function withName(string $name): self
 
 #### Boolean check methods
 
-Methods that are there to check if something is true should be named like the following:
+Use the following naming patterns for methods that check whether a condition holds.
 
 ```php
 public function isDeleted(): bool;
@@ -155,8 +154,8 @@ public function canDoIt(): bool;
 
 #### Flags in methods 
 
-Boolean flags in methods are better to be avoided. It's a sign the method may be doing too much, and there
-should be two methods instead of one.
+Avoid boolean flags in methods. A flag can indicate that a method does too much.
+Consider splitting it into two methods.
 
 ```php
 public function login(bool $refreshPage = true): void;

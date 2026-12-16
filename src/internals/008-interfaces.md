@@ -1,6 +1,6 @@
 # 008 — Interfaces
 
-- Interface name should be suffixed with `Interface`.
+- End interface names with `Interface`.
 
 ## References
 
