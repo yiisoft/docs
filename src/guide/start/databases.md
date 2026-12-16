@@ -391,9 +391,9 @@ final readonly class Page
 
 ## Repository
 
-Now that we have an entity, we need a place for methods to save it, delete it, and select either a single page or
-multiple pages. This is the repository boundary described earlier: the rest of the application works with `Page`
-objects and doesn't need to know how they are stored.
+Now that we have an entity, we need methods to save a page, delete it, and retrieve one or more pages.
+These methods belong in the repository. As described earlier, this lets the rest of the application work with
+`Page` objects without knowing how the repository stores them.
 
 Create `src/Web/Page/PageRepository.php`:
 
@@ -636,9 +636,9 @@ use Yiisoft\Yii\View\Renderer\Csrf;
 <?= $deleteForm->close() ?>
 ```
 
-In this view we have a form that submits a request for page deletion. Handing it with `GET` is common as well,
-but it is very wrong. Since deletion changes data, it needs to be handled by one of the non-idempotent HTTP methods. 
-We use POST and a form in our example, but it could be `DELETE` and async request made with JavaScript.
+Deleting a page changes data, so never use `GET` for this operation. The form in this view sends a `POST`
+request to delete the page. To send an asynchronous `DELETE` request from JavaScript, you would also need
+to configure the route to accept `DELETE`.
 You can style the button later to look like the **Edit** button.
 
 ### Delete a page
@@ -790,9 +790,9 @@ final readonly class EditAction
 
 Note that `Uuid::uuid7()->toString()` won't work for MySQL and you'll need bytes instead, `Uuid::uuid7()->getBytes()`.
 
-In the above we use a special slug in the URL for new pages so the URL looks like `http://localhost/pages/new`. If the
-page isn't new, we pre-fill the form with the data from the database. Similar to how we did in [Working with forms](forms.md),
-we handle the form submission. After successful save we redirect to the page view. 
+The **Create** link uses the special slug `new` to open the form at `http://localhost/pages/new/edit`.
+For an existing page, the action fills in the form with data from the database.
+It handles submission as in [Working with forms](forms.md) and redirects to the page view after a successful save.
 
 Now, a template in `src/Web/Page/edit.php`:
 
