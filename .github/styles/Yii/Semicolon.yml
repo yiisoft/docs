@@ -1,0 +1,7 @@
+extends: existence
+message: "Consider splitting these clauses into separate sentences."
+level: suggestion
+scope: sentence
+nonword: true
+tokens:
+  - ';(?=\s+\S)'
