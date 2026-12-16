@@ -42,7 +42,7 @@ composer require php-http/httplug php-http/guzzle7-adapter --prefer-dist
 
 Next, configure the application.
 
-First, register at [Sentry](https://sentry.io) and create a project.
+Sign up for [Sentry](https://sentry.io) and create a project.
 
 Then, in the project settings on the “General Settings” tab, find the “Security Token” field and copy its value.
 

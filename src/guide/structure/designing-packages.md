@@ -30,8 +30,8 @@ Use a package name in the `vendor-name/project-name` format:
 }
 ```
 
-Use stable dependency constraints for stable releases. Avoid using `yiisoft` as your vendor name because it is reserved
-for Yii packages.
+Use stable dependency constraints for stable releases. The Yii team reserves the vendor name `yiisoft`
+for Yii packages. Choose a different vendor name for your package.
 
 If your package requires a Yii application, prefixing the project name with `yii-` can make that clear on Packagist.
 

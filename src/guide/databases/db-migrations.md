@@ -51,8 +51,7 @@ All these tools are accessible through the command `yii migrate`. In this sectio
 how to accomplish various tasks using these tools.
 
 > [!TIP]
-> In addition to changing the schema, migrations can adapt existing data to the new schema, create an RBAC
-> hierarchy, or clear the cache.
+> Migrations can change the schema, adapt existing data to the new schema, create an RBAC hierarchy, or clear the cache.
 
 > [!NOTE]
 > Active Record or entity classes may already contain the logic you need to update data in a migration.

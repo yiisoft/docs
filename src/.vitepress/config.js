@@ -151,7 +151,7 @@ export default {
                             items: [
                                 {text: 'Views', link: '/guide/views/view'},
                                 {text: 'Assets', link: '/guide/views/asset'},
-                                {text: 'Scripts, Styles and Meta Tags', link: '/guide/views/script-style-meta'},
+                                {text: 'Scripts, Styles, and Meta Tags', link: '/guide/views/script-style-meta'},
                                 {text: 'Template Engines', link: '/guide/views/template-engines'},
                                 {text: 'View Injections', link: '/guide/views/view-injections'},
                                 {text: 'Widgets', link: '/guide/views/widget'}

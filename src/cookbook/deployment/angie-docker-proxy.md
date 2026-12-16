@@ -128,8 +128,8 @@ Angie Docker Proxy monitors the Docker API and discovers containers configured w
 It generates the Angie configuration, obtains TLS certificates using ACME, and forwards incoming requests to the
 corresponding containers through the shared Docker network.
 
-When containers are added, removed, or updated, the proxy regenerates its configuration and performs a graceful reload.
-The proxy continues to handle existing connections while it applies the updated configuration.
+The proxy detects when you add, remove, or update a container. It regenerates its configuration and performs
+a graceful reload, so it continues to handle existing connections while it applies the changes.
 
 For configuration options and implementation details, see the
 [Angie Docker Proxy documentation](https://hub.docker.com/r/angiesoftware/proxy).

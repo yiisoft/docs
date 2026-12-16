@@ -38,9 +38,8 @@ All requests that a single worker processes share the same event loop context.
 Changes to service state during one request can affect the next request.
 This can expose one user's data to another user.
 
-There are two ways of dealing with it. First, you can avoid having state by making services stateless. PHP's `readonly`
-keyword may be handy for it. Second, you can reset the services' state at the end of the request processing. 
-In this case, a state resetter will help you:
+You can prevent this by keeping services stateless. The `readonly` keyword in PHP can help with this.
+If your services need to keep state, use a state resetter to clear it at the end of each request.
 
 ```php
 initializeContext();

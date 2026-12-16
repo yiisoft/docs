@@ -1,4 +1,4 @@
-# Scripts, styles and meta tags
+# Scripts, styles, and meta tags
 
 Modern web applications require careful management of CSS styles, JavaScript code, and HTML meta tags.
 Yii3 provides a comprehensive system for registering and organizing these resources through the `WebView` class,

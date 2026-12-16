@@ -108,9 +108,9 @@ $discounted = $price->withAmount(800);
 
 ## Using clone (and why it is inexpensive)
 
-PHP's clone performs a shallow copy of the object. For immutable value objects that contain only scalars 
-or other immutable objects, shallow cloning is enough and fast. In modern PHP, cloning small value objects is 
-inexpensive in both time and memory.
+In PHP, `clone` makes a shallow copy of an object. A shallow copy is sufficient for immutable value objects
+that contain only scalars or other immutable objects. In modern PHP, cloning small value objects takes
+little time and memory.
 
 If you also need to copy mutable objects inside your object, implement `__clone` to deep-clone them.
 

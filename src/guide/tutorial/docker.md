@@ -138,7 +138,7 @@ COMPOSER_CACHE_DIR=/app/runtime/cache/composer
 | Variable             | Purpose                                                                                       |
 |----------------------|-----------------------------------------------------------------------------------------------|
 | `APP_ENV`            | Sets the environment to `test` so the application loads test-specific configuration.         |
-| `APP_DEBUG`          | Disabled in tests to match a realistic execution context.                                    |
+| `APP_DEBUG`          | Set to `false` so tests run in a realistic environment.                                      |
 | `APP_C3`             | Enables [c3](https://github.com/Codeception/c3) remote code coverage collection.            |
 | `SERVER_NAME`        | Caddy server address.                                                                         |
 | `XDEBUG_MODE`        | `coverage` activates Xdebug's code coverage driver required for coverage reports.            |

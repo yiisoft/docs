@@ -400,7 +400,7 @@ final class MainAsset extends AssetBundle
 
 Register bundles through the asset manager in layouts or views.
 
-See [Assets](../views/asset.md) and [Scripts, styles and metatags](../views/script-style-meta.md).
+See [Assets](../views/asset.md) and [Scripts, styles, and meta tags](../views/script-style-meta.md).
 
 ## Models, forms, and validation
 

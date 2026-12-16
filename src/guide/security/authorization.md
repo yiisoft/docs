@@ -308,8 +308,6 @@ You can execute the command above from the console the following way:
 
 #### Using migrations
 
-**TODO**: finish it when migrations are implemented.
-
 You can use [migrations](../databases/db-migrations.md)
 to initialize and change hierarchy via APIs offered by `\Yiisoft\Rbac\ManagerInterface`.
 

@@ -147,7 +147,7 @@ The `Yiisoft\Mailer\MessageInterface` provides several methods to customize your
 - `withCc()` - Returns a new instance with the specified Cc (extra copy receiver) addresses.
 - `withBcc()` - Returns a new instance with the specified Bcc (hidden copy receiver) addresses.
 - `withSubject()` - Returns a new instance with the specified message subject.
-- `withDate()` - Returns a new instance with the specified date when the message was sent.
+- `withDate()` - Returns a new instance with the specified send date.
 - `withPriority()` - Returns a new instance with the specified priority of this message.
 - `withReturnPath()` - Returns a new instance with the specified return-path (the bounce address) of this message.
 - `withSender()` - Returns a new instance with the specified actual sender email address.
@@ -173,7 +173,7 @@ The following getters are available to retrieve message data:
 - `getCc()` - Returns the Cc (extra copy receiver) addresses of this message.
 - `getBcc()` - Returns the Bcc (hidden copy receiver) addresses of this message.
 - `getSubject()` - Returns the message subject.
-- `getDate()` - Returns the date when the message was sent, or null if it wasn't set.
+- `getDate()` - Returns the send date of the message, or `null` if you haven't set it.
 - `getPriority()` - Returns the priority of this message.
 - `getReturnPath()` - Returns the return-path (the bounce address) of this message.
 - `getSender()` - Returns the message actual sender email address.
@@ -223,10 +223,11 @@ return new \Yiisoft\Mailer\Message(
         );
 ```
 
-In your view or layout template, you can reference the embedded image using its CID:
+In your view or layout template, reference the embedded image by its CID.
+For a logo that identifies the sender, use the sender's name as the alternative text.
 
 ```php
-<img src="<?= $logoCid; ?>">
+<img alt="Example Company" src="<?= $logoCid; ?>">
 ```
 
 ## Sending a Message

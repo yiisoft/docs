@@ -1,8 +1,7 @@
 # Service components
 
-Application may get complicated, so it makes sense to extract focused parts of business logic
-or infrastructure into service components. They're typically injected into other components or action handlers.
-It's usually done via autowiring:
+As your application grows, move focused pieces of business logic or infrastructure code into service components.
+You can then inject these services into other components or action handlers, usually through autowiring.
 
 ```php
 public function actionIndex(CurrentRoute $route, MyService $myService): ResponseInterface

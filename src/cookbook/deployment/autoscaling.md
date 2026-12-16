@@ -1,8 +1,8 @@
 # Configuring an application for autoscaling
 
-Autoscaling works when any application instance can handle any request and can be added or removed without special
-local state. In Yii applications this mostly means keeping runtime state outside the container or VM, making health
-checks cheap, and running migrations and workers separately from web replicas.
+For autoscaling to work, each instance must handle any request. You must also be able to add or remove
+instances without relying on local state. In Yii applications, keep runtime state outside the container
+or VM, keep health checks inexpensive, and run migrations and workers separately from web replicas.
 
 ## Keep web instances stateless
 

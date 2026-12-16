@@ -117,7 +117,7 @@ Implemented as a [separate package that isn't dependent on a framework](https://
 ## Console
 
 - [x] Separate web and console application
-- [x] Possibly eliminate base application (still needed)
+- [x] Consider removing the base application (still needed)
 - [x] Create an interface for the console (using Symfony one)
 - [x] Implementation may be one of the popular ones (using Symfony one)
 - [x] Ensure application can add commands via config
