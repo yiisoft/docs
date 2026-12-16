@@ -60,9 +60,8 @@ src/
 
 Each vertical slice has its own directory, which has code associated with the use case.
 
-The use-case subdirectories and their respective classes are organized by type within each directory,
-omitting a directory if there's a single class of the type. If code is shared between multiple use-cases,
-it's moved one level up such as `Model` or `Service`.
+Within each use case, group classes into subdirectories by type. Omit the subdirectory for a type with only one class.
+If several use cases share code, move it up one level, for example into `Model` or `Service`.
 
 ## References
 

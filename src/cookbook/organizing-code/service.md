@@ -44,9 +44,9 @@ You can use the PHP `readonly` keyword at the class level to help with this.
 Always declare all dependencies on other services in `__construct()`. This makes the service ready to use
 as soon as you create it. Too many dependencies can indicate that the service does too much.
 
-- After the service is created, it shouldn't be re-configured in runtime.
-- DI container instance usually **shouldn't** be injected as a dependency. Prefer concrete interfaces.
-- In case of complicated or "heavy" initialization, try to postpone it until the service method is called.  
+- Once you create a service, avoid reconfiguring it at runtime.
+- You usually **shouldn't** inject the DI container as a dependency. Prefer concrete interfaces.
+- If initialization is complex or expensive, try to defer it until the first call to the service method.
 
 Pass configuration values as constructor arguments too. You can group related values into value objects.
 For example, a database connection usually requires a DSN string, a username, and a password.

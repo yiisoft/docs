@@ -129,7 +129,7 @@ It generates the Angie configuration, obtains TLS certificates using ACME, and f
 corresponding containers through the shared Docker network.
 
 When containers are added, removed, or updated, the proxy regenerates its configuration and performs a graceful reload.
-Existing connections continue to be handled while the updated configuration is applied.
+The proxy continues to handle existing connections while it applies the updated configuration.
 
 For configuration options and implementation details, see the
 [Angie Docker Proxy documentation](https://hub.docker.com/r/angiesoftware/proxy).
@@ -208,7 +208,7 @@ docker compose down -v
 
 ## Limitations
 
-This setup is intended for Docker Compose. Kubernetes doesn't expose workloads through the Docker API and requires an
+This setup targets Docker Compose. Kubernetes doesn't expose workloads through the Docker API and requires an
 Ingress or Gateway API controller. Docker Swarm also uses the Docker API, but Swarm deployment isn't covered in this
 guide.
 

@@ -361,8 +361,8 @@ The `Vary` header matters when a browser, proxy, or CDN caches responses. The sa
 
 ## Try it
 
-Open the list page and use sorting, filtering, or pagination. The browser URL should change, and only the grid HTML
-should be replaced.
+Open the list page and use sorting, filtering, or pagination. The browser URL should change,
+and htmx should replace only the grid HTML.
 
 In the browser developer tools, the htmx requests should include the `HX-Request` header. Their responses should contain
 only the grid container.

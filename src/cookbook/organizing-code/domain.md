@@ -14,7 +14,7 @@ such as saving data to a database or building an HTTP response.
 
 It's nearly impossible to build a model that solves multiple problems that aren't too complicated by itself. Therefore,
 it's a good practice to divide the domain into several use-cases and have a separate model for each use-case.
-Such separated models are called "bounded contexts."
+We call these separate models "bounded contexts."
 
 ## Building blocks
 
@@ -29,20 +29,20 @@ being the same thing.
 
 ### Value object
 
-Value object describes an object by its characteristics. For example, a price that consists of value and currency. When
-comparing such objects, you're checking actual values. If they match, an object is considered to be the same.
+A value object describes something by its characteristics. For example, a price consists of a value and a currency.
+To compare two value objects, compare their values. If the values match, the objects are equal.
 
 ### Aggregate
 
-Aggregate is a set of domain objects such as entities and value objects and additional data that could be treated as
-a single unit. It usually represents a compound object from a domain model such as shop order or HR person dossier.
+An aggregate groups domain objects, such as entities and value objects, with additional data into a single unit.
+It usually represents a compound object in the domain model, such as a shop order or an employee's HR file.
 
 One component, the root, identifies the aggregate as a whole. Use the root to access the aggregate.
 
 ### Domain event
 
-An aggregate, while processed, may raise events. For example, when order is confirmed, `OrderConfirmed` event would
-be risen so other parts of the system may react on these.
+An aggregate may raise events during processing. For example, when you confirm an order, the order aggregate
+can raise an `OrderConfirmed` event so that other parts of the system can react.
 
 ### Data transfer object
 
@@ -56,16 +56,16 @@ components](service.md).
 
 ### Repository
 
-The repository task is to abstract away how domain objects are obtained. These are usually separated into two parts: an interface
-that stays in the domain layer and an implementation that's situated in the infrastructure layer. In such a way, domain doesn't
-care how data is obtained and saved and may be focused around the complicated business logic instead.
+A repository hides how the application retrieves domain objects. It usually has two parts, an interface in the
+domain layer and an implementation in the infrastructure layer. This lets the domain layer focus on complex
+business logic without managing how the application retrieves and saves data.
 
-Repository is usually implemented as a service.
+You usually implement a repository as a service.
 
 ### Instantiating building blocks
 
-Entity, value object, aggregate, and domain events aren't services and shouldn't be instantiated through DI container.
-Using `new` is the way to go with these.
+Entities, value objects, aggregates, and domain events aren't services.
+Create them with `new`. Avoid using the DI container to instantiate them.
 
 ## References
 

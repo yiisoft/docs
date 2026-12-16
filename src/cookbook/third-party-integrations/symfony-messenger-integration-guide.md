@@ -43,7 +43,7 @@ final readonly class MyMessageHandler
 
 ### 2. Implement the ServiceProviderInterface
 
-This instance of the ServiceProviderInterface is used to configure certain Symfony Messenger commands.
+Use this instance of `ServiceProviderInterface` to configure certain Symfony Messenger commands.
 
 ```php
 namespace App\Services;

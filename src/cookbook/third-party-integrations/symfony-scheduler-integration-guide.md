@@ -81,7 +81,7 @@ Install the Symfony Cache package:
 composer require symfony/cache
 ```
 
-Implement the ServiceProviderInterface. This instance of the ServiceProviderInterface is used to configure certain Symfony Messenger commands.
+Implement `ServiceProviderInterface`. Use this instance to configure certain Symfony Messenger commands.
 
 ```php
 namespace App\Services;

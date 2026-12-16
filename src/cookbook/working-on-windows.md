@@ -70,4 +70,4 @@ Use Docker with WSL when you want the application, database, and other services 
 
 Use Git Bash for small projects or quick checks that run directly on Windows.
 
-Use PowerShell or CMD when the command is known to be platform-neutral.
+Use PowerShell or CMD when you know the command works across platforms.

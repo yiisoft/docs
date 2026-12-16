@@ -6,8 +6,8 @@ checks cheap, and running migrations and workers separately from web replicas.
 
 ## Keep web instances stateless
 
-Do not store user-visible state on the local filesystem of a web instance. Local files disappear when an instance is
-replaced and are not visible to other replicas.
+Do not store user-visible state on the local filesystem of a web instance. Other replicas cannot see those files,
+and replacing the instance removes them.
 
 Move these resources to shared services:
 
@@ -134,11 +134,11 @@ should receive the same configuration values, except for platform-provided insta
 
 Before enabling autoscaling, verify that:
 
-- a request can be served correctly after the previous request went to another replica;
+- each replica can handle a request correctly even if another replica handled the previous request;
 - login and flash messages work without sticky sessions;
-- uploaded files remain available after the handling instance is removed;
+- uploaded files remain available after you remove the instance that handled the upload;
 - cache misses on one instance do not corrupt or hide data on another instance;
-- migrations are run by exactly one deployment step;
+- exactly one deployment step runs migrations;
 - background workers and scheduled commands are not multiplied accidentally;
 - health checks are fast and do not overload the database;
 - logs and metrics identify the application version and instance;

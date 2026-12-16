@@ -90,8 +90,8 @@ deploy:
 ```
 
 > [!IMPORTANT]
-> Make sure your domain DNS records are configured and pointing to your server before deploying services with
-> Caddy labels, as Let's Encrypt requires domain validation.
+> Before you deploy services with Caddy labels, configure your domain's DNS records to point to your server.
+> Let's Encrypt requires domain validation.
 
 ## Setting up a container registry
 
