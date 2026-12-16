@@ -20,7 +20,7 @@ with the additional rules in this document.
 
 ## Comments
 
-Avoid inline comments unless readers would have trouble understanding the code without them.
+Avoid inline comments unless readers can't understand the code without them.
 A good example is a workaround for a bug in a certain PHP version.
 
 Method comment is necessary except it adds nothing to what method name and signature already has.
@@ -46,7 +46,7 @@ $this->assertSame(
 
 ### No alignment
 
-Do not align assignments to properties, variables, or constants. Do not align PHPDoc tags either.
+You shouldn't align assignments to properties, variables, or constants. The same applies to PHPDoc tags.
 Alignment often makes diffs larger and can cause merge conflicts.
 
 ```php
@@ -124,7 +124,7 @@ Within each category, sort items by visibility.
 
 ### Abstract classes
 
-Do *not* use `Abstract` as a prefix or suffix for abstract class names.
+You *shouldn't* use `Abstract` as a prefix or suffix for abstract class names.
 
 #### Immutable methods
 
@@ -155,7 +155,7 @@ public function canDoIt(): bool;
 #### Flags in methods 
 
 Avoid boolean flags in methods. A flag can indicate that a method does too much.
-Consider splitting it into two methods.
+If so, you should split it into two methods.
 
 ```php
 public function login(bool $refreshPage = true): void;

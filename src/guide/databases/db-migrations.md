@@ -257,8 +257,8 @@ the `down()`, because it is not very common to revert database migrations. In th
 ### Transactional migrations
 
 To maintain database integrity and consistency, each complex migration should succeed or fail as a whole.
-Add `TransactionalMigrationInterface` to the list of interfaces your migration class declares with `implements`.
-Yii then automatically wraps the database operations of that migration in a transaction.
+To have Yii automatically wrap the migration's database operations in a transaction,
+add `TransactionalMigrationInterface` to the list of interfaces your migration class declares with `implements`.
 
 If any operation in `up()` or `down()` fails, the transaction automatically rolls back all previous operations
 in that migration.

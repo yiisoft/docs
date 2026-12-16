@@ -8,7 +8,7 @@ The safe rule is:
 
 1. Apply database changes that are compatible with the current production code.
 2. Deploy code that starts using these database changes.
-3. Remove obsolete database structures only after all instances of the old application version have stopped.
+3. Remove obsolete database structures only after you retire all instances of the old application version.
 
 This is often called the expand and contract pattern. First expand the schema so both versions can use it. Then move
 the application code. Finally contract the schema in a later deployment.
@@ -77,7 +77,7 @@ change instead:
 1. Add the new column.
 2. Backfill it from the old column.
 3. Deploy code that writes both columns and reads the new column with a fallback to the old one.
-4. Wait until all processes running the old code have stopped.
+4. Wait until no application instance, worker, or scheduled command can run the old code.
 5. Deploy code that uses only the new column.
 6. Drop the old column in a later cleanup migration.
 
@@ -101,7 +101,7 @@ on the exact database engine and version before applying it.
 Dropping is a cleanup step, not the first step:
 
 1. Deploy code that no longer reads or writes the column or table.
-2. Confirm that all old application instances, workers, and scheduled commands have stopped.
+2. Confirm that all processes running the old code have stopped and no worker or scheduled command can restart it.
 3. Confirm that no external reporting or maintenance scripts depend on it.
 4. Drop it in a separate migration.
 

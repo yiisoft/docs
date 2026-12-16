@@ -1,7 +1,7 @@
 # Aliases
 
 Aliases let you avoid hard-coding absolute file paths or URLs in your project.
-The leading `@` distinguishes an alias from a regular file path or URL.
+An alias must start with `@` to distinguish it from a regular file path or URL.
 If you define an alias without a leading `@`, Yii adds the `@` for you.
 
 Default Yii application has some aliases pre-defined in `config/params.php`. For example, the alias `@public` represents

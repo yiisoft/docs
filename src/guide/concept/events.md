@@ -76,10 +76,11 @@ return [
 ```
 
 The listener may be a closure, a callable array, an invokable object, an invokable class name, or a DI alias.
-For closures and callable arrays, the DI container resolves the parameters that follow the event parameter.
-For invokable class names, the container creates an instance of the class.
 
-The container resolves dependencies at dispatch time.
+Yii resolves listener dependencies at dispatch time.
+For closures and callable arrays, Yii passes the event as the first argument.
+The injector resolves the remaining parameters using the DI container.
+For invokable class names, the container provides an instance of the class.
 
 ## Dispatching events
 

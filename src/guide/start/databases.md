@@ -326,8 +326,9 @@ final class M251102141707Page implements RevertibleMigrationInterface
 }
 ```
 
-The generator names the migration class `M251102141707Page`. Replace the `Page` suffix with the actual migration name.
-Keep the `M251102141707` prefix so Yii can find migrations and sort them in the order you added them.
+When copying the example, keep the class name that `migrate:create` generated for your migration.
+In `M251102141707Page`, the suffix `Page` comes from the migration name.
+Yii uses the timestamp prefix (`M251102141707` in this example) to find migrations and sort them in creation order.
 
 Note that we use UUID as the primary key. We are going to generate these IDs ourselves instead of relying on database
 so we'll need an extra compose package for that.

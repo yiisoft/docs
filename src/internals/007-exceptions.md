@@ -1,9 +1,9 @@
 # 007 — Exceptions
 
 - Throw exceptions instead of returning an error code.
-- End each exception class name with `Exception`.
+- Each exception class name must end with `Exception`.
 - Use grammatically correct error messages including ending punctuation, that's most exceptions must end with a period.
-- Use `\InvalidArgumentException` directly. Do not subclass it.
+- You must use `\InvalidArgumentException` directly. You should avoid subclassing it.
 - Never catch `\InvalidArgumentException`.
 
 ## References

@@ -95,7 +95,8 @@ Further reading on the topic:
 
 Cross-site scripting (XSS) can occur if an application sends HTML to the browser without escaping user input.
 For example, a user might enter `<script>alert('Hello!');</script>` as a name in place of `Alexander`.
-On every page that displays the name without escaping it, the browser runs `alert('Hello!');` and displays an alert.
+On every page that displays the name without escaping it, the browser runs the JavaScript
+`alert('Hello!');` and displays an alert.
 Depending on the website, a malicious script could send messages in your name or even perform bank transactions.
 
 Avoiding XSS is quite easy in Yii. There are two cases:
