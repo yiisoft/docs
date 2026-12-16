@@ -1,6 +1,6 @@
 # Console applications
 
-Console applications are mainly used to create utility, background processing and maintenance tasks.
+Console applications are mainly used to create utility, background processing, and maintenance tasks.
 
 ## Getting started
 

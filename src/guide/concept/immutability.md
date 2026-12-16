@@ -99,7 +99,7 @@ $discounted = $price->withAmount(800);
 // $price is still 1000 USD, $discounted is 800 USD
 ```
 
-- We mark the class `final` to prevent subclass mutations; alternatively, design for extension carefully.
+- We mark the class `final` to prevent subclass mutations. Alternatively, design for extension carefully.
 - Validate in the constructor and `with*` methods so every instance is always valid.
 
 > [!TIP]
@@ -144,8 +144,8 @@ final class Order
 ## Usage style
 
 - Build a value object once and pass it around. If you need a change, use a `with*` method that returns a new instance.
-- Prefer scalar/immutable fields inside immutable objects; if a field can mutate, isolate it and deep-clone in `__clone`
-  when needed.
+- Prefer scalar or immutable fields inside immutable objects. If a field can mutate, isolate it and make a deep
+  copy in `__clone` when needed.
 
 Immutability aligns well with Yii's preference for predictable, side-effect-free code and makes services, caching,
 and configuration more robust.

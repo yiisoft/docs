@@ -7,7 +7,7 @@ performance significantly.
 
 ## Installation
 
-RoadRunner works on Linux, macOS and Windows. The best way to install it is to use a Composer:
+RoadRunner works on Linux, macOS, and Windows. We recommend installing it with Composer.
 
 ```
 composer require yiisoft/yii-runner-roadrunner
@@ -62,8 +62,8 @@ exceeds 192 MB, it will restart after finishing its current request. Also, we're
 
 ## KV cache
 
-RoadRunner has a [KV plugin](https://docs.roadrunner.dev/docs/key-value/overview-kv) that can be used as a PSR-16
-cache storage. It is useful when the application already runs under RoadRunner and needs a cache shared by workers.
+You can use RoadRunner's [KV plugin](https://docs.roadrunner.dev/docs/key-value/overview-kv) as PSR-16 cache
+storage. It is useful when the application already runs under RoadRunner and needs a cache shared by workers.
 
 Install the PHP bridge and Yii cache package:
 

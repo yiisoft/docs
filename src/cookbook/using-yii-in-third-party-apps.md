@@ -1,8 +1,8 @@
 # Using Yii in third-party applications
 
-Sometimes a project already has an entry point owned by another framework, CMS, or legacy application, but you still
-want to reuse Yii services: configuration, DI definitions, domain services, logging, mailers, database connections, or
-console-oriented application code.
+Another framework, a CMS, or a legacy application may already control your project's entry point.
+You can still reuse Yii configuration, DI definitions, domain services, logging, mailers, database connections,
+and console application code.
 
 Yii3 has no global application singleton. Bootstrap the Yii container explicitly and pass the services you need to the
 third-party code.

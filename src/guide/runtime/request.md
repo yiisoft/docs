@@ -15,7 +15,7 @@ Accept-Encoding: gzip, deflate
 ```
 
 The method is `POST`, URI is `/contact`.
-Extra headers are specifying host, preferred language and encoding.
+Extra headers specify the host, preferred language, and encoding.
 The body could be anything.
 In this case, it's a JSON payload. 
 

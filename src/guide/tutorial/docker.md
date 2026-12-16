@@ -94,7 +94,7 @@ IMAGE_TAG=latest
 | `PROD_HOST`  | Hostname used by Caddy labels for automatic HTTPS in production.        |
 | `PROD_SSH`   | Remote Docker host for deploying to a Swarm node via SSH.               |
 | `IMAGE`      | Docker image name used during build and push.                           |
-| `IMAGE_TAG`  | Docker image tag (`latest` by default; use a version string in CI/CD).  |
+| `IMAGE_TAG`  | Docker image tag. Defaults to `latest`. Use a version string in CI/CD.  |
 
 ### docker/dev/.env
 
@@ -369,7 +369,7 @@ The Dockerfile defines four stages:
 | `composer`     | Copies the Composer binary from the official image to avoid installing it in other stages.       |
 | `base`         | Installs FrankenPHP, common PHP extensions, and system packages shared by all environments.      |
 | `dev`          | Extends `base` with Xdebug and Composer. Creates a non-root user matching the host user's UID/GID to prevent permission issues with mounted volumes. |
-| `prod-builder` | Extends `base`, copies the application source, and runs `composer install --no-dev` using a build cache. Removes `composer.lock` and `composer.json` afterwards to keep the final image clean. |
+| `prod-builder` | Extends `base`, copies the application source, and runs `composer install --no-dev` using a build cache. Removes `composer.lock` and `composer.json` afterward to keep the final image clean. |
 | `prod`         | Copies only the built application from `prod-builder` into a clean `base` image. This produces a small final image because the Composer binary and intermediate files are not included. |
 
 > [!TIP]

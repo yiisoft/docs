@@ -7,8 +7,9 @@ boundary, not a required base class. A module can be:
 - a [Composer package](package.md) installed into `vendor/`;
 - code that starts in the application and is later extracted into a package.
 
-Use a module when a group of actions, domain services, repositories, event handlers, views, assets, commands, and
-related configuration changes together and has a name that makes sense to the business.
+Use a module for code and configuration that change together and have a common name that makes sense to the business.
+A module can group actions, domain services, repositories, event handlers, views, assets, commands,
+and their configuration.
 
 For example, a blog module can live in an application as:
 

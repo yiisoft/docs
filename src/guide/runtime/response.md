@@ -16,7 +16,7 @@ Hello!
 
 Yii uses [PSR-7 `Response`](https://www.php-fig.org/psr/psr-7/) in the web application to represent response.
 
-The object should be constructed and returned as a result of the execution of controller actions or other middleware.
+Controller actions or other middleware should construct and return the response object.
 Usually, the middleware has a response factory injected into its constructor.
 
 ```php

@@ -29,8 +29,9 @@ Beyond environment configuration, there are code-level optimizations that can im
 - Use fully qualified function names with leading backslashes to optimize opcache performance.
   When calling [certain global functions](https://github.com/php/php-src/blob/944b6b6bbd6f05ad905f5f4ad07445792bee4027/Zend/zend_compile.c#L4291-L4353) 
   from within a namespace, PHP first searches in the current namespace before falling back to the global namespace.
-  Adding a leading backslash (e.g., `\count()` instead of `count()`) tells PHP to directly use the global function,
-  avoiding the namespace lookup and improving opcache efficiency. This optimization is best implemented automatically
+  A leading backslash tells PHP to use the global function directly. For example, use `\count()` instead of `count()`
+  to avoid the namespace lookup and improve opcache efficiency.
+  This optimization is best implemented automatically
   using tools like [PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) with the `native_function_invocation` rule.
 
 The above optimizations would give you a significant performance boost only if the code in question is executed
@@ -39,9 +40,8 @@ frequently. That is usually the case for big loops or batch processing.
 ## Using caching techniques
 
 You can use various caching techniques to significantly improve the performance of your application. For example,
-if your application allows users to enter text in Markdown format, you may consider caching the parsed Markdown
-content to avoid parsing the same Markdown text repeatedly in every request. Please refer to 
-the [Caching](../caching/overview.md) section to learn about the caching support provided by Yii.
+if users enter Markdown, consider caching the parsed result. This avoids parsing the same text on every request.
+See the [Caching](../caching/overview.md) section to learn about the caching support provided by Yii.
 
 
 ## Optimizing session storage
@@ -72,7 +72,7 @@ fetching the latest data could be prohibitively expensive without a proper datab
 
 A general technique to improve the performance of DB queries is to create indices for table columns that
 need to be filtered by. For example, if you need to look for a user record by `username`, you should create an index
-on `username`. Note that while indexing can make SELECT queries much faster, it will slow down INSERT, UPDATE and DELETE queries.
+on `username`. An index can make SELECT queries much faster, but it slows down INSERT, UPDATE, and DELETE queries.
 
 For complex DB queries, it's recommended that you create database views to save the query parsing and preparation time.
 
@@ -108,7 +108,7 @@ This method is straightforward to implement, but it has some drawbacks. For exam
 from the task storage. If the pull frequency is too low, the tasks may be processed with great delay, but if the frequency
 is too high, it will introduce high overhead.
 
-In the push method, you would use a message queue (e.g., RabbitMQ, ActiveMQ, Amazon SQS, etc.) to manage the tasks. 
+The push method uses a message queue such as RabbitMQ, ActiveMQ, or Amazon SQS to manage tasks.
 Whenever a new task is put in the queue, it will initiate or notify the task handling process to trigger the task processing.
 
 ## Using preloading
@@ -155,8 +155,8 @@ foreach (array_unique($files) as $file) {
 
 | Benchmark          | Preloaded files | Opcache memory used | Per request memory used | Time per request | Requests per second |
 |--------------------|-----------------|---------------------|-------------------------|------------------|---------------------|
-| Without preloading | 0               | 12.32 mb            | 1.71 mb                 | 27.63 ms         | 36.55 rq/s          |
-| With preloading    | 825             | 17.86 mb            | 1.82 mb                 | 26.21 ms         | 38.42 rq/s          |
+| Without preloading | 0               | 12.32 MB            | 1.71 MB                 | 27.63 ms         | 36.55 rq/s          |
+| With preloading    | 825             | 17.86 MB            | 1.82 MB                 | 26.21 ms         | 38.42 rq/s          |
 
 As you can see, the test results aren't much different, since this is just a clean application template
 that contains a few classes. More discussion of preloading, including benchmarks,

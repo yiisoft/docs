@@ -6,7 +6,7 @@ with extra rules added on top of it.
 ## Names
 
 - Use English only.
-- Use camelCase notation, including abbreviations (e.g., `enableIdn`).
+- Use camelCase notation, including abbreviations (for example, `enableIdn`).
 - Use the shortest possible, but an explanatory name.
 - Never trim or abbreviate a name.
 - Postfix classes, interfaces, traits and variables, which is a [collection](https://en.wikipedia.org/wiki/Collection_(abstract_data_type)), with `Collection`.
@@ -84,7 +84,7 @@ $object
     ->withDeadline($deadline);
 ```
 
-If it's a short chain, it's alright for it to be on a single line:
+You can write a short chain on a single line.
 
 ```php
 $object = $object->withName('test');
@@ -103,7 +103,7 @@ Classes should be `final` by default.
 
 ### Private by default
 
-Constants, properties and methods should be private by default.
+Constants, properties, and methods should be private by default.
 
 ### Composition over inheritance
 

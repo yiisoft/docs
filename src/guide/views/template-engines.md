@@ -178,7 +178,7 @@ This is a Markdown template with **bold** and *italic* text.
 **Use PHP templates when:**
 - You need maximum flexibility and performance
 - Your team is comfortable with PHP
-- You want to leverage existing PHP knowledge
+- You want to use your existing PHP knowledge
 - You need complex logic in templates (though this should be minimized)
 
 **Use Twig templates when:**

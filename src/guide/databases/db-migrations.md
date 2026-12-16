@@ -1,17 +1,14 @@
 # Migrations
 
-During the course of developing and maintaining a database-driven application, the structure of the database
-being used evolves just like the source code does. For example, during the development of an application,
-a new table may be found necessary; after the application is deployed to production, it may be discovered
-that an index should be created to improve the query performance; and so on. Because a database structure change
-often requires some source code changes, Yii supports the so-called *database migration* feature that allows
-you to keep track of database changes in terms of *database migrations* which are version-controlled together
-with the source code.
+Your database schema evolves with your application. During development, you might need a new table.
+After deployment to production, you might need an index to speed up queries.
+Schema changes often require source code changes. Yii lets you track database changes as
+*database migrations* and keep them under version control with the source code.
 
-The following steps show how database migration can be used by a team during development:
+For example, two developers can share database changes through version control.
 
-1. Tim creates a new migration (e.g. creates a new table, changes a column definition, etc.).
-2. Tim commits the new migration into the source control system (e.g. Git, Mercurial).
+1. Tim creates a migration. For example, it might add a table or change a column definition.
+2. Tim commits the migration to a version control system such as Git or Mercurial.
 3. Doug updates his repository from the source control system and receives the new migration.
 4. Doug applies the migration to his local development database, thereby synchronizing his database
    to reflect the changes that Tim has made.
@@ -54,16 +51,13 @@ All these tools are accessible through the command `yii migrate`. In this sectio
 how to accomplish various tasks using these tools.
 
 > [!TIP]
-> Migrations could affect not only database schema but adjust existing data to fit new schema, create RBAC
-hierarchy or clean up cache.
+> In addition to changing the schema, migrations can adapt existing data to the new schema, create an RBAC
+> hierarchy, or clear the cache.
 
 > [!NOTE]
-> When manipulating data using a migration you may find that using your Active Record or entity classes
-> for this might be useful because some of the logic is already implemented there. Keep in mind however, that in contrast
-> to code written in the migrations, whose nature is to stay constant forever, application logic is subject to change.
-> So when using Active Record or entity classes in migration code, changes to the logic in the source code
-> may accidentally break the existing migrations. For this reason migration code should be kept independent of other
-> application logic such.
+> Active Record or entity classes may already contain the logic you need to update data in a migration.
+> However, application logic changes over time, while existing migrations must stay the same.
+> Changes to those classes could break older migrations. Keep migration code independent of application logic.
 
 ## Initial configuration
 
@@ -84,8 +78,8 @@ Add the following configuration to `config/common/params.php`:
 ],
 ```
 
-If you want to place migrations elsewhere, you can define the path in `newMigrationPath`. If your migrations to be
-applied are from multiple sources, such as external modules, `sourcePaths` could be used to define these.
+If you want to place migrations elsewhere, you can define the path in `newMigrationPath`. If migrations come from
+multiple sources, such as external modules, use `sourcePaths` to specify them.
 
 You need a database connection configured as well. See [Working with databases](../start/databases.md) for an example
 of configuring it for PostgreSQL.
@@ -110,8 +104,8 @@ make shell
 
 
 > [!NOTE]
-> Because the `name` argument will be used as part of the generated migration class name,
-> it should only contain letters, digits, and/or underscore characters.
+> Yii uses the `name` argument in the generated migration class name.
+> Use only letters, digits, and underscores in this argument.
 
 The above command will create a new PHP class file named `src/Migration/M251225221906CreateNewsTable.php`. 
 The file contains the following code which mainly declares a migration class with the skeleton code:
@@ -263,10 +257,9 @@ the `down()`, because it is not very common to revert database migrations. In th
 
 ### Transactional migrations
 
-While performing complex DB migrations, it is important to ensure each migration to either succeed or fail as a whole
-so that the database can maintain integrity and consistency. To achieve this goal, it is recommended that you may
-enclose the DB operations of each migration in a transaction automatically by adding `TransactionalMigrationInterface`
-to `implements` of your migration.
+To maintain database integrity and consistency, each complex migration should succeed or fail as a whole.
+Add `TransactionalMigrationInterface` to the list of interfaces your migration class declares with `implements`.
+Yii then automatically wraps the database operations of that migration in a transaction.
 
 As a result, if any operation in the `up()` or `down()` method fails, all prior operations will
 be rolled back automatically.
@@ -276,7 +269,7 @@ please refer to [implicit commit](https://dev.mysql.com/doc/refman/5.7/en/implic
 
 ## Generating a migration
 
-Instead of writing migrations by hand, the command provides a convenient way generate some of the code.
+The command can generate part of the migration code for you.
 
 ```shell
 make shell

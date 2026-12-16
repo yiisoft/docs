@@ -1,14 +1,12 @@
 # Caching
 
 Caching is an inexpensive and effective way to improve the performance of an application.
-By storing relatively static data in cache and serving it from cache when requested,
-the application saves the time that it otherwise would require to generate the data from scratch every time.
+Store relatively static data in the cache and serve it from there on request.
+This saves the time it would take to generate the data from scratch for each request.
 
-Caching can occur at different levels and places in an application. On the server-side, at the lower level,
-cache may be used to store basic data, such as a list of most recent article information fetched from the database;
-and at the higher level, cache may be used to store fragments or whole of Web pages, such as the rendering result
-of the most recent articles. On the client-side, you may use HTTP caching to keep most recently visited page content in
-the browser cache.
+On the server, you can cache data at different levels. For example, cache a list of recent articles
+from the database, or cache the rendered list as a page fragment or a complete web page.
+On the client, use HTTP caching to keep recently visited pages in the browser cache.
 
 Yii supports all these caching mechanisms:
 

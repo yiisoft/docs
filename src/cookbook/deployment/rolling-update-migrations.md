@@ -138,7 +138,7 @@ Data migrations that touch many rows should be safe to run while the application
 - store progress when a backfill is too large for a single migration run.
 
 For very large backfills, use a console command or background job after the schema migration. The schema migration should
-prepare the database; the background process should move the data gradually.
+prepare the database. The background process should move the data gradually.
 
 ## Reverting
 

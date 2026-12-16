@@ -44,7 +44,7 @@ App/
 A context may include sub-contexts. If a class is shared by multiple contexts, it's moved to the ancestor of
 both contexts.
 
-A context may have [an entry point known as "action" or "controller"](action.md). Its job is to take [a request
+A context may have [an entry point called an action or a controller](action.md). Its job is to take [a request
 instance](../runtime/request.md), pass it to [domain layer](../../cookbook/organizing-code/domain.md) in a suitable format, and create
 [a response](../runtime/response.md) based on domain layer return. 
 

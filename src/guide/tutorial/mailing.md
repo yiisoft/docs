@@ -142,8 +142,8 @@ The `Yiisoft\Mailer\MessageInterface` provides several methods to customize your
 
 - `withCharset()` - Returns a new instance with the specified charset.
 - `withFrom()` - Returns a new instance with the specified sender email address.
-- `withTo()` - Returns a new instance with the specified recipient(s) email address.
-- `withReplyTo()` - Returns a new instance with the specified reply-to address.
+- `withTo()` - Returns a new instance with the specified email addresses for one or more recipients.
+- `withReplyTo()` - Returns a new instance with the specified `Reply-To` address.
 - `withCc()` - Returns a new instance with the specified Cc (extra copy receiver) addresses.
 - `withBcc()` - Returns a new instance with the specified Bcc (hidden copy receiver) addresses.
 - `withSubject()` - Returns a new instance with the specified message subject.
@@ -168,8 +168,8 @@ The following getters are available to retrieve message data:
 
 - `getCharset()` - Returns the charset of this message.
 - `getFrom()` - Returns the message sender email address.
-- `getTo()` - Returns the message recipient(s) email address.
-- `getReplyTo()` - Returns the reply-to address of this message.
+- `getTo()` - Returns the email addresses of the recipients of this message.
+- `getReplyTo()` - Returns the `Reply-To` address of this message.
 - `getCc()` - Returns the Cc (extra copy receiver) addresses of this message.
 - `getBcc()` - Returns the Bcc (hidden copy receiver) addresses of this message.
 - `getSubject()` - Returns the message subject.

@@ -255,7 +255,7 @@ $config = require __DIR__ . '/../config/web.php';
 ```
 
 In Yii3, use the application template entry script as the source of truth. It loads Composer and bootstraps the
-configured application runner. Avoid recreating the old `yii\web\Application` pattern in `public/index.php`; put
+configured application runner. Avoid recreating the old `yii\web\Application` pattern in `public/index.php`. Put
 configuration in config files and dependencies in the container.
 
 See [Entry scripts](../structure/entry-script.md) and [Application workflow](../start/workflow.md).

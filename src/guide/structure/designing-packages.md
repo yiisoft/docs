@@ -496,4 +496,4 @@ Before tagging a release, test the package by itself and inside a minimal Yii ap
 `CHANGELOG.md`, and `UPGRADE.md` when behavior or configuration changes require explanation.
 
 Use [semantic versioning](https://semver.org) for public releases. After the first release, do not edit migrations that
-users may already have applied; add new migrations instead.
+users may already have applied. Add new migrations instead.

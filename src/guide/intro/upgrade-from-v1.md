@@ -3,9 +3,9 @@
 > If you haven't used Yii 1.1, you can skip this section and get directly to
 > "[getting started](../start/prerequisites.md)" section.
 
-Yii3 is not an incremental upgrade from Yii 1.1. Yii 2.0 was a full rewrite, and Yii3 changes the architecture again:
-Composer packages, namespaces, PHP 8, PSR interfaces, dependency injection, explicit routes, middleware, and separate
-packages for features that were built into the framework in Yii 1.1.
+Yii3 is not an incremental upgrade from Yii 1.1. Yii 2.0 was a full rewrite, and Yii3 changes the architecture again.
+Yii3 uses Composer packages, namespaces, PHP 8, PSR interfaces, dependency injection, explicit routes, and middleware.
+Features that Yii 1.1 built into the framework now come in separate packages.
 
 Treat this as building a new Yii3 application with the benefit of Yii 1.1 experience. Reuse the domain knowledge,
 database schema, user workflows, and selected code after refactoring. Do not try to reproduce the Yii 1.1 application
@@ -331,7 +331,7 @@ $this->redirect(['post/view', 'id' => $id]);
 ```
 
 Yii3 uses PSR-7 request and response objects and injectable services. Request input is available from
-`ServerRequestInterface`; redirects, sessions, cookies, and responses are explicit dependencies.
+`ServerRequestInterface`. Redirects, sessions, cookies, and responses are explicit dependencies.
 
 See [Request](../runtime/request.md), [Response](../runtime/response.md), [Sessions](../runtime/sessions.md), and
 [Cookies](../runtime/cookies.md).
@@ -625,7 +625,7 @@ autoloading. In Yii3:
 - replace helper calls with `yiisoft/html`, `yiisoft/arrays`, `yiisoft/strings`, or application helpers;
 - replace extensions with Composer packages;
 - rebuild custom widgets with `yiisoft/widget` or plain services/templates;
-- replace jQuery UI and Bootstrap widgets with current frontend packages or Yii3 widget packages where available.
+- replace jQuery UI and Bootstrap widgets with current front-end packages or Yii3 widget packages where available.
 
 See [Widgets](../views/widget.md).
 

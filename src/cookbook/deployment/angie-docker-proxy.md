@@ -1,9 +1,9 @@
 # Deploying Yii applications with Angie Docker Proxy
 
-[Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) is a small reverse proxy for Docker Compose projects. It runs in a separate container alongside the
-applications, reads the Docker API through the Docker socket, discovers containers using the `VIRTUAL_HOST` and
-`VIRTUAL_PORT` environment variables, generates the Angie configuration, and automatically obtains TLS certificates
-using ACME.
+[Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) is a small reverse proxy for Docker Compose projects.
+It runs in a separate container alongside your applications and reads the Docker API through the Docker socket.
+It discovers containers using the `VIRTUAL_HOST` and `VIRTUAL_PORT` environment variables.
+It generates the Angie configuration and automatically obtains TLS certificates using ACME.
 
 This approach is useful when you need to run several web applications on one server and enable HTTPS for them without
 manually editing the reverse proxy configuration for each domain.

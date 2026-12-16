@@ -3,10 +3,10 @@
 For each package, we're adding unit-tests that are run via [PHPUnit](https://phpunit.de/).
 When designing tests, the following guidelines should be taken into account.
 
-- Test class should be marked as `final` by default.
-- `@test` annotation must not be used, prefix methods with `test`.
+- Mark test classes as `final` by default.
+- Prefix test methods with `test`. Do not use the `@test` annotation.
 - The test method name must reflect the purpose of the test.
-- "should" must not be used in the test method name.
+- Do not use "should" in test method names.
 - If necessary, the test method phpdoc may describe the desired behavior.
 - The test must follow AAA: first arrange the necessary preconditions, then act, then assert expected results.
 - There must be one test case per test method that's a single AAA.

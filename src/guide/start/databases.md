@@ -9,11 +9,10 @@ There are many ways you can work with relational databases:
 - [Doctrine](https://www.doctrine-project.org/) via [Yii Doctrine package](https://github.com/stargazer-team/yii-doctrine)
 - [PDO](https://www.php.net/manual/en/book.pdo.php)
 
-For non-relational ones, there are usually official libraries available:
+Examples of official libraries for non-relational databases include the following.
 
 - [ElasticSearch](https://github.com/elastic/elasticsearch-php)
 - [Redis](https://redis.io/docs/latest/develop/clients/php/)
-- ...
 
 ## Choosing a data access approach
 
@@ -25,9 +24,9 @@ connections, commands, schema support, and a query builder. Instead of calling `
 connection as a service and inject `ConnectionInterface` where the database is needed.
 
 If you used Yii 2.0 Active Record, you can install `yiisoft/active-record`. It is useful when your model classes
-mostly describe tables and relations. For applications where Yii 2.0 Active Record classes also contain form
-validation, request scenarios, authorization checks, or business workflows, move those responsibilities to form
-models, services, and domain objects instead of putting them back into the record class.
+mostly describe tables and relations. Your Yii 2.0 Active Record classes might also handle
+form validation, request scenarios, authorization checks, or business workflows. When you migrate, move these
+responsibilities out of the record class and into form models, services, and domain objects.
 
 For most application code, put a repository or query service between the action/service layer and storage:
 
@@ -46,7 +45,7 @@ simple CRUD (create read update delete).
 ## Installing PostgreSQL
 
 You need to install PostgreSQL. If you prefer not to use Docker,
-[get the installer from official website](https://www.postgresql.org/download/), install it and create a database.
+[get the installer from official website](https://www.postgresql.org/download/), install it, and create a database.
 
 If you use Docker, it is a bit simpler. Modify `docker/dev/compose.yml`:
 
@@ -338,7 +337,7 @@ make composer require ramsey/uuid
 
 While the storage space is a bit bigger than using int, the workflow with such IDs is beneficial. Since you generate
 the ID yourself so you can define a set of related data and save it in a single transaction. 
-The entities that define this set of data in the code are often called an "aggregate".
+The entities that define this set of data in the code are often called an *aggregate*.
 
 Apply the migration with `make yii migrate:up`.
 
@@ -639,7 +638,7 @@ use Yiisoft\Yii\View\Renderer\Csrf;
 In this view we have a form that submits a request for page deletion. Handing it with `GET` is common as well,
 but it is very wrong. Since deletion changes data, it needs to be handled by one of the non-idempotent HTTP methods. 
 We use POST and a form in our example, but it could be `DELETE` and async request made with JavaScript.
-The button could be later styled properly to look similar to the "Edit".
+You can style the button later to look like the **Edit** button.
 
 ### Delete a page
 

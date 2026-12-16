@@ -83,12 +83,12 @@ There are many ways to perform it:
 
 In the composition example above, note that the `$cache` property is declared as `private`.
 
-This approach embraces composition by ensuring objects have well-defined interfaces for interaction rather than
-direct property access, making the code more maintainable and less prone to certain types of mistakes.
+With composition, objects interact through well-defined interfaces. Keeping properties private prevents direct
+access from other objects, which makes the code easier to maintain and helps prevent mistakes.
 
 This design choice provides several benefits:
 
-- **Encapsulation**: Private properties with getters/setters allow you to control access and make future changes
+- **Encapsulation**: Private properties with getters and setters allow you to control access and make future changes
   without breaking existing code.
 - **Data integrity**: Setters can validate, normalize, or format values before storing them, ensuring properties
   contain valid data.
@@ -99,9 +99,9 @@ This design choice provides several benefits:
 
 ## DI container
 
-Injecting basic dependencies is straightforward. You're choosing a place where you don't care about dependencies,
-which is usually an action handler, which you aren't going to unit-test ever, create instances of dependencies needed
-and pass these to dependent classes.
+To inject dependencies manually, choose a place where you can create them without affecting your unit tests.
+This is usually an action handler you don't plan to unit test. Create the dependencies there and pass them to
+the classes that need them.
 
 It works well when there are few dependencies overall and when there are no nested dependencies. When there are
 many and each dependency has dependencies itself, instantiating the whole hierarchy becomes a tedious process, which
@@ -148,7 +148,7 @@ final class MyService implements MyServiceInterface
 }
 ```
 
-configuration could be:
+You could use the following configuration.
 
 ```php
 return [
@@ -179,8 +179,8 @@ return [
 ];
 ```
 
-That's basically it. You define a map of interfaces to classes and define how to configure them. When an interface
-is requested in constructor or elsewhere, container creates an instance of a class and configures it as per the configuration:
+Map interfaces to classes and specify how to configure each class. When a constructor or another part of your
+application requests an interface, the container creates and configures an instance of the corresponding class.
 
 ```php
 final class MyAction
@@ -246,7 +246,7 @@ NameProvider::class => [
 In this example, you may notice `NameProvider` specified twice. The key is what you may request as dependency and the
 value is how to create it.
 
-If the configuration is tricky and requires some logic, a closure can be used:
+You can use a closure if the configuration requires extra logic.
 
 ```php
 MyServiceInterface::class => static function(ContainerInterface $container) {
@@ -309,11 +309,12 @@ final readonly class MyController
 }
 ```
 
-Since it's [yiisoft/injector](https://github.com/yiisoft/injector) that instantiates and calls action handler, it
-checks the constructor and method argument types, gets dependencies of these types from a container and passes them as
-arguments. That's usually called auto-wiring. It happens for sub-dependencies as well, that's if you don't give dependency
-explicitly, the container would check if it has such a dependency first.
-It's enough to declare a dependency you need, and it would be got from a container automatically.
+[yiisoft/injector](https://github.com/yiisoft/injector) creates the action handler and calls its method.
+It checks the parameter types of the constructor and method, gets the corresponding dependencies from the container,
+and passes them as arguments. This process is called autowiring.
+
+Autowiring also works for dependencies of dependencies. If you omit an explicit dependency, the container
+first checks whether it can supply it. In that case, you only need to declare the dependency.
 
 
 ## References

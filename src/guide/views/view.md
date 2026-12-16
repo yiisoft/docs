@@ -1,8 +1,8 @@
 # Views
 
-View is responsible for presenting data to end users. You give it a template with some placeholders and presentation
-logic and some data. The view is passing data to the template executing template logic. The end result is
-ready to be passed to end user, be it a browser, a file to download, an email to send or something else.
+A view presents data to users. You provide the data and a template with placeholders and presentation logic.
+The view passes the data to the template and runs its logic. You can send the result to a browser,
+offer it as a file to download, use it in an email, or present it in another form.
 
 ```mermaid
 flowchart LR
@@ -14,7 +14,7 @@ flowchart LR
 
 In Yii3 views are typically PHP files that contain presentation logic and HTML markup. The view system provides
 a flexible way to organize your presentation layer and supports features like layouts and partial views. Instead of
-using plain PHP templates, you can leverage one of the template engines such as [Twig](template-engines.md)
+using plain PHP templates, you can use a template engine such as [Twig](template-engines.md)
 or [Blade](https://github.com/lee-to/yii-blade).
 
 ## Installation
@@ -38,7 +38,7 @@ These packages are included by default in the `yiisoft/app` application template
 
 A view template file contains presentation logic. 
 In the `yiisoft/app` template, view files are typically stored alongside their controllers
-(e.g., `src/Web/Echo/Action.php`). Here's a simple view file example, `src/Web/Echo/template.php`:
+(for example, `src/Web/Echo/Action.php`). Here's a simple view file example, `src/Web/Echo/template.php`:
 
 ```php
 <?php

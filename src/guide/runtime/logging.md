@@ -11,7 +11,7 @@ Using the Yii logging framework involves the following steps:
  
 * Record [log messages](#log-messages) at various places in your code;
 * Configure [log targets](#log-targets) in the application configuration to filter and export log messages;
-* Examine the filtered logged messages exported by different targets (e.g. the Yii debugger).
+* Examine the filtered log messages that targets such as the Yii debugger export.
 
 In this section, the focus in on the first two steps.
 
@@ -110,8 +110,8 @@ can assume that logger is always present.
 
 A log target is an instance of a class that extends the [[\Yiisoft\Log\Target]]. It filters the log messages by their
 severity levels and categories and then exports them to some medium. For example,
-a [[\Yiisoft\Log\Target\File\FileTarget|file target]]exports the filtered log messages to a file,
-while a [[Yiisoft\Log\Target\Email\EmailTarget|email target]] exports the log messages to specified email addresses.
+a [[\Yiisoft\Log\Target\File\FileTarget|file target]] writes the filtered messages to a file.
+An [[Yiisoft\Log\Target\Email\EmailTarget|email target]] sends them to the specified email addresses.
 
 You can register many log targets in an application by configuring them through the `\Yiisoft\Log\Logger` constructor:
 
@@ -280,11 +280,11 @@ $logger->info('Text message', ['category' => 'app']);
 // (APP) [info] Text message
 ```
 
-In addition, if you're comfortable with the default message format but need to change the timestamp format
-or add custom data to the message, you can call the [[\Yiisoft\Log\Target::setTimestampFormat()|setTimestampFormat()]]
-and [[\Yiisoft\Log\Target::setPrefix()|setPrefix()]] methods. For example, the following code changes the timestamp
-format and configures a log target to prefix each log message with the current user ID
-(IP address and Session ID are removed for privacy reasons).
+You can keep the default message format and still change the timestamp format or add custom data.
+Use the [[\Yiisoft\Log\Target::setTimestampFormat()|setTimestampFormat()]]
+and [[\Yiisoft\Log\Target::setPrefix()|setPrefix()]] methods.
+The following example changes the timestamp format and prefixes each message with the current user ID.
+It omits the IP address and session ID for privacy.
 
 ```php
 $fileTarget = new \Yiisoft\Log\Target\File\FileTarget('/path/to/app.log');
@@ -333,8 +333,8 @@ $logger = new \Yiisoft\Log\Logger($targets);
 $logger->setTraceLevel(3);
 ```
 
-This application configuration sets the trace level to be 3, so each log message will be appended with at most three
-levels of the call stack at which the log message is recorded. You can also set a list of paths to exclude
+This configuration sets the trace level to 3. The logger appends up to three levels of the call stack
+to each message at the point where it logs the message. You can also set a list of paths to exclude
 from the trace by calling the [[\Yiisoft\Log\Logger::setExcludedTracePaths()|setExcludedTracePaths()]] method.
 
 ```php

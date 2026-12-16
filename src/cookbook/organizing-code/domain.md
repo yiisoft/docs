@@ -1,15 +1,14 @@
 # Domain
 
-The Domain or domain model is what makes the project unique. With requirements and terminology of the problem being solved
-in mind (the problem context), you build an abstraction that consists of entities, their relationships, and logic that
-operates these entities. To focus on the complex part of the problem, domain is, ideally, separated from
- the infrastructure part of the system (that's how to save data into a database, how to form HTTP response, etc.).
+The domain model makes a project unique. It describes entities, their relationships, and the logic that operates
+on them. Build the model around the requirements and terminology of the problem you need to solve.
+To focus on the complex parts of the problem, keep the domain model separate from infrastructure concerns
+such as saving data to a database or building an HTTP response.
 
 > [!NOTE]
-> Such isolation is suitable for complex systems. If your project domain is basically create/read/update/delete
-> for a set of records with not much complex logic, it makes no sense to apply a complex solution to a simple problem.
-> The individual concepts of domain design below could be applied separately, so make sure to check these even if your
-> project isn't that complicated. 
+> This separation suits complex systems. If your application mainly creates, reads, updates, and deletes records
+> with little business logic, a complex solution adds little value. You can still apply the following domain
+> design concepts individually.
 
 ## Bounded context
 
@@ -38,8 +37,7 @@ comparing such objects, you're checking actual values. If they match, an object 
 Aggregate is a set of domain objects such as entities and value objects and additional data that could be treated as
 a single unit. It usually represents a compound object from a domain model such as shop order or HR person dossier.
 
-One of the components of an aggregate is called a root. The root identifies an aggregate as a whole and should be used
-to access it.
+One component, the root, identifies the aggregate as a whole. Use the root to access the aggregate.
 
 ### Domain event
 
@@ -53,8 +51,8 @@ between different services.
 
 ### Service
 
-Service is a class that contains a standalone operation within the context of your domain model. See "[service 
-components](service.md)".
+Service is a class that contains a standalone operation within the context of your domain model. See [service
+components](service.md).
 
 ### Repository
 

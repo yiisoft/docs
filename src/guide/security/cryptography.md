@@ -14,10 +14,10 @@ composer install yiisoft/security
 
 ## Generating pseudorandom data
 
-Pseudorandom data are useful in many situations. For example, when resetting a password via email, you need to generate a
-token, save it to the database, and send it via email to the end user, which in turn will allow them to prove ownership of
-that account. It's important that this token be unique and hard to guess, else there is a possibility that an attacker 
-can predict the token's value and reset the user's password.
+Pseudorandom data are useful in many situations. For example, to reset a password by email, generate a token,
+save it in the database, and email it to the user. The token lets the user prove ownership of the account.
+Choose a unique token that's hard to guess. Otherwise, an attacker could predict its value and reset the user's
+password.
 
 `\Yiisoft\Security\Random` makes generating pseudorandom data simple:
 
@@ -34,11 +34,11 @@ If you need bytes or integers, use PHP functions directly:
 
 ## Encryption and decryption
 
-Yii provides convenient helper functions to encrypt/decrypt data using a secret key.
+Yii provides convenient helper functions to encrypt and decrypt data using a secret key.
 The data is passed through the encryption function so that only the person who has the secret key will be able
 to decrypt it.
-For example, you need to store some information in your database, but you need to make sure only
-the user who has the secret key can view it (even if one compromises the application database):
+For example, suppose you want to store information in a database.
+Only the user with the secret key should be able to read it, even if someone compromises the database.
 
 ```php
 $encryptedData = (new \Yiisoft\Security\Crypt())->encryptByPassword($data, $password);
@@ -101,8 +101,7 @@ try {
 
 ## Masking token length
 
-Masking a token helps to mitigate a BREACH attack by randomizing how the token outputted on each request.
-A random mask is applied to the token, making the string always unique.
+Masking helps mitigate BREACH attacks. A random mask gives the token a unique representation on each request.
 
 To mask a token:
 

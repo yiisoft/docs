@@ -26,7 +26,7 @@ Performance is a necessary condition of practicality. Software shouldn't waste m
 ### Sensible defaults and flexibility
 
 We prefer sensible defaults and conventions that users can customize.
-We seek a balance between flexibility, discipline and simplicity that meets common needs.
+We seek a balance between flexibility, discipline, and simplicity that meets common needs.
 
 ### Be practice-oriented
 

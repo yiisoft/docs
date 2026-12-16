@@ -5,8 +5,8 @@ application, this works well for grids: sorting, filtering, and pagination can u
 the page stays in place.
 
 This recipe uses `GridView` as an example because it has links and forms that naturally benefit from partial reloads.
-The same pattern works for any widget or page fragment: render the fragment separately, add htmx attributes to the
-controls that should refresh it, and return only that fragment for htmx requests.
+The same pattern works for any widget or page fragment. Render the fragment separately.
+Add htmx attributes to the controls that should refresh it and return only that fragment for htmx requests.
 
 ## Install GridView
 

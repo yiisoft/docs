@@ -17,10 +17,10 @@ private function actionProfile(\Psr\Http\Message\ServerRequestInterface $request
 }
 ```
 
-In addition to getting cookie values directly from the server request,
-you can also use the [yiisoft/request-provider](https://github.com/yiisoft/request-provider)
-package, which provides a more structured way to handle cookies through the `\Yiisoft\RequestProvider\RequestCookieProvider`.
-This approach can simplify your code and improve readability.
+You can read cookie values directly from the server request or use
+`\Yiisoft\RequestProvider\RequestCookieProvider` from the
+[yiisoft/request-provider](https://github.com/yiisoft/request-provider) package.
+The provider offers a more structured way to handle cookies that can make your code simpler and easier to read.
 
 Here’s an example of how to work with cookies using the `\Yiisoft\RequestProvider\RequestCookieProvider`:
 
@@ -183,6 +183,6 @@ You should configure each cookie to be secure. Important security settings are:
 - `httpOnly`. Setting it to `true` would prevent JavaScript to access cookie value.
 - `secure`. Setting it to `true` would prevent sending cookie via `HTTP`. It will be sent via `HTTPS` only.
 - `sameSite`, if set to either `SAME_SITE_LAX` or `SAME_SITE_STRICT` would prevent sending a cookie in cross-site
-  browsing context. `SAME_SITE_LAX` would prevent cookie sending during CSRF-prone request methods (e.g., POST, PUT,
-  PATCH, etc.). `SAME_SITE_STRICT` would prevent cookies sending for all methods.
+  browsing context. `SAME_SITE_LAX` would prevent cookie sending during CSRF-prone request methods such as POST,
+  PUT, and PATCH. `SAME_SITE_STRICT` would prevent cookies sending for all methods.
 - Sign or encrypt the value of the cookie to prevent spoofing of values if the data in the value shouldn't be tampered with.

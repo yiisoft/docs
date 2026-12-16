@@ -191,7 +191,7 @@ return [
 
 Config plugin passes the special `$params` variable to all config files. The definition uses it to configure services.
 
-The guide on ["Dependency injection and container"](di-container.md) describes
+The guide on [Dependency injection and container](di-container.md) describes
 the configuration format and the idea of dependency injection in detail.
 
 For convenience, there is a naming convention for custom string keys:
@@ -300,7 +300,7 @@ return [
 ];
 ``` 
 
-Read more about it in ["Routes"](../runtime/routing.md).
+Read more about it in [Routes](../runtime/routing.md).
 
 ### Events
 
@@ -339,7 +339,7 @@ return [
 ];
 ```
 
-Read more about it in ["Events"](events.md).
+Read more about it in [Events](events.md).
 
 
 ### Parameters

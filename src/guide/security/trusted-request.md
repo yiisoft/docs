@@ -1,9 +1,8 @@
 # Trusted request
 
-Getting user information, like a host and IP address, will work out of the box in a normal setup where a single webserver
-is used to serve the website. If your Yii application, however, runs behind a reverse proxy, you need to add
-configuration to retrieve this information as the direct client is now the proxy, and the user IP address is passed to
-the Yii application by a header set by the proxy.
+With a single web server, Yii can retrieve the host and the user's IP address without extra configuration.
+Behind a reverse proxy, the proxy is the direct client. It passes the user's IP address in a request header.
+You need to configure Yii to retrieve this information.
 
 You shouldn't blindly trust headers provided by proxies unless you explicitly trust the proxy.
 Yii supports configuring trusted proxies via the `Yiisoft\Yii\Web\Middleware\TrustedHostsNetworkResolver`.

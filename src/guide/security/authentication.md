@@ -1,8 +1,7 @@
 # Authentication
 
-Authentication is the process of verifying the identity of a user. It usually uses an identifier
-(for example, a username or an email address) and a secret token (such as a password or an access token) to judge
-if the user is the one whom he claims as. Authentication is the basis of the login feature.
+Authentication verifies a user's identity and forms the basis of login. Typically, the user provides an identifier
+such as a username or email address and a secret such as a password or access token.
 
 Yii provides an authentication framework which wires up various components to support login. To use this framework,
 you mainly need to do the following work:
@@ -135,7 +134,7 @@ final readonly class IdentityRepository implements IdentityRepositoryInterface
 ## Using `Yiisoft\User\CurrentUser`
 
 You can use `Yiisoft\User\CurrentUser` service to get current user identity.
-As any service, it could be auto-wired in either action handler constructor or method:
+Like other services, it supports autowiring in the action handler's constructor or method.
 
 ```php
 use Psr\Http\Message\ServerRequestInterface;
@@ -180,7 +179,7 @@ $user->logout();
 
 ## Protecting Routes
 
-The `Yiisoft\Auth\Middleware\Authentication` middleware can be used to restrict access to a given route to authenticated users only.
+Use `Yiisoft\Auth\Middleware\Authentication` to restrict access to a route to authenticated users.
 
 First, configure the `Yiisoft\Auth\AuthenticationMethodInterface`:
 
@@ -228,10 +227,10 @@ The user service raises a few events during the login and logout processes.
 
 
 * `\Yiisoft\User\Event\BeforeLogin`: raised at the beginning of `login()`.
-  If the event handler calls `invalidate()` on an event object, the login process will be cancelled.
+  If the event handler calls `invalidate()` on an event object, the login process will be canceled.
 * `\Yiisoft\User\Event\AfterLogin`: raised after a successful login.
 * `\Yiisoft\User\Event\BeforeLogout`: raised at the beginning of `logout()`.
-  If the event handler calls `invalidate()` on an event object, the logout process will be cancelled.
+  If the event handler calls `invalidate()` on an event object, the logout process will be canceled.
 * `\Yiisoft\User\Event\AfterLogout`: raised after a successful logout.
 
 You may respond to these events to implement features such as login audit, online user statistics. For example,

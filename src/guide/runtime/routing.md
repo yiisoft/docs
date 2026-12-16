@@ -519,10 +519,9 @@ Basic patterns are static like `/test`. That means they must match exactly in or
 
 ### Named Parameters
 
-A pattern can include one or more named parameters which are specified in the pattern in the format
-of `{ParamName:RegExp}`, where `ParamName` specifies the parameter name and `RegExp` is an optional regular
-expression used to match parameter values.
-If `RegExp` isn't specified, it means the parameter value should be a string without any slash.
+A pattern can include one or more named parameters in the form `{ParamName:RegExp}`.
+Here, `ParamName` is the parameter name and `RegExp` is an optional regular expression that matches parameter values.
+If you omit `RegExp`, the value should be a string without a slash.
 
 > [!NOTE]
 > You can only use regular expressions inside parameters. The rest of the pattern is considered plain text.

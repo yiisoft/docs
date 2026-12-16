@@ -22,7 +22,7 @@ Changelog is written for each version released. The file name is `CHANGELOG.md`.
 - Initial release.
 ```
 
-There "My package" is the name of the package, `1.0.1` is the version released followed by release date.
+In this example, `My package` is the package name. The release date follows the version number `1.0.1`.
 For each version, there are a number of lines listing the changes.
 "Bug" refers to a change type.
 The following types are used:

@@ -5,7 +5,7 @@ project. An alias must start with the `@` character to be differentiated from no
 without leading `@` will be prefixed with `@` character.
 
 Default Yii application has some aliases pre-defined in `config/params.php`. For example, the alias `@public` represents
-the web root path; `@baseUrl` represents the base URL for the currently running Web application.
+the web root path. The alias `@baseUrl` represents the base URL of the current web application.
 
 ## Defining aliases
 
@@ -133,5 +133,5 @@ If `@foo/bar` isn't defined as a root alias, the last statement would display `/
 - `@public` - application's publicly accessible directory that with `index.php`.
 - `@runtime` - the runtime path of the currently running application. Defaults to `@root/runtime`.
 - `@layout` - the directory with layouts.
-- `@resources` - directory with views, asset sources and other resources.
+- `@resources` - directory with views, asset sources, and other resources.
 - `@views` - application view templates base directory.

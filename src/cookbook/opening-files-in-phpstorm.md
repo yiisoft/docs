@@ -17,7 +17,7 @@ xdg-mime query default x-scheme-handler/jetbrains
 
 The command should print a Toolbox or JetBrains daemon desktop file, for example `jetbrainsd.desktop`.
 
-PhpStorm should be running with the project open when you click stack trace links.
+PhpStorm should be running with the project open when you select stack trace links.
 
 ## Configure error trace links
 
@@ -40,7 +40,7 @@ return [
 Replace `my-app` with the `project` value from the Toolbox URL. If the Toolbox URL uses `origin`, keep `origin` in
 the link template and use its value.
 
-After that, open a debug error page and click a file link in the stack trace.
+After that, open a debug error page and select a file link in the stack trace.
 
 ## Map Docker paths to host paths
 
