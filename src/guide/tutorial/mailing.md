@@ -6,8 +6,8 @@ content composition functionality and a basic interface for sending emails. By d
 mailer that writes email contents into a file instead of sending them. This is particularly useful during the initial
 stages of application development.
 
-To send actual emails, you can use the [Symfony Mailer](https://github.com/yiisoft/mailer-symfony) implementation, which
-is used in the examples below.
+To send emails, you can use the [Symfony Mailer](https://github.com/yiisoft/mailer-symfony) implementation.
+The following examples use this implementation.
 
 ## Configuring the Mailer
 
@@ -142,12 +142,12 @@ The `Yiisoft\Mailer\MessageInterface` provides several methods to customize your
 
 - `withCharset()` - Returns a new instance with the specified charset.
 - `withFrom()` - Returns a new instance with the specified sender email address.
-- `withTo()` - Returns a new instance with the specified recipient(s) email address.
-- `withReplyTo()` - Returns a new instance with the specified reply-to address.
+- `withTo()` - Returns a new instance with the specified email addresses for one or more recipients.
+- `withReplyTo()` - Returns a new instance with the specified `Reply-To` address.
 - `withCc()` - Returns a new instance with the specified Cc (extra copy receiver) addresses.
 - `withBcc()` - Returns a new instance with the specified Bcc (hidden copy receiver) addresses.
 - `withSubject()` - Returns a new instance with the specified message subject.
-- `withDate()` - Returns a new instance with the specified date when the message was sent.
+- `withDate()` - Returns a new instance with the specified send date.
 - `withPriority()` - Returns a new instance with the specified priority of this message.
 - `withReturnPath()` - Returns a new instance with the specified return-path (the bounce address) of this message.
 - `withSender()` - Returns a new instance with the specified actual sender email address.
@@ -168,12 +168,12 @@ The following getters are available to retrieve message data:
 
 - `getCharset()` - Returns the charset of this message.
 - `getFrom()` - Returns the message sender email address.
-- `getTo()` - Returns the message recipient(s) email address.
-- `getReplyTo()` - Returns the reply-to address of this message.
+- `getTo()` - Returns the email addresses of the recipients of this message.
+- `getReplyTo()` - Returns the `Reply-To` address of this message.
 - `getCc()` - Returns the Cc (extra copy receiver) addresses of this message.
 - `getBcc()` - Returns the Bcc (hidden copy receiver) addresses of this message.
 - `getSubject()` - Returns the message subject.
-- `getDate()` - Returns the date when the message was sent, or null if it wasn't set.
+- `getDate()` - Returns the send date of the message, or `null` if you haven't set it.
 - `getPriority()` - Returns the priority of this message.
 - `getReturnPath()` - Returns the return-path (the bounce address) of this message.
 - `getSender()` - Returns the message actual sender email address.
@@ -223,10 +223,11 @@ return new \Yiisoft\Mailer\Message(
         );
 ```
 
-In your view or layout template, you can reference the embedded image using its CID:
+In your view or layout template, reference the embedded image by its CID.
+For a logo that identifies the sender, use the sender's name as the alternative text.
 
 ```php
-<img src="<?= $logoCid; ?>">
+<img alt="Example Company" src="<?= $logoCid; ?>">
 ```
 
 ## Sending a Message

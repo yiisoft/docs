@@ -1,0 +1,7 @@
+extends: existence
+message: "Omit the final punctuation in this heading."
+level: warning
+scope: heading
+nonword: true
+tokens:
+  - '[.!]$'

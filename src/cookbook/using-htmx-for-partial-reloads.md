@@ -5,8 +5,8 @@ application, this works well for grids: sorting, filtering, and pagination can u
 the page stays in place.
 
 This recipe uses `GridView` as an example because it has links and forms that naturally benefit from partial reloads.
-The same pattern works for any widget or page fragment: render the fragment separately, add htmx attributes to the
-controls that should refresh it, and return only that fragment for htmx requests.
+The same pattern works for any widget or page fragment. Render the fragment separately.
+Add htmx attributes to the controls that should refresh it and return only that fragment for htmx requests.
 
 ## Install GridView
 
@@ -361,8 +361,8 @@ The `Vary` header matters when a browser, proxy, or CDN caches responses. The sa
 
 ## Try it
 
-Open the list page and use sorting, filtering, or pagination. The browser URL should change, and only the grid HTML
-should be replaced.
+Open the list page and use sorting, filtering, or pagination. The browser URL should change,
+and htmx should replace only the grid HTML.
 
 In the browser developer tools, the htmx requests should include the `HX-Request` header. Their responses should contain
 only the grid container.

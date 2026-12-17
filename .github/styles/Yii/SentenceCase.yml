@@ -1,0 +1,7 @@
+extends: existence
+message: "Capitalize the first word of the paragraph."
+level: suggestion
+scope: paragraph & ~list
+nonword: true
+tokens:
+  - '\A(?!htmx\b)[a-z][a-z-]*(?=\s+[A-Za-z])'

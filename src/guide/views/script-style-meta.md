@@ -1,4 +1,4 @@
-# Scripts, styles and meta tags
+# Scripts, styles, and meta tags
 
 Modern web applications require careful management of CSS styles, JavaScript code, and HTML meta tags.
 Yii3 provides a comprehensive system for registering and organizing these resources through the `WebView` class,
@@ -11,14 +11,14 @@ The `WebView` class extends the basic `View` class with web-specific functionali
 - Register CSS files and inline styles
 - Register JavaScript files and inline scripts  
 - Manage HTML meta tags and link tags
-- Control the position where resources are rendered
+- Control where resources appear in the output
 - Handle dependencies between resources
 
 ## CSS management
 
 ### Registering CSS Files
 
-You can register CSS files to be included in your HTML pages:
+You can register CSS files to include in your HTML pages.
 
 ```php
 <?php
@@ -192,7 +192,7 @@ $this->registerScriptTag($scriptTag, WebView::POSITION_END);
 
 ## Position Constants
 
-Resources can be positioned at different locations in the HTML document:
+You can place resources at different positions in the HTML document.
 
 ```php
 use Yiisoft\View\WebView;
@@ -213,7 +213,7 @@ WebView::POSITION_READY
 WebView::POSITION_LOAD
 ```
 
-Example layout showing where each position is rendered:
+This example layout shows where each position appears.
 
 ```php
 <?php
@@ -481,7 +481,7 @@ $this->registerJsVar('userPermissions', [
 4. **Optimize loading**: Use `async` and `defer` attributes for non-critical JavaScript
 5. **Group related resources**: Keep related CSS and JS files together
 6. **Use CDNs wisely**: Balance performance with reliability
-7. **Validate meta tags**: Ensure proper SEO meta tags are set
+7. **Validate meta tags**: Check that the page includes the correct SEO meta tags
 8. **Consider security**: Be careful with inline scripts and CSP policies
 
 ## Working with Asset Bundles

@@ -1,8 +1,6 @@
 # 017 - Tags
 
-Unlike regular classes, tags are used in view templates, so syntax is important.
-It should be both easy to write, easy to read and not too verbose because similar constructs
-are meant to be used over and over again.
+Template authors use tags repeatedly in views. Keep tag syntax concise and easy to read and write.
 
 ## Class names
 
@@ -11,10 +9,10 @@ are meant to be used over and over again.
 
 ## Inheritance
 
-Inheritance is allowed with some restrictions:
+You can use inheritance with the following restrictions.
 
 - If a class isn't abstract, it should be final.
-- Hierarchy should be kept as linear as possible.
+- Keep the hierarchy as linear as possible.
 
 ## Immutability
 
@@ -34,4 +32,4 @@ Tags should:
 
 ### Boolean flags
 
-The method that corresponds to the boolean attribute should be named after the attribute and accept a boolean flag argument. 
+Name the method after the boolean attribute and give it a boolean flag argument.

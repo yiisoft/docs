@@ -2,8 +2,8 @@
 
 Code reviews are essential for the success of the project and are as important as contributing code.
 
-Reviews are handled via GitHub pull requests. When the request is ready for review, the "status: code review" label is 
-added to it.
+We review changes in GitHub pull requests. When a pull request is ready for review,
+it gets the "status: code review" label.
 
 [A full list of pull requests that need review](https://github.com/search?q=org%3Ayiisoft+label%3A"status%3Acode+review"&state=open&type=Issues)
 is available at GitHub.
@@ -14,7 +14,7 @@ is available at GitHub.
 - Does the pull request make sense overall?
 - Run tests and/or application using code from the pull request. Are these OK? 
 - Read all lines of code in the pull request.
-- Could it be done simpler?
+- Is there a simpler way to do this?
 - Are there security issues?
 - Are there performance issues?
 - When leaving comments, be polite.

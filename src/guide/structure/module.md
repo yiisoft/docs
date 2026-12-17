@@ -7,8 +7,9 @@ boundary, not a required base class. A module can be:
 - a [Composer package](package.md) installed into `vendor/`;
 - code that starts in the application and is later extracted into a package.
 
-Use a module when a group of actions, domain services, repositories, event handlers, views, assets, commands, and
-related configuration changes together and has a name that makes sense to the business.
+Use a module for code and configuration that change together and have a common name that makes sense to the business.
+A module can group actions, domain services, repositories, event handlers, views, assets, commands,
+and their configuration.
 
 For example, a blog module can live in an application as:
 
@@ -34,7 +35,7 @@ Keep module code together by context first and by technical type second. This is
 larger application-structure boundary. Prefer `App\Blog\Post\PostRepositoryInterface` over a global
 `App\Repository\PostRepositoryInterface` when the repository belongs to blog posts only.
 
-Treat module classes as a public API only when another module is expected to use them. Good public API classes are
+Treat module classes as a public API only when you expect another module to use them. Good public API classes are
 usually:
 
 - commands or queries that express a use case;
@@ -51,7 +52,7 @@ class, or an event.
 Put an interface where the contract belongs:
 
 - If the interface describes a capability provided by a module, place it in that module. For example,
-  `App\Blog\Post\PostRepositoryInterface` belongs to the blog module because it describes how blog posts are read.
+  `App\Blog\Post\PostRepositoryInterface` belongs to the blog module because it describes how to read blog posts.
 - If the interface describes what a module needs from the outside world, place it in the consuming module. For example,
   `App\Order\Customer\CustomerVerifierInterface` belongs to the order module if orders only need a yes-or-no customer
   check. The customer module, an application adapter, or a package can provide the implementation.
@@ -206,7 +207,7 @@ composer yii-config-rebuild
 Application modules use the same configuration groups as packages. The difference is where the configuration lives:
 
 - application module configuration lives in the root application under `config/`;
-- package module configuration lives in the package and is declared in `extra.config-plugin`.
+- the package stores its own module configuration and declares it in `extra.config-plugin`.
 
 Common locations for application module configuration are:
 
@@ -250,7 +251,7 @@ Choose the smallest coupling that supports the behavior:
 - Use constructor injection with an interface for a direct synchronous call.
 - Use an event when the producer should not know who reacts to something that happened.
 - Use an application service or use case class when orchestration belongs outside both modules.
-- Use a package when the module must be reused by more than one application.
+- Use a package when several applications need to reuse the module.
 
 Avoid service locator calls and global state inside module classes. Let actions, commands, and services receive their
 dependencies through constructors so module boundaries stay visible in code and testable in isolation.

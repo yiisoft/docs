@@ -1,8 +1,7 @@
 # Service components
 
-Application may get complicated, so it makes sense to extract focused parts of business logic
-or infrastructure into service components. They're typically injected into other components or action handlers.
-It's usually done via autowiring:
+As your application grows, move focused pieces of business logic or infrastructure code into service components.
+You can then inject these services into other components or action handlers, usually through autowiring.
 
 ```php
 public function actionIndex(CurrentRoute $route, MyService $myService): ResponseInterface
@@ -35,23 +34,22 @@ final readonly class MyService
 }
 ```
 
-Services either perform a task or return data. They're created once, put into a DI container and then could be used
-multiple times. Because of that, it's a good idea to keep your services stateless that's both service itself and any of
-its dependencies shouldn't hold state. You can ensure it by using `readonly` PHP keyword at class level. 
+Services either perform a task or return data. You can create a service once, put it in a DI container,
+and reuse it many times. For this reason, keep both the service and its dependencies stateless.
+You can use the PHP `readonly` keyword at the class level to help with this.
 
 ## Service dependencies and configuration
 
-Services should always define all their dependencies on other services via `__construct()`. It both allows you to use
-a service right away after it's created and serves as an indicator of a service doing too much if there are too many
-dependencies.
+Always declare all dependencies on other services in `__construct()`. This makes the service ready to use
+as soon as you create it. Too many dependencies can indicate that the service does too much.
 
-- After the service is created, it shouldn't be re-configured in runtime.
-- DI container instance usually **shouldn't** be injected as a dependency. Prefer concrete interfaces.
-- In case of complicated or "heavy" initialization, try to postpone it until the service method is called.  
+- Once you create a service, avoid reconfiguring it at runtime.
+- You usually **shouldn't** inject the DI container as a dependency. Prefer concrete interfaces.
+- If initialization is complex or expensive, try to defer it until the first call to the service method.
 
-The same is valid for configuration values. They should be provided as a constructor argument. Related values could be
-grouped together into value objects. For example, database connection usually requires DSN string, username and password.
-These three could be combined into Dsn class:
+Pass configuration values as constructor arguments too. You can group related values into value objects.
+For example, a database connection usually requires a DSN string, a username, and a password.
+You can combine these three values in a `Dsn` class.
 
 ```php
 final readonly class Dsn
@@ -95,9 +93,8 @@ final readonly class PostPersister
 }
 ```
 
-There's a service that is saving posts into permanent storage such as a database. An object allowing
-communication with a concrete storage is always the same, so it's injected using constructor while the post saved
-could vary, so it's passed as a method argument.
+This service saves posts to persistent storage such as a database. The storage object stays the same,
+so you inject it through the constructor. The post can change with each call, so you pass it as a method argument.
 
 ## Is everything a service?
 

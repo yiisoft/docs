@@ -6,7 +6,7 @@ For API endpoints, the usual flow is:
 * Parse the request body when the client sends JSON.
 * Map request data to a typed input object.
 * Validate the input object.
-* Return a response whose data is formatted as JSON.
+* Return a response with the data in JSON format.
 
 This guide assumes that you use the [API application template](https://github.com/yiisoft/app-api).
 It already includes request body parsing, request input resolving, JSON data responses, and presenter examples.
@@ -277,7 +277,7 @@ curl -X POST http://localhost:8080/posts \
     -d '{"title":"First post","content":"Text"}'
 ```
 
-Validation errors are returned as JSON with HTTP status `422 Unprocessable Entity`.
+The application returns validation errors as JSON with HTTP status `422 Unprocessable Entity`.
 Successful creation usually returns `201 Created`.
 
 ## Existing applications
@@ -294,8 +294,8 @@ If you use Docker:
 make composer require yiisoft/input-http yiisoft/request-body-parser yiisoft/data-response
 ```
 
-In `config/web/di/application.php`, add `RequestBodyParser` before `Router` so JSON requests are parsed before
-actions run:
+In `config/web/di/application.php`, add `RequestBodyParser` before `Router` so the parser processes JSON requests
+before actions run.
 
 ```php
 use Yiisoft\Request\Body\RequestBodyParser;

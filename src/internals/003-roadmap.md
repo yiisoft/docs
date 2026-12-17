@@ -1,10 +1,10 @@
 # 003 — Roadmap
 
-We want Yii 3 to:
+We want Yii3 to:
 
 - Not limit a developer to choosing architecture. Allow anything from "classic" MVC to DDD.
-- Be based on the best practices such as SOLID, GRASP, etc. and teach them to the community.
-- Keep the most good things from Yii 2.
+- Follow best practices such as SOLID and GRASP and teach them to the community.
+- Keep the most good things from Yii2.
 - Be more open to the global PHP community and infrastructure.
 
 ## PSRs compliance
@@ -82,7 +82,7 @@ Implemented as a [separate package that isn't dependent on a framework](https://
 
 ## Stricter types
 
-- [x] Make sure type hinting is used everywhere.
+- [x] Use type hints everywhere.
 - [x] Make sure types are as definitive as possible. Avoid varying types if possible.
 
 ## Single application template
@@ -117,7 +117,7 @@ Implemented as a [separate package that isn't dependent on a framework](https://
 ## Console
 
 - [x] Separate web and console application
-- [x] Possibly eliminate base application (still needed)
+- [x] Consider removing the base application (still needed)
 - [x] Create an interface for the console (using Symfony one)
 - [x] Implementation may be one of the popular ones (using Symfony one)
 - [x] Ensure application can add commands via config
@@ -126,11 +126,11 @@ Implemented as a [separate package that isn't dependent on a framework](https://
 
 - [ ] Follow best practices.
 - [ ] Don't use the "MVC" term.
-- [ ] Upgrading from Yii 2.
+- [ ] Upgrading from Yii2.
 
 ## RBAC
 
-RBAC is implemented as [a framework-independent package](https://github.com/yiisoft/rbac).
+Yii provides RBAC as [a framework-independent package](https://github.com/yiisoft/rbac).
 
 - [x] Finish refactoring.
 - [x] Make sure it follows best practices.
@@ -138,7 +138,7 @@ RBAC is implemented as [a framework-independent package](https://github.com/yiis
 
 ## View
 
-View is implemented as [framework-independent package](https://github.com/yiisoft/view).
+Yii provides View as [a framework-independent package](https://github.com/yiisoft/view).
 
 - [x] Finish refactoring ([see issues](https://github.com/yiisoft/view/issues)).
 - [x] Port widgets.

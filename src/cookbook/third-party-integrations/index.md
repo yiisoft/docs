@@ -5,7 +5,7 @@ This is a collection of community-contributed guides for integrating third-party
 - The Yii community creates the guides.
 - Yii core team members curate and edit it.
 
-Feel free to pull-request your own writings. Team members will review it, give feedback and merge the best possible way.
+Submit your article in a pull request. Team members will review it, give feedback, and decide how to merge it.
 
 ---
 

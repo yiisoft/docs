@@ -8,23 +8,23 @@ The safe rule is:
 
 1. Apply database changes that are compatible with the current production code.
 2. Deploy code that starts using these database changes.
-3. Remove obsolete database structures only after every old application instance is gone.
+3. Remove obsolete database structures only after you retire all instances of the old application version.
 
 This is often called the expand and contract pattern. First expand the schema so both versions can use it. Then move
 the application code. Finally contract the schema in a later deployment.
 
 ## Why this matters
 
-During a rolling update, requests may be served by different versions of the application:
+During a rolling update, different versions of the application may serve requests.
 
 - old code that does not know about the new schema;
 - new code that expects the new schema;
 - background workers that may lag behind web instances;
 - scheduled commands that may run during deployment.
 
-If a migration drops or renames a column before all old instances stop using it, old code fails. If code that requires a
-new column is deployed before the column exists, new code fails. The migration plan must keep every intermediate state
-valid.
+If a migration drops or renames a column before all old instances stop using it, the old code fails.
+If you deploy code that requires a new column before the column exists, the new code fails.
+The migration plan must keep every intermediate state valid.
 
 ## Deployment flow
 
@@ -60,7 +60,7 @@ public function up(MigrationBuilder $b): void
 
 Then deploy code that writes and reads `display_name`.
 
-If the column must eventually be required:
+If you plan to make the column mandatory, follow these steps.
 
 1. Add it as nullable.
 2. Deploy code that writes it for new and updated rows.
@@ -77,7 +77,7 @@ change instead:
 1. Add the new column.
 2. Backfill it from the old column.
 3. Deploy code that writes both columns and reads the new column with a fallback to the old one.
-4. Wait until all old code is gone.
+4. Wait until no application instance, worker, or scheduled command can run the old code.
 5. Deploy code that uses only the new column.
 6. Drop the old column in a later cleanup migration.
 
@@ -101,7 +101,7 @@ on the exact database engine and version before applying it.
 Dropping is a cleanup step, not the first step:
 
 1. Deploy code that no longer reads or writes the column or table.
-2. Confirm that old application instances, workers, and scheduled commands are stopped.
+2. Confirm that all processes running the old code have stopped and no worker or scheduled command can restart it.
 3. Confirm that no external reporting or maintenance scripts depend on it.
 4. Drop it in a separate migration.
 
@@ -138,7 +138,7 @@ Data migrations that touch many rows should be safe to run while the application
 - store progress when a backfill is too large for a single migration run.
 
 For very large backfills, use a console command or background job after the schema migration. The schema migration should
-prepare the database; the background process should move the data gradually.
+prepare the database. The background process should move the data gradually.
 
 ## Reverting
 
@@ -157,8 +157,8 @@ A practical rollback plan is:
 Before applying a production migration, verify that:
 
 - the current production code works after the migration;
-- the new code works before and after all instances are updated;
-- old workers and scheduled commands are covered;
+- the new code works before and after you update all instances;
+- the plan accounts for old workers and scheduled commands;
 - inserts and updates keep required columns valid in every deployment phase;
 - long-running schema operations will not block production traffic unexpectedly;
 - cleanup happens in a separate release after the rollout is complete.
