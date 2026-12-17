@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-17 11:06+0000\n"
+"POT-Creation-Date: 2026-12-17 22:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -204,6 +204,13 @@ msgstr ""
 msgid ""
 "You can use packages with different major versions together as long as "
 "they're compatible."
+msgstr ""
+
+#. type: Plain text
+#: ../src/internals/000-packages.md
+msgid ""
+"See the [deprecation policy](026-deprecation-policy.md) for when to "
+"deprecate or remove a public API."
 msgstr ""
 
 #. type: Title ##

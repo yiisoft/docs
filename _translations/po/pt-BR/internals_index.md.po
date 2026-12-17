@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-17 12:20+0000\n"
+"POT-Creation-Date: 2026-12-17 22:55+0000\n"
 "PO-Revision-Date: 2026-04-05 07:15+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -160,4 +160,9 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/internals/index.md
 msgid "[025 — Translation](025-translation.md) - Translating the Yii3 documentation"
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/internals/index.md
+msgid "[026 — Deprecation policy](026-deprecation-policy.md) - Deprecating and removing public APIs"
 msgstr ""

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-17 11:06+0000\n"
+"POT-Creation-Date: 2026-12-17 22:55+0000\n"
 "PO-Revision-Date: 2026-01-27 22:23+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -74,7 +74,9 @@ msgstr "[Cycle](https://github.com/cycle) через [пакет Yii Cycle](http
 
 #. type: Bullet: '- '
 #: ../src/guide/start/databases.md
-msgid "[Doctrine](https://www.doctrine-project.org/) via [Yii Doctrine package](https://github.com/stargazer-team/yii-doctrine)"
+#, fuzzy
+#| msgid "[Doctrine](https://www.doctrine-project.org/) via [Yii Doctrine package](https://github.com/stargazer-team/yii-doctrine)"
+msgid "[Doctrine ORM](https://www.doctrine-project.org/) with [direct integration](../../cookbook/third-party-integrations/doctrine-orm.md) or via the [Yii Doctrine package](https://github.com/stargazer-team/yii-doctrine)"
 msgstr "[Doctrine](https://www.doctrine-project.org/) через [пакет Yii Doctrine](https://github.com/stargazer-team/yii-doctrine)"
 
 #. type: Bullet: '- '

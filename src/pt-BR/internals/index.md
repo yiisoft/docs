@@ -49,3 +49,5 @@ desenvolver os pacotes do Yii.
 - [024 — Middleware](024-middleware.md) - Middleware failure handlers
 - [025 — Translation](025-translation.md) - Translating the Yii3
   documentation
+- [026 — Deprecation policy](026-deprecation-policy.md) - Deprecating and
+  removing public APIs

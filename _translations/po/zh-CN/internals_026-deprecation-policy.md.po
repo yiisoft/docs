@@ -1,0 +1,117 @@
+# Language zh-CN translations for PACKAGE package
+# Copyright (C) 2026 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-17 22:55+0000\n"
+"PO-Revision-Date: 2026-12-17 22:55+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: zh-CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. type: Title #
+#: ../src/internals/026-deprecation-policy.md
+#, no-wrap
+msgid "026 — Deprecation policy"
+msgstr ""
+
+#. type: Plain text
+#: ../src/internals/026-deprecation-policy.md
+msgid "A deprecated API still works, but the package may remove it in a future major release. Check the PHPDoc and the package's `CHANGELOG.md` for migration instructions. You can usually migrate within the same major version.  Before upgrading to a new major version, check the package's `UPGRADE.md` for removals and other breaking changes."
+msgstr ""
+
+#. type: Title ##
+#: ../src/internals/026-deprecation-policy.md
+#, fuzzy, no-wrap
+#| msgid "When to disable CSRF protection"
+msgid "When to deprecate"
+msgstr "何时禁用 CSRF 保护"
+
+#. type: Plain text
+#: ../src/internals/026-deprecation-policy.md
+msgid "This policy covers the public API of each [stable package](000-packages.md#versions), including documented configuration options and behavior. It excludes code marked `@internal`."
+msgstr ""
+
+#. type: Plain text
+#: ../src/internals/026-deprecation-policy.md
+msgid "Introduce deprecations in a minor or major release. Keep the deprecated API working for the rest of that major version. For example, an API deprecated in `2.3.0` must keep working in all later `2.x` releases. You can remove it in `3.0.0` or a later major release. You don't need to wait for another minor release."
+msgstr ""
+
+#. type: Plain text
+#: ../src/internals/026-deprecation-policy.md
+msgid "Whenever practical, deprecate an API before removing it and offer a replacement in the same release or earlier.  If advance deprecation is impractical, you can make a breaking change directly in a major release. For example, the old and new behaviors may be incompatible. Explain how to migrate in the [upgrade guide](021-changelog-upgrade.md#upgrade)."
+msgstr ""
+
+#. type: Title ##
+#: ../src/internals/026-deprecation-policy.md
+#, fuzzy, no-wrap
+#| msgid "How to participate"
+msgid "How to deprecate"
+msgstr "如何参与"
+
+#. type: Bullet: '1. '
+#: ../src/internals/026-deprecation-policy.md
+msgid "Add `@deprecated` to the declaration's PHPDoc. Explain what to use instead or how to stop using the feature."
+msgstr ""
+
+#. type: Bullet: '2. '
+#: ../src/internals/026-deprecation-policy.md
+msgid "Add a `Chg` entry with migration steps to the [changelog](021-changelog-upgrade.md#changelog). Include the version in PHPDoc if you know it."
+msgstr ""
+
+#. type: Bullet: '3. '
+#: ../src/internals/026-deprecation-policy.md
+msgid "Update affected examples to use the replacement. Keep tests for the old behavior while the package supports it."
+msgstr ""
+
+#. type: Plain text
+#: ../src/internals/026-deprecation-policy.md
+msgid "For example, in `yiisoft/db-migration`, replacing `MigrationBuilder::batchInsert()` also changes the argument order.  Mention this in the deprecation message."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/internals/026-deprecation-policy.md
+#, no-wrap
+msgid ""
+"/**\n"
+" * @deprecated Use {@see MigrationBuilder::insertBatch()} with `$rows` before `$columns`.\n"
+" */\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/internals/026-deprecation-policy.md
+msgid "If you deprecate only a parameter, an option, or a specific value, document the change next to that item.  Leave the method itself unmarked. For example, `yiisoft/hydrator` deprecates only the `..` range syntax in the `characters` parameter of `Trim`. Users can replace `'0..9'` with `'0123456789'`."
+msgstr ""
+
+#. type: Plain text
+#: ../src/internals/026-deprecation-policy.md
+msgid "Use PHPDoc by default. If static analysis can't identify a deprecated use, you may trigger `E_USER_DEPRECATED` only for that use. Name the deprecated usage and explain how to migrate."
+msgstr ""
+
+#. type: Title ##
+#: ../src/internals/026-deprecation-policy.md
+#, no-wrap
+msgid "How to remove a deprecated API"
+msgstr ""
+
+#. type: Plain text
+#: ../src/internals/026-deprecation-policy.md
+msgid "When you remove the API, list the removal in `CHANGELOG.md` and give migration instructions in `UPGRADE.md`.  For a change in argument order, show both calls."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/internals/026-deprecation-policy.md
+#, no-wrap
+msgid ""
+"// Before\n"
+"$builder->batchInsert($table, $columns, $rows);\n"
+"\n"
+"// After\n"
+"$builder->insertBatch($table, $rows, $columns);\n"
+msgstr ""

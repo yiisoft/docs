@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-17 11:06+0000\n"
+"POT-Creation-Date: 2026-12-17 22:55+0000\n"
 "PO-Revision-Date: 2026-09-25 14:35+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -41,6 +41,11 @@ msgstr ""
 #. type: Plain text
 #: ../src/cookbook/third-party-integrations/index.md
 msgid "Submit your article in a pull request. Team members will review it, give feedback, and decide how to merge it."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/cookbook/third-party-integrations/index.md
+msgid "[Using Doctrine ORM with Yii3](doctrine-orm.md)"
 msgstr ""
 
 #. type: Bullet: '- '

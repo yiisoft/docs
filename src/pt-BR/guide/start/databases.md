@@ -7,8 +7,10 @@ aplicação.  Há muitas formas de trabalhar com bancos de dados relacionais:
 - [Yii Active Record](https://github.com/yiisoft/active-record)
 - [Cycle](https://github.com/cycle) pelo [pacote Yii
   Cycle](https://github.com/yiisoft/yii-cycle)
-- [Doctrine](https://www.doctrine-project.org/) pelo [pacote Yii
-  Doctrine](https://github.com/stargazer-team/yii-doctrine)
+- [Doctrine ORM](https://www.doctrine-project.org/) with [direct
+  integration](../../cookbook/third-party-integrations/doctrine-orm.md) or
+  via the [Yii Doctrine
+  package](https://github.com/stargazer-team/yii-doctrine)
 - [PDO](https://www.php.net/manual/en/book.pdo.php)
 
 Examples of official libraries for non-relational databases include the

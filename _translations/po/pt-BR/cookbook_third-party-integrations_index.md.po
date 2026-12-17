@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-17 11:06+0000\n"
+"POT-Creation-Date: 2026-12-17 22:55+0000\n"
 "PO-Revision-Date: 2026-10-07 20:23+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -42,6 +42,11 @@ msgstr "Os guias são criados pela comunidade Yii."
 #| msgid "Feel free to pull-request your own writings. Team members will review it, give feedback and merge the best possible way."
 msgid "Submit your article in a pull request. Team members will review it, give feedback, and decide how to merge it."
 msgstr "Fique à vontade para enviar seus próprios textos via pull request. Os membros do time vão revisar, dar feedback e fazer o merge da melhor forma possível."
+
+#. type: Bullet: '- '
+#: ../src/cookbook/third-party-integrations/index.md
+msgid "[Using Doctrine ORM with Yii3](doctrine-orm.md)"
+msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/cookbook/third-party-integrations/index.md

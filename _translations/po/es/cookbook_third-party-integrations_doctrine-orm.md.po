@@ -1,0 +1,318 @@
+# Spanish translations for PACKAGE package
+# Copyright (C) 2026 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-17 22:55+0000\n"
+"PO-Revision-Date: 2026-12-17 22:55+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. type: Title #
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, no-wrap
+msgid "Using Doctrine ORM with Yii3"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "This recipe stores an author and a profile in SQLite. You'll configure Doctrine once for both Yii and the Doctrine console, then load an author by email through a repository."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "Start with the [Yii application template](https://github.com/yiisoft/app), PHP 8.4 or later, the `pdo_sqlite` extension, and a writable `runtime` directory. Run the following command in the project root."
+msgstr ""
+
+#. type: Fenced code block (shell)
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, fuzzy, no-wrap
+#| msgid "composer require vendor/blog\n"
+msgid "composer require \"doctrine/orm:^3.6\" symfony/cache\n"
+msgstr "composer require vendor/blog\n"
+
+#. type: Title ##
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, fuzzy, no-wrap
+#| msgid "Introduction +"
+msgid "Configure the entity manager"
+msgstr "Introducción"
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "Create `config/common/di/doctrine.php`. The template includes this directory in the shared `di` configuration group, so both web and console applications can inject `EntityManagerInterface`."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, no-wrap
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use Doctrine\\DBAL\\DriverManager;\n"
+"use Doctrine\\ORM\\EntityManager;\n"
+"use Doctrine\\ORM\\EntityManagerInterface;\n"
+"use Doctrine\\ORM\\ORMSetup;\n"
+"\n"
+"return [\n"
+"    EntityManagerInterface::class => static function (): EntityManagerInterface {\n"
+"        $root = dirname(__DIR__, 3);\n"
+"        $config = ORMSetup::createAttributeMetadataConfig(\n"
+"            paths: [$root . '/src/Entity'],\n"
+"            isDevMode: true,\n"
+"        );\n"
+"        $config->enableNativeLazyObjects(true);\n"
+"\n"
+"        $connection = DriverManager::getConnection([\n"
+"            'driver' => 'pdo_sqlite',\n"
+"            'path' => $root . '/runtime/authors.sqlite',\n"
+"        ]);\n"
+"\n"
+"        return new EntityManager($connection, $config);\n"
+"    },\n"
+"];\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "Run `composer yii-config-rebuild` to include the new file in the configuration merge plan."
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "Doctrine reads mapping attributes from `src/Entity`. Native lazy objects let Doctrine load a related entity on demand even when its class is final. This example uses development mode for local work. For production, disable development mode and configure a persistent [cache](https://www.doctrine-project.org/projects/doctrine-orm/en/current/reference/caching.html)."
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, fuzzy, no-wrap
+#| msgid "authentication"
+msgid "Map the entities"
+msgstr "autenticación (authentication)"
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "Create `src/Entity/Profile.php`. Doctrine assigns the ID when it inserts the row."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, no-wrap
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"namespace App\\Entity;\n"
+"\n"
+"use Doctrine\\ORM\\Mapping as ORM;\n"
+"\n"
+"#[ORM\\Entity]\n"
+"final class Profile\n"
+"{\n"
+"    #[ORM\\Id]\n"
+"    #[ORM\\GeneratedValue]\n"
+"    #[ORM\\Column]\n"
+"    private ?int $id = null;\n"
+"\n"
+"    public function __construct(\n"
+"        #[ORM\\Column]\n"
+"        public readonly string $displayName,\n"
+"    ) {}\n"
+"}\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "Create `src/Entity/Author.php`. The database enforces two constraints. Each email address can occur only once, and two authors can't share a profile."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, no-wrap
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"namespace App\\Entity;\n"
+"\n"
+"use Doctrine\\ORM\\Mapping as ORM;\n"
+"\n"
+"#[ORM\\Entity]\n"
+"final class Author\n"
+"{\n"
+"    #[ORM\\Id]\n"
+"    #[ORM\\GeneratedValue]\n"
+"    #[ORM\\Column]\n"
+"    private ?int $id = null;\n"
+"\n"
+"    public function __construct(\n"
+"        #[ORM\\Column(unique: true)]\n"
+"        public readonly string $email,\n"
+"        #[ORM\\OneToOne(cascade: ['persist'])]\n"
+"        #[ORM\\JoinColumn(nullable: false, unique: true)]\n"
+"        public readonly Profile $profile,\n"
+"    ) {}\n"
+"}\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "`Author` owns the [one-to-one association](https://www.doctrine-project.org/projects/doctrine-orm/en/current/reference/association-mapping.html#one-to-one-unidirectional).  Its table holds the foreign key. With `cascade: ['persist']`, persisting a new author also persists its new profile."
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, no-wrap
+msgid "Set up the Doctrine console"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "Doctrine ORM 3 uses a [console entry script](https://www.doctrine-project.org/projects/doctrine-orm/en/current/reference/tools.html)  in place of the older `cli-config.php`. Create `doctrine-bootstrap.php` in the project root for the standalone scripts in this recipe. It loads only the Doctrine definitions and uses the same database file as Yii."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, no-wrap
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use Yiisoft\\Di\\Container;\n"
+"use Yiisoft\\Di\\ContainerConfig;\n"
+"\n"
+"require __DIR__ . '/vendor/autoload.php';\n"
+"\n"
+"$definitions = require __DIR__ . '/config/common/di/doctrine.php';\n"
+"return new Container(ContainerConfig::create()->withDefinitions($definitions));\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "Create `doctrine.php` next to it and pass the entity manager to Doctrine's console runner."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, no-wrap
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use Doctrine\\ORM\\EntityManagerInterface;\n"
+"use Doctrine\\ORM\\Tools\\Console\\ConsoleRunner;\n"
+"use Doctrine\\ORM\\Tools\\Console\\EntityManagerProvider\\SingleManagerProvider;\n"
+"\n"
+"$container = require __DIR__ . '/doctrine-bootstrap.php';\n"
+"$manager = $container->get(EntityManagerInterface::class);\n"
+"ConsoleRunner::run(new SingleManagerProvider($manager));\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "Create the tables once in an empty development database and check that the schema matches the mapping."
+msgstr ""
+
+#. type: Fenced code block (shell)
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, no-wrap
+msgid ""
+"php doctrine.php orm:schema-tool:create\n"
+"php doctrine.php orm:validate-schema\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "Use migrations for subsequent changes to an existing database."
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, no-wrap
+msgid "Save and load an author"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "Create `src/Repository/AuthorRepository.php`. Yii can resolve this class through constructor injection.  Doctrine's built-in repository handles the lookup by the mapped property name."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, no-wrap
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"namespace App\\Repository;\n"
+"\n"
+"use App\\Entity\\Author;\n"
+"use Doctrine\\ORM\\EntityManagerInterface;\n"
+"\n"
+"final readonly class AuthorRepository\n"
+"{\n"
+"    public function __construct(private EntityManagerInterface $manager) {}\n"
+"\n"
+"    public function add(Author $author): void\n"
+"    {\n"
+"        $this->manager->persist($author);\n"
+"        $this->manager->flush();\n"
+"    }\n"
+"\n"
+"    public function findByEmail(string $email): ?Author\n"
+"    {\n"
+"        return $this->manager->getRepository(Author::class)->findOneBy(['email' => $email]);\n"
+"    }\n"
+"}\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "To try the repository, create `example.php` in the project root."
+msgstr ""
+
+#. type: Fenced code block (php)
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+#, no-wrap
+msgid ""
+"<?php\n"
+"\n"
+"declare(strict_types=1);\n"
+"\n"
+"use App\\Entity\\Author;\n"
+"use App\\Entity\\Profile;\n"
+"use App\\Repository\\AuthorRepository;\n"
+"use Doctrine\\ORM\\EntityManagerInterface;\n"
+"\n"
+"$container = require __DIR__ . '/doctrine-bootstrap.php';\n"
+"$authors = $container->get(AuthorRepository::class);\n"
+"$email = 'alex@example.com';\n"
+"\n"
+"if ($authors->findByEmail($email) === null) {\n"
+"    $authors->add(new Author($email, new Profile('Alex')));\n"
+"}\n"
+"\n"
+"$container->get(EntityManagerInterface::class)->clear();\n"
+"$author = $authors->findByEmail($email);\n"
+"echo $author->profile->displayName . PHP_EOL;\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/third-party-integrations/doctrine-orm.md
+msgid "Run `php example.php`. It prints `Alex`. Calling `clear()` detaches the managed entities so the lookup reads the saved data from SQLite. In a Yii action, inject `AuthorRepository` directly and let Yii build it for you."
+msgstr ""

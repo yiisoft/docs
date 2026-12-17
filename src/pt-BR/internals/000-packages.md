@@ -65,6 +65,9 @@ público.  O framework como um todo tem o nome "Yii3".
 You can use packages with different major versions together as long as
 they're compatible.
 
+See the [deprecation policy](026-deprecation-policy.md) for when to
+deprecate or remove a public API.
+
 ## Suporte a versões do PHP
 
 O suporte às versões do PHP em um pacote depende do [ciclo de vida das

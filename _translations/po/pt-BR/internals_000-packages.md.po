@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-17 11:06+0000\n"
+"POT-Creation-Date: 2026-12-17 22:55+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -198,6 +198,11 @@ msgstr "O número de versão de cada pacote não depende da versão de nenhum ou
 #| msgid "It's alright to use packages with different major versions together, as long as they're compatible."
 msgid "You can use packages with different major versions together as long as they're compatible."
 msgstr "Não há problema em usar juntos pacotes com versões major diferentes, desde que sejam compatíveis."
+
+#. type: Plain text
+#: ../src/internals/000-packages.md
+msgid "See the [deprecation policy](026-deprecation-policy.md) for when to deprecate or remove a public API."
+msgstr ""
 
 #. type: Title ##
 #: ../src/internals/000-packages.md

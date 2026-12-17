@@ -8,8 +8,10 @@ relacionales:
 - [Yii Active Record](https://github.com/yiisoft/active-record)
 - [Cycle](https://github.com/cycle) mediante el [paquete Yii
   Cycle](https://github.com/yiisoft/yii-cycle)
-- [Doctrine](https://www.doctrine-project.org/) mediante el [paquete Yii
-  Doctrine](https://github.com/stargazer-team/yii-doctrine)
+- [Doctrine ORM](https://www.doctrine-project.org/) with [direct
+  integration](../../cookbook/third-party-integrations/doctrine-orm.md) or
+  via the [Yii Doctrine
+  package](https://github.com/stargazer-team/yii-doctrine)
 - [PDO](https://www.php.net/manual/en/book.pdo.php)
 
 Examples of official libraries for non-relational databases include the

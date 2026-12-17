@@ -59,6 +59,9 @@ return [
 You can use packages with different major versions together as long as
 they're compatible.
 
+See the [deprecation policy](026-deprecation-policy.md) for when to
+deprecate or remove a public API.
+
 ## PHP 版本支持
 
 包支持的 PHP 版本取决于 [PHP 版本生命周期](https://www.php.net/supported-versions.php)。

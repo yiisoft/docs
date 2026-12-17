@@ -6,7 +6,9 @@ Yii 不强制您的应用程序使用特定的数据库或存储。有许多方�
 - [Yii Active Record](https://github.com/yiisoft/active-record)
 - [Cycle](https://github.com/cycle) via [Yii Cycle
   package](https://github.com/yiisoft/yii-cycle)
-- [Doctrine](https://www.doctrine-project.org/) via [Yii Doctrine
+- [Doctrine ORM](https://www.doctrine-project.org/) with [direct
+  integration](../../cookbook/third-party-integrations/doctrine-orm.md) or
+  via the [Yii Doctrine
   package](https://github.com/stargazer-team/yii-doctrine)
 - [PDO](https://www.php.net/manual/en/book.pdo.php)
 

@@ -11,6 +11,7 @@ feedback, and decide how to merge it.
 
 ---
 
+- [Using Doctrine ORM with Yii3](doctrine-orm.md)
 - [Symfony Messenger integration
   guide](symfony-messenger-integration-guide.md)
 - [Symfony Scheduler integration

@@ -28,6 +28,7 @@ Yii](https://www.yiiframework.com/license#docs).
 - [Usando o Yii em aplicações de
   terceiros](using-yii-in-third-party-apps.md)
 - [Integrações de terceiros](third-party-integrations/index.md)
+  - [Using Doctrine ORM with Yii3](third-party-integrations/doctrine-orm.md)
 - [Trabalhando no Windows](working-on-windows.md)
 - [Abrindo arquivos diretamente no PhpStorm](opening-files-in-phpstorm.md)
 - [Configurando o Xdebug](configuring-xdebug.md)

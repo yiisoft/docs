@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 23:04+0000\n"
+"POT-Creation-Date: 2026-12-17 22:55+0000\n"
 "PO-Revision-Date: 2026-10-15 11:09+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -96,6 +96,13 @@ msgstr "[Usando o Yii em aplicações de terceiros](using-yii-in-third-party-app
 #. type: Bullet: '- '
 #: ../src/cookbook/index.md
 msgid "[Third-party integrations](third-party-integrations/index.md)"
+msgstr "[Integrações de terceiros](third-party-integrations/index.md)"
+
+#. type: Bullet: '  - '
+#: ../src/cookbook/index.md
+#, fuzzy
+#| msgid "[Third-party integrations](third-party-integrations/index.md)"
+msgid "[Using Doctrine ORM with Yii3](third-party-integrations/doctrine-orm.md)"
 msgstr "[Integrações de terceiros](third-party-integrations/index.md)"
 
 #. type: Bullet: '- '
