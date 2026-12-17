@@ -1,7 +1,7 @@
 # 026 — Deprecation policy
 
-A deprecated API still works, but the package may remove it in a future major release. Check the API's
-PHPDoc and the package's `CHANGELOG.md` for migration instructions. You can usually migrate within the same major version.
+A deprecated API still works, but the package may remove it in a future major release. Check the PHPDoc
+and the package's `CHANGELOG.md` for migration instructions. You can usually migrate within the same major version.
 Before upgrading to a new major version, check the package's `UPGRADE.md` for removals and other breaking changes.
 
 ## When to deprecate
