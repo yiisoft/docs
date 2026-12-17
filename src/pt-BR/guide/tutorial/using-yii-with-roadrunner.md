@@ -7,14 +7,14 @@ bastante o desempenho.
 
 ## Instalação
 
-O RoadRunner funciona no Linux, macOS e Windows. A melhor forma de
-instalá-lo é pelo Composer:
+RoadRunner works on Linux, macOS, and Windows. We recommend installing it
+with Composer.
 
 ```
 composer require yiisoft/yii-runner-roadrunner
 ```
 
-Terminada a instalação, execute
+After installation, run
 
 ```
 ./vendor/bin/rr get
@@ -58,18 +58,18 @@ logs:
 > [!INFO]
 > Saiba mais sobre configuração de TLS, HTTP/2, HTTP/3 e outros middlewares [na documentação do RoadRunner](https://docs.roadrunner.dev/docs/http/http).
 
-Estamos definindo que o script de entrada é o `worker.php`, que o servidor
-escuta na porta 8080 e que os arquivos do diretório `public` são servidos
-estaticamente, exceto `.php` e `.htaccess`. O `max_worker_memory` é um
-limite flexível: se um worker passar de 192 MB, ele reinicia depois de
-terminar a requisição atual. Também estamos enviando um header adicional.
+This configuration sets `worker.php` as the entry script. The server listens
+on port 8080 and serves files from `public` as static files except for
+`.php` and `.htaccess`. The `max_worker_memory` setting is a soft limit.  If
+a worker exceeds 192 MB, it restarts after finishing its current request. We
+also send an additional header.
 
 ## Cache KV
 
-O RoadRunner tem um [plugin
-KV](https://docs.roadrunner.dev/docs/key-value/overview-kv) que pode ser
-usado como armazenamento de cache PSR-16. Ele é útil quando a aplicação já
-roda no RoadRunner e precisa de um cache compartilhado entre os workers.
+You can use RoadRunner's [KV
+plugin](https://docs.roadrunner.dev/docs/key-value/overview-kv) as PSR-16
+cache storage. It is useful when the application already runs under
+RoadRunner and needs a cache shared by workers.
 
 Instale a ponte PHP e o pacote de cache do Yii:
 
@@ -87,9 +87,9 @@ kv:
       interval: 60
 ```
 
-O driver `memory` guarda os valores dentro do processo do RoadRunner, então
-os dados se perdem quando o RoadRunner para.  Para um armazenamento de cache
-persistente, use outro driver KV da documentação do RoadRunner.
+The `memory` driver stores values inside the RoadRunner process, so stopping
+RoadRunner clears the data.  For persistent cache storage, use another KV
+driver from the RoadRunner documentation.
 
 Crie `config/common/di/roadrunner-kv.php`:
 
@@ -174,9 +174,7 @@ Para iniciar o servidor, execute o seguinte comando:
 
 ## Sobre o escopo do worker
 
-- O escopo de cada worker é isolado dos outros workers. A memória não é
-  compartilhada.
-- Um único worker atende várias requisições, e nelas o escopo é
-  compartilhado.
+- Each worker has its own scope and memory. Workers don't share memory.
+- A single worker shares its scope across the multiple requests it handles.
 - A cada iteração do event loop, todo serviço que depende de estado deve ser
   redefinido.

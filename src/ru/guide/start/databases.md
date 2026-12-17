@@ -12,36 +12,35 @@ Yii не требует использования конкретной базы
   Doctrine](https://github.com/stargazer-team/yii-doctrine)
 - [PDO](https://www.php.net/manual/ru/book.pdo.php)
 
-Для нереляционных баз данных обычно доступны официальные библиотеки:
+Examples of official libraries for non-relational databases include the
+following.
 
 - [ElasticSearch](https://github.com/elastic/elasticsearch-php)
 - [Redis](https://redis.io/docs/latest/develop/clients/php/)
-- ...
 
 ## Choosing a data access approach
 
 Yii3 keeps database access in optional packages. A new application doesn't get a global `Yii::$app->db` component
 or a built-in Active Record layer automatically, so choose the package and boundary that fit your application.
 
-If you used Yii 2.0 database access layer, `yiisoft/db` is the closest Yii3 equivalent. It provides database
+If you used Yii2 database access layer, `yiisoft/db` is the closest Yii3 equivalent. It provides database
 connections, commands, schema support, and a query builder. Instead of calling `Yii::$app->db`, configure a
-connection as a service and inject `ConnectionInterface` where the database is needed.
+connection as a service and inject `ConnectionInterface` wherever you need database access.
 
-If you used Yii 2.0 Active Record, you can install
-`yiisoft/active-record`. It is useful when your model classes mostly
-describe tables and relations. For applications where Yii 2.0 Active Record
-classes also contain form validation, request scenarios, authorization
-checks, or business workflows, move those responsibilities to form models,
-services, and domain objects instead of putting them back into the record
-class.
+If you used Yii2 Active Record, you can install `yiisoft/active-record`. It
+is useful when your model classes mostly describe tables and relations. Your
+Yii2 Active Record classes might also handle form validation, request
+scenarios, authorization checks, or business workflows. When you migrate,
+move these responsibilities out of the record class and into form models,
+services, and domain objects.
 
 For most application code, put a repository or query service between the
 action/service layer and storage:
 
 - actions and application services depend on repository methods such as
   `findOneBySlug()`, `findAll()`, `save()`, and `deleteBySlug()`;
-- the repository hides whether persistence is implemented with `yiisoft/db`,
-  Active Record, Cycle, Doctrine, or another storage;
+- the repository hides whether the application uses `yiisoft/db`, Active
+  Record, Cycle, Doctrine, or another storage system for persistence;
 - the repository is the place to map raw database rows or records to typed
   objects used by the rest of the code.
 
@@ -55,10 +54,9 @@ CRUD (создание, чтение, обновление, удаление).
 
 ## Установка PostgreSQL
 
-Необходимо установить PostgreSQL. Если вы предпочитаете не использовать
-Docker, [загрузите установщик с официального
-сайта](https://www.postgresql.org/download/), установите его и создайте базу
-данных.
+You need to install PostgreSQL. If you prefer not to use Docker, [get the
+installer from official website](https://www.postgresql.org/download/),
+install it, and create a database.
 
 При использовании Docker всё немного проще. Измените файл
 `docker/dev/compose.yml`:
@@ -143,7 +141,7 @@ make build && make down && make up
 
 Теперь, когда у нас есть база данных, пришло время определить подключение.
 
-Сначала нам нужно установить пакет:
+First, install the following package.
 
 ```sh
 make composer require yiisoft/db-pgsql:2.*
@@ -190,7 +188,7 @@ return [
 ];
 ```
 
-Хост `db` автоматически разрешается внутри сети Docker.
+Docker automatically resolves the host name `db` within its network.
 
 Для локальной установки без Docker хост в Dsn будет `localhost`. Остальные
 параметры необходимо настроить в соответствии с конфигурацией вашей базы
@@ -243,8 +241,8 @@ return [
 ];
 ```
 
-The alias class names are used as service IDs and type hints. They don't
-need PHP files of their own.
+Use the alias class names as service IDs and type hints. They don't need PHP
+files of their own.
 
 Define matching parameters:
 
@@ -291,11 +289,10 @@ final readonly class ReportRepository
 
 ## Создание и применение миграций
 
-Для начальной настройки приложения и для дальнейших изменений базы данных
-рекомендуется использовать миграции. Это файлы, которые описывают изменения
-в структуре базы данных. Примененные миграции отслеживаются в базе данных,
-что позволяет отслеживать текущее состояние и определять, какие миграции еще
-необходимо применить.
+For the initial state of the application and for further database changes,
+it is a good idea to use migrations.  These files change the database. Yii
+tracks the migrations it applies in the database, so you can see the current
+state and identify pending migrations.
 
 Для использования миграций нам нужно установить еще один пакет:
 
@@ -350,9 +347,11 @@ final class M251102141707Page implements RevertibleMigrationInterface
 }
 ```
 
-Имя класса миграции `M251102141707Page` генерируется автоматически, поэтому
-замените суффикс `Page` на фактическое имя миграции. Префикс `M251102141707`
-необходим для поиска и сортировки миграций в порядке их добавления.
+When copying the example, keep the class name that `migrate:create`
+generated for your migration.  In `M251102141707Page`, the suffix `Page`
+comes from the migration name.  Yii uses the timestamp prefix
+(`M251102141707` in this example) to find migrations and sort them in
+creation order.
 
 Обратите внимание, что мы используем UUID в качестве первичного ключа. Мы
 собираемся генерировать эти идентификаторы самостоятельно, вместо того чтобы
@@ -363,11 +362,10 @@ final class M251102141707Page implements RevertibleMigrationInterface
 make composer require ramsey/uuid
 ```
 
-Хотя объем хранилища немного больше, чем при использовании int, работа с
-такими идентификаторами имеет свои преимущества. Поскольку идентификатор
-генерируется самостоятельно, можно определить набор связанных данных и
-сохранить его в одной транзакции. Сущности, которые определяют этот набор
-данных в коде, часто называются "агрегатом".
+While the storage space is a bit bigger than using int, the workflow with
+such IDs is beneficial. Since you generate the ID yourself so you can define
+a set of related data and save it in a single transaction.  The entities
+that define this set of data in the code are often called an *aggregate*.
 
 Примените миграцию с помощью `make yii migrate:up`.
 
@@ -421,10 +419,10 @@ final readonly class Page
 
 ## Репозиторий
 
-Now that we have an entity, we need a place for methods to save it, delete
-it, and select either a single page or multiple pages. This is the
-repository boundary described earlier: the rest of the application works
-with `Page` objects and doesn't need to know how they are stored.
+Now that we have an entity, we need methods to save a page, delete it, and
+retrieve one or more pages.  These methods belong in the repository. As
+described earlier, this lets the rest of the application work with `Page`
+objects without knowing how the repository stores them.
 
 Создайте файл `src/Web/Page/PageRepository.php`:
 
@@ -669,13 +667,11 @@ use Yiisoft\Yii\View\Renderer\Csrf;
 <?= $deleteForm->close() ?>
 ```
 
-В этом представлении есть форма, которая отправляет запрос на удаление
-страницы. Обработка таких запросов через `GET` тоже встречается, но это
-неправильно. Поскольку удаление изменяет данные, оно должно обрабатываться
-одним из неидемпотентных HTTP-методов. В нашем примере используется POST и
-форма, но это может быть и `DELETE` с асинхронным запросом на
-JavaScript. Кнопку можно позже стилизовать, чтобы она выглядела похоже на
-"Редактировать".
+Deleting a page changes data, so never use `GET` for this operation. The
+form in this view sends a `POST` request to delete the page. To send an
+asynchronous `DELETE` request from JavaScript, you would also need to
+configure the route to accept `DELETE`.  You can style the button later to
+look like the **Edit** button.
 
 ### Удаление страницы
 
@@ -826,12 +822,11 @@ final readonly class EditAction
 
 Обратите внимание, что `Uuid::uuid7()->toString()` не будет работать для MySQL, и вам понадобятся байты вместо этого, `Uuid::uuid7()->getBytes()`.
 
-В приведенном выше коде используется специальный slug в URL для новых
-страниц, чтобы URL выглядел как `http://localhost/pages/new`. Если страница
-не новая, форма предварительно заполняется данными из базы
-данных. Аналогично тому, как это было сделано в разделе [Работа с
-формами](forms.md), обрабатывается отправка формы. После успешного
-сохранения происходит перенаправление на страницу просмотра.
+The **Create** link uses the special slug `new` to open the form at
+`http://localhost/pages/new/edit`.  For an existing page, the action fills
+in the form with data from the database.  It handles submission as in
+[Working with forms](forms.md) and redirects to the page view after a
+successful save.
 
 Теперь создайте шаблон в файле `src/Web/Page/edit.php`:
 

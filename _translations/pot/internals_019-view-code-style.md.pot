@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 08:02+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,34 +17,34 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid "019 — View code style"
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 msgid ""
-"The PHP code in the view files shouldn't be complicated.  The code must "
-"contain the logic responsible for formatting the data, but not the logic for "
-"requesting this data."
+"Keep the PHP code in view files simple.  The code must contain the logic "
+"responsible for formatting the data, but not the logic for requesting this "
+"data."
 msgstr ""
 
 #. type: Title ##
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid "Heading"
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 msgid ""
-"View file heading is used to place phpdoc describing variables available and "
-"to import classes:"
+"At the top of the view file, describe the available variables in PHPDoc and "
+"import the classes you need."
 msgstr ""
 
 #. type: Fenced code block (php)
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid ""
 "<?php\n"
@@ -58,20 +58,20 @@ msgid ""
 msgstr ""
 
 #. type: Title ##
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid "Control structures"
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 msgid ""
-"Alternative syntax for control structures such as `foreach` and `if` is "
-"preferred:"
+"Prefer the alternative syntax for control structures such as `foreach` and "
+"`if`."
 msgstr ""
 
 #. type: Fenced code block (php)
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid ""
 "<?php foreach ($posts as $post): ?>   \n"
@@ -81,31 +81,31 @@ msgid ""
 msgstr ""
 
 #. type: Title ##
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid "Short echo"
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/019-view-code-style.md
-msgid "Short echo is preferred:"
+#: ../src/internals/019-view-code-style.md
+msgid "Prefer the short echo syntax."
 msgstr ""
 
 #. type: Fenced code block (php)
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid "<?= Html::encode($name) ?>\n"
 msgstr ""
 
 #. type: Title ##
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid "Class methods"
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 msgid ""
-"All class methods used in view files must be public regardless if the view "
-"is rendered by the class itself."
+"All class methods you use in view files must be public, even if the class "
+"itself renders the view."
 msgstr ""

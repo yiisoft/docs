@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-08 08:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -27,7 +27,7 @@ msgstr "事件"
 #: ../src/guide/concept/events.md
 #, fuzzy
 #| msgid "Events allow you to make custom code executed at certain execution points without modifying existing code.  You can attach a custom code called \"handler\" to an event so that when the event is triggered, the handler gets executed automatically."
-msgid "Events allow you to run custom code at certain execution points without changing the code that emits the event.  You attach a custom code called a listener to an event. When the event is dispatched, the listener is executed."
+msgid "Events allow you to run custom code at certain execution points without changing the code that emits the event.  You attach custom code called a listener to an event. When you dispatch the event, the dispatcher calls the listener."
 msgstr "事件允许您在特定执行点执行自定义代码，而无需修改现有代码。您可以将称为“处理器”的自定义代码附加到事件，以便在触发事件时，处理器会自动执行。"
 
 #. type: Plain text
@@ -39,7 +39,7 @@ msgstr "例如，当用户注册时，您需要发送欢迎邮件。您可以直
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "A cleaner flow is to dispatch a `UserSignedUp` event from `SignupService`. The welcome email sender and the avatar processor listen to this event. Additional signup-related work can be added by registering another listener."
+msgid "A cleaner flow is to dispatch a `UserSignedUp` event from `SignupService`. The welcome email sender and the avatar processor listen to this event. To handle more work during signup, register another listener."
 msgstr ""
 
 #. type: Plain text
@@ -173,12 +173,12 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "The listener may be a closure, a callable array, an invokable object, an invokable class name, or a DI alias.  For closure and callable array listeners, parameters after the first event parameter are resolved from the DI container.  Invokable class names are instantiated by the container."
+msgid "The listener may be a closure, a callable array, an invokable object, an invokable class name, or a DI alias."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "Dependencies are resolved when the event is dispatched."
+msgid "Yii resolves listener dependencies at dispatch time.  For closures and callable arrays, Yii passes the event as the first argument.  The injector resolves the remaining parameters using the DI container.  For invokable class names, the container provides an instance of the class."
 msgstr ""
 
 #. type: Title ##
@@ -227,7 +227,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "When several listeners are configured for the same event, they are called in the order they are listed in the config.  If an event implements `Psr\\EventDispatcher\\StoppableEventInterface`, the dispatcher checks `isPropagationStopped()` before calling the next listener. When it returns `true`, the dispatcher stops processing the event."
+msgid "If you configure several listeners for one event, the dispatcher calls them in configuration order.  If an event implements `Psr\\EventDispatcher\\StoppableEventInterface`, the dispatcher checks `isPropagationStopped()` before calling the next listener. When it returns `true`, the dispatcher stops processing the event."
 msgstr ""
 
 #. type: Plain text
@@ -245,7 +245,7 @@ msgstr ""
 #: ../src/guide/concept/events.md
 #, fuzzy
 #| msgid "Events don't have any name or wildcard matching on purpose. Event class names and class/interface hierarchy and composition could be used to achieve great flexibility:"
-msgid "Events don't have names or wildcard matching. Event class names, interfaces, and inheritance can be used when one listener should handle several related events:"
+msgid "Events don't have names or wildcard matching. To handle several related events with one listener, use event class names, interfaces, and inheritance."
 msgstr "事件故意没有任何名称或通配符匹配。事件类名称以及类/接口层次结构和组合可用于实现极大的灵活性："
 
 #. type: Fenced code block (php)

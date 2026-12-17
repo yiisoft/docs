@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 13:00+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 13:00+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -28,15 +28,17 @@ msgid "Practical Examples"
 msgstr "Exemplos práticos"
 
 #. type: Title ##
-#: ../src/guide/views/asset.md ../src/guide/views/script-style-meta.md ../src/guide/views/template-engines.md
+#: ../src/guide/views/asset.md ../src/guide/views/script-style-meta.md
+#: ../src/guide/views/template-engines.md
 #, no-wrap
 msgid "Best Practices"
 msgstr "Boas práticas"
 
 #. type: Title #
 #: ../src/guide/views/script-style-meta.md
-#, no-wrap
-msgid "Scripts, styles and meta tags"
+#, fuzzy, no-wrap
+#| msgid "Scripts, styles and meta tags"
+msgid "Scripts, styles, and meta tags"
 msgstr "Scripts, estilos e meta tags"
 
 #. type: Plain text
@@ -66,7 +68,9 @@ msgstr "Gerencie meta tags e link tags HTML"
 
 #. type: Bullet: '- '
 #: ../src/guide/views/script-style-meta.md
-msgid "Control the position where resources are rendered"
+#, fuzzy
+#| msgid "Control the position where resources are rendered"
+msgid "Control where resources appear in the output"
 msgstr "Controle a posição em que os recursos são renderizados"
 
 #. type: Bullet: '- '
@@ -88,7 +92,9 @@ msgstr "Registrando arquivos CSS"
 
 #. type: Plain text
 #: ../src/guide/views/script-style-meta.md
-msgid "You can register CSS files to be included in your HTML pages:"
+#, fuzzy
+#| msgid "You can register CSS files to be included in your HTML pages:"
+msgid "You can register CSS files to include in your HTML pages."
 msgstr "Você pode registrar arquivos CSS para incluí-los nas suas páginas HTML:"
 
 #. type: Fenced code block (php)
@@ -463,7 +469,9 @@ msgstr "Constantes de posição"
 
 #. type: Plain text
 #: ../src/guide/views/script-style-meta.md
-msgid "Resources can be positioned at different locations in the HTML document:"
+#, fuzzy
+#| msgid "Resources can be positioned at different locations in the HTML document:"
+msgid "You can place resources at different positions in the HTML document."
 msgstr "Os recursos podem ser posicionados em diferentes pontos do documento HTML:"
 
 #. type: Fenced code block (php)
@@ -506,7 +514,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/script-style-meta.md
-msgid "Example layout showing where each position is rendered:"
+#, fuzzy
+#| msgid "Example layout showing where each position is rendered:"
+msgid "This example layout shows where each position appears."
 msgstr "Exemplo de layout mostrando onde cada posição é renderizada:"
 
 #. type: Fenced code block (php)
@@ -1077,7 +1087,9 @@ msgstr "**Use CDNs com critério**: equilibre desempenho e confiabilidade"
 
 #. type: Bullet: '7. '
 #: ../src/guide/views/script-style-meta.md
-msgid "**Validate meta tags**: Ensure proper SEO meta tags are set"
+#, fuzzy
+#| msgid "**Validate meta tags**: Ensure proper SEO meta tags are set"
+msgid "**Validate meta tags**: Check that the page includes the correct SEO meta tags"
 msgstr "**Valide as meta tags**: garanta que as meta tags de SEO estejam definidas corretamente"
 
 #. type: Bullet: '8. '

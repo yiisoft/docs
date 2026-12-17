@@ -1,9 +1,8 @@
 # Symfony Scheduler integration guide
 
-The [Symfony Scheduler](https://symfony.com/doc/current/scheduler.html)
-component manages task scheduling within your PHP application, like running
-a task each night at 3 AM, every two weeks except for holidays or any other
-custom schedule you might need.
+Use [Symfony Scheduler](https://symfony.com/doc/current/scheduler.html) to
+schedule tasks in your PHP application.  For example, run a task every night
+at 3 AM, every two weeks except on holidays, or on a custom schedule.
 
 ## Установка
 
@@ -13,7 +12,7 @@ composer require symfony/scheduler
 
 ## How to use with Yii
 
-### 1. Create a Message and Handler.
+### 1. Create a Message and Handler
 
 ```php
 namespace App\Messages;
@@ -44,7 +43,7 @@ final readonly class MyMessageHandler
 }
 ```
 
-### 2. Attaching Recurring Messages to a Schedule.
+### 2. Attaching Recurring Messages to a Schedule
 
 ```php
 namespace App\Scheduler;
@@ -68,7 +67,7 @@ class MyScheduleProvider implements ScheduleProviderInterface
 }
 ```
 
-### 3. Configure the Symfony Scheduler.
+### 3. Configure the Symfony Scheduler
 
 Depending on your needs, the Symfony Scheduler component offers two ways to
 consume messages: using the `messenger:consume` command or [creating a
@@ -89,9 +88,8 @@ Install the Symfony Cache package:
 composer require symfony/cache
 ```
 
-Implement the ServiceProviderInterface. This instance of the
-ServiceProviderInterface is used to configure certain Symfony Messenger
-commands.
+Implement `ServiceProviderInterface`. Use this instance to configure certain
+Symfony Messenger commands.
 
 ```php
 namespace App\Services;
@@ -258,7 +256,7 @@ return [
 ];
 ```
 
-### 4. Integrate the Symfony Messenger commands into the Yii console.
+### 4. Integrate the Symfony Messenger commands into the Yii console
 
 Add the commands to `config/console/commands.php`:
 ```php
@@ -284,7 +282,7 @@ return [
 ];
 ```
 
-### 5. Consume messages.
+### 5. Consume messages
 
 Example:
 ```bash

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-29 19:04+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-11-19 09:00+0000\n"
 "Last-Translator: Pedro Flores\n"
 "Language-Team: none\n"
@@ -19,6 +19,7 @@ msgstr ""
 #. type: Title ##
 #: ../src/cookbook/sentry-integration.md ../src/guide/concept/configuration.md
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #: ../src/guide/views/view-injections.md
 #, no-wrap
@@ -77,12 +78,16 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "After Composer updates autoload files, such as during `dump-autoload`, `install`, `require`, `update`, or `remove`, the plugin scans installed packages for configurations and writes a merge plan to `config/.merge-plan.php`.  The merge plan declares the order of merging found configurations into the final configuration to be passed to [DI container](di-container.md)."
+#, fuzzy
+#| msgid "After Composer updates autoload files, such as during `dump-autoload`, `install`, `require`, `update`, or `remove`, the plugin scans installed packages for configurations and writes a merge plan to `config/.merge-plan.php`.  The merge plan declares the order of merging found configurations into the final configuration to be passed to [DI container](di-container.md)."
+msgid "After Composer updates autoload files, such as during `dump-autoload`, `install`, `require`, `update`, or `remove`, the plugin scans installed packages for configurations and writes a merge plan to `config/.merge-plan.php`.  The merge plan specifies the order in which Yii merges the configurations it finds.  The [DI container](di-container.md) receives the resulting configuration."
 msgstr "Cada vez que Composer actualiza los archivos de autocarga, por ejemplo durante `dump-autoload`, `install`, `require`, `update` o `remove`, el plugin examina los paquetes instalados en busca de configuraciones y escribe un plan de fusión en `config/.merge-plan.php`. El plan de fusión declara el orden en que se fusionan las configuraciones encontradas para obtener la configuración final que se pasa al [contenedor DI](di-container.md)."
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "At runtime, `Yiisoft\\Config\\Config` loads the defined config groups according to that merge plan.  Configs are read in three layers:"
+#, fuzzy
+#| msgid "At runtime, `Yiisoft\\Config\\Config` loads the defined config groups according to that merge plan.  Configs are read in three layers:"
+msgid "At runtime, `Yiisoft\\Config\\Config` loads the defined config groups according to that merge plan.  It reads the configuration in three layers."
 msgstr "En tiempo de ejecución, `Yiisoft\\Config\\Config` carga los grupos de configuración definidos según ese plan de fusión. Las configuraciones se leen en tres capas:"
 
 #. type: Bullet: '1. '
@@ -273,7 +278,9 @@ msgstr "`*` marca una ruta con comodines."
 
 #. type: Bullet: '- '
 #: ../src/guide/concept/configuration.md
-msgid "`$group` references another config group to be merged."
+#, fuzzy
+#| msgid "`$group` references another config group to be merged."
+msgid "`$group` references another config group to merge."
 msgstr "`$group` hace referencia a otro grupo de configuración que se fusionará."
 
 #. type: Plain text
@@ -388,7 +395,9 @@ msgstr "La aplicación se compone de servicios registrados en un [contenedor de 
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "Definitions from `common/di/` are shared by web and console entry points. The `di-web` group adds web-specific definitions from `web/di/`. The `di-console` group currently reuses the shared `di` definitions without extra files."
+#, fuzzy
+#| msgid "Definitions from `common/di/` are shared by web and console entry points. The `di-web` group adds web-specific definitions from `web/di/`. The `di-console` group currently reuses the shared `di` definitions without extra files."
+msgid "Web and console entry points share the definitions from `common/di/`. The `di-web` group adds web-specific definitions from `web/di/`. The `di-console` group currently reuses the shared `di` definitions without extra files."
 msgstr "Las definiciones de `common/di/` se comparten entre los puntos de entrada web y de consola. El grupo `di-web` añade definiciones específicas de la web desde `web/di/`. Actualmente, el grupo `di-console` reutiliza las definiciones compartidas de `di` sin archivos adicionales."
 
 #. type: Fenced code block (php)
@@ -438,7 +447,9 @@ msgstr "El plugin de configuración pasa la variable especial `$params` a todos 
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "The guide on [\"Dependency injection and container\"](di-container.md) describes the configuration format and the idea of dependency injection in detail."
+#, fuzzy
+#| msgid "The guide on [\"Dependency injection and container\"](di-container.md) describes the configuration format and the idea of dependency injection in detail."
+msgid "The guide on [Dependency injection and container](di-container.md) describes the configuration format and the idea of dependency injection in detail."
 msgstr "La guía [\"Inyección de dependencias y contenedor\"](di-container.md) describe en detalle el formato de configuración y la idea de la inyección de dependencias."
 
 #. type: Plain text
@@ -469,7 +480,9 @@ msgstr "Como alternativa a registrar las dependencias directamente, puedes usar 
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "The default template exposes three config groups for service providers: `di-providers`, `di-providers-web`, and `di-providers-console`. In the template they are initialized as empty arrays in `config/configuration.php`, and you can later populate them inline or switch them to load values from files."
+#, fuzzy
+#| msgid "The default template exposes three config groups for service providers: `di-providers`, `di-providers-web`, and `di-providers-console`. In the template they are initialized as empty arrays in `config/configuration.php`, and you can later populate them inline or switch them to load values from files."
+msgid "The default template exposes three config groups for service providers: `di-providers`, `di-providers-web`, and `di-providers-console`. The template initializes them as empty arrays in `config/configuration.php`. You can later populate them inline or switch them to load values from files."
 msgstr "La plantilla predeterminada expone tres grupos de configuración para proveedores de servicios: `di-providers`, `di-providers-web` y `di-providers-console`. En la plantilla se inicializan como arrays vacíos en `config/configuration.php`, y más adelante puedes rellenarlos directamente o hacer que carguen sus valores desde archivos."
 
 #. type: Plain text
@@ -494,7 +507,9 @@ msgstr "El registro de un servicio necesita además definiciones auxiliares."
 
 #. type: Bullet: '- '
 #: ../src/guide/concept/configuration.md
-msgid "The same registration should be reused in several applications."
+#, fuzzy
+#| msgid "The same registration should be reused in several applications."
+msgid "You need to reuse the same registration in several applications."
 msgstr "El mismo registro debe reutilizarse en varias aplicaciones."
 
 #. type: Bullet: '- '
@@ -629,6 +644,7 @@ msgstr ""
 #. type: Title ##
 #: ../src/guide/concept/configuration.md
 #: ../src/guide/structure/designing-packages.md
+#: ../src/guide/structure/module.md
 #, no-wrap
 msgid "Routes"
 msgstr "Rutas"
@@ -670,7 +686,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "Read more about it in [\"Routes\"](../runtime/routing.md)."
+#, fuzzy
+#| msgid "Read more about it in [\"Routes\"](../runtime/routing.md)."
+msgid "Read more about it in [Routes](../runtime/routing.md)."
 msgstr "Más información en [\"Enrutamiento y generación de URL\"](../runtime/routing.md)."
 
 #. type: Title ##
@@ -751,7 +769,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "Read more about it in [\"Events\"](events.md)."
+#, fuzzy
+#| msgid "Read more about it in [\"Events\"](events.md)."
+msgid "Read more about it in [Events](events.md)."
 msgstr "Más información en [\"Eventos\"](events.md)."
 
 #. type: Title ##
@@ -764,7 +784,9 @@ msgstr "Parámetros"
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "Base parameters are stored in `config/common/params.php`. They are then extended by `config/web/params.php`, `config/console/params.php`, and environment-specific files under `config/environments/`."
+#, fuzzy
+#| msgid "Base parameters are stored in `config/common/params.php`. They are then extended by `config/web/params.php`, `config/console/params.php`, and environment-specific files under `config/environments/`."
+msgid "`config/common/params.php` defines the base parameters. The files `config/web/params.php`, `config/console/params.php`, and environment-specific files under `config/environments/` extend them."
 msgstr "Los parámetros base se guardan en `config/common/params.php`. Después los amplían `config/web/params.php`, `config/console/params.php` y los archivos específicos de cada entorno dentro de `config/environments/`."
 
 #. type: Plain text
@@ -909,5 +931,7 @@ msgstr "Si quieres personalizar el archivo de configuración de un paquete en tu
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "The merge plan stored in `.merge-plan.php` defines how config groups are assembled. If you add new config files or directories and update the root package configuration, rebuild the merge plan with `composer yii-config-rebuild`."
+#, fuzzy
+#| msgid "The merge plan stored in `.merge-plan.php` defines how config groups are assembled. If you add new config files or directories and update the root package configuration, rebuild the merge plan with `composer yii-config-rebuild`."
+msgid "The merge plan in `.merge-plan.php` defines how Yii assembles config groups. If you add new config files or directories and update the root package configuration, rebuild the merge plan with `composer yii-config-rebuild`."
 msgstr "El plan de fusión almacenado en `.merge-plan.php` define cómo se ensamblan los grupos de configuración. Si añades nuevos archivos o directorios de configuración y actualizas la configuración del paquete raíz, vuelve a generar el plan de fusión con `composer yii-config-rebuild`."

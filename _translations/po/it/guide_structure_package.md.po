@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-09-04 11:19+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,6 +17,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. type: Fenced code block (sh)
+#: ../src/cookbook/custom-migration-template.md
 #: ../src/cookbook/using-yii-in-third-party-apps.md
 #: ../src/guide/structure/designing-packages.md
 #: ../src/guide/structure/module.md ../src/guide/structure/package.md
@@ -33,7 +34,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/package.md
-msgid "Reusable code is distributed as [Composer packages](https://getcomposer.org/doc/05-repositories.md#package).  A package can be an infrastructure library, a Yii integration, a reusable feature, or a module representing an application context."
+msgid "Developers distribute reusable code as [Composer packages](https://getcomposer.org/doc/05-repositories.md#package).  A package can be an infrastructure library, a Yii integration, a reusable feature, or a module representing an application context."
 msgstr ""
 
 #. type: Plain text
@@ -86,7 +87,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/package.md
-msgid "Installed packages are stored in the application `vendor/` directory."
+msgid "Composer stores installed packages in the application's `vendor/` directory."
 msgstr ""
 
 #. type: Plain text

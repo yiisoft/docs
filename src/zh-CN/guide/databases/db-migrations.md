@@ -1,12 +1,18 @@
 # 数据库迁移
 
-在开发和维护数据库驱动的应用程序过程中，所使用的数据库结构会像源代码一样不断演变。例如，在应用程序开发过程中，可能发现需要一张新表；在应用程序部署到生产环境后，可能发现应该创建一个索引来提高查询性能；等等。由于数据库结构变更通常需要相应的源代码变更，Yii
-支持所谓的*数据库迁移*功能，允许您以*数据库迁移*的形式追踪数据库变更，这些迁移与源代码一起进行版本控制。
+Your database schema evolves with your application. During development, you
+might need a new table.  After deployment to production, you might need an
+index to speed up queries.  Schema changes often require source code
+changes. Yii lets you track database changes as *database migrations* and
+keep them under version control with the source code.
 
-以下步骤展示了团队在开发过程中如何使用数据库迁移：
+For example, two developers can share database changes through version
+control.
 
-1. Tim 创建一个新的迁移（例如创建一张新表、修改列定义等）。
-2. Tim 将新的迁移提交到源代码控制系统（例如 Git、Mercurial）。
+1. Tim creates a migration. For example, it might add a table or change a
+   column definition.
+2. Tim commits the migration to a version control system such as Git or
+   Mercurial.
 3. Doug 从源代码控制系统更新他的仓库，获取新的迁移。
 4. Doug 将迁移应用到他的本地开发数据库，从而将数据库同步以反映 Tim 所做的更改。
 
@@ -47,15 +53,12 @@ Yii 提供了一套迁移命令行工具，允许您：
 所有这些工具都可以通过命令 `yii migrate` 访问。在本节中，我们将详细描述如何使用这些工具完成各种任务。
 
 > [!TIP]
-> 迁移不仅可以影响数据库模式，还可以调整现有数据以适应新模式、创建 RBAC
-层次结构或清理缓存。
+> Migrations can change the schema, adapt existing data to the new schema, create an RBAC hierarchy, or clear the cache.
 
 > [!NOTE]
-> 在使用迁移操作数据时，您可能会发现使用 Active Record 或实体类会很有用，
-> 因为其中已经实现了一些逻辑。但请记住，与迁移中编写的代码（其本质是永久不变的）不同，
-> 应用程序逻辑是会发生变化的。因此，在迁移代码中使用 Active Record 或实体类时，
-> 源代码中逻辑的变更可能会意外破坏现有的迁移。出于这个原因，迁移代码应保持与
-> 其他应用程序逻辑相互独立。
+> Active Record or entity classes may already contain the logic you need to update data in a migration.
+> However, application logic changes over time, while existing migrations must stay the same.
+> Changes to those classes could break older migrations. Keep migration code independent of application logic.
 
 ## 初始配置
 
@@ -77,8 +80,9 @@ make composer require yiisoft/db-migration
 ],
 ```
 
-如果您想将迁移放置在其他位置，可以在 `newMigrationPath` 中定义路径。如果您要应用的迁移来自多个来源（例如外部模块），可以使用
-`sourcePaths` 来定义这些来源。
+If you want to place migrations elsewhere, you can define the path in
+`newMigrationPath`. If migrations come from multiple sources, such as
+external modules, use `sourcePaths` to specify them.
 
 您还需要配置数据库连接。有关为 PostgreSQL 配置的示例，请参阅 [使用数据库](../start/databases.md)。
 
@@ -101,8 +105,8 @@ make shell
 
 
 > [!NOTE]
-> 由于 `name` 参数将用作生成的迁移类名的一部分，
-> 因此它应该只包含字母、数字和/或下划线字符。
+> Yii uses the `name` argument in the generated migration class name.
+> Use only letters, digits, and underscores in this argument.
 
 上述命令将创建一个名为 `src/Migration/M251225221906CreateNewsTable.php` 的新 PHP
 类文件。该文件包含以下代码，主要声明了一个带有骨架代码的迁移类：
@@ -131,9 +135,11 @@ final class M251225221906CreateNewsTable implements RevertibleMigrationInterface
 }
 ```
 
-在迁移类中，您需要在 `up()` 方法中编写对数据库结构进行更改的代码。您也可以在 `down()` 方法中编写代码来回滚 `up()`
-所做的更改。当您使用此迁移升级数据库时，将调用 `up()` 方法；当您降级数据库时，将调用 `down()`
-方法。以下代码展示了如何实现迁移类来创建一张 `news` 表：
+In the migration class, put the code that changes the database structure in
+`up()`.  You can also implement `down()` to undo the changes that `up()`
+makes.  Yii calls `up()` when you upgrade the database with this migration
+and `down()` when you downgrade it.  The following code shows how you may
+implement the migration class to create a `news` table:
 
 ```php
 <?php
@@ -165,8 +171,10 @@ final class M251225221906CreateNewsTable implements RevertibleMigrationInterface
 }
 ```
 
-上面的迁移构建器 `$b` 管理数据库模式，而列构建器 `$cb`
-管理列类型。两者都支持使用*抽象类型*。当迁移应用到特定数据库时，抽象类型将被转换为相应的数据库物理类型和相应的 SQL 定义语句。
+Migration builder `$b` in the above manages database schema while the column
+builder `$cb` manages column types. Both support *abstract types*. When you
+apply a migration, Yii translates each abstract type into the corresponding
+physical type for that database and generates the SQL to define it.
 
 迁移构建器中可用的方法属于以下类型：
 
@@ -190,7 +198,8 @@ final class M251225221906CreateNewsTable implements RevertibleMigrationInterface
   - addForeignKey / dropForeignKey
   - createIndex / dropIndex
 
-此外，还有一个 `columnBuilder()`，用于获取如上例所示的列构建器。该构建器具有定义各种列类型的静态方法：
+Use `columnBuilder()` to get a column builder, as in the preceding example.
+The builder provides static methods for defining different column types.
 
 - 主键
     - primaryKey
@@ -228,7 +237,8 @@ final class M251225221906CreateNewsTable implements RevertibleMigrationInterface
   - json
 - enum
 
-以上所有方法都会创建一个基础类型，可通过以下附加方法进行调整：
+Each of these methods creates a base type. You can adjust it with additional
+methods.
 
 - null / notNull
 - defaultValue
@@ -250,17 +260,21 @@ final class M251225221906CreateNewsTable implements RevertibleMigrationInterface
 
 ### 事务性迁移
 
-在执行复杂的数据库迁移时，确保每个迁移作为一个整体要么全部成功要么全部失败非常重要，这样数据库才能保持完整性和一致性。为了实现这个目标，建议在迁移的
-`implements` 中添加 `TransactionalMigrationInterface`，从而自动将每个迁移的数据库操作封装在事务中。
+To maintain database integrity and consistency, each complex migration
+should succeed or fail as a whole.  To have Yii automatically wrap the
+migration's database operations in a transaction, add
+`TransactionalMigrationInterface` to the list of interfaces your migration
+class declares with `implements`.
 
-因此，如果 `up()` 或 `down()` 方法中的任何操作失败，所有之前的操作将自动回滚。
+If any operation in `up()` or `down()` fails, the transaction automatically
+rolls back all previous operations in that migration.
 
-> 注意：并非所有数据库管理系统都支持事务。而且某些数据库查询无法放入事务中。有关一些示例，
-请参阅 [隐式提交](https://dev.mysql.com/doc/refman/5.7/en/implicit-commit.html)。
+> Note: Not all DBMS support transactions. Some queries cannot run inside a transaction. For examples,
+please refer to [implicit commit](https://dev.mysql.com/doc/refman/5.7/en/implicit-commit.html).
 
 ## 生成迁移
 
-该命令提供了一种方便的方式来生成部分代码，而不必手动编写迁移。
+The command can generate part of the migration code for you.
 
 ```shell
 make shell
@@ -308,9 +322,10 @@ final class M251227095006CreateMyFirstTableTable implements RevertibleMigrationI
 可用的命令有：
 
 - create — 空迁移。
-- table — 创建一张表。使用 `--fields` 指定字段列表。也可以指定类型，例如
+- table - Create a table. Use `--fields` to list the fields. You can also
+  specify their types, for example,
   `id:primaryKey,name:string:defaultValue("Alex"),user_id:integer:foreignKey,category_id2:integer:foreignKey(category
-  id2)`。
+  id2)`.
 - dropTable — 删除一张表。
 - addColumn — 添加一列。
 - dropColumn — 删除一列。
@@ -324,11 +339,13 @@ final class M251227095006CreateMyFirstTableTable implements RevertibleMigrationI
 ./yii migrate:up
 ```
 
-此命令将列出迄今为止尚未应用的所有迁移。如果您确认要应用这些迁移，它将按时间戳顺序依次运行每个新迁移类的 `up()`
-方法。如果任何迁移失败，该命令将退出，而不会应用其余的迁移。
+This command lists pending migrations. If you confirm, it calls `up()` on
+each new migration class in timestamp order.  If a migration fails, the
+command stops without applying the remaining migrations.
 
-对于每个成功应用的迁移，该命令将在名为 `migration`
-的数据库表中插入一行，以记录迁移的成功应用。这将允许迁移工具识别哪些迁移已经应用，哪些还没有。
+After each successful migration, the command inserts a row into the
+`migration` table.  The migration tool uses these records to distinguish
+completed migrations from pending ones.
 
 有时，您可能只想应用一个或几个新迁移，而不是所有可用的迁移。您可以在运行命令时指定要应用的迁移数量来实现此目的。例如，以下命令将尝试应用接下来的三个可用迁移：
 
@@ -338,7 +355,8 @@ final class M251227095006CreateMyFirstTableTable implements RevertibleMigrationI
 
 ## Reverting Migrations
 
-要回滚（撤销）之前已应用的一个或多个迁移，可以运行以下命令：
+To undo one or more migrations that you previously applied, run the
+following command.
 
 ```
 ./yii migrate:down            # revert the most recently applied migration
@@ -352,7 +370,8 @@ final class M251227095006CreateMyFirstTableTable implements RevertibleMigrationI
 
 ## Redoing Migrations
 
-重做迁移是指先回滚指定的迁移，然后再重新应用。可以按如下方式操作：
+To redo migrations, use the following command. It first reverts the
+specified migrations and then applies them again.
 
 ```
 ./yii migrate:redo            # redo the last applied migration
@@ -364,7 +383,8 @@ final class M251227095006CreateMyFirstTableTable implements RevertibleMigrationI
 
 ## Listing Migrations
 
-要列出哪些迁移已应用、哪些未应用，可以使用以下命令：
+Use the following commands to list the migrations you have applied and those
+still pending.
 
 ```
 ./yii migrate/history            # showing the last 10 applied migrations
@@ -376,11 +396,13 @@ final class M251227095006CreateMyFirstTableTable implements RevertibleMigrationI
 ./yii migrate:new --all          # showing all new migrations
 ```
 
-### 从 Yii 2.0 升级
+### Upgrading from Yii2
 
-Yii 2.0 中的迁移与
-[yiisoft/db-migration](https://github.com/yiisoft/db-migration/)
-包不兼容，`migration` 表也不兼容。
+Migrations in Yii2 and the
+[yiisoft/db-migration](https://github.com/yiisoft/db-migration/) package are
+not compatible, and the `migration` table is also not compatible.
 
-一个可行的解决方案是使用结构转储并重命名旧的 `migration` 表。在初次执行迁移时，将创建一个具有新字段的新 `migration`
-表。此后数据库模式的所有变更都使用新的 `migration` 组件应用，并记录在新的迁移表中。
+One possible solution is to use structure dumps and rename the old
+`migration` table. The first time you run migrations, Yii creates a new
+`migration` table with new fields. The new `migration` component applies all
+subsequent schema changes and records them in the new migration table.

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-06-05 20:33+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,29 +16,34 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/guide/databases/db-migrations.md ../src/guide/structure/designing-packages.md
+#: ../src/guide/databases/db-migrations.md
+#: ../src/guide/structure/designing-packages.md
 #, no-wrap
 msgid "Migrations"
 msgstr "Migrations"
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "During the course of developing and maintaining a database-driven application, the structure of the database being used evolves just like the source code does. For example, during the development of an application, a new table may be found necessary; after the application is deployed to production, it may be discovered that an index should be created to improve the query performance; and so on. Because a database structure change often requires some source code changes, Yii supports the so-called *database migration* feature that allows you to keep track of database changes in terms of *database migrations* which are version-controlled together with the source code."
-msgstr "Ao longo do desenvolvimento e da manutenção de uma aplicação que usa banco de dados, a estrutura do banco evolui assim como o código-fonte. Por exemplo, durante o desenvolvimento de uma aplicação, pode surgir a necessidade de uma nova tabela; depois que a aplicação vai para produção, pode-se descobrir que é preciso criar um índice para melhorar o desempenho de uma consulta; e assim por diante. Como uma mudança na estrutura do banco de dados muitas vezes exige mudanças no código-fonte, o Yii oferece o recurso chamado *migration de banco de dados*, que permite acompanhar as mudanças no banco em forma de *migrations*, versionadas junto com o código-fonte."
+msgid "Your database schema evolves with your application. During development, you might need a new table.  After deployment to production, you might need an index to speed up queries.  Schema changes often require source code changes. Yii lets you track database changes as *database migrations* and keep them under version control with the source code."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "The following steps show how database migration can be used by a team during development:"
-msgstr "Os passos a seguir mostram como uma equipe pode usar migrations durante o desenvolvimento:"
+msgid "For example, two developers can share database changes through version control."
+msgstr ""
 
 #. type: Bullet: '1. '
 #: ../src/guide/databases/db-migrations.md
-msgid "Tim creates a new migration (e.g. creates a new table, changes a column definition, etc.)."
+#, fuzzy
+#| msgid "Tim creates a new migration (e.g. creates a new table, changes a column definition, etc.)."
+msgid "Tim creates a migration. For example, it might add a table or change a column definition."
 msgstr "Tim cria uma nova migration (por exemplo, cria uma nova tabela, altera a definição de uma coluna etc.)."
 
 #. type: Bullet: '2. '
 #: ../src/guide/databases/db-migrations.md
-msgid "Tim commits the new migration into the source control system (e.g. Git, Mercurial)."
+#, fuzzy
+#| msgid "Tim commits the new migration into the source control system (e.g. Git, Mercurial)."
+msgid "Tim commits the migration to a version control system such as Git or Mercurial."
 msgstr "Tim faz o commit da nova migration no sistema de controle de versão (por exemplo, Git, Mercurial)."
 
 #. type: Bullet: '3. '
@@ -148,11 +153,14 @@ msgstr "Todas essas ferramentas são acessíveis pelo comando `yii migrate`. Nes
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "> [!TIP]\n"
+#| "> Migrations could affect not only database schema but adjust existing data to fit new schema, create RBAC\n"
+#| "hierarchy or clean up cache.\n"
 msgid ""
 "> [!TIP]\n"
-"> Migrations could affect not only database schema but adjust existing data to fit new schema, create RBAC\n"
-"hierarchy or clean up cache.\n"
+"> Migrations can change the schema, adapt existing data to the new schema, create an RBAC hierarchy, or clear the cache.\n"
 msgstr ""
 "> [!TIP]\n"
 "> Migrations podem afetar não só o schema do banco de dados, mas também ajustar dados existentes ao novo schema, criar a hierarquia\n"
@@ -163,20 +171,10 @@ msgstr ""
 #, no-wrap
 msgid ""
 "> [!NOTE]\n"
-"> When manipulating data using a migration you may find that using your Active Record or entity classes\n"
-"> for this might be useful because some of the logic is already implemented there. Keep in mind however, that in contrast\n"
-"> to code written in the migrations, whose nature is to stay constant forever, application logic is subject to change.\n"
-"> So when using Active Record or entity classes in migration code, changes to the logic in the source code\n"
-"> may accidentally break the existing migrations. For this reason migration code should be kept independent of other\n"
-"> application logic such.\n"
+"> Active Record or entity classes may already contain the logic you need to update data in a migration.\n"
+"> However, application logic changes over time, while existing migrations must stay the same.\n"
+"> Changes to those classes could break older migrations. Keep migration code independent of application logic.\n"
 msgstr ""
-"> [!NOTE]\n"
-"> Ao manipular dados em uma migration, pode parecer útil usar suas classes Active Record ou de entidade,\n"
-"> já que parte da lógica já está implementada nelas. Lembre-se, porém, de que, ao contrário\n"
-"> do código escrito nas migrations, que por natureza deve permanecer constante para sempre, a lógica da aplicação está sujeita a mudanças.\n"
-"> Então, ao usar classes Active Record ou de entidade no código de migrations, mudanças na lógica do código-fonte\n"
-"> podem quebrar acidentalmente as migrations existentes. Por isso, o código das migrations deve ser mantido independente do restante\n"
-"> da lógica da aplicação.\n"
 
 #. type: Title ##
 #: ../src/guide/databases/db-migrations.md
@@ -221,7 +219,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "If you want to place migrations elsewhere, you can define the path in `newMigrationPath`. If your migrations to be applied are from multiple sources, such as external modules, `sourcePaths` could be used to define these."
+#, fuzzy
+#| msgid "If you want to place migrations elsewhere, you can define the path in `newMigrationPath`. If your migrations to be applied are from multiple sources, such as external modules, `sourcePaths` could be used to define these."
+msgid "If you want to place migrations elsewhere, you can define the path in `newMigrationPath`. If migrations come from multiple sources, such as external modules, use `sourcePaths` to specify them."
 msgstr "Se você quiser colocar as migrations em outro lugar, pode definir o caminho em `newMigrationPath`. Se as migrations a aplicar vêm de várias fontes, como módulos externos, você pode usar `sourcePaths` para defini-las."
 
 #. type: Plain text
@@ -267,11 +267,15 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "> [!NOTE]\n"
+#| "> Because the `name` argument will be used as part of the generated migration class name,\n"
+#| "> it should only contain letters, digits, and/or underscore characters.\n"
 msgid ""
 "> [!NOTE]\n"
-"> Because the `name` argument will be used as part of the generated migration class name,\n"
-"> it should only contain letters, digits, and/or underscore characters.\n"
+"> Yii uses the `name` argument in the generated migration class name.\n"
+"> Use only letters, digits, and underscores in this argument.\n"
 msgstr ""
 "> [!NOTE]\n"
 "> Como o argumento `name` é usado como parte do nome da classe de migration gerada,\n"
@@ -332,7 +336,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "In the migration class, you are expected to write code in the `up()` method that makes changes to the database structure.  You may also want to write code in the `down()` method to revert the changes made by `up()`. The `up()` method is invoked when you upgrade the database with this migration, while the `down()` method is invoked when you downgrade the database.  The following code shows how you may implement the migration class to create a `news` table:"
+#, fuzzy
+#| msgid "In the migration class, you are expected to write code in the `up()` method that makes changes to the database structure.  You may also want to write code in the `down()` method to revert the changes made by `up()`. The `up()` method is invoked when you upgrade the database with this migration, while the `down()` method is invoked when you downgrade the database.  The following code shows how you may implement the migration class to create a `news` table:"
+msgid "In the migration class, put the code that changes the database structure in `up()`.  You can also implement `down()` to undo the changes that `up()` makes.  Yii calls `up()` when you upgrade the database with this migration and `down()` when you downgrade it.  The following code shows how you may implement the migration class to create a `news` table:"
 msgstr "Na classe de migration, espera-se que você escreva no método `up()` o código que altera a estrutura do banco de dados.  Você também pode escrever no método `down()` o código que reverte as mudanças feitas por `up()`. O método `up()` é chamado quando você atualiza o banco de dados com esta migration, e o método `down()` é chamado quando você faz o downgrade do banco.  O código a seguir mostra como implementar a classe de migration para criar uma tabela `news`:"
 
 #. type: Fenced code block (php)
@@ -397,7 +403,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "Migration builder `$b` in the above manages database schema while the column builder `$cb` manages column types. Both allow using *abstract types*. When a migration is applied to a particular database, the abstract types will be translated into the corresponding database physical types and corresponding SQL to define them."
+#, fuzzy
+#| msgid "Migration builder `$b` in the above manages database schema while the column builder `$cb` manages column types. Both allow using *abstract types*. When a migration is applied to a particular database, the abstract types will be translated into the corresponding database physical types and corresponding SQL to define them."
+msgid "Migration builder `$b` in the above manages database schema while the column builder `$cb` manages column types. Both support *abstract types*. When you apply a migration, Yii translates each abstract type into the corresponding physical type for that database and generates the SQL to define it."
 msgstr "No exemplo acima, o migration builder `$b` gerencia o schema do banco de dados, enquanto o column builder `$cb` gerencia os tipos de coluna. Ambos permitem usar *tipos abstratos*. Quando uma migration é aplicada a um banco de dados específico, os tipos abstratos são traduzidos para os tipos físicos correspondentes do banco e para o SQL correspondente que os define."
 
 #. type: Plain text
@@ -502,7 +510,9 @@ msgstr "createIndex / dropIndex"
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "Additionally, there's a `columnBuilder()` which is used to obtain a column builder as in example above. The builder has static methods that define various column types:"
+#, fuzzy
+#| msgid "Additionally, there's a `columnBuilder()` which is used to obtain a column builder as in example above. The builder has static methods that define various column types:"
+msgid "Use `columnBuilder()` to get a column builder, as in the preceding example.  The builder provides static methods for defining different column types."
 msgstr "Além disso, há um `columnBuilder()`, usado para obter um column builder como no exemplo acima. O builder tem métodos estáticos que definem vários tipos de coluna:"
 
 #. type: Bullet: '- '
@@ -683,7 +693,9 @@ msgstr "enum"
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "All the above methods create a base type which could be adjusted with additional methods:"
+#, fuzzy
+#| msgid "All the above methods create a base type which could be adjusted with additional methods:"
+msgid "Each of these methods creates a base type. You can adjust it with additional methods."
 msgstr "Todos os métodos acima criam um tipo base que pode ser ajustado com métodos adicionais:"
 
 #. type: Bullet: '- '
@@ -755,19 +767,22 @@ msgstr "Migrations transacionais"
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "While performing complex DB migrations, it is important to ensure each migration to either succeed or fail as a whole so that the database can maintain integrity and consistency. To achieve this goal, it is recommended that you may enclose the DB operations of each migration in a transaction automatically by adding `TransactionalMigrationInterface` to `implements` of your migration."
-msgstr "Ao executar migrations complexas, é importante garantir que cada migration tenha sucesso ou falhe por completo, para que o banco de dados mantenha a integridade e a consistência. Para isso, é recomendado envolver automaticamente as operações de banco de cada migration em uma transação, adicionando `TransactionalMigrationInterface` ao `implements` da sua migration."
+msgid "To maintain database integrity and consistency, each complex migration should succeed or fail as a whole.  To have Yii automatically wrap the migration's database operations in a transaction, add `TransactionalMigrationInterface` to the list of interfaces your migration class declares with `implements`."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "As a result, if any operation in the `up()` or `down()` method fails, all prior operations will be rolled back automatically."
-msgstr "Assim, se qualquer operação no método `up()` ou `down()` falhar, todas as operações anteriores serão desfeitas (rollback) automaticamente."
+msgid "If any operation in `up()` or `down()` fails, the transaction automatically rolls back all previous operations in that migration."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "> Note: Not all DBMS support transactions. And some DB queries cannot be put into a transaction. For some examples,\n"
+#| "please refer to [implicit commit](https://dev.mysql.com/doc/refman/5.7/en/implicit-commit.html).\n"
 msgid ""
-"> Note: Not all DBMS support transactions. And some DB queries cannot be put into a transaction. For some examples,\n"
+"> Note: Not all DBMS support transactions. Some queries cannot run inside a transaction. For examples,\n"
 "please refer to [implicit commit](https://dev.mysql.com/doc/refman/5.7/en/implicit-commit.html).\n"
 msgstr ""
 "> Nota: nem todo SGBD dá suporte a transações. E algumas consultas não podem ser colocadas em uma transação. Para alguns exemplos,\n"
@@ -781,8 +796,8 @@ msgstr "Gerando uma migration"
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "Instead of writing migrations by hand, the command provides a convenient way generate some of the code."
-msgstr "Em vez de escrever migrations à mão, o comando oferece uma forma prática de gerar parte do código."
+msgid "The command can generate part of the migration code for you."
+msgstr ""
 
 #. type: Fenced code block (shell)
 #: ../src/guide/databases/db-migrations.md
@@ -883,7 +898,9 @@ msgstr "create - migration vazia."
 
 #. type: Bullet: '- '
 #: ../src/guide/databases/db-migrations.md
-msgid "table - creating a table. Use `--fields` specify a list of fields to use. Types could be specified as well such as `id:primaryKey,name:string:defaultValue(\"Alex\"),user_id:integer:foreignKey,category_id2:integer:foreignKey(category id2)`."
+#, fuzzy
+#| msgid "table - creating a table. Use `--fields` specify a list of fields to use. Types could be specified as well such as `id:primaryKey,name:string:defaultValue(\"Alex\"),user_id:integer:foreignKey,category_id2:integer:foreignKey(category id2)`."
+msgid "table - Create a table. Use `--fields` to list the fields. You can also specify their types, for example, `id:primaryKey,name:string:defaultValue(\"Alex\"),user_id:integer:foreignKey,category_id2:integer:foreignKey(category id2)`."
 msgstr "table - cria uma tabela. Use `--fields` para especificar a lista de campos. Também é possível especificar os tipos, como em `id:primaryKey,name:string:defaultValue(\"Alex\"),user_id:integer:foreignKey,category_id2:integer:foreignKey(category id2)`."
 
 #. type: Bullet: '- '
@@ -918,20 +935,23 @@ msgid "To upgrade a database to its latest structure, you should apply all avail
 msgstr "Para atualizar um banco de dados para a estrutura mais recente, aplique todas as migrations novas disponíveis com o seguinte comando:"
 
 #. type: Fenced code block
-#: ../src/guide/databases/db-migrations.md ../src/guide/security/authorization.md
+#: ../src/guide/databases/db-migrations.md
+#: ../src/guide/security/authorization.md
 #, no-wrap
 msgid "./yii migrate:up\n"
 msgstr "./yii migrate:up\n"
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "This command will list all migrations that have not been applied so far. If you confirm that you want to apply these migrations, it will run the `up()` method in every new migration class, one after another, in the order of their timestamp values. If any of the migrations fails, the command will quit without applying the rest of the migrations."
+#, fuzzy
+#| msgid "This command will list all migrations that have not been applied so far. If you confirm that you want to apply these migrations, it will run the `up()` method in every new migration class, one after another, in the order of their timestamp values. If any of the migrations fails, the command will quit without applying the rest of the migrations."
+msgid "This command lists pending migrations. If you confirm, it calls `up()` on each new migration class in timestamp order.  If a migration fails, the command stops without applying the remaining migrations."
 msgstr "Esse comando lista todas as migrations que ainda não foram aplicadas. Se você confirmar que quer aplicá-las, ele executa o método `up()` de cada nova classe de migration, uma após a outra, na ordem de seus timestamps. Se alguma das migrations falhar, o comando é encerrado sem aplicar as demais."
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "For each migration that has been successfully applied, the command will insert a row into a database table named `migration` to record the successful application of the migration. This will allow the migration tool to identify which migrations have been applied and which have not."
-msgstr "Para cada migration aplicada com sucesso, o comando insere uma linha em uma tabela do banco chamada `migration` para registrar a aplicação bem-sucedida. Isso permite que a ferramenta de migrations identifique quais migrations foram aplicadas e quais não foram."
+msgid "After each successful migration, the command inserts a row into the `migration` table.  The migration tool uses these records to distinguish completed migrations from pending ones."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
@@ -952,7 +972,9 @@ msgstr "Revertendo migrations"
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "To revert (undo) one or multiple migrations that have been applied before, you can run the following command:"
+#, fuzzy
+#| msgid "To revert (undo) one or multiple migrations that have been applied before, you can run the following command:"
+msgid "To undo one or more migrations that you previously applied, run the following command."
 msgstr "Para reverter (desfazer) uma ou várias migrations aplicadas anteriormente, execute o seguinte comando:"
 
 #. type: Fenced code block
@@ -985,7 +1007,9 @@ msgstr "Refazendo migrations"
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "Redoing migrations means first reverting the specified migrations and then applying again. This can be done as follows:"
+#, fuzzy
+#| msgid "Redoing migrations means first reverting the specified migrations and then applying again. This can be done as follows:"
+msgid "To redo migrations, use the following command. It first reverts the specified migrations and then applies them again."
 msgstr "Refazer migrations significa primeiro reverter as migrations especificadas e depois aplicá-las novamente. Isso pode ser feito assim:"
 
 #. type: Fenced code block
@@ -1014,8 +1038,8 @@ msgstr "Listando migrations"
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "To list which migrations have been applied and which are not, you may use the following commands:"
-msgstr "Para listar quais migrations foram aplicadas e quais não foram, use os seguintes comandos:"
+msgid "Use the following commands to list the migrations you have applied and those still pending."
+msgstr ""
 
 #. type: Fenced code block
 #: ../src/guide/databases/db-migrations.md
@@ -1039,16 +1063,21 @@ msgstr ""
 
 #. type: Title ###
 #: ../src/guide/databases/db-migrations.md
-#, no-wrap
-msgid "Upgrading from Yii 2.0"
+#, fuzzy, no-wrap
+#| msgid "Upgrading from Yii 2.0"
+msgid "Upgrading from Yii2"
 msgstr "Migrando do Yii 2.0"
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "Migrations in Yii 2.0 and the [yiisoft/db-migration](https://github.com/yiisoft/db-migration/) package are not compatible, and the `migration` table is also not compatible."
+#, fuzzy
+#| msgid "Migrations in Yii 2.0 and the [yiisoft/db-migration](https://github.com/yiisoft/db-migration/) package are not compatible, and the `migration` table is also not compatible."
+msgid "Migrations in Yii2 and the [yiisoft/db-migration](https://github.com/yiisoft/db-migration/) package are not compatible, and the `migration` table is also not compatible."
 msgstr "As migrations do Yii 2.0 e o pacote [yiisoft/db-migration](https://github.com/yiisoft/db-migration/) não são compatíveis, e a tabela `migration` também não é compatível."
 
 #. type: Plain text
 #: ../src/guide/databases/db-migrations.md
-msgid "A probable solution is to use structure dumps and rename the old `migration` table. Upon the initial execution of migrations, a new `migration` table with new fields will be created. All further changes in the database schema are applied using the new `migration` component and recorded in the new migration table."
+#, fuzzy
+#| msgid "A probable solution is to use structure dumps and rename the old `migration` table. Upon the initial execution of migrations, a new `migration` table with new fields will be created. All further changes in the database schema are applied using the new `migration` component and recorded in the new migration table."
+msgid "One possible solution is to use structure dumps and rename the old `migration` table. The first time you run migrations, Yii creates a new `migration` table with new fields. The new `migration` component applies all subsequent schema changes and records them in the new migration table."
 msgstr "Uma solução possível é usar dumps da estrutura e renomear a tabela `migration` antiga. Na primeira execução das migrations, uma nova tabela `migration` com os novos campos será criada. Todas as mudanças seguintes no schema do banco de dados são aplicadas usando o novo componente `migration` e registradas na nova tabela de migrations."

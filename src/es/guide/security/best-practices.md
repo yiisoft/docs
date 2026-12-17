@@ -2,15 +2,13 @@
 
 Below, we'll review common security principles and describe how to avoid
 threats when developing applications using Yii.  Most of these principles
-aren't unique to Yii alone but apply to website or software development in
-general, so you will also find links for further reading on the general
-ideas behind these.
+apply to web and software development in general. Follow the links for
+further reading.
 
 
 ## Basic principles
 
-There are two main principles when it comes to security no matter which
-application is being developed:
+Two main security principles apply to every application.
 
 1. Filter input.
 2. Escape output.
@@ -20,10 +18,9 @@ application is being developed:
 
 Filter input means that you should never consider input safe, and you should
 always check if the value you've got is actually among allowed ones.  For
-example, if you know that you sort by three fields `title`, `created_at` and
-`status` and the field came from user input, it's better to check the value
-you've got right where you're receiving it.  In terms of basic PHP, that
-would look like the following:
+example, suppose users can sort by `title`, `created_at`, or `status`.
+Check that the field name matches one of these three options as soon as you
+receive it.  In terms of basic PHP, that would look like the following:
 
 ```php
 $sortBy = $_GET['sort'];
@@ -73,13 +70,13 @@ following:
 SELECT * FROM user WHERE username = ''; DROP TABLE user; --'
 ```
 
-This is a valid query that will search for users with empty username and
-then will drop `user` table most probably resulting in a broken website and
-data loss (you've set up regular backups, right?).
+This valid query searches for users with an empty username and then drops
+the `user` table.  That will likely break the website and cause data
+loss. Make sure you have regular backups.
 
 Make sure to either use PDO prepared statements directly or ensure that the
-library you prefer is doing it.  In the case of prepared statements, it's
-impossible to manipulate the query as was demonstrated above.
+library you prefer is doing it.  Prepared statements prevent the query
+manipulation in the preceding example.
 
 If you use data to specify column names or table names, the best thing to do
 is to allow only a predefined set of values:
@@ -102,11 +99,11 @@ Further reading on the topic:
 
 ## Avoiding XSS
 
-XSS or cross-site scripting happens when output isn't escaped properly when outputting HTML to the browser. For example,
-if user can enter his name and instead of `Alexander` he enters `<script>alert('Hello!');</script>`, every page that
-outputs username without escaping it will execute JavaScript `alert('Hello!');` resulting in alert box popping up
-in a browser. Depending on the website instead of innocent alert, such a script could send messages using your name or even
-perform bank transactions.
+Cross-site scripting (XSS) can occur if an application sends HTML to the browser without escaping user input.
+For example, a user might enter `<script>alert('Hello!');</script>` as a name in place of `Alexander`.
+On every page that displays the name without escaping it, the browser runs the JavaScript
+`alert('Hello!');` and displays an alert.
+Depending on the website, a malicious script could send messages in your name or even perform bank transactions.
 
 Avoiding XSS is quite easy in Yii. There are two cases:
 
@@ -131,21 +128,20 @@ Further reading on the topic:
 
 ## Avoiding CSRF
 
-CSRF is an abbreviation for cross-site request forgery. The idea is that
-many applications assume that requests coming from a user browser are made
-by the user themselves. This assumption could be false.
+CSRF stands for cross-site request forgery. Many applications assume that
+users initiate every request their browsers send. That assumption can be
+false.
 
-For example, the website `an.example.com` has a `/logout` URL that, when accessed using a simple GET request, logs the user out. As long
-as it's requested by the user themselves everything is OK, but one day bad guys are somehow posting
-`<img src="http://an.example.com/logout">` on a forum the user often visits. The browser doesn't make any difference between
-requesting an image or requesting a page so when the user opens a page with such a manipulated `<img>` tag,
-the browser will send the GET request to that URL and the user will be logged out from `an.example.com`.
+For example, a GET request to `/logout` on `an.example.com` logs the user out. This works as intended when
+the user requests it. Now suppose someone posts `<img src="http://an.example.com/logout">` on a forum the user visits.
+The browser uses GET to request both images and pages. When the user opens the page with the `<img>` tag,
+the browser requests that URL and logs the user out of `an.example.com`.
 
 That's the basic idea of how a CSRF attack works. One can say that logging out a user isn't a serious thing.
 However, this was just an example.
 There are many more things one could do using this approach.
 For example, triggering payments or changing data. Imagine that some website has a URL
-`http://an.example.com/purse/transfer?to=anotherUser&amount=2000`. Accessing it using GET request, causes transfer of $2000
+`http://an.example.com/purse/transfer?to=anotherUser&amount=2000`. A GET request to this URL transfers $2,000
 from an authorized user account to user `anotherUser`.
 You know that the browser will always send a GET request to load an image,
 so you can change the code to accept only POST requests on that URL.
@@ -166,9 +162,8 @@ Yii has CSRF protection via `Yiisoft\Csrf\CsrfTokenMiddleware` from the
 [`yiisoft/csrf`](https://github.com/yiisoft/csrf) package.  Make sure it's
 in your application middleware stack. For AJAX/SPA backends that use
 cookie-based authentication, the same package provides
-`Yiisoft\Csrf\CsrfHeaderMiddleware` — an alternative approach that relies on
-custom request headers and the CORS preflight mechanism instead of
-token-in-form.
+`Yiisoft\Csrf\CsrfHeaderMiddleware`. This alternative uses custom request
+headers and the CORS preflight mechanism in place of a token in the form.
 
 Further reading on the topic:
 
@@ -178,8 +173,10 @@ Further reading on the topic:
 
 ## Avoiding file exposure
 
-By default, server webroot is meant to be pointed to `public` directory where `index.php` is. In the case of shared hosting
- environments, it could be impossible to achieve, so you'll end up with all the code, configs and logs in server webroot.
+By default, the web server's document root should point to the `public`
+directory that contains `index.php`.  Some shared hosting providers prevent
+you from setting the document root. In that case, your code, configuration
+files, and logs may all end up in the document root.
 
 If so, remember to deny access to everything except `web`.  If it's
 impossible, consider hosting your application elsewhere.
@@ -187,10 +184,9 @@ impossible, consider hosting your application elsewhere.
 
 ## Avoiding debug info and tools in production
 
-In debug mode, Yii shows quite verbose errors which are certainly helpful
-for development.  The thing is that these verbose errors are handy for
-attacker as well since these could reveal database structure, configuration
-values and parts of your code.
+In debug mode, Yii shows detailed error messages that help during
+development.  These messages can also reveal the database structure,
+configuration values, and parts of your code to an attacker.
 
 Never run production applications with debugger or Gii accessible to
 everyone.  One could use it to get information about database structure,
@@ -208,9 +204,9 @@ Further reading on the topic:
 
 ## Using secure connection over TLS
 
-Yii provides features that rely on cookies and/or PHP sessions. These can be
-vulnerable in case your connection is compromised. The risk is reduced if
-the app uses secure connection via TLS (often referred to as
+Some Yii features rely on cookies, PHP sessions, or both. A compromised
+connection can put these features at risk.  You can reduce the risk by
+securing the connection with TLS (often called
 [SSL](https://en.wikipedia.org/wiki/Transport_Layer_Security)).
 
 Nowadays, anyone can get a certificate for free and automatically update it
@@ -218,19 +214,17 @@ thanks to [Let's Encrypt](https://letsencrypt.org/).
 
 ## Secure server configuration
 
-The purpose of this section is to highlight risks that need to be considered
-when creating a server configuration for serving a Yii-based
-website. Besides the points covered here, there may be other
-security-related configuration options to be considered, so don't consider
-this section to be complete.
+Consider the following risks when you configure a server to host a Yii
+website.  This list isn't exhaustive. Your setup may require additional
+security settings.
 
 ### Avoiding `Host`-header attacks
 
-If the webserver is configured to serve the same site independent of the
-value of the `Host` header, this information mayn't be reliable and [may be
-faked by the user sending the HTTP
-request](https://www.acunetix.com/vulnerabilities/web/host-header-attack).
-In such situations, you should fix your webserver configuration to serve the
+If your web server serves the same site for every `Host` header value, you
+cannot rely on that value.  The user sending the HTTP request [can supply a
+false
+value](https://www.acunetix.com/vulnerabilities/web/host-header-attack).  In
+such situations, you should fix your webserver configuration to serve the
 site only for specified host names.
 
 For more information about the server configuration, please refer to the
@@ -258,7 +252,7 @@ stream_socket_enable_crypto(): SSL operation failed with code 1. OpenSSL Error m
 
 Many sources wrongly suggest disabling SSL peer verification.  That
 shouldn't be ever done since it enables man-in-the middle type of attacks.
-Instead, PHP should be configured properly:
+Configure PHP properly instead.
 
 1. Download
    [https://curl.haxx.se/ca/cacert.pem](https://curl.haxx.se/ca/cacert.pem).

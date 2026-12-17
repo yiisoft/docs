@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-05 22:22+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -203,7 +203,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/internals/014-docs.md
-msgid "PHPDoc mustn't be added if it doesn't add anything to what it describes. The following is a bad example:"
+msgid "Do not add PHPDoc that merely repeats what it describes. Here is a bad example."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -334,7 +334,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/internals/014-docs.md
-msgid "Each package readme should be placed into `README.md` and contain the following:"
+msgid "Put the readme for each package in `README.md` and include the following items."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -369,7 +369,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/internals/014-docs.md
-msgid "[ ] Getting started. One or two common usage examples are demonstrated."
+msgid "[ ] Getting started. Show one or two common usage examples."
 msgstr ""
 
 #. type: Bullet: '- '

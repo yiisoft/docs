@@ -28,9 +28,9 @@ desperdiçar recursos de máquina nem recursos humanos.
 
 ### Padrões sensatos e flexibilidade <a id="padroes-sensatos-e-flexibilidade"></a>
 
-Preferimos padrões e convenções sensatos que os usuários possam
-personalizar.  Buscamos um equilíbrio entre flexibilidade, disciplina e
-simplicidade que atenda às necessidades comuns.
+We prefer sensible defaults and conventions that users can customize.  We
+seek a balance between flexibility, discipline, and simplicity that meets
+common needs.
 
 ### Ser orientado à prática <a id="ser-orientado-a-pratica"></a>
 
@@ -63,8 +63,7 @@ As soluções devem ser simples e expressivas:
 
 ### Ser explícito <a id="ser-explicito"></a>
 
-Preferimos soluções e código explícitos e óbvios. As soluções devem
-expressar claramente o que fazem. Por exemplo:
+We prefer explicit solutions. The code should make its purpose obvious.
 
 - Uma solução direta é melhor do que uma abstrata, a menos que a abstração
   tenha um propósito prático.

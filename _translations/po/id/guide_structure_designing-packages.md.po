@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-02 22:29+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-29 19:04+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Fenced code block (sh)
+#: ../src/cookbook/custom-migration-template.md
 #: ../src/cookbook/using-yii-in-third-party-apps.md
 #: ../src/guide/structure/designing-packages.md
 #: ../src/guide/structure/module.md ../src/guide/structure/package.md
@@ -117,7 +118,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/designing-packages.md
-msgid "Use stable dependency constraints for stable releases. Avoid using `yiisoft` as your vendor name because it is reserved for Yii packages."
+msgid "Use stable dependency constraints for stable releases. The Yii team reserves the vendor name `yiisoft` for Yii packages. Choose a different vendor name for your package."
 msgstr ""
 
 #. type: Plain text
@@ -695,7 +696,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/designing-packages.md
-msgid "Themes replace view paths according to a path map. Document which application view paths your theme replaces and which asset URL must be published or exposed by the application."
+msgid "Themes replace view paths according to a path map. Document which application view paths your theme replaces and which asset URL the application must publish or expose."
 msgstr ""
 
 #. type: Plain text
@@ -771,7 +772,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/structure/designing-packages.md
-msgid "Test the package inside a minimal Yii application so the config plugin, DI container, routes, console commands, migrations, translations, and assets are exercised together."
+msgid "Test the package inside a minimal Yii application to exercise the config plugin, DI container, routes, console commands, migrations, translations, and assets together."
 msgstr ""
 
 #. type: Plain text
@@ -797,5 +798,5 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/designing-packages.md
-msgid "Use [semantic versioning](https://semver.org) for public releases. After the first release, do not edit migrations that users may already have applied; add new migrations instead."
+msgid "Use [semantic versioning](https://semver.org) for public releases. After the first release, do not edit migrations that users may already have applied. Add new migrations instead."
 msgstr ""

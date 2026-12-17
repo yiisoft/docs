@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-01-08 08:54+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-08 08:54+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -34,7 +34,9 @@ msgstr "Changelog"
 
 #. type: Plain text
 #: ../src/internals/021-changelog-upgrade.md
-msgid "Changelog is written for each version released. The file name is `CHANGELOG.md`. The format is the following:"
+#, fuzzy
+#| msgid "Changelog is written for each version released. The file name is `CHANGELOG.md`. The format is the following:"
+msgid "Write a changelog entry for each release in `CHANGELOG.md`. Use the following format."
 msgstr "O changelog é escrito para cada versão lançada. O nome do arquivo é `CHANGELOG.md`. O formato é o seguinte:"
 
 #. type: Fenced code block (markdown)
@@ -71,7 +73,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/internals/021-changelog-upgrade.md
-msgid "There \"My package\" is the name of the package, `1.0.1` is the version released followed by release date.  For each version, there are a number of lines listing the changes.  \"Bug\" refers to a change type.  The following types are used:"
+#, fuzzy
+#| msgid "There \"My package\" is the name of the package, `1.0.1` is the version released followed by release date.  For each version, there are a number of lines listing the changes.  \"Bug\" refers to a change type.  The following types are used:"
+msgid "In this example, `My package` is the package name. The release date follows the version number `1.0.1`.  For each version, there are a number of lines listing the changes.  \"Bug\" refers to a change type.  Use the following change types."
 msgstr "Ali, \"My package\" é o nome do pacote, `1.0.1` é a versão lançada, seguida da data de release.  Para cada versão, há algumas linhas listando as mudanças.  \"Bug\" indica o tipo da mudança.  São usados os seguintes tipos:"
 
 #. type: Bullet: '- '
@@ -96,12 +100,16 @@ msgstr "Bug — Correções de bugs."
 
 #. type: Plain text
 #: ../src/internals/021-changelog-upgrade.md
-msgid "In the changelog file lines should be ordered as New, Chg, Enh, Bug."
+#, fuzzy
+#| msgid "In the changelog file lines should be ordered as New, Chg, Enh, Bug."
+msgid "List changes in the changelog in this order — New, Chg, Enh, Bug."
 msgstr "No arquivo de changelog, as linhas devem ser ordenadas como New, Chg, Enh, Bug."
 
 #. type: Plain text
 #: ../src/internals/021-changelog-upgrade.md
-msgid "\"#42\" above is the number of issue or pull requests corresponding to the change. \"author1\" is the GitHub nickname of the code author. \"author2\" is an additional author. An author's nickname MUST be prefixed with `@`."
+#, fuzzy
+#| msgid "\"#42\" above is the number of issue or pull requests corresponding to the change. \"author1\" is the GitHub nickname of the code author. \"author2\" is an additional author. An author's nickname MUST be prefixed with `@`."
+msgid "\"#42\" above is the number of issue or pull requests corresponding to the change. \"author1\" is the GitHub nickname of the code author. \"author2\" is an additional author. You MUST prefix each author's nickname with `@`."
 msgstr "\"#42\" acima é o número da issue ou do pull request correspondente à mudança. \"author1\" é o nickname no GitHub do autor do código. \"author2\" é um autor adicional. O nickname de um autor DEVE ter o prefixo `@`."
 
 #. type: Title ##
@@ -112,7 +120,9 @@ msgstr "Upgrade"
 
 #. type: Plain text
 #: ../src/internals/021-changelog-upgrade.md
-msgid "Upgrade guide is created when there is a new major version that isn't compatible with the previous one.  It describes steps necessary to upgrade application code."
+#, fuzzy
+#| msgid "Upgrade guide is created when there is a new major version that isn't compatible with the previous one.  It describes steps necessary to upgrade application code."
+msgid "Create an upgrade guide for each new major version that breaks compatibility with the previous version.  It describes steps necessary to upgrade application code."
 msgstr "O guia de upgrade é criado quando há uma nova versão major que não é compatível com a anterior.  Ele descreve os passos necessários para fazer o upgrade do código da aplicação."
 
 #. type: Plain text

@@ -1,12 +1,12 @@
 # 003 — Roadmap
 
-Queremos que o Yii 3:
+We want Yii3 to:
 
 - Não limite o desenvolvedor na escolha da arquitetura. Permita qualquer
   coisa, do MVC "clássico" ao DDD.
-- Seja baseado em boas práticas como SOLID, GRASP etc. e as ensine à
-  comunidade.
-- Mantenha a maior parte das coisas boas do Yii 2.
+- Follow best practices such as SOLID and GRASP and teach them to the
+  community.
+- Keep the most good things from Yii2.
 - Seja mais aberto à comunidade e à infraestrutura PHP global.
 
 ## Conformidade com PSRs
@@ -94,7 +94,7 @@ framework](https://github.com/yiisoft/cache).
 
 ## Tipos mais estritos
 
-- [x] Garantir que type hints sejam usados em todo lugar.
+- [x] Use type hints everywhere.
 - [x] Garantir que os tipos sejam o mais definidos possível. Evitar tipos
   variáveis sempre que possível.
 
@@ -134,7 +134,7 @@ framework](https://github.com/yiisoft/router).
 ## Console
 
 - [x] Separar aplicação web e aplicação de console
-- [x] Possivelmente eliminar a aplicação base (ainda é necessária)
+- [x] Consider removing the base application (still needed)
 - [x] Criar uma interface para o console (usando a do Symfony)
 - [x] A implementação pode ser uma das populares (usando a do Symfony)
 - [x] Garantir que a aplicação possa adicionar comandos via configuração
@@ -143,12 +143,12 @@ framework](https://github.com/yiisoft/router).
 
 - [ ] Seguir boas práticas.
 - [ ] Não usar o termo "MVC".
-- [ ] Upgrade a partir do Yii 2.
+- [ ] Upgrading from Yii2.
 
 ## RBAC
 
-O RBAC é implementado como [um pacote independente de
-framework](https://github.com/yiisoft/rbac).
+Yii provides RBAC as [a framework-independent
+package](https://github.com/yiisoft/rbac).
 
 - [x] Terminar a refatoração.
 - [x] Garantir que siga boas práticas.
@@ -156,8 +156,8 @@ framework](https://github.com/yiisoft/rbac).
 
 ## View
 
-A view é implementada como [pacote independente de
-framework](https://github.com/yiisoft/view).
+Yii provides View as [a framework-independent
+package](https://github.com/yiisoft/view).
 
 - [x] Terminar a refatoração ([veja as
   issues](https://github.com/yiisoft/view/issues)).

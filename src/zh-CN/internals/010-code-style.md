@@ -1,13 +1,14 @@
 # 010 — 代码风格
 
-Code formatting used in Yii 3 packages is based on [PER Coding Style
-3.0](https://www.php-fig.org/per/coding-style/)  with extra rules added on
-top of it.
+Yii3 packages follow [PER Coding Style
+3.0](https://www.php-fig.org/per/coding-style/)  with the additional rules
+in this document.
 
 ## Names
 
 - 仅使用英语。
-- 使用驼峰命名法，包括缩写（例如，`enableIdn`）。
+- Use camelCase notation, including abbreviations (for example,
+  `enableIdn`).
 - 使用尽可能短但具有解释性的名称。
 - 永远不要修剪或缩写名称。
 - 对于 [集合](https://en.wikipedia.org/wiki/Collection_(abstract_data_type))
@@ -23,7 +24,8 @@ top of it.
 
 ## 注释
 
-除非没有注释就无法理解代码，否则应避免内联注释。一个好的例子是针对某个 PHP 版本中的 bug 的解决方法。
+Avoid inline comments unless readers can't understand the code without
+them.  A good example is a workaround for a bug in a certain PHP version.
 
 方法注释是必要的，除非它没有为方法名称和签名已有的内容添加任何内容。
 
@@ -49,7 +51,9 @@ $this->assertSame(
 
 ### 不对齐
 
-属性、变量和常量值赋值不应对齐。phpdoc 标签也是如此。原因是对齐的语句通常会导致更大的差异甚至冲突。
+You shouldn't align assignments to properties, variables, or constants. The
+same applies to PHPDoc tags.  Alignment often makes diffs larger and can
+cause merge conflicts.
 
 ```php
 final class X
@@ -74,7 +78,8 @@ final class X
 
 ### 链式调用
 
-链式调用应格式化以提高可读性。如果是不适合 120 个字符行长度的长链，则每个调用应在新行上：
+Format chained calls for readability. If a chain exceeds the 120-character
+line limit, put each call on a new line.
 
 ```php
 $object
@@ -85,7 +90,7 @@ $object
     ->withDeadline($deadline);
 ```
 
-如果是短链，可以在单行上：
+You can write a short chain on a single line.
 
 ```php
 $object = $object->withName('test');
@@ -104,7 +109,7 @@ $object = $object->withName('test');
 
 ### 默认为 private
 
-常量、属性和方法默认应该是 private 的。
+Constants, properties, and methods should be private by default.
 
 ### 组合优于继承
 
@@ -118,7 +123,7 @@ Prefer [composition to inheritance](../guide/concept/di-container.md).
 - 属性
 - 方法
 
-在每个类别中，项目应按可见性排序：
+Within each category, sort items by visibility.
 
 - public
 - protected
@@ -126,7 +131,8 @@ Prefer [composition to inheritance](../guide/concept/di-container.md).
 
 ### 抽象类
 
-抽象类*不应该*使用 `Abstract` 前缀或后缀。
+You *shouldn't* use `Abstract` as a prefix or suffix for abstract class
+names.
 
 #### 不可变方法
 
@@ -146,7 +152,8 @@ public function withName(string $name): self
 
 #### 布尔检查方法
 
-用于检查某事是否为真的方法应命名如下：
+Use the following naming patterns for methods that check whether a condition
+holds.
 
 ```php
 public function isDeleted(): bool;
@@ -156,7 +163,8 @@ public function canDoIt(): bool;
 
 #### 方法中的标志
 
-最好避免在方法中使用布尔标志。这表明该方法可能做得太多，应该有两个方法而不是一个。
+Avoid boolean flags in methods. A flag can indicate that a method does too
+much.  If so, you should split it into two methods.
 
 ```php
 public function login(bool $refreshPage = true): void;

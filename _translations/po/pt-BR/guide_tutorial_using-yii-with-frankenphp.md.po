@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-07 15:22+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-10-07 15:22+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,13 +16,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/cookbook/making-http-requests.md ../src/cookbook/sentry-integration.md ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md ../src/guide/views/view.md ../src/guide/views/widget.md
+#: ../src/cookbook/making-http-requests.md
+#: ../src/cookbook/sentry-integration.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
+#: ../src/guide/views/view.md ../src/guide/views/widget.md
 #, no-wrap
 msgid "Installation"
 msgstr "Instalação"
 
 #. type: Title ##
-#: ../src/cookbook/sentry-integration.md ../src/guide/concept/configuration.md ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/views/view-injections.md
+#: ../src/cookbook/sentry-integration.md ../src/guide/concept/configuration.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/views/view-injections.md
 #, no-wrap
 msgid "Configuration"
 msgstr "Configuração"
@@ -84,7 +96,8 @@ msgid "First, configure the worker entry script."
 msgstr "Primeiro, configure o script de entrada do worker."
 
 #. type: Title ###
-#: ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #, no-wrap
 msgid "Worker entry script"
 msgstr "Script de entrada do worker"
@@ -190,15 +203,16 @@ msgid "The runner bootstraps the application once and then keeps processing requ
 msgstr "O runner faz o bootstrap da aplicação uma vez e depois continua processando requisições em modo worker. Diferente do `public/index.php` clássico, este script não é executado a cada requisição."
 
 #. type: Title ###
-#: ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #, no-wrap
 msgid "Server configuration"
 msgstr "Configuração do servidor"
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
-msgid "FrankenPHP is configured through a `Caddyfile`. For production, it may look like the following:"
-msgstr "O FrankenPHP é configurado por um `Caddyfile`. Em produção, ele pode ficar assim:"
+msgid "Configure FrankenPHP through a `Caddyfile`. For example, you can use the following configuration in production."
+msgstr ""
 
 #. type: Fenced code block (caddyfile)
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
@@ -244,7 +258,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
-msgid "This configuration tells FrankenPHP to serve the `public` directory and handle all requests with `worker.php`.  Static assets are still served from `public`, while PHP requests are processed through the long-running worker."
+#, fuzzy
+#| msgid "This configuration tells FrankenPHP to serve the `public` directory and handle all requests with `worker.php`.  Static assets are still served from `public`, while PHP requests are processed through the long-running worker."
+msgid "This configuration tells FrankenPHP to serve the `public` directory and handle all requests with `worker.php`.  FrankenPHP still serves static assets from `public`. The long-running worker handles PHP requests."
 msgstr "Essa configuração diz ao FrankenPHP para servir o diretório `public` e atender todas as requisições com o `worker.php`.  Os assets estáticos continuam sendo servidos de `public`, enquanto as requisições PHP são processadas pelo worker de longa duração."
 
 #. type: Plain text
@@ -348,7 +364,9 @@ msgid "If you switch fully to worker mode, `public/index.php` and `yiisoft/yii-r
 msgstr "Se você passar totalmente para o modo worker, o `public/index.php` e o `yiisoft/yii-runner-http` deixam de ser necessários."
 
 #. type: Title ##
-#: ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/tutorial/using-yii-with-swoole.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #, no-wrap
 msgid "Starting a server"
 msgstr "Iniciando o servidor"
@@ -380,7 +398,9 @@ msgid "The example configuration uses `/app` as the application root. Adjust `/a
 msgstr "A configuração de exemplo usa `/app` como raiz da aplicação. Ajuste `/app/public`, `/app/worker.php` e o caminho do watch conforme a sua instalação. Veja a [referência de configuração do FrankenPHP](https://frankenphp.dev/docs/config/)  para outras opções de deploy."
 
 #. type: Title ##
-#: ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #, no-wrap
 msgid "On worker scope"
 msgstr "Sobre o escopo do worker"
@@ -422,14 +442,17 @@ msgid "The runner calls `Yiisoft\\Di\\StateResetter::reset()` after each request
 msgstr "O runner chama `Yiisoft\\Di\\StateResetter::reset()` depois de cada requisição. Registre resetters para os seus serviços com estado, como descrito na [documentação do Yii DI](https://github.com/yiisoft/di#resetting-services-state)."
 
 #. type: Title ##
-#: ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #, no-wrap
 msgid "Additional configuration"
 msgstr "Configuração adicional"
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
-msgid "`FrankenPHPApplicationRunner` is configured by default for Yii application templates and follows the [dependency container configuration](../concept/configuration.md#container-configuration) concept."
+#, fuzzy
+#| msgid "`FrankenPHPApplicationRunner` is configured by default for Yii application templates and follows the [dependency container configuration](../concept/configuration.md#container-configuration) concept."
+msgid "By default, `FrankenPHPApplicationRunner` uses the configuration for Yii application templates and follows the [dependency container configuration](../concept/configuration.md#container-configuration) concept."
 msgstr "O `FrankenPHPApplicationRunner` vem configurado por padrão para os templates de aplicação do Yii e segue o conceito de [configuração do container de dependências](../concept/configuration.md#configuracao-do-container)."
 
 #. type: Plain text

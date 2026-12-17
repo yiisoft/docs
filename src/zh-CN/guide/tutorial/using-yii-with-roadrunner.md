@@ -7,13 +7,14 @@
 
 ## 安装
 
-RoadRunner 支持 Linux、macOS 和 Windows。安装它的最佳方式是使用 Composer：
+RoadRunner works on Linux, macOS, and Windows. We recommend installing it
+with Composer.
 
 ```
 composer require yiisoft/yii-runner-roadrunner
 ```
 
-安装完成后，运行：
+After installation, run
 
 ```
 ./vendor/bin/rr get
@@ -56,16 +57,18 @@ logs:
 > [!INFO]
 > 了解更多关于 TLS、HTTP/2、HTTP/3 配置和其他中间件的信息，请参阅 [RoadRunner 文档](https://docs.roadrunner.dev/docs/http/http)。
 
-我们指定入口脚本为 `worker.php`，服务器监听 8080 端口，`public` 目录中的文件（除 `.php` 和 `.htaccess`
-外）以静态方式提供服务。`max_worker_memory` 是一个软限制：如果 worker 超过 192
-MB，它将在完成当前请求后重启。此外，我们还发送了一个额外的响应头。
+This configuration sets `worker.php` as the entry script. The server listens
+on port 8080 and serves files from `public` as static files except for
+`.php` and `.htaccess`. The `max_worker_memory` setting is a soft limit.  If
+a worker exceeds 192 MB, it restarts after finishing its current request. We
+also send an additional header.
 
 ## KV cache
 
-RoadRunner has a [KV
-plugin](https://docs.roadrunner.dev/docs/key-value/overview-kv) that can be
-used as a PSR-16 cache storage. It is useful when the application already
-runs under RoadRunner and needs a cache shared by workers.
+You can use RoadRunner's [KV
+plugin](https://docs.roadrunner.dev/docs/key-value/overview-kv) as PSR-16
+cache storage. It is useful when the application already runs under
+RoadRunner and needs a cache shared by workers.
 
 Install the PHP bridge and Yii cache package:
 
@@ -83,8 +86,8 @@ kv:
       interval: 60
 ```
 
-The `memory` driver stores values inside the RoadRunner process, so its data
-is lost when RoadRunner stops.  For persistent cache storage, use another KV
+The `memory` driver stores values inside the RoadRunner process, so stopping
+RoadRunner clears the data.  For persistent cache storage, use another KV
 driver from the RoadRunner documentation.
 
 Create `config/common/di/roadrunner-kv.php`:
@@ -170,6 +173,6 @@ require_once __DIR__ . '/src/bootstrap.php';
 
 ## 关于 Worker 作用域
 
-- 每个 worker 的作用域与其他 worker 隔离，内存不共享。
-- 单个 worker 服务多个请求，请求之间共享作用域。
+- Each worker has its own scope and memory. Workers don't share memory.
+- A single worker shares its scope across the multiple requests it handles.
 - 在事件循环的每次迭代中，所有依赖状态的服务都应进行重置。

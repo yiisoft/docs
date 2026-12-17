@@ -14,12 +14,11 @@ composer install yiisoft/security
 
 ## Geração de dados pseudoaleatórios
 
-Dados pseudoaleatórios são úteis em muitas situações. Por exemplo, ao
-redefinir uma senha por e-mail, você precisa gerar um token, salvá-lo no
-banco de dados e enviá-lo por e-mail ao usuário final, o que permite a ele
-provar que é o dono daquela conta. É importante que esse token seja único e
-difícil de adivinhar; caso contrário, existe a possibilidade de um atacante
-prever o valor do token e redefinir a senha do usuário.
+Pseudorandom data are useful in many situations. For example, to reset a
+password by email, generate a token, save it in the database, and email it
+to the user. The token lets the user prove ownership of the account.  Choose
+a unique token that's hard to guess. Otherwise, an attacker could predict
+its value and reset the user's password.
 
 `\Yiisoft\Security\Random` torna simples gerar dados pseudoaleatórios:
 
@@ -36,12 +35,11 @@ Se você precisar de bytes ou inteiros, use as funções do PHP diretamente:
 
 ## Cifrar e decifrar dados
 
-O Yii fornece funções auxiliares práticas para cifrar e decifrar dados
-usando uma chave secreta.  Os dados passam pela função de cifragem de modo
-que apenas quem tem a chave secreta consiga decifrá-los.  Por exemplo, você
-precisa armazenar alguma informação no banco de dados, mas precisa garantir
-que apenas o usuário que tem a chave secreta possa vê-la (mesmo que alguém
-comprometa o banco de dados da aplicação):
+Yii provides convenient helper functions to encrypt and decrypt data using a
+secret key.  The encryption function protects the data so that only someone
+with the secret key can decrypt it.  For example, suppose you want to store
+information in a database.  Only the user with the secret key should be able
+to read it, even if someone compromises the database.
 
 ```php
 $encryptedData = (new \Yiisoft\Security\Crypt())->encryptByPassword($data, $password);
@@ -79,9 +77,9 @@ $data = (new \Yiisoft\Security\Crypt())->decryptByKey($encryptedData, $key);
 
 ## Confirmação da integridade dos dados
 
-Há situações em que você precisa verificar se seus dados não foram
-adulterados por terceiros ou até corrompidos de alguma forma. O Yii oferece
-uma maneira de confirmar a integridade dos dados por meio de assinatura MAC.
+You may need to check whether a third party has tampered with your data or
+whether corruption has occurred.  Yii provides MAC signing to verify data
+integrity.
 
 A `$key` deve estar presente tanto no lado que envia quanto no que
 recebe. No lado que envia:
@@ -106,9 +104,8 @@ try {
 
 ## Mascaramento do comprimento do token
 
-Mascarar um token ajuda a mitigar um ataque BREACH, tornando aleatória a
-forma como o token é exibido em cada requisição.  Uma máscara aleatória é
-aplicada ao token, fazendo com que a string seja sempre única.
+Masking helps mitigate BREACH attacks. A random mask gives the token a
+unique representation on each request.
 
 Para mascarar um token:
 

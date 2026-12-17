@@ -58,7 +58,7 @@ Documentation](https://www.yiiframework.com/license#docs).
 
 - [Security overview](security/overview.md)
 - [Authentication](security/authentication.md)
-- [Authorization](security/authorization.md) TODO: verify and complete!
+- [Authorization](security/authorization.md) TODO: verify and complete
 - [Working with passwords](security/passwords.md)
 - [Cryptography](security/cryptography.md)
 - [Trusted request](security/trusted-request.md)
@@ -78,16 +78,16 @@ Documentation](https://www.yiiframework.com/license#docs).
   DB](https://github.com/yiisoft/db/blob/master/docs/guide/en/README.md)
 - [Active
   Record](https://github.com/yiisoft/active-record/blob/master/README.md)
-- [Migrations](databases/db-migrations.md) TODO: verify/update!
+- [Migrations](databases/db-migrations.md) TODO: verify and update
 
 ## Views
 
 - [View](views/view.md)
-- [Assets](views/asset.md) TODO: verify!
-- [Scripts, styles and metatags](views/script-style-meta.md) TODO: verify!
-- [Template engines](views/template-engines.md) TODO: verify!
+- [Assets](views/asset.md) TODO: verify
+- [Scripts, styles, and meta tags](views/script-style-meta.md) TODO: verify
+- [Template engines](views/template-engines.md) TODO: verify
 - [View injections](views/view-injections.md)
-- [Widgets](views/widget.md) TODO: verify!
+- [Widgets](views/widget.md) TODO: verify
 
 ## Getting data from users
 

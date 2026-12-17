@@ -11,19 +11,18 @@ Usamos o seguinte conjunto de convenções de estilo para os metadados.
 
 ### Localização dos metadados
 
-- Os metadados devem ficar no diretório `/.phpstorm.meta.php`.
-- A configuração deve ser dividida em arquivos. Cada arquivo deve ter o nome
-  da classe que configura.
+- Put metadata in the `/.phpstorm.meta.php` directory.
+- Split the configuration into files. Name each file after the class it
+  configures.
 
 > [!NOTE]
 > O PhpStorm ainda não suporta subdiretórios.
 
 ### Constantes 
 
-Todos os dicionários de constantes devem ser nomeados como `{Class
-FQN}::{Group name}`. O nome do grupo deve ser curto e escrito em letras
-maiúsculas.  Use sublinhado como separador de palavras, por exemplo
-`\Yiisoft\Http\Status::STATUSES`. Por exemplo:
+Name each constant dictionary `{Class FQN}::{Group name}`. Keep the group
+name short and write it in capital letters.  Use underscore as a word
+separator that's `\Yiisoft\Http\Status::STATUSES`. For example:
 
 ```php
 expectedReturnValues(
@@ -45,9 +44,10 @@ registerArgumentsSet(
 
 ## Atributos do PhpStorm
 
-Os [atributos do PhpStorm](https://github.com/JetBrains/phpstorm-attributes)
-PODEM ser usados no código, mas o pacote `jetbrains/phpstorm-attributes`
-DEVE ser adicionado como dependência de desenvolvimento:
+You CAN use [PhpStorm
+attributes](https://github.com/JetBrains/phpstorm-attributes) in your code.
+If you do, you MUST add `jetbrains/phpstorm-attributes` as a development
+dependency.
 
 ```shell
 composer require --dev jetbrains/phpstorm-attributes

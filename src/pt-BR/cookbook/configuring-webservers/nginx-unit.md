@@ -1,11 +1,10 @@
 # Configurando servidores web: NGINX Unit e FreeUnit
 
-Execute aplicações baseadas em Yii usando o [NGINX
-Unit](https://unit.nginx.org/) com um módulo de linguagem PHP.  O mesmo
-formato de configuração é usado pelo
-[FreeUnit](https://github.com/freeunitorg/freeunit), um fork LTS do Unit
-mantido pela comunidade.  Com as imagens Docker do FreeUnit, como
-`ghcr.io/freeunitorg/freeunit:latest-php8.5`, coloque a configuração em
+Run Yii-based apps using [NGINX Unit](https://unit.nginx.org/) with a PHP
+language module.  [FreeUnit](https://github.com/freeunitorg/freeunit), a
+community LTS fork of Unit, uses the same configuration format.  With
+FreeUnit Docker images, such as
+`ghcr.io/freeunitorg/freeunit:latest-php8.5`, put the configuration in
 `/var/lib/unit/config.json`.
 
 Aqui está um exemplo de configuração.

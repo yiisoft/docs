@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-09-25 14:35+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-02 23:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -42,7 +42,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/deployment/docker-swarm-caddy.md
-msgid "This guide walks you through deploying a Yii application to [Docker Swarm](https://docs.docker.com/engine/swarm/)  starting from a blank server, using [Caddy](https://caddyserver.com/) as a reverse proxy and deploying from a container registry ([Forgejo](https://forgejo.org/) or [Gitea](https://about.gitea.com/))."
+msgid "This guide walks you through deploying a Yii application to [Docker Swarm](https://docs.docker.com/engine/swarm/)  starting from a blank server. You'll use [Caddy](https://caddyserver.com/) as a reverse proxy and deploy from a container registry ([Forgejo](https://forgejo.org/) or [Gitea](https://about.gitea.com/))."
 msgstr ""
 
 #. type: Fenced code block (mermaid)
@@ -218,8 +218,8 @@ msgstr ""
 #, no-wrap
 msgid ""
 "> [!IMPORTANT]\n"
-"> Make sure your domain DNS records are configured and pointing to your server before deploying services with\n"
-"> Caddy labels, as Let's Encrypt requires domain validation.\n"
+"> Before you deploy services with Caddy labels, configure your domain's DNS records to point to your server.\n"
+"> Let's Encrypt requires domain validation.\n"
 msgstr ""
 
 #. type: Title ##
@@ -897,7 +897,6 @@ msgstr ""
 #. type: Title ##
 #: ../src/cookbook/deployment/docker-swarm-caddy.md
 #: ../src/cookbook/deployment/docker-swarm-traefik.md
-#: ../src/cookbook/disabling-csrf-protection.md
 #, no-wrap
 msgid "Security considerations"
 msgstr ""

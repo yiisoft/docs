@@ -7,11 +7,11 @@ Veja [Usando o Yii com event loop](using-with-event-loop.md) para as implicaçõ
 
 ## Instalação
 
-O runner exige PHP 8.4–8.5. Instale o binário do Rapira seguindo as
-[instruções de instalação do
-Rapira](https://rapira.rs/docs/intro/installation), com uma versão do PHP
-suportada pelo runner.  Os pacotes do Composer fornecem a integração com o
-Yii; o binário do servidor precisa ser instalado à parte.
+The runner requires PHP 8.4–8.5. Install the Rapira binary following the
+[Rapira installation
+instructions](https://rapira.rs/docs/intro/installation), using a PHP
+version supported by the runner.  The Composer packages provide the Yii
+integration. Install the server binary separately.
 
 Instale o runner e o pacote de contratos dele na sua aplicação Yii:
 
@@ -70,10 +70,9 @@ $runner = new RapiraApplicationRunner(
 $runner->run();
 ```
 
-O runner cria o container, inicia a aplicação, converte as requisições
-recebidas em requisições PSR-7 e emite as respostas. Ele detecta o modo de
-execução do Rapira, então o mesmo script de entrada serve para os três
-modos.
+The runner creates the container, starts the application, converts incoming
+requests to PSR-7 requests, and emits responses. It detects the Rapira
+execution mode, so you can use the same entry script in all three modes.
 
 ### Configuração do servidor
 
@@ -109,12 +108,12 @@ depois de alterar o código ou a configuração da aplicação.
 
 ## Modos de execução
 
-Defina `mode` na seção `[http.pool]` do `rapira.toml` para escolher como as
-requisições são processadas:
+Set `mode` in the `[http.pool]` section of `rapira.toml` to choose how
+Rapira processes requests.
 
 - `classic` inicializa a aplicação a cada requisição, como no PHP-FPM.
-- `worker` mantém a aplicação na memória e recebe as requisições pelas
-  superglobais da SAPI do PHP.
+- `worker` keeps the application in memory and receives requests through PHP
+  SAPI superglobals.
 - `dispatcher` mantém a aplicação na memória e recebe objetos de requisição
   pela API de dispatcher do Rapira.  O runner do Yii processa essas
   requisições sequencialmente dentro de cada worker.
@@ -130,8 +129,8 @@ cada requisição, mas você precisa configurar resetters para os seus próprios
 serviços com estado.  Veja a [documentação do Yii
 DI](https://github.com/yiisoft/di#resetting-services-state).
 
-A opção `max_requests` limita quanto tempo um worker vive; ela não substitui
-a redefinição do estado específico de cada requisição.
+The `max_requests` setting limits how long a worker lives. It does not
+replace resetting request-specific state.
 
 ## Configuração adicional
 

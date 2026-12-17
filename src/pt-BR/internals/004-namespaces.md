@@ -2,20 +2,21 @@
 
 As regras de namespace dos pacotes são as seguintes:
 
-1. As partes do namespace usam PascalCase.
-2. O namespace raiz do vendor é `Yiisoft`.
-3. As partes do nome do pacote são usadas no namespace.
-4. Um adjetivo é unido ao substantivo e forma uma única parte.
+1. Use PascalCase for namespace parts.
+2. Use `Yiisoft` as the root vendor namespace.
+3. Include the parts of the package name in the namespace.
+4. Combine an adjective and the noun it modifies into a single namespace
+   part.
 
 
 Alguns exemplos:
 
-| Pacote                     | Namespace                 |
-|----------------------------|---------------------------|
-| yiisoft/yii-web            | Yiisoft\Yii\Web           |
-| yiisoft/di                 | Yiisoft\Di                |
-| yiisoft/db-mysql           | Yiisoft\Db\Mysql          |
-| yiisoft/friendly-exception | Yiisoft\FriendlyException |
+| Package                      | Namespace                   |
+|------------------------------|-----------------------------|
+| `yiisoft/yii-web`            | `Yiisoft\Yii\Web`           |
+| `yiisoft/di`                 | `Yiisoft\Di`                |
+| `yiisoft/db-mysql`           | `Yiisoft\Db\Mysql`          |
+| `yiisoft/friendly-exception` | `Yiisoft\FriendlyException` |
 
 ## Referências
 

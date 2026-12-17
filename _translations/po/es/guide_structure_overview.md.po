@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 08:02+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-11-19 09:00+0000\n"
 "Last-Translator: Pedro Flores\n"
 "Language-Team: none\n"
@@ -17,98 +17,98 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. type: Title ##
-#: ../src/en/guide/structure/overview.md ../src/en/guide/views/script-style-meta.md
+#: ../src/guide/structure/overview.md ../src/guide/views/script-style-meta.md
 #, no-wrap
 msgid "Overview"
 msgstr "Resumen"
 
 #. type: Plain text
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Yii applications code is typically grouped into modules by context. In each module there could be grouping by type."
 msgstr "El código de las aplicaciones Yii suele agruparse en módulos según el contexto. Dentro de cada módulo puede haber una agrupación por tipo."
 
 #. type: Plain text
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "For example, if the application is an online store, the context could be:"
 msgstr "Por ejemplo, si la aplicación es una tienda en línea, los contextos podrían ser:"
 
 #. type: Bullet: '- '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Customer"
 msgstr "Cliente"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Profile"
 msgstr "Perfil"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Products list"
 msgstr "Lista de productos"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Checkout"
 msgstr "Pago"
 
 #. type: Bullet: '- '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Logistics"
 msgstr "Logística"
 
 #. type: Bullet: '- '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Delivery"
 msgstr "Entrega"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Addresses"
 msgstr "Direcciones"
 
 #. type: Bullet: '- '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Helpdesk"
 msgstr "Soporte técnico"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Support"
 msgstr "Asistencia"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Claims"
 msgstr "Reclamaciones"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Returns"
 msgstr "Devoluciones"
 
 #. type: Bullet: '- '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Accounting"
 msgstr "Contabilidad"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Transactions"
 msgstr "Transacciones"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Taxes"
 msgstr "Impuestos"
 
 #. type: Plain text
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "For a \"Customer\" context, residing under `App\\Customer` namespace, structure would be:"
 msgstr "Para el contexto \"Cliente\", que se encuentra en el espacio de nombres `App\\Customer`, la estructura sería:"
 
 #. type: Fenced code block
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 #, no-wrap
 msgid ""
 "App/\n"
@@ -146,31 +146,37 @@ msgstr ""
 "      CheckoutController.php\n"
 
 #. type: Plain text
-#: ../src/en/guide/structure/overview.md
-msgid "A context may include sub-contexts. If a class is shared by multiple contexts, it's moved to the ancestor of both contexts."
+#: ../src/guide/structure/overview.md
+#, fuzzy
+#| msgid "A context may include sub-contexts. If a class is shared by multiple contexts, it's moved to the ancestor of both contexts."
+msgid "A context may include sub-contexts. If several contexts share a class, move it to their common ancestor."
 msgstr "Un contexto puede incluir subcontextos. Si varios contextos comparten una clase, esta se mueve al ancestro común de esos contextos."
 
 #. type: Plain text
-#: ../src/en/guide/structure/overview.md
-msgid "A context may have [an entry point known as \"action\" or \"controller\"](action.md). Its job is to take [a request instance](../runtime/request.md), pass it to [domain layer](../../cookbook/organizing-code/domain.md) in a suitable format, and create [a response](../runtime/response.md) based on domain layer return."
+#: ../src/guide/structure/overview.md
+#, fuzzy
+#| msgid "A context may have [an entry point known as \"action\" or \"controller\"](action.md). Its job is to take [a request instance](../runtime/request.md), pass it to [domain layer](../../cookbook/organizing-code/domain.md) in a suitable format, and create [a response](../runtime/response.md) based on domain layer return."
+msgid "A context may have [an entry point called an action or a controller](action.md). Its job is to take [a request instance](../runtime/request.md), pass it to [domain layer](../../cookbook/organizing-code/domain.md) in a suitable format, and create [a response](../runtime/response.md) based on domain layer return."
 msgstr "Un contexto puede tener [un punto de entrada conocido como \"acción\" o \"controlador\"](action.md). Su trabajo es tomar [una instancia de la solicitud](../runtime/request.md), pasarla a la [capa de dominio](../../cookbook/organizing-code/domain.md) en un formato adecuado y crear [una respuesta](../runtime/response.md) a partir de lo que devuelve la capa de dominio."
 
 #. type: Plain text
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Besides, Yii applications also have the following:"
 msgstr "Además, las aplicaciones Yii también tienen lo siguiente:"
 
 #. type: Bullet: '* '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "[entry scripts](entry-script.md): they're PHP scripts that are directly accessible by end users.  They're responsible for starting a request handling cycle. Typically, a single entry script is handling the whole application."
 msgstr "[scripts de entrada](entry-script.md): son scripts PHP a los que acceden directamente los usuarios finales. Se encargan de iniciar el ciclo de gestión de la solicitud. Normalmente, un único script de entrada gestiona toda la aplicación."
 
 #. type: Bullet: '* '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "[services](../../cookbook/organizing-code/service.md): they're typically stateless objects registered within dependency container and provide various action methods."
 msgstr "[servicios](../../cookbook/organizing-code/service.md): suelen ser objetos sin estado registrados en el contenedor de dependencias que ofrecen diversos métodos de acción."
 
 #. type: Bullet: '* '
-#: ../src/en/guide/structure/overview.md
-msgid "[middleware](middleware.md): they represent a code that needs to be invoked before and after the actual handling of each request by action handlers."
+#: ../src/guide/structure/overview.md
+#, fuzzy
+#| msgid "[middleware](middleware.md): they represent a code that needs to be invoked before and after the actual handling of each request by action handlers."
+msgid "[middleware](middleware.md) runs code before and after action handlers process each request."
 msgstr "[middlewares](middleware.md): representan código que debe invocarse antes y después de que los manejadores de acción gestionen realmente cada solicitud."

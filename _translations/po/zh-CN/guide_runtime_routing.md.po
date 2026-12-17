@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 20:04+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-08 08:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -155,7 +155,9 @@ msgstr "可调用对象。"
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "In case of a handler action, a class of type `HandlerClass` is instantiated and its `handlerMethod` is called:"
+#, fuzzy
+#| msgid "In case of a handler action, a class of type `HandlerClass` is instantiated and its `handlerMethod` is called:"
+msgid "For a handler action, Yii creates an instance of `HandlerClass` and calls its `handlerMethod`."
 msgstr "当使用处理器操作时，会实例化 `HandlerClass` 类型的类并调用其 `handlerMethod`："
 
 #. type: Fenced code block (php)
@@ -176,8 +178,8 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "The callable is called as is:"
-msgstr "可调用对象直接被调用："
+msgid "Yii invokes the callable directly."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/guide/runtime/routing.md
@@ -210,7 +212,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "Named route parameters are stored in `CurrentRoute`.  To pass a route parameter to an action method parameter, use the `RouteArgument` attribute:"
+msgid "`CurrentRoute` stores named route parameters.  To pass a route parameter to an action method parameter, use the `RouteArgument` attribute:"
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -452,7 +454,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "This response is generated from the configured routes before the route action runs.  If an API endpoint needs CORS headers, attach CORS middleware to a route group:"
+msgid "The router generates this response from the configured routes before the route action runs.  If an API endpoint needs CORS headers, attach CORS middleware to a route group:"
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -560,7 +562,7 @@ msgstr "然后使用 `generate()` 方法获取实际 URL，它接受路由名称
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "Route arguments are used to fill placeholders in the route pattern.  Arguments that aren't used in the pattern are added to the query string when the query parameters array doesn't already contain the same name:"
+msgid "The URL generator fills placeholders in the route pattern with route arguments.  It adds any remaining arguments to the query string unless the query parameters array already contains a parameter with the same name."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -798,15 +800,20 @@ msgstr "参数"
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "A pattern can include one or more named parameters which are specified in the pattern in the format of `{ParamName:RegExp}`, where `ParamName` specifies the parameter name and `RegExp` is an optional regular expression used to match parameter values.  If `RegExp` isn't specified, it means the parameter value should be a string without any slash."
+#, fuzzy
+#| msgid "A pattern can include one or more named parameters which are specified in the pattern in the format of `{ParamName:RegExp}`, where `ParamName` specifies the parameter name and `RegExp` is an optional regular expression used to match parameter values.  If `RegExp` isn't specified, it means the parameter value should be a string without any slash."
+msgid "A pattern can include one or more named parameters in the form `{ParamName:RegExp}`.  Here, `ParamName` is the parameter name and `RegExp` is an optional regular expression that matches parameter values.  If you omit `RegExp`, the value should be a string without a slash."
 msgstr "模式中可以包含一个或多个命名参数，格式为 `{ParamName:RegExp}`，其中 `ParamName` 指定参数名称，`RegExp` 是用于匹配参数值的可选正则表达式。如果未指定 `RegExp`，则表示参数值应为不含斜杠的字符串。"
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "> [!NOTE]\n"
+#| "> You can only use regular expressions inside parameters. The rest of the pattern is considered plain text.\n"
 msgid ""
 "> [!NOTE]\n"
-"> You can only use regular expressions inside parameters. The rest of the pattern is considered plain text.\n"
+"> You can only use regular expressions inside parameters. The router treats the rest of the pattern as plain text.\n"
 msgstr ""
 "> [!NOTE]\n"
 "> 您只能在参数内部使用正则表达式，模式的其余部分被视为纯文本。\n"
@@ -820,7 +827,7 @@ msgstr "不能使用捕获组。例如 `{lang:(en|de)}` 不是有效的占位符
 #: ../src/guide/runtime/routing.md
 #, fuzzy
 #| msgid "On a route match router fills the associated request attributes with values matching the corresponding parts of the URL.  When you use the rule to create a URL, it will take the values of the provided parameters and insert them at the places where the parameters are declared."
-msgid "On a route match router fills `CurrentRoute` arguments with values matching the corresponding parts of the URL.  When you use the rule to create a URL, it will take the values of the provided parameters and insert them at the places where the parameters are declared."
+msgid "On a route match router fills `CurrentRoute` arguments with values matching the corresponding parts of the URL.  When you use the rule to create a URL, it inserts each parameter value where the corresponding parameter appears in the pattern."
 msgstr "路由匹配时，路由器会用 URL 中对应部分的值填充相关请求属性。当使用规则生成 URL 时，它会取所提供参数的值并将其插入参数声明的位置。"
 
 #. type: Plain text

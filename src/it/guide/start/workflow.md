@@ -1,8 +1,8 @@
 # Application Workflow
 
 After installing Yii, you have a working Yii application.  This section
-introduces the application's built-in functionality, how the code is
-organized, and how the application handles requests in general.
+introduces the application's built-in functionality, code structure, and
+request handling.
 
 Note that unlike the framework itself, after you install a project template,
 it's all yours.  You're free to add or delete code and overall change it as
@@ -20,10 +20,10 @@ This is useful [debugger tool](https://github.com/yiisoft/yii-debug) provided by
 debugging information, such as log messages, response statuses, the database queries run, and so on.
 -->
 
-In addition to the web application, you can access a console script via
-`./yii` or, in case of Docker, `make yii`.  Use this script to run
-background and maintenance tasks for the application, which the [Console
-Application Section](../tutorial/console-applications.md) describes.
+The project also includes a console script. Run it with `./yii` or, in case
+of Docker, `make yii`.  Use this script to run background and maintenance
+tasks for the application, which the [Console Application
+Section](../tutorial/console-applications.md) describes.
 
 ## Experimental debugger
 
@@ -88,15 +88,15 @@ yii                     Console application entry point.
 ```
 
 In general, the files in the application fall into two groups: those under
-`app/public` and those under other directories. You can access the former
-directly via HTTP (i.e., in a browser), while you shouldn't expose the
-latter.
+`app/public` and those under other directories. A browser can access files
+in `app/public` directly over HTTP.  Keep files in other directories
+private.
 
 Each application has an entry script `public/index.php`, the only
 web-accessible PHP script in the application.  The entry script uses an
-[application runner](https://github.com/yiisoft/yii-runner) to create an
-instance of an incoming request with the help of one of PSR-7 packages and
-passes it to an [application](../structure/application.md)  instance. The
+[application runner](https://github.com/yiisoft/yii-runner) and a PSR-7
+package to create an object that represents the incoming request. It passes
+this object to an [application](../structure/application.md)  instance. The
 application executes a set of middleware sequentially to process the
 request.  It then passes the result to the emitter, which sends the response
 to the browser.

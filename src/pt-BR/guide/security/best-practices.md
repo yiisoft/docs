@@ -1,16 +1,14 @@
 # Boas práticas de segurança
 
-A seguir, vamos revisar princípios comuns de segurança e descrever como
-evitar ameaças ao desenvolver aplicações com o Yii.  A maioria desses
-princípios não é exclusiva do Yii e vale para o desenvolvimento de sites e
-software em geral, por isso você também vai encontrar links para leitura
-adicional sobre as ideias gerais por trás deles.
+Below, we'll review common security principles and describe how to avoid
+threats when developing applications using Yii.  Most of these principles
+apply to web and software development in general. Follow the links for
+further reading.
 
 
 ## Princípios básicos
 
-Há dois princípios principais quando o assunto é segurança, não importa qual
-aplicação esteja sendo desenvolvida:
+Two main security principles apply to every application.
 
 1. Filtre a entrada.
 2. Escape a saída.
@@ -18,12 +16,11 @@ aplicação esteja sendo desenvolvida:
 
 ### Filtre a entrada
 
-Filtrar a entrada significa que você nunca deve considerar uma entrada
-segura e deve sempre verificar se o valor recebido está de fato entre os
-permitidos.  Por exemplo, se você sabe que a ordenação é feita por três
-campos, `title`, `created_at` e `status`, e o campo vem da entrada do
-usuário, é melhor verificar o valor no mesmo lugar em que você o recebe.  Em
-PHP puro, isso ficaria assim:
+Filter input means that you should never consider input safe, and you should
+always check if the value you've got is actually among allowed ones.  For
+example, suppose users can sort by `title`, `created_at`, or `status`.
+Check that the field name matches one of these three options as soon as you
+receive it.  In terms of basic PHP, that would look like the following:
 
 ```php
 $sortBy = $_GET['sort'];
@@ -74,13 +71,13 @@ seguinte:
 SELECT * FROM user WHERE username = ''; DROP TABLE user; --'
 ```
 
-Essa é uma consulta válida, que vai buscar usuários com nome de usuário
-vazio e depois apagar a tabela `user`, o que provavelmente resulta em um
-site quebrado e perda de dados (você configurou backups regulares, certo?).
+This valid query searches for users with an empty username and then drops
+the `user` table.  That will likely break the website and cause data
+loss. Make sure you have regular backups.
 
-Use prepared statements do PDO diretamente ou garanta que a biblioteca que
-você prefere faça isso.  Com prepared statements, é impossível manipular a
-consulta como demonstrado acima.
+Make sure to either use PDO prepared statements directly or ensure that the
+library you prefer is doing it.  Prepared statements prevent the query
+manipulation in the preceding example.
 
 Se você usa dados para especificar nomes de colunas ou de tabelas, o melhor
 é permitir apenas um conjunto predefinido de valores:
@@ -103,11 +100,11 @@ Leitura adicional sobre o assunto:
 
 ## Evitando XSS
 
-XSS, ou cross-site scripting, acontece quando a saída não é escapada corretamente ao enviar HTML para o navegador. Por exemplo,
-se o usuário pode informar o nome dele e, em vez de `Alexander`, ele digita `<script>alert('Hello!');</script>`, toda página que
-exibe o nome do usuário sem escapá-lo vai executar o JavaScript `alert('Hello!');`, fazendo uma caixa de alerta aparecer
-no navegador. Dependendo do site, em vez de um alerta inofensivo, um script assim poderia enviar mensagens em seu nome ou até
-fazer transações bancárias.
+Cross-site scripting (XSS) can occur if an application sends HTML to the browser without escaping user input.
+For example, a user might enter `<script>alert('Hello!');</script>` as a name in place of `Alexander`.
+On every page that displays the name without escaping it, the browser runs the JavaScript
+`alert('Hello!');` and displays an alert.
+Depending on the website, a malicious script could send messages in your name or even perform bank transactions.
 
 Evitar XSS no Yii é bem fácil. Há dois casos:
 
@@ -133,27 +130,25 @@ Leitura adicional sobre o assunto:
 
 ## Evitando CSRF
 
-CSRF é a sigla de cross-site request forgery (falsificação de requisição
-entre sites). A ideia é que muitas aplicações assumem que as requisições
-vindas do navegador de um usuário são feitas pelo próprio usuário. Essa
-suposição pode ser falsa.
+CSRF stands for cross-site request forgery. Many applications assume that
+users initiate every request their browsers send. That assumption can be
+false.
 
-Por exemplo, o site `an.example.com` tem uma URL `/logout` que, quando acessada com uma simples requisição GET, faz o logout do usuário. Enquanto
-for o próprio usuário que faz a requisição, está tudo certo, mas um dia alguém mal-intencionado consegue publicar
-`<img src="http://an.example.com/logout">` em um fórum que o usuário visita com frequência. O navegador não faz diferença entre
-requisitar uma imagem e requisitar uma página, então, quando o usuário abre uma página com essa tag `<img>` manipulada,
-o navegador envia a requisição GET para aquela URL e o usuário é deslogado de `an.example.com`.
+For example, a GET request to `/logout` on `an.example.com` logs the user out. This works as intended when
+the user requests it. Now suppose someone posts `<img src="http://an.example.com/logout">` on a forum the user visits.
+The browser uses GET to request both images and pages. When the user opens the page with the `<img>` tag,
+the browser requests that URL and logs the user out of `an.example.com`.
 
-Essa é a ideia básica de como um ataque CSRF funciona. Alguém pode dizer que deslogar um usuário não é grave.
-Porém, isso foi só um exemplo.
-Há muito mais coisas que se pode fazer com essa abordagem.
-Por exemplo, disparar pagamentos ou alterar dados. Imagine que um site tem uma URL
-`http://an.example.com/purse/transfer?to=anotherUser&amount=2000`. Acessá-la com uma requisição GET causa a transferência de $2000
-da conta de um usuário autorizado para o usuário `anotherUser`.
-Você sabe que o navegador sempre envia uma requisição GET para carregar uma imagem,
-então pode alterar o código para aceitar apenas requisições POST nessa URL.
-Infelizmente, isso não vai salvar você, porque um atacante
-pode colocar algum código JavaScript no lugar da tag `<img>`, o que permite enviar requisições POST para essa URL também.
+That's the basic idea of how a CSRF attack works. One can say that logging out a user isn't a serious thing.
+However, this was just an example.
+There are many more things one could do using this approach.
+For example, triggering payments or changing data. Imagine that some website has a URL
+`http://an.example.com/purse/transfer?to=anotherUser&amount=2000`. A GET request to this URL transfers $2,000
+from an authorized user account to user `anotherUser`.
+You know that the browser will always send a GET request to load an image,
+so you can change the code to accept only POST requests on that URL.
+Unfortunately, this won't save you, because an attacker
+can put some JavaScript code instead of `<img>` tag, which allows sending POST requests to that URL as well.
 
 Por isso, o Yii aplica mecanismos extras para proteger contra ataques CSRF.
 
@@ -164,13 +159,12 @@ Para evitar CSRF, você deve sempre:
    para mais detalhes.
 2. Manter a proteção CSRF do Yii ativada.
 
-O Yii tem proteção CSRF via `Yiisoft\Csrf\CsrfTokenMiddleware`, do pacote
-[`yiisoft/csrf`](https://github.com/yiisoft/csrf).  Garanta que ele esteja
-na pilha de middlewares da sua aplicação. Para backends AJAX/SPA que usam
-autenticação baseada em cookie, o mesmo pacote fornece o
-`Yiisoft\Csrf\CsrfHeaderMiddleware`, uma abordagem alternativa que depende
-de headers de requisição personalizados e do mecanismo de preflight do CORS
-em vez de um token no formulário.
+Yii has CSRF protection via `Yiisoft\Csrf\CsrfTokenMiddleware` from the
+[`yiisoft/csrf`](https://github.com/yiisoft/csrf) package.  Make sure it's
+in your application middleware stack. For AJAX/SPA backends that use
+cookie-based authentication, the same package provides
+`Yiisoft\Csrf\CsrfHeaderMiddleware`. This alternative uses custom request
+headers and the CORS preflight mechanism in place of a token in the form.
 
 Leitura adicional sobre o assunto:
 
@@ -180,8 +174,10 @@ Leitura adicional sobre o assunto:
 
 ## Evitando a exposição de arquivos
 
-Por padrão, o webroot do servidor deve apontar para o diretório `public`, onde fica o `index.php`. Em ambientes de hospedagem
- compartilhada, isso pode ser impossível, e você acaba com todo o código, as configurações e os logs no webroot do servidor.
+By default, the web server's document root should point to the `public`
+directory that contains `index.php`.  Some shared hosting providers prevent
+you from setting the document root. In that case, your code, configuration
+files, and logs may all end up in the document root.
 
 Nesse caso, lembre-se de negar o acesso a tudo, exceto `web`.  Se isso for
 impossível, considere hospedar sua aplicação em outro lugar.
@@ -189,10 +185,9 @@ impossível, considere hospedar sua aplicação em outro lugar.
 
 ## Evitando informações e ferramentas de debug em produção
 
-No modo debug, o Yii mostra erros bem detalhados, que certamente ajudam no
-desenvolvimento.  O problema é que esses erros detalhados também são úteis
-para um atacante, já que podem revelar a estrutura do banco de dados,
-valores de configuração e partes do seu código.
+In debug mode, Yii shows detailed error messages that help during
+development.  These messages can also reveal the database structure,
+configuration values, and parts of your code to an attacker.
 
 Nunca rode aplicações em produção com o debugger ou o Gii acessíveis a
 todos.  Alguém poderia usá-los para obter informações sobre a estrutura do
@@ -212,9 +207,9 @@ Leitura adicional sobre o assunto:
 
 ## Usando conexão segura via TLS
 
-O Yii fornece recursos que dependem de cookies e/ou sessões do PHP. Eles
-podem ficar vulneráveis caso sua conexão seja comprometida. O risco diminui
-se a aplicação usar conexão segura via TLS (muitas vezes chamado de
+Some Yii features rely on cookies, PHP sessions, or both. A compromised
+connection can put these features at risk.  You can reduce the risk by
+securing the connection with TLS (often called
 [SSL](https://en.wikipedia.org/wiki/Transport_Layer_Security)).
 
 Hoje em dia, qualquer pessoa pode obter um certificado de graça e renová-lo
@@ -222,20 +217,18 @@ automaticamente graças ao [Let's Encrypt](https://letsencrypt.org/).
 
 ## Configuração segura do servidor
 
-O objetivo desta seção é destacar os riscos que precisam ser considerados ao
-criar a configuração de um servidor para servir um site baseado em Yii. Além
-dos pontos tratados aqui, pode haver outras opções de configuração
-relacionadas à segurança a considerar, então não considere esta seção
-completa.
+Consider the following risks when you configure a server to host a Yii
+website.  This list isn't exhaustive. Your setup may require additional
+security settings.
 
 ### Evitando ataques via header `Host`
 
-Se o servidor web estiver configurado para servir o mesmo site
-independentemente do valor do header `Host`, essa informação pode não ser
-confiável e [pode ser falsificada pelo usuário que envia a requisição
-HTTP](https://www.acunetix.com/vulnerabilities/web/host-header-attack).
-Nessas situações, você deve corrigir a configuração do servidor web para
-servir o site apenas para os nomes de host especificados.
+If your web server serves the same site for every `Host` header value, you
+cannot rely on that value.  The user sending the HTTP request [can supply a
+false
+value](https://www.acunetix.com/vulnerabilities/web/host-header-attack).  In
+such situations, you should fix your webserver configuration to serve the
+site only for specified host names.
 
 Para mais informações sobre a configuração do servidor, consulte a
 documentação do seu servidor web:
@@ -260,9 +253,9 @@ ou
 stream_socket_enable_crypto(): SSL operation failed with code 1. OpenSSL Error messages: error:1416F086:SSL routines:tls_process_server_certificate:certificate verify failed
 ```
 
-Muitas fontes sugerem, erroneamente, desativar a verificação SSL do peer.
-Isso nunca deve ser feito, porque abre caminho para ataques do tipo
-man-in-the-middle.  Em vez disso, o PHP deve ser configurado corretamente:
+Many sources wrongly suggest disabling SSL peer verification.  That
+shouldn't be ever done since it enables man-in-the middle type of attacks.
+Configure PHP properly instead.
 
 1. Baixe
    [https://curl.haxx.se/ca/cacert.pem](https://curl.haxx.se/ca/cacert.pem).

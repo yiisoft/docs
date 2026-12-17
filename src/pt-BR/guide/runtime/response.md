@@ -18,9 +18,9 @@ Hello!
 O Yii usa o [`Response` da PSR-7](https://www.php-fig.org/psr/psr-7/) na
 aplicação web para representar a resposta.
 
-O objeto deve ser criado e retornado como resultado da execução das actions
-de controllers ou de outros middlewares.  Normalmente, o middleware recebe
-uma response factory injetada no construtor.
+Controller actions or other middleware should construct and return the
+response object.  Usually, the middleware has a response factory injected
+into its constructor.
 
 ```php
 use Psr\Http\Message\ResponseFactoryInterface;
@@ -78,7 +78,7 @@ Se for preciso acrescentar um valor a um header existente:
 $response = $response->withAddedHeader('Set-Cookie', 'qwerty=219ffwef9w0f; Domain=somecompany.co.uk; Path=/; Expires=Wed, 30 Aug 2019 00:00:00 GMT');
 ```
 
-E, se necessário, os headers podem ser removidos:
+You can also remove headers if needed.
 
 ```php
 $response = $response->withoutHeader('Set-Cookie');
@@ -111,13 +111,13 @@ return $response
 
 Existem status diferentes usados para redirecionamento:
 
-| Código | Constante                    | Para que serve |
-|--------|------------------------------|----------------|
-| 301    | `Status::MOVED_PERMANENTLY`  | Mudança permanente na estrutura de URLs. Os mecanismos de busca atualizam os índices e os navegadores guardam em cache. |
-| 308    | `Status::PERMANENT_REDIRECT` | Como o 301, mas garante que o método HTTP não muda. |
-| 302    | `Status::FOUND`              | Mudanças temporárias, como páginas de manutenção. A URL original ainda deve ser usada nas próximas requisições. Os mecanismos de busca normalmente não atualizam os índices. |
-| 307    | `Status::TEMPORARY_REDIRECT` | Como o 302, mas garante que o método HTTP não muda. |
-| 303    | `Status::SEE_OTHER`          | Depois do envio de formulários, para evitar envios duplicados se o usuário recarregar a página. Indica explicitamente que o redirecionamento deve usar `GET`, mesmo que a requisição original tenha sido `POST`. |
+| Code | Usage                        | What is it for                                                                                                                                                          |
+|------|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 301  | `Status::MOVED_PERMANENTLY`  | Permanently changed a URL structure. Search engines update their indexes, and browsers cache it.                                                                        |
+| 308  | `Status::PERMANENT_REDIRECT` | Like 301, but guarantees the HTTP method won't change.                                                                                                                  |
+| 302  | `Status::FOUND`              | Temporary changes like maintenance pages. Future requests should use the original URL. Search engines typically don't update their indexes.                           |
+| 307  | `Status::TEMPORARY_REDIRECT` | Like 302, but guarantees the HTTP method won't change.                                                                                                                  |
+| 303  | `Status::SEE_OTHER`          | After form submissions to prevent duplicate submissions if the user refreshes. Explicitly tells to use `GET` for the redirect, even if the original request was `POST`. |
 
 ### Respondendo com JSON
 

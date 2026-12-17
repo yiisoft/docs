@@ -18,11 +18,10 @@ cd my-app
 composer install
 ```
 
-Mantenha o projeto no sistema de arquivos do WSL, por exemplo
-`/home/user/projects/my-app`. Evite trabalhar a partir de um caminho montado
-do Windows, como `/mnt/c/Users/user/projects/my-app`; ele é muito mais lento
-para o Composer, os testes e as ferramentas que leem muitos arquivos
-pequenos.
+Keep the project under the WSL filesystem, for example
+`/home/user/projects/my-app`. Avoid working from a mounted Windows path such
+as `/mnt/c/Users/user/projects/my-app`. This is much slower for Composer,
+tests, and tools that read many small files.
 
 Você pode abrir o projeto em editores do Windows por meio da integração com
 o WSL. No PhpStorm, abra o projeto a partir do sistema de arquivos do
@@ -87,5 +86,4 @@ serviços descritos em arquivos do Compose.
 Use o Git Bash para projetos pequenos ou verificações rápidas que rodam
 diretamente no Windows.
 
-Use o PowerShell ou o CMD quando se sabe que o comando é independente de
-plataforma.
+Use PowerShell or CMD when you know the command works across platforms.

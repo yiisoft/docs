@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-30 09:18+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-30 09:18+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -43,7 +43,9 @@ msgstr "Faça o deploy do código que passa a usar essas mudanças no banco de d
 
 #. type: Bullet: '3. '
 #: ../src/cookbook/deployment/rolling-update-migrations.md
-msgid "Remove obsolete database structures only after every old application instance is gone."
+#, fuzzy
+#| msgid "Remove obsolete database structures only after every old application instance is gone."
+msgid "Remove obsolete database structures only after you retire all instances of the old application version."
 msgstr "Remova estruturas obsoletas do banco de dados só depois que todas as instâncias antigas da aplicação tiverem saído."
 
 #. type: Plain text
@@ -59,7 +61,9 @@ msgstr "Por que isso importa"
 
 #. type: Plain text
 #: ../src/cookbook/deployment/rolling-update-migrations.md
-msgid "During a rolling update, requests may be served by different versions of the application:"
+#, fuzzy
+#| msgid "During a rolling update, requests may be served by different versions of the application:"
+msgid "During a rolling update, different versions of the application may serve requests."
 msgstr "Durante um rolling update, as requisições podem ser atendidas por versões diferentes da aplicação:"
 
 #. type: Bullet: '- '
@@ -84,7 +88,9 @@ msgstr "comandos agendados, que podem rodar durante o deploy."
 
 #. type: Plain text
 #: ../src/cookbook/deployment/rolling-update-migrations.md
-msgid "If a migration drops or renames a column before all old instances stop using it, old code fails. If code that requires a new column is deployed before the column exists, new code fails. The migration plan must keep every intermediate state valid."
+#, fuzzy
+#| msgid "If a migration drops or renames a column before all old instances stop using it, old code fails. If code that requires a new column is deployed before the column exists, new code fails. The migration plan must keep every intermediate state valid."
+msgid "If a migration drops or renames a column before all old instances stop using it, the old code fails.  If you deploy code that requires a new column before the column exists, the new code fails.  The migration plan must keep every intermediate state valid."
 msgstr "Se uma migration remove ou renomeia uma coluna antes que todas as instâncias antigas parem de usá-la, o código antigo falha. Se o código que exige uma coluna nova vai para produção antes de a coluna existir, o código novo falha. O plano de migrations precisa manter válido cada estado intermediário."
 
 #. type: Title ##
@@ -175,8 +181,8 @@ msgstr "Depois, faça o deploy do código que grava e lê `display_name`."
 
 #. type: Plain text
 #: ../src/cookbook/deployment/rolling-update-migrations.md
-msgid "If the column must eventually be required:"
-msgstr "Se a coluna precisar ser obrigatória no futuro:"
+msgid "If you plan to make the column mandatory, follow these steps."
+msgstr ""
 
 #. type: Bullet: '1. '
 #: ../src/cookbook/deployment/rolling-update-migrations.md
@@ -231,8 +237,10 @@ msgstr "Faça o deploy do código que grava nas duas colunas e lê a nova coluna
 
 #. type: Bullet: '4. '
 #: ../src/cookbook/deployment/rolling-update-migrations.md
-msgid "Wait until all old code is gone."
-msgstr "Espere até que todo o código antigo tenha saído."
+#, fuzzy
+#| msgid "Confirm that old application instances, workers, and scheduled commands are stopped."
+msgid "Wait until no application instance, worker, or scheduled command can run the old code."
+msgstr "Confirme que as instâncias antigas da aplicação, os workers e os comandos agendados pararam."
 
 #. type: Bullet: '5. '
 #: ../src/cookbook/deployment/rolling-update-migrations.md
@@ -308,8 +316,8 @@ msgstr "Faça o deploy do código que não lê nem grava mais a coluna ou a tabe
 
 #. type: Bullet: '2. '
 #: ../src/cookbook/deployment/rolling-update-migrations.md
-msgid "Confirm that old application instances, workers, and scheduled commands are stopped."
-msgstr "Confirme que as instâncias antigas da aplicação, os workers e os comandos agendados pararam."
+msgid "Confirm that all processes running the old code have stopped and no worker or scheduled command can restart it."
+msgstr ""
 
 #. type: Bullet: '3. '
 #: ../src/cookbook/deployment/rolling-update-migrations.md
@@ -420,7 +428,9 @@ msgstr "guarde o progresso quando um preenchimento for grande demais para uma ú
 
 #. type: Plain text
 #: ../src/cookbook/deployment/rolling-update-migrations.md
-msgid "For very large backfills, use a console command or background job after the schema migration. The schema migration should prepare the database; the background process should move the data gradually."
+#, fuzzy
+#| msgid "For very large backfills, use a console command or background job after the schema migration. The schema migration should prepare the database; the background process should move the data gradually."
+msgid "For very large backfills, use a console command or background job after the schema migration. The schema migration should prepare the database. The background process should move the data gradually."
 msgstr "Para preenchimentos muito grandes, use um comando de console ou um job em segundo plano depois da migration de schema. A migration de schema deve preparar o banco de dados; o processo em segundo plano deve mover os dados aos poucos."
 
 #. type: Title ##
@@ -472,12 +482,16 @@ msgstr "o código atual de produção funciona depois da migration;"
 
 #. type: Bullet: '- '
 #: ../src/cookbook/deployment/rolling-update-migrations.md
-msgid "the new code works before and after all instances are updated;"
+#, fuzzy
+#| msgid "the new code works before and after all instances are updated;"
+msgid "the new code works before and after you update all instances;"
 msgstr "o código novo funciona antes e depois de todas as instâncias serem atualizadas;"
 
 #. type: Bullet: '- '
 #: ../src/cookbook/deployment/rolling-update-migrations.md
-msgid "old workers and scheduled commands are covered;"
+#, fuzzy
+#| msgid "old workers and scheduled commands are covered;"
+msgid "the plan accounts for old workers and scheduled commands;"
 msgstr "workers antigos e comandos agendados foram considerados;"
 
 #. type: Bullet: '- '

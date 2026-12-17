@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-08 12:04+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -48,7 +48,7 @@ msgstr ""
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
-msgid "1. Create a Message and Handler."
+msgid "1. Create a Message and Handler"
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -137,7 +137,7 @@ msgstr ""
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
-msgid "4. Integrate the Symfony Messenger commands into the Yii console."
+msgid "4. Integrate the Symfony Messenger commands into the Yii console"
 msgstr ""
 
 #. type: Plain text
@@ -188,10 +188,9 @@ msgstr ""
 #. type: Plain text
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 msgid ""
-"The [Symfony Scheduler](https://symfony.com/doc/current/scheduler.html) "
-"component manages task scheduling within your PHP application, like running "
-"a task each night at 3 AM, every two weeks except for holidays or any other "
-"custom schedule you might need."
+"Use [Symfony Scheduler](https://symfony.com/doc/current/scheduler.html) to "
+"schedule tasks in your PHP application.  For example, run a task every night "
+"at 3 AM, every two weeks except on holidays, or on a custom schedule."
 msgstr ""
 
 #. type: Fenced code block (shell)
@@ -203,7 +202,7 @@ msgstr ""
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
-msgid "2. Attaching Recurring Messages to a Schedule."
+msgid "2. Attaching Recurring Messages to a Schedule"
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -234,7 +233,7 @@ msgstr ""
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
-msgid "3. Configure the Symfony Scheduler."
+msgid "3. Configure the Symfony Scheduler"
 msgstr ""
 
 #. type: Plain text
@@ -267,9 +266,8 @@ msgstr ""
 #. type: Plain text
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 msgid ""
-"Implement the ServiceProviderInterface. This instance of the "
-"ServiceProviderInterface is used to configure certain Symfony Messenger "
-"commands."
+"Implement `ServiceProviderInterface`. Use this instance to configure certain "
+"Symfony Messenger commands."
 msgstr ""
 
 #. type: Plain text
@@ -407,7 +405,7 @@ msgstr ""
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
-msgid "5. Consume messages."
+msgid "5. Consume messages"
 msgstr ""
 
 #. type: Fenced code block (bash)

@@ -3,8 +3,9 @@
 入口脚本是应用程序引导过程的第一步。每个应用程序（无论是 Web
 应用程序还是控制台应用程序）都只有一个入口脚本。最终用户向入口脚本发起请求，入口脚本负责实例化应用程序并将请求转发给它。
 
-Web 应用程序的入口脚本必须存储在 Web 可访问目录下，以便最终用户能够访问。文件名通常为 `index.php`，但也可以使用其他名称，只要
-Web 服务器能够找到即可。
+Put web application entry scripts in web-accessible directories so users can
+reach them.  The usual file name is `index.php`, but you can choose another
+name if the web server can locate the script.
 
 控制台应用程序的入口脚本为 `./yii`。
 
@@ -100,8 +101,8 @@ try {
 
 ## 其他运行时
 
-For alternative runtimes such as FrankenPHP, Rapira, RoadRunner, or Swoole,
-special entry scripts should be used. See:
+Use the appropriate entry script for alternative runtimes such as
+FrankenPHP, Rapira, RoadRunner, or Swoole.
 
 - [Using Yii with FrankenPHP](../tutorial/using-yii-with-frankenphp.md)
 - [Using Yii with Rapira](../tutorial/using-yii-with-rapira.md)

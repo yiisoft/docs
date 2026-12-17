@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-07 20:45+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,7 +18,9 @@ msgstr ""
 "X-Generator: Poedit 3.8\n"
 
 #. type: Title ##
-#: ../src/cookbook/deployment/docker-swarm-caddy.md ../src/cookbook/deployment/docker-swarm-traefik.md ../src/guide/start/forms.md ../src/guide/start/hello.md
+#: ../src/cookbook/deployment/docker-swarm-caddy.md
+#: ../src/cookbook/deployment/docker-swarm-traefik.md
+#: ../src/guide/start/forms.md ../src/guide/start/hello.md
 #, no-wrap
 msgid "Summary"
 msgstr ""
@@ -37,7 +39,9 @@ msgstr "Dire ciao"
 
 #. type: Plain text
 #: ../src/guide/start/hello.md
-msgid "This section describes how to create a new \"Hello\" page in your application.  It's a simple page that will echo back whatever you pass to it or, if nothing passed, will just say \"Hello!\"."
+#, fuzzy
+#| msgid "This section describes how to create a new \"Hello\" page in your application.  It's a simple page that will echo back whatever you pass to it or, if nothing passed, will just say \"Hello!\"."
+msgid "This section describes how to create a new \"Hello\" page in your application.  The page displays whatever you pass to it. If you pass nothing, it displays `Hello!`."
 msgstr "Questa sezione descrive come creare una nuova pagina “Hello” nella tua applicazione. È una pagina semplice che restituirà tutto ciò che le passi o, se non viene passato nulla, dirà semplicemente \"Hello!\"."
 
 #. type: Plain text
@@ -144,12 +148,16 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/hello.md
-msgid "In your example, the `__invoke` method receives the `$message` parameter that with the help of `RouteArgument` attribute gets the message from URL. The value defaults to `\"Hello!\"`. If the request is made to `/say/Goodbye`, the action assigns the value \"Goodbye\" to the `$message` variable."
+#, fuzzy
+#| msgid "In your example, the `__invoke` method receives the `$message` parameter that with the help of `RouteArgument` attribute gets the message from URL. The value defaults to `\"Hello!\"`. If the request is made to `/say/Goodbye`, the action assigns the value \"Goodbye\" to the `$message` variable."
+msgid "In this example, the `RouteArgument` attribute supplies the message from the URL to the `$message` parameter of `__invoke`. The default value is `\"Hello!\"`. When you request `/say/Goodbye`, the action assigns \"Goodbye\" to `$message`."
 msgstr "Nel tuo esempio, il metodo `__invoke` riceve il parametro `$message` che con l'aiuto dell'attributo `RouteArgument` ottiene il messaggio dall'URL. Il valore predefinito è `\"Hello!\"`. Se la richiesta viene effettuata a `/say/Goodbye`, l'azione assegna il valore \"Goodbye\" alla variabile `$message`."
 
 #. type: Plain text
 #: ../src/guide/start/hello.md
-msgid "The application passes the response through the [middleware stack](../structure/middleware.md) to the emitter that outputs the response to the end user."
+#, fuzzy
+#| msgid "The application passes the response through the [middleware stack](../structure/middleware.md) to the emitter that outputs the response to the end user."
+msgid "The application passes the response through the [middleware stack](../structure/middleware.md) to the emitter that sends the response to the user."
 msgstr "L'applicazione passa la risposta attraverso lo [stack di middleware](../structure/middleware.md) all'emettitore che invia la risposta all'utente finale."
 
 #. type: Title ##
@@ -226,12 +234,16 @@ msgstr "Dopo aver creato l'azione e la vista apri `http://localhost/say/Hello+Wo
 
 #. type: Plain text
 #: ../src/guide/start/hello.md
-msgid "This URL displays a page with \"The message is: Hello World\"."
+#, fuzzy
+#| msgid "This URL displays a page with \"The message is: Hello World\"."
+msgid "This URL displays a page with `The message is: Hello World`."
 msgstr "Questo URL visualizza una pagina con “The message is: Hello World\"."
 
 #. type: Plain text
 #: ../src/guide/start/hello.md
-msgid "If you omit the `message` parameter in the URL, the page displays \"The message is: Hello!\"."
+#, fuzzy
+#| msgid "If you omit the `message` parameter in the URL, the page displays \"The message is: Hello!\"."
+msgid "If you omit the `message` parameter in the URL, the page displays `The message is: Hello!`."
 msgstr "Se ometti il parametro `message` nell'URL, la pagina visualizza “The message is: Hello!\"."
 
 #. type: Title ##
@@ -271,7 +283,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/hello.md
-msgid "In the above code, the `message` parameter uses HTML encoding before you print it. You need that because the parameter comes from an end user and is vulnerable to [cross-site scripting (XSS) attacks](https://en.wikipedia.org/wiki/Cross-site_scripting) by embedding malicious JavaScript in the parameter."
+#, fuzzy
+#| msgid "In the above code, the `message` parameter uses HTML encoding before you print it. You need that because the parameter comes from an end user and is vulnerable to [cross-site scripting (XSS) attacks](https://en.wikipedia.org/wiki/Cross-site_scripting) by embedding malicious JavaScript in the parameter."
+msgid "The template HTML-encodes the `message` parameter before printing it. A user could embed malicious JavaScript in this parameter. Encoding it helps prevent [cross-site scripting (XSS) attacks](https://en.wikipedia.org/wiki/Cross-site_scripting)."
 msgstr "Nel codice sopra, il parametro `message` utilizza la codifica HTML prima di stamparlo. Questo è necessario perché il parametro proviene da un utente finale ed è vulnerabile ad [attacchi cross-site scripting (XSS)](https://en.wikipedia.org/wiki/Cross-site_scripting) tramite l'incorporamento di JavaScript malevolo nel parametro."
 
 #. type: Plain text
@@ -354,7 +368,9 @@ msgstr "Inoltre, hai separato la parte su come funziona e la parte su come viene
 
 #. type: Plain text
 #: ../src/guide/start/hello.md
-msgid "In this section, you've touched the handler and template parts of the typical web application.  You created a handler as part of a class to handle a specific request. You also created a view to compose the response's content. In this simple example, no data source was involved as the only data used was the `message` parameter."
+#, fuzzy
+#| msgid "In this section, you've touched the handler and template parts of the typical web application.  You created a handler as part of a class to handle a specific request. You also created a view to compose the response's content. In this simple example, no data source was involved as the only data used was the `message` parameter."
+msgid "In this section, you've touched the handler and template parts of the typical web application.  You created a handler as part of a class to handle a specific request. You also created a view to compose the response's content. This example didn't need a separate data source because it used only the `message` parameter."
 msgstr "In questa sezione, hai toccato le parti del gestore di richieste e del modello della tipica applicazione web. Hai creato un gestore di richieste come parte di una classe per gestire una richiesta specifica. Hai anche creato una vista per comporre il contenuto della risposta. In questo semplice esempio, non è stata coinvolta alcuna fonte di dati poiché l'unico dato utilizzato era il parametro `message`."
 
 #. type: Plain text

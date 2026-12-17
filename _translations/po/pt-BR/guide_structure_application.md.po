@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-27 03:24+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-27 03:24+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -38,7 +38,9 @@ msgstr "Inicialização. Obter a configuração, criar uma instância do contain
 
 #. type: Bullet: '2. '
 #: ../src/guide/structure/application.md
-msgid "Handle requests via passing request objects to middleware dispatcher to execute [middleware stack](middleware.md) and get a response object. In usual PHP applications, it's done once. In [environments such as RoadRunner](../tutorial/using-with-event-loop.md), it could be done multiple times with the same application instance. Response object is converted into an actual HTTP response by using emitter.  Fire `AfterEmit` event."
+#, fuzzy
+#| msgid "Handle requests via passing request objects to middleware dispatcher to execute [middleware stack](middleware.md) and get a response object. In usual PHP applications, it's done once. In [environments such as RoadRunner](../tutorial/using-with-event-loop.md), it could be done multiple times with the same application instance. Response object is converted into an actual HTTP response by using emitter.  Fire `AfterEmit` event."
+msgid "Handle requests via passing request objects to middleware dispatcher to execute [middleware stack](middleware.md) and get a response object. A typical PHP application does this once. In [environments such as RoadRunner](../tutorial/using-with-event-loop.md), the same application instance can handle multiple requests. The emitter converts each response object into an HTTP response.  Fire `AfterEmit` event."
 msgstr "Tratar requisições passando os objetos de requisição para o dispatcher de middlewares, que executa a [pilha de middlewares](middleware.md) e obtém um objeto de resposta. Em aplicações PHP comuns, isso é feito uma vez. Em [ambientes como o RoadRunner](../tutorial/using-with-event-loop.md), pode ser feito várias vezes com a mesma instância da aplicação. O objeto de resposta é convertido em uma resposta HTTP real usando o emitter.  Disparar o evento `AfterEmit`."
 
 #. type: Bullet: '3. '

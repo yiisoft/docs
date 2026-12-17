@@ -1,13 +1,16 @@
 # 可信请求
 
-在使用单个 Web 服务器为网站提供服务的正常设置中，获取用户信息（如主机和 IP 地址）将开箱即用。但是，如果您的 Yii
-应用程序在反向代理后面运行，则需要添加配置来检索此信息，因为直接客户端现在是代理，用户 IP 地址由代理设置的标头传递给 Yii 应用程序。
+With a single web server, Yii can retrieve the host and the user's IP
+address without extra configuration.  Behind a reverse proxy, the proxy is
+the direct client. It passes the user's IP address in a request header.  You
+need to configure Yii to retrieve this information.
 
 除非您明确信任代理，否则不应盲目信任代理提供的标头。Yii 支持通过
 `Yiisoft\Yii\Web\Middleware\TrustedHostsNetworkResolver`
 配置可信代理。您应该将其添加到[中间件堆栈](../structure/middleware.md)。
 
-以下是在一组反向代理后面运行的应用程序的请求配置，这些代理位于 `10.0.2.0/24` IP 网络中：
+The following example configures requests for an application behind several
+reverse proxies in the `10.0.2.0/24` IP network.
 
 ```php
 /** @var \Yiisoft\Yii\Web\Middleware\TrustedHostsNetworkResolver $trustedHostsNetworkResolver */
@@ -32,4 +35,5 @@ $trustedHostsNetworkResolver = $trustedHostsNetworkResolver
     );
 ```
 
-使用上述配置，`X-ProxyUser-Ip` 和 `Front-End-Https` 标头用于获取用户 IP 和协议。
+With this configuration, Yii reads the user's IP address from
+`X-ProxyUser-Ip` and the protocol from `Front-End-Https`.

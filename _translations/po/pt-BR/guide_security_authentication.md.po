@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-06-05 20:33+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -23,8 +23,8 @@ msgstr "Autenticação"
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
-msgid "Authentication is the process of verifying the identity of a user. It usually uses an identifier (for example, a username or an email address) and a secret token (such as a password or an access token) to judge if the user is the one whom he claims as. Authentication is the basis of the login feature."
-msgstr "Autenticação é o processo de verificar a identidade de um usuário. Normalmente ela usa um identificador (por exemplo, um nome de usuário ou um endereço de e-mail) e um token secreto (como uma senha ou um token de acesso) para decidir se o usuário é quem diz ser. A autenticação é a base do recurso de login."
+msgid "Authentication verifies a user's identity and forms the basis of login. Typically, the user provides an identifier such as a username or email address and a secret such as a password or access token."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
@@ -132,8 +132,8 @@ msgstr "[[yii\\web\\IdentityInterface::getId()|getId()]]: retorna o ID do usuár
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
-msgid "In the following example, an identity class is implemented as a pure PHP object."
-msgstr "No exemplo a seguir, a classe de identidade é implementada como um objeto PHP puro."
+msgid "The following example uses a plain PHP object to represent an identity."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/guide/security/authentication.md
@@ -190,12 +190,16 @@ msgstr "A classe de repositório de identidades deve implementar a `\\Yiisoft\\A
 
 #. type: Bullet: '* '
 #: ../src/guide/security/authentication.md
-msgid "`findIdentity(string $id): ?IdentityInterface`: it looks for an instance of the identity class using the specified ID. This method is used when you need to keep the login status via session."
+#, fuzzy
+#| msgid "`findIdentity(string $id): ?IdentityInterface`: it looks for an instance of the identity class using the specified ID. This method is used when you need to keep the login status via session."
+msgid "`findIdentity(string $id): ?IdentityInterface`: it looks for an instance of the identity class using the specified ID. Use this method to maintain the login status across requests through a session."
 msgstr "`findIdentity(string $id): ?IdentityInterface`: procura uma instância da classe de identidade usando o ID informado. Esse método é usado quando você precisa manter o estado de login via sessão."
 
 #. type: Bullet: '* '
 #: ../src/guide/security/authentication.md
-msgid "`findIdentityByToken(string $token, string $type): ?IdentityInterface`: it looks for an instance of the identity class using the specified access token. This method is used when you need to authenticate a user by a single secret token (for example, in a stateless REST API)."
+#, fuzzy
+#| msgid "`findIdentityByToken(string $token, string $type): ?IdentityInterface`: it looks for an instance of the identity class using the specified access token. This method is used when you need to authenticate a user by a single secret token (for example, in a stateless REST API)."
+msgid "`findIdentityByToken(string $token, string $type): ?IdentityInterface`: it looks for an instance of the identity class using the specified access token. Use this method when you need to authenticate a user by a single secret token (for example, in a stateless REST API)."
 msgstr "`findIdentityByToken(string $token, string $type): ?IdentityInterface`: procura uma instância da classe de identidade usando o token de acesso informado. Esse método é usado quando você precisa autenticar um usuário por um único token secreto (por exemplo, numa API REST sem estado)."
 
 #. type: Plain text
@@ -299,7 +303,9 @@ msgstr "Usando `Yiisoft\\User\\CurrentUser`"
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
-msgid "You can use `Yiisoft\\User\\CurrentUser` service to get current user identity.  As any service, it could be auto-wired in either action handler constructor or method:"
+#, fuzzy
+#| msgid "You can use `Yiisoft\\User\\CurrentUser` service to get current user identity.  As any service, it could be auto-wired in either action handler constructor or method:"
+msgid "You can use `Yiisoft\\User\\CurrentUser` service to get current user identity.  Like other services, it supports autowiring in the action handler's constructor or method."
 msgstr "Você pode usar o serviço `Yiisoft\\User\\CurrentUser` para obter a identidade do usuário atual.  Como qualquer serviço, ele pode ser injetado automaticamente (autowiring) no construtor ou no método do handler da action:"
 
 #. type: Fenced code block (php)
@@ -344,7 +350,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
-msgid "`isGuest()` determines if user is logged in or not. `getIdentity()` returns an instance of identity."
+#, fuzzy
+#| msgid "`isGuest()` determines if user is logged in or not. `getIdentity()` returns an instance of identity."
+msgid "`isGuest()` tells you whether the user is a guest. `getIdentity()` returns the user's identity object."
 msgstr "`isGuest()` determina se o usuário está logado ou não. `getIdentity()` retorna uma instância da identidade."
 
 #. type: Plain text
@@ -368,7 +376,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
-msgid "The `login()` method sets the identity to the User service.  It stores identity into session so user authentication status is maintained."
+#, fuzzy
+#| msgid "The `login()` method sets the identity to the User service.  It stores identity into session so user authentication status is maintained."
+msgid "The `login()` method sets the identity to the User service.  It stores the identity in the session to maintain the user's authentication status."
 msgstr "O método `login()` define a identidade no serviço de usuário.  Ele armazena a identidade na sessão, para que o estado de autenticação do usuário seja mantido."
 
 #. type: Plain text
@@ -394,7 +404,9 @@ msgstr "Protegendo rotas"
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
-msgid "The `Yiisoft\\Auth\\Middleware\\Authentication` middleware can be used to restrict access to a given route to authenticated users only."
+#, fuzzy
+#| msgid "The `Yiisoft\\Auth\\Middleware\\Authentication` middleware can be used to restrict access to a given route to authenticated users only."
+msgid "Use `Yiisoft\\Auth\\Middleware\\Authentication` to restrict access to a route to authenticated users."
 msgstr "O middleware `Yiisoft\\Auth\\Middleware\\Authentication` pode ser usado para restringir o acesso a uma rota apenas a usuários autenticados."
 
 #. type: Plain text
@@ -494,7 +506,9 @@ msgstr "O serviço de usuário dispara alguns eventos durante os processos de lo
 
 #. type: Bullet: '* '
 #: ../src/guide/security/authentication.md
-msgid "`\\Yiisoft\\User\\Event\\BeforeLogin`: raised at the beginning of `login()`.  If the event handler calls `invalidate()` on an event object, the login process will be cancelled."
+#, fuzzy
+#| msgid "`\\Yiisoft\\User\\Event\\BeforeLogin`: raised at the beginning of `login()`.  If the event handler calls `invalidate()` on an event object, the login process will be cancelled."
+msgid "`\\Yiisoft\\User\\Event\\BeforeLogin`: raised at the beginning of `login()`.  The event handler can cancel login by calling `invalidate()` on the event object."
 msgstr "`\\Yiisoft\\User\\Event\\BeforeLogin`: disparado no início de `login()`.  Se o handler do evento chamar `invalidate()` no objeto do evento, o processo de login será cancelado."
 
 #. type: Bullet: '* '
@@ -504,7 +518,9 @@ msgstr "`\\Yiisoft\\User\\Event\\AfterLogin`: disparado após um login bem-suced
 
 #. type: Bullet: '* '
 #: ../src/guide/security/authentication.md
-msgid "`\\Yiisoft\\User\\Event\\BeforeLogout`: raised at the beginning of `logout()`.  If the event handler calls `invalidate()` on an event object, the logout process will be cancelled."
+#, fuzzy
+#| msgid "`\\Yiisoft\\User\\Event\\BeforeLogout`: raised at the beginning of `logout()`.  If the event handler calls `invalidate()` on an event object, the logout process will be cancelled."
+msgid "`\\Yiisoft\\User\\Event\\BeforeLogout`: raised at the beginning of `logout()`.  The event handler can cancel logout by calling `invalidate()` on the event object."
 msgstr "`\\Yiisoft\\User\\Event\\BeforeLogout`: disparado no início de `logout()`.  Se o handler do evento chamar `invalidate()` no objeto do evento, o processo de logout será cancelado."
 
 #. type: Bullet: '* '

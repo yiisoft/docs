@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-07 20:23+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-10-07 20:23+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,43 +16,62 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/cookbook/making-http-requests.md ../src/cookbook/sentry-integration.md ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md ../src/guide/views/view.md ../src/guide/views/widget.md
+#: ../src/cookbook/making-http-requests.md
+#: ../src/cookbook/sentry-integration.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
+#: ../src/guide/views/view.md ../src/guide/views/widget.md
 #, no-wrap
 msgid "Installation"
 msgstr "Instalação"
 
 #. type: Title ##
-#: ../src/cookbook/sentry-integration.md ../src/guide/concept/configuration.md ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/views/view-injections.md
+#: ../src/cookbook/sentry-integration.md ../src/guide/concept/configuration.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/views/view-injections.md
 #, no-wrap
 msgid "Configuration"
 msgstr "Configuração"
 
 #. type: Title ###
-#: ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #, no-wrap
 msgid "Worker entry script"
 msgstr "Script de entrada do worker"
 
 #. type: Title ###
-#: ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #, no-wrap
 msgid "Server configuration"
 msgstr "Configuração do servidor"
 
 #. type: Title ##
-#: ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/tutorial/using-yii-with-swoole.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #, no-wrap
 msgid "Starting a server"
 msgstr "Iniciando o servidor"
 
 #. type: Title ##
-#: ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #, no-wrap
 msgid "On worker scope"
 msgstr "Sobre o escopo do worker"
 
 #. type: Title ##
-#: ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #, no-wrap
 msgid "Additional configuration"
 msgstr "Configuração adicional"
@@ -79,7 +98,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-rapira.md
-msgid "The runner requires PHP 8.4–8.5. Install the Rapira binary following the [Rapira installation instructions](https://rapira.rs/docs/intro/installation), using a PHP version supported by the runner.  The Composer packages provide the Yii integration; the server binary must be installed separately."
+#, fuzzy
+#| msgid "The runner requires PHP 8.4–8.5. Install the Rapira binary following the [Rapira installation instructions](https://rapira.rs/docs/intro/installation), using a PHP version supported by the runner.  The Composer packages provide the Yii integration; the server binary must be installed separately."
+msgid "The runner requires PHP 8.4–8.5. Install the Rapira binary following the [Rapira installation instructions](https://rapira.rs/docs/intro/installation), using a PHP version supported by the runner.  The Composer packages provide the Yii integration. Install the server binary separately."
 msgstr "O runner exige PHP 8.4–8.5. Instale o binário do Rapira seguindo as [instruções de instalação do Rapira](https://rapira.rs/docs/intro/installation), com uma versão do PHP suportada pelo runner.  Os pacotes do Composer fornecem a integração com o Yii; o binário do servidor precisa ser instalado à parte."
 
 #. type: Plain text
@@ -186,7 +207,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-rapira.md
-msgid "The runner creates the container, starts the application, converts incoming requests to PSR-7 requests, and emits responses. It detects the Rapira execution mode, so the same entry script can be used with all three modes."
+#, fuzzy
+#| msgid "The runner creates the container, starts the application, converts incoming requests to PSR-7 requests, and emits responses. It detects the Rapira execution mode, so the same entry script can be used with all three modes."
+msgid "The runner creates the container, starts the application, converts incoming requests to PSR-7 requests, and emits responses. It detects the Rapira execution mode, so you can use the same entry script in all three modes."
 msgstr "O runner cria o container, inicia a aplicação, converte as requisições recebidas em requisições PSR-7 e emite as respostas. Ele detecta o modo de execução do Rapira, então o mesmo script de entrada serve para os três modos."
 
 #. type: Plain text
@@ -243,7 +266,9 @@ msgstr "Modos de execução"
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-rapira.md
-msgid "Set `mode` in the `[http.pool]` section of `rapira.toml` to choose how requests are processed:"
+#, fuzzy
+#| msgid "Set `mode` in the `[http.pool]` section of `rapira.toml` to choose how requests are processed:"
+msgid "Set `mode` in the `[http.pool]` section of `rapira.toml` to choose how Rapira processes requests."
 msgstr "Defina `mode` na seção `[http.pool]` do `rapira.toml` para escolher como as requisições são processadas:"
 
 #. type: Bullet: '- '
@@ -253,7 +278,9 @@ msgstr "`classic` inicializa a aplicação a cada requisição, como no PHP-FPM.
 
 #. type: Bullet: '- '
 #: ../src/guide/tutorial/using-yii-with-rapira.md
-msgid "`worker` keeps the application in memory and receives requests through PHP's SAPI superglobals."
+#, fuzzy
+#| msgid "`worker` keeps the application in memory and receives requests through PHP's SAPI superglobals."
+msgid "`worker` keeps the application in memory and receives requests through PHP SAPI superglobals."
 msgstr "`worker` mantém a aplicação na memória e recebe as requisições pelas superglobais da SAPI do PHP."
 
 #. type: Bullet: '- '
@@ -273,7 +300,9 @@ msgstr "Nos modos worker e dispatcher, os serviços podem manter estado entre re
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-rapira.md
-msgid "The `max_requests` setting limits how long a worker lives; it does not replace resetting request-specific state."
+#, fuzzy
+#| msgid "The `max_requests` setting limits how long a worker lives; it does not replace resetting request-specific state."
+msgid "The `max_requests` setting limits how long a worker lives. It does not replace resetting request-specific state."
 msgstr "A opção `max_requests` limita quanto tempo um worker vive; ela não substitui a redefinição do estado específico de cada requisição."
 
 #. type: Plain text

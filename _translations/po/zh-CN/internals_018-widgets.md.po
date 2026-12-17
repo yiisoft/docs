@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 08:02+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,15 +16,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/en/guide/concept/immutability.md ../src/en/internals/017-tags.md
-#: ../src/en/internals/018-widgets.md
+#: ../src/guide/concept/immutability.md ../src/internals/017-tags.md
+#: ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Immutability"
 msgstr "不可变性"
 
 #. type: Title ###
-#: ../src/en/internals/010-code-style.md ../src/en/internals/017-tags.md
-#: ../src/en/internals/018-widgets.md
+#: ../src/internals/010-code-style.md ../src/internals/017-tags.md
+#: ../src/internals/018-widgets.md
 #, fuzzy, no-wrap
 msgid "Names"
 msgstr ""
@@ -34,87 +34,90 @@ msgstr ""
 "名称"
 
 #. type: Title ##
-#: ../src/en/internals/010-code-style.md ../src/en/internals/017-tags.md
-#: ../src/en/internals/018-widgets.md
+#: ../src/internals/010-code-style.md ../src/internals/017-tags.md
+#: ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Methods"
 msgstr "方法"
 
 #. type: Title ##
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Class names"
 msgstr "类名"
 
 #. type: Title ##
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Inheritance"
 msgstr "继承"
 
 #. type: Plain text
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
-msgid "Inheritance is allowed with some restrictions:"
-msgstr "允许继承，但有一些限制："
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
+#, fuzzy
+msgid "You can use inheritance with the following restrictions."
+msgstr "您可以按如下方式设置状态码："
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 msgid "If a class isn't abstract, it should be final."
 msgstr "如果类不是抽象的，它应该是 final 的。"
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
-msgid "Hierarchy should be kept as linear as possible."
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
+#, fuzzy
+msgid "Keep the hierarchy as linear as possible."
 msgstr "层次结构应尽可能保持线性。"
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 msgid "Have no state."
 msgstr "没有状态。"
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 msgid "Unlike other classes, methods that return a clone of the object with some properties modified aren't prefixed."
 msgstr "与其他类不同，返回修改了某些属性的对象克隆的方法不使用前缀。"
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 msgid "Keep method names as short as possible but don't hurt readability."
 msgstr "保持方法名称尽可能简短，但不要影响可读性。"
 
 #. type: Title ###
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Boolean flags"
 msgstr "布尔标志"
 
 #. type: Plain text
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
-msgid "The method that corresponds to the boolean attribute should be named after the attribute and accept a boolean flag argument."
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
+#, fuzzy
+msgid "Name the method after the boolean attribute and give it a boolean flag argument."
 msgstr "对应于布尔属性的方法应以该属性命名，并接受一个布尔标志参数。"
 
 #. type: Title #
-#: ../src/en/internals/018-widgets.md
+#: ../src/internals/018-widgets.md
 #, no-wrap
 msgid "018 - Widgets"
 msgstr "018 - 小部件"
 
 #. type: Plain text
-#: ../src/en/internals/018-widgets.md
-msgid "Unlike regular classes, widgets are used in view templates, so syntax is important.  It should be both easy to write, easy to read and not too verbose because similar constructs are meant to be used over and over again."
-msgstr "与常规类不同，小部件用于视图模板，因此语法很重要。它应该既易于编写、易于阅读，又不过于冗长，因为类似的结构会被反复使用。"
+#: ../src/internals/018-widgets.md
+msgid "Template authors use widgets repeatedly in views. Keep widget syntax concise and easy to read and write."
+msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/018-widgets.md
+#: ../src/internals/018-widgets.md
 msgid "Widgets aren't postfixed or prefixed."
 msgstr "小部件不使用后缀或前缀。"
 
 #. type: Plain text
-#: ../src/en/internals/018-widgets.md
+#: ../src/internals/018-widgets.md
 msgid "Widgets should:"
 msgstr "小部件应该："
 
 #. type: Bullet: '- '
-#: ../src/en/internals/018-widgets.md
+#: ../src/internals/018-widgets.md
 msgid "Be immutable."
 msgstr "是不可变的。"

@@ -1,16 +1,16 @@
 # Trabalhando com senhas
 
-A maioria dos desenvolvedores sabe que senhas não podem ser armazenadas em
-texto puro, mas muitos ainda acreditam que é seguro gerar o hash de senhas
-com `md5`, `sha1`, `sha256` etc. Houve um tempo em que esses algoritmos de
-hash bastavam, mas o hardware moderno permite reverter esses hashes, e até
-outros mais fortes, com ataques de força bruta.
+Most developers know they shouldn't store passwords in plain text. Many
+still think it's safe to hash passwords with algorithms such as `md5`,
+`sha1`, or `sha256`. These algorithms once offered enough protection.
+Modern hardware makes brute force attacks practical against these hashes and
+even stronger ones.
 
-Para oferecer mais segurança às senhas dos usuários, mesmo no pior cenário
-(quando alguém invade sua aplicação), você precisa usar um algoritmo de hash
-resistente a ataques de força bruta.  A melhor escolha atual é o `argon2`.
-O pacote `yiisoft/security` do Yii facilita gerar e verificar hashes com
-segurança e garante que a melhor solução de hash possível seja usada.
+Use a password hashing algorithm that resists brute force attacks.  This
+helps protect passwords even if someone breaches your application.  The best
+current choice is `argon2`.  Yii `yiisoft/security` package make securely
+generate and verify hashes easier and ensure the best possible hashing
+solution used.
 
 Para usá-lo, primeiro instale o pacote:
 
@@ -18,8 +18,8 @@ Para usá-lo, primeiro instale o pacote:
 composer require yiisoft/security
 ```
 
-Quando um usuário fornece uma senha pela primeira vez (por exemplo, no
-cadastro), é preciso gerar o hash da senha e armazená-lo:
+Hash and store the password when the user first provides it, for example
+during registration.
 
 
 ```php
@@ -29,8 +29,8 @@ $hash = (new PasswordHasher())->hash($password);
 saveHash($hash); 
 ```
 
-Quando um usuário tenta fazer login, a senha enviada deve ser verificada
-contra o hash armazenado anteriormente:
+When a user attempts to log in, you must verify the submitted password
+against the hash you stored earlier.
 
 
 ```php

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-08 08:49+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-08 08:49+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,7 +16,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Plain text
-#: ../src/cookbook/configuring-xdebug.md ../src/guide/testing/end-to-end.md ../src/guide/testing/environment-setup.md ../src/guide/testing/quality-tools.md
+#: ../src/cookbook/configuring-xdebug.md ../src/guide/testing/end-to-end.md
+#: ../src/guide/testing/environment-setup.md
+#: ../src/guide/testing/quality-tools.md
 msgid "With Docker:"
 msgstr "Com Docker:"
 
@@ -176,7 +178,9 @@ msgstr "make rector\n"
 
 #. type: Plain text
 #: ../src/guide/testing/quality-tools.md
-msgid "Review Rector changes before committing them. Automated refactoring can change behavior when custom rules or broad paths are configured."
+#, fuzzy
+#| msgid "Review Rector changes before committing them. Automated refactoring can change behavior when custom rules or broad paths are configured."
+msgid "Review Rector changes before committing them. Automated refactoring can change behavior if you configure custom rules or broad paths."
 msgstr "Revise as mudanças do Rector antes de fazer o commit. A refatoração automatizada pode alterar o comportamento quando regras personalizadas ou caminhos amplos estão configurados."
 
 #. type: Title ##

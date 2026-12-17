@@ -1,4 +1,4 @@
-# Scripts, estilos e meta tags
+# Scripts, styles, and meta tags
 
 Aplicações web modernas exigem um gerenciamento cuidadoso de estilos CSS,
 código JavaScript e meta tags HTML.  O Yii3 oferece um sistema completo para
@@ -13,14 +13,14 @@ específicas para a web, permitindo que você:
 - Registre arquivos CSS e estilos inline
 - Registre arquivos JavaScript e scripts inline
 - Gerencie meta tags e link tags HTML
-- Controle a posição em que os recursos são renderizados
+- Control where resources appear in the output
 - Lide com dependências entre recursos
 
 ## Gerenciamento de CSS
 
 ### Registrando arquivos CSS
 
-Você pode registrar arquivos CSS para incluí-los nas suas páginas HTML:
+You can register CSS files to include in your HTML pages.
 
 ```php
 <?php
@@ -194,7 +194,7 @@ $this->registerScriptTag($scriptTag, WebView::POSITION_END);
 
 ## Constantes de posição
 
-Os recursos podem ser posicionados em diferentes pontos do documento HTML:
+You can place resources at different positions in the HTML document.
 
 ```php
 use Yiisoft\View\WebView;
@@ -215,7 +215,7 @@ WebView::POSITION_READY
 WebView::POSITION_LOAD
 ```
 
-Exemplo de layout mostrando onde cada posição é renderizada:
+This example layout shows where each position appears.
 
 ```php
 <?php
@@ -488,8 +488,8 @@ $this->registerJsVar('userPermissions', [
 5. **Agrupe recursos relacionados**: mantenha juntos os arquivos CSS e JS
    relacionados
 6. **Use CDNs com critério**: equilibre desempenho e confiabilidade
-7. **Valide as meta tags**: garanta que as meta tags de SEO estejam
-   definidas corretamente
+7. **Validate meta tags**: Check that the page includes the correct SEO meta
+   tags
 8. **Pense na segurança**: tenha cuidado com scripts inline e políticas de
    CSP
 

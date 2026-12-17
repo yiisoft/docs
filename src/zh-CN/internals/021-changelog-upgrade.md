@@ -4,7 +4,8 @@
 
 ## 变更日志
 
-每个发布的版本都会编写变更日志。文件名为 `CHANGELOG.md`。格式如下：
+Write a changelog entry for each release in `CHANGELOG.md`. Use the
+following format.
 
 ```markdown
 # My package Change Log
@@ -22,22 +23,27 @@
 - Initial release.
 ```
 
-其中“My package”是包的名称，`1.0.1` 是发布的版本，后面跟着发布日期。对于每个版本，都有多行列出变更内容。"Bug"
-指的是变更类型。使用以下类型：
+In this example, `My package` is the package name. The release date follows
+the version number `1.0.1`.  For each version, there are a number of lines
+listing the changes.  "Bug" refers to a change type.  Use the following
+change types.
 
 - New — 新功能。
 - Chg — 一般变更。
 - Enh — 现有功能增强。
 - Bug — Bug 修复。
 
-在变更日志文件中，行应按 New、Chg、Enh、Bug 的顺序排列。
+List changes in the changelog in this order — New, Chg, Enh, Bug.
 
-上面的“#42”是对应变更的 issue 或 pull request 编号。“author1”是代码作者的 GitHub
-昵称。“author2”是额外的作者。作者的昵称必须以 `@` 为前缀。
+"#42" above is the number of issue or pull requests corresponding to the
+change. "author1" is the GitHub nickname of the code author. "author2" is an
+additional author. You MUST prefix each author's nickname with `@`.
 
 ## 升级
 
-当有新的主版本与之前的版本不兼容时，会创建升级指南。它描述了升级应用程序代码所需的步骤。
+Create an upgrade guide for each new major version that breaks compatibility
+with the previous version.  It describes steps necessary to upgrade
+application code.
 
 文件名为 `UPGRADE.md`。格式如下：
 

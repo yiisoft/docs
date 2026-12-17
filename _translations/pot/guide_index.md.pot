@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-11 10:37+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -262,7 +262,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/index.md
-msgid "[Authorization](security/authorization.md) TODO: verify and complete!"
+msgid "[Authorization](security/authorization.md) TODO: verify and complete"
 msgstr ""
 
 #. type: Bullet: '- '
@@ -331,7 +331,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/index.md
-msgid "[Migrations](databases/db-migrations.md) TODO: verify/update!"
+msgid "[Migrations](databases/db-migrations.md) TODO: verify and update"
 msgstr ""
 
 #. type: Title #
@@ -347,18 +347,18 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/index.md
-msgid "[Assets](views/asset.md) TODO: verify!"
+msgid "[Assets](views/asset.md) TODO: verify"
 msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/index.md
 msgid ""
-"[Scripts, styles and metatags](views/script-style-meta.md) TODO: verify!"
+"[Scripts, styles, and meta tags](views/script-style-meta.md) TODO: verify"
 msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/index.md
-msgid "[Template engines](views/template-engines.md) TODO: verify!"
+msgid "[Template engines](views/template-engines.md) TODO: verify"
 msgstr ""
 
 #. type: Bullet: '- '
@@ -368,7 +368,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/index.md
-msgid "[Widgets](views/widget.md) TODO: verify!"
+msgid "[Widgets](views/widget.md) TODO: verify"
 msgstr ""
 
 #. type: Title ##

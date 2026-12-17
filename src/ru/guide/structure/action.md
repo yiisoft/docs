@@ -1,10 +1,10 @@
 # Действия
 
-In a web application, the request URL determines what's executed. Matching
-is made by a router configured with multiple routes. Each route can be
-attached to a middleware that, given request, produces a response. Since
-middleware overall could be chained and can pass actual handling to the next
-middleware, we call the middleware actually doing the job an action.
+In a web application, the router matches the request URL to one of the
+configured routes.  You can attach middleware to each route to produce a
+response from the request.  Middleware can pass the request along a chain to
+the next middleware.  We call the middleware that actually handles the
+request an action.
 
 There are multiple ways to describe an action. The simplest one is using a
 closure:
@@ -21,9 +21,9 @@ Route::get('/')->action(function (ServerRequestInterface $request) use ($respons
 });
 ```
 
-It's fine for simple handling since any more complicated one would require
-getting dependencies, so a good idea would be moving the handling to a class
-method. Callback middleware could be used for the purpose:
+A closure works well for simple requests. For more complex logic that
+requires dependencies, consider moving the handler to a class method. You
+can use callback middleware for this.
 
 ```php
 use Yiisoft\Router\Route;
@@ -123,6 +123,6 @@ final readonly class PostController
 }
 ```
 
-In the above example `PostRepository` is injected automatically via
-constructor. That means it is available in every action. Logger is injected
-into `index` action only.
+In this example, Yii automatically injects `PostRepository` through the
+constructor, so every action can use it.  Yii injects the logger only into
+the `index` action.

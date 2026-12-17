@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 22:11+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-06-05 22:11+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,7 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Fenced code block (sh)
-#: ../src/cookbook/custom-migration-template.md ../src/cookbook/using-yii-in-third-party-apps.md ../src/guide/structure/designing-packages.md ../src/guide/structure/module.md ../src/guide/structure/package.md ../src/guide/tutorial/i18n.md
+#: ../src/cookbook/custom-migration-template.md
+#: ../src/cookbook/using-yii-in-third-party-apps.md
+#: ../src/guide/structure/designing-packages.md
+#: ../src/guide/structure/module.md ../src/guide/structure/package.md
+#: ../src/guide/tutorial/i18n.md
 #, no-wrap
 msgid "composer yii-config-rebuild\n"
 msgstr "composer yii-config-rebuild\n"
@@ -29,7 +33,9 @@ msgstr "Usando o Yii em aplicações de terceiros"
 
 #. type: Plain text
 #: ../src/cookbook/using-yii-in-third-party-apps.md
-msgid "Sometimes a project already has an entry point owned by another framework, CMS, or legacy application, but you still want to reuse Yii services: configuration, DI definitions, domain services, logging, mailers, database connections, or console-oriented application code."
+#, fuzzy
+#| msgid "Sometimes a project already has an entry point owned by another framework, CMS, or legacy application, but you still want to reuse Yii services: configuration, DI definitions, domain services, logging, mailers, database connections, or console-oriented application code."
+msgid "Another framework, a CMS, or a legacy application may already control your project's entry point.  You can still reuse Yii configuration, DI definitions, domain services, logging, mailers, database connections, and console application code."
 msgstr "Às vezes um projeto já tem um ponto de entrada controlado por outro framework, CMS ou aplicação legada, mas você ainda quer reaproveitar serviços do Yii: configuração, definições de DI, serviços de domínio, logs, mailers, conexões com banco de dados ou código de aplicação voltado ao console."
 
 #. type: Plain text
@@ -303,7 +309,9 @@ msgstr "O template de aplicação padrão separa a configuração por grupo:"
 
 #. type: Bullet: '- '
 #: ../src/cookbook/using-yii-in-third-party-apps.md
-msgid "`di` is shared by web and console entry points;"
+#, fuzzy
+#| msgid "`di` is shared by web and console entry points;"
+msgid "web and console entry points share `di`;"
 msgstr "`di` é compartilhado pelos pontos de entrada web e de console;"
 
 #. type: Bullet: '- '
@@ -355,5 +363,7 @@ msgstr "Processos hospedeiros de longa duração"
 
 #. type: Plain text
 #: ../src/cookbook/using-yii-in-third-party-apps.md
-msgid "If the third-party application is a worker, daemon, or event-loop server, avoid mutable shared state in services. Yii services resolved from the container are shared by default, so design them as stateless services or create a fresh container for each isolated job when stateful dependencies are unavoidable."
+#, fuzzy
+#| msgid "If the third-party application is a worker, daemon, or event-loop server, avoid mutable shared state in services. Yii services resolved from the container are shared by default, so design them as stateless services or create a fresh container for each isolated job when stateful dependencies are unavoidable."
+msgid "If the third-party application is a worker, daemon, or event-loop server, avoid mutable shared state in services.  The Yii container shares services by default. Design them as stateless services or create a fresh container for each isolated job when you can't avoid stateful dependencies."
 msgstr "Se a aplicação de terceiros for um worker, um daemon ou um servidor com event loop, evite estado mutável compartilhado nos serviços. Os serviços do Yii obtidos do container são compartilhados por padrão, então projete-os como serviços sem estado ou crie um container novo para cada job isolado quando dependências com estado forem inevitáveis."

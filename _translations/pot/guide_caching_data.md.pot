@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-23 18:03+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -125,9 +125,9 @@ msgstr ""
 #: ../src/guide/caching/data.md
 msgid ""
 "[APCu](https://github.com/yiisoft/cache-apcu) - uses a PHP [APC](https://"
-"www.php.net/manual/en/book.apcu.php) extension.  You can consider this "
-"option as the fastest one when dealing with cache for a centralized thick "
-"application (e.g., one server, no dedicated load balancers, etc.)."
+"www.php.net/manual/en/book.apcu.php) extension.  APCu can be the fastest "
+"option for a centralized thick application, for example, one with a single "
+"server and no dedicated load balancers."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -150,17 +150,16 @@ msgstr ""
 msgid ""
 "[Memcached](https://github.com/yiisoft/cache-memcached) — uses a PHP "
 "[memcached](https://secure.php.net/manual/en/book.memcached.php)  extension. "
-"You can consider this option as the fastest one when dealing with cache in a "
-"distributed application"
+"Memcached can be the fastest option for a distributed application, for "
+"example, one with several servers and load balancers."
 msgstr ""
 
-#. type: Plain text
+#. type: Bullet: '- '
 #: ../src/guide/caching/data.md
-#, no-wrap
 msgid ""
-"  (e.g., with several servers, load balancers, etc.)\n"
-"- [Wincache](https://github.com/yiisoft/cache-wincache) — uses PHP [WinCache](https://iis.net/downloads/microsoft/wincache-extension)\n"
-"  ([see also](https://secure.php.net/manual/en/book.wincache.php)) extension.\n"
+"[Wincache](https://github.com/yiisoft/cache-wincache) — uses PHP [WinCache]"
+"(https://iis.net/downloads/microsoft/wincache-extension)  ([see also]"
+"(https://secure.php.net/manual/en/book.wincache.php)) extension."
 msgstr ""
 
 #. type: Plain text
@@ -175,9 +174,9 @@ msgstr ""
 #, no-wrap
 msgid ""
 "> [!TIP]\n"
-"> You may use different cache storage in the same application. A common strategy is:\n"
-"> - To use memory-based cache storage to store small but constantly used data (e.g., statistics)\n"
-"> - To use file-based or database-based cache storage to store big and less often used data (e.g., page content)\n"
+"> You can combine storage types in the same application.\n"
+"> For example, keep small, frequently used data such as statistics in memory.\n"
+"> Store larger, less frequently used data such as page content in files or a database.\n"
 msgstr ""
 
 #. type: Plain text
@@ -370,8 +369,8 @@ msgstr ""
 #: ../src/guide/caching/data.md
 msgid ""
 "`\\Yiisoft\\Cache\\Dependency\\TagDependency`: associates a cached data item "
-"with one or many tags. You may invalidate the cached data items with the "
-"specified tag(s) by calling `TagDependency::invalidate()`."
+"with one or many tags. You may invalidate the cached data items with one or "
+"more of the specified tags by calling `TagDependency::invalidate()`."
 msgstr ""
 
 #. type: Plain text

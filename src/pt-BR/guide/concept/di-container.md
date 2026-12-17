@@ -66,39 +66,37 @@ final readonly class CachedWidget
 }
 ```
 
-Evitamos a herança desnecessária e usamos `CacheInterface` no `CacheWidget`
-para reduzir o acoplamento.  Você pode trocar a implementação do cache sem
-alterar o `CachedWidget`, então ele fica mais estável. Quanto menos edições
-forem feitas no código, menor a chance de quebrá-lo.
+We've avoided unnecessary inheritance and used `CacheInterface` in the
+`CacheWidget` to reduce coupling.  You can replace the cache implementation
+without changing `CachedWidget`. The fewer changes you make to
+`CachedWidget`, the less likely you are to break it.
 
 Aqui, `CacheInterface` é uma dependência: um contrato de que o nosso objeto
 precisa para funcionar. Em outras palavras, o nosso objeto depende do
 contrato.
 
-O processo de colocar uma instância de um contrato dentro de um objeto
-(`CachedWidget`) se chama injeção de dependência.  Há várias formas de fazer
-isso:
+Passing an object that implements a contract to another object
+(`CachedWidget`) is a form of dependency injection.  There are many ways to
+perform it:
 
 - Injeção pelo construtor. A melhor para dependências obrigatórias.
 - Injeção por método. A melhor para dependências opcionais.
-- Injeção por propriedade. É melhor evitar em PHP, exceto talvez em data
-  transfer objects.
+- Property injection. Avoid it in PHP, except possibly for data transfer
+  objects.
 
 ### Por que usar propriedades privadas
 
-No exemplo de composição acima, repare que a propriedade `$cache` é
-declarada como `private`.
+In the composition example, the class declares the `$cache` property as
+`private`.
 
-Essa abordagem favorece a composição ao garantir que os objetos tenham
-interfaces bem definidas para interação, em vez de acesso direto às
-propriedades, o que deixa o código mais fácil de manter e menos sujeito a
-certos tipos de erro.
+With composition, objects interact through well-defined interfaces. Keeping
+properties private prevents direct access from other objects, which makes
+the code easier to maintain and helps prevent mistakes.
 
 Essa escolha de design traz vários benefícios:
 
-- **Encapsulamento**: propriedades privadas com getters/setters permitem
-  controlar o acesso e fazer mudanças futuras sem quebrar o código
-  existente.
+- **Encapsulation**: Private properties with getters and setters allow you
+  to control access and make future changes without breaking existing code.
 - **Integridade dos dados**: setters podem validar, normalizar ou formatar
   valores antes de armazená-los, garantindo que as propriedades contenham
   dados válidos.
@@ -111,10 +109,10 @@ Essa escolha de design traz vários benefícios:
 
 ## Container de DI
 
-Injetar dependências básicas é simples. Você escolhe um lugar onde não se
-importa com as dependências, que normalmente é um handler de action, que
-você nunca vai testar com testes unitários, cria as instâncias das
-dependências necessárias e as passa para as classes dependentes.
+To inject dependencies manually, choose a place where you can create them
+without affecting your unit tests.  This is usually an action handler you
+don't plan to unit test. Create the dependencies there and pass them to the
+classes that need them.
 
 Isso funciona bem quando há poucas dependências no total e quando não há
 dependências aninhadas. Quando há muitas e cada dependência tem as suas
@@ -164,7 +162,7 @@ final class MyService implements MyServiceInterface
 }
 ```
 
-a configuração poderia ser:
+You could use the following configuration.
 
 ```php
 return [
@@ -195,10 +193,9 @@ return [
 ];
 ```
 
-Basicamente é isso. Você define um mapa de interfaces para classes e define
-como configurá-las. Quando uma interface é solicitada no construtor ou em
-outro lugar, o container cria uma instância da classe e a configura conforme
-a configuração:
+Map interfaces to classes and specify how to configure each class. When a
+constructor or another part of your application requests an interface, the
+container creates and configures an instance of the corresponding class.
 
 ```php
 final class MyAction
@@ -217,9 +214,8 @@ final class MyAction
 
 Há outras formas de declarar a configuração de dependências.
 
-Nos casos mais simples, em que não são necessários valores personalizados e
-todas as dependências do construtor podem ser obtidas do container, você
-pode usar um nome de classe como valor.
+You can use a class name as the value if you don't need custom values and
+the container can provide all the constructor dependencies.
 
 ```php
 interface EngineInterface
@@ -234,8 +230,8 @@ final class EngineMarkOne implements EngineInterface
 }
 ```
 
-No exemplo acima, se já houver um cache definido no container, não é preciso
-nada além do nome da classe:
+In this example, if the container already has a cache definition, you only
+need to specify the class name.
 
 ```php
 return [
@@ -268,8 +264,7 @@ Neste exemplo, você pode notar que `NameProvider` aparece duas vezes. A
 chave é o que você pode solicitar como dependência, e o valor é como
 criá-la.
 
-Se a configuração for complicada e exigir alguma lógica, você pode usar uma
-closure:
+You can use a closure if the configuration requires extra logic.
 
 ```php
 MyServiceInterface::class => static function(ContainerInterface $container) {
@@ -335,14 +330,13 @@ final readonly class MyController
 }
 ```
 
-Como é o [yiisoft/injector](https://github.com/yiisoft/injector) que
-instancia e chama o handler de action, ele verifica os tipos dos argumentos
-do construtor e do método, obtém do container as dependências desses tipos e
-as passa como argumentos. Isso normalmente se chama autowiring. Acontece
-também com as subdependências: se você não fornecer uma dependência
-explicitamente, o container vai verificar primeiro se tem essa dependência.
-Basta declarar a dependência de que você precisa, e ela será obtida do
-container automaticamente.
+[yiisoft/injector](https://github.com/yiisoft/injector) creates the action handler and calls its method.
+It checks the parameter types of the constructor and method, gets the corresponding dependencies from the container,
+and passes them as arguments. This process is called autowiring.
+
+Autowiring also works for dependencies of dependencies. If you omit an
+explicit dependency, the container first checks whether it can supply it. In
+that case, you only need to declare the dependency.
 
 
 ## Referências

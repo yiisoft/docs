@@ -1,18 +1,19 @@
 # Using Yii with event loop
 
-A normal PHP web request execution cycle consists of setting up an environment, getting a request, processing it to form a response
-and sending the result. After the response is sent, execution is terminated and its context is lost. So, for the further 
- request, the whole sequence is repeated. Such an approach has a big advantage in ease of development since a developer doesn't
-have to take much care about memory leaks or properly clean up context. On the other side, initializing everything for
-every request takes time and overall consumes up to 50% of processing resources.
+For a typical web request, PHP sets up the environment, receives the
+request, processes it, and sends the response.  Execution then ends and PHP
+discards the request context. PHP repeats this sequence for each request.
+This simplifies development because you rarely need to worry about memory
+leaks or cleaning up the context.  However, initializing everything for each
+request takes time and consumes up to 50% of processing resources.
 
 There is an alternative way of running an application. Event loop. The idea
 is to initialize everything possible at once and then process a number of
 requests using it. Such an approach is usually called event loop.
 
-There are multiple tools that could be used to achieve it. Notably,
-[FrankenPHP](https://frankenphp.dev/), [Rapira](https://rapira.rs/),
-[RoadRunner](https://roadrunner.dev/) and [Swoole](https://www.swoole.com/).
+You can use tools such as [FrankenPHP](https://frankenphp.dev/),
+[Rapira](https://rapira.rs/), [RoadRunner](https://roadrunner.dev/), and
+[Swoole](https://www.swoole.com/).
 
 ## Event loop implications
 
@@ -33,21 +34,19 @@ That means that there's more to consider when developing applications.
 
 ### Processing is blocking
 
-Worker process requests one by one that's current processing is blocking
-processing next request. That means that long-running processes, same as in
-general PHP applications, should be put into a background via using a queue.
+A worker processes one request at a time. A long-running task blocks the
+next request.  As in other PHP applications, use a queue to run such tasks
+in the background.
 
 ### Services and state
 
-Since the context in the event loop is shared between all request-responses
-processed by a single worker, all changes in the state of a service made by
-the previous request may affect the current request. Moreover, it can be a
-security problem if data from one user is available to another user.
+All requests that a single worker processes share the same event loop
+context.  Changes to service state during one request can affect the next
+request.  This can expose one user's data to another user.
 
-There are two ways of dealing with it. First, you can avoid having state by
-making services stateless. PHP's `readonly` keyword may be handy for
-it. Second, you can reset the services' state at the end of the request
-processing.  In this case, a state resetter will help you:
+You can prevent this by keeping services stateless. The `readonly` keyword
+in PHP can help with this.  If your services need to keep state, use a state
+resetter to clear it at the end of each request.
 
 ```php
 initializeContext();

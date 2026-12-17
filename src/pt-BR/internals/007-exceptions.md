@@ -1,12 +1,12 @@
 # 007 — Exceções
 
 - Lance exceções em vez de retornar um código de erro.
-- O nome da classe de exceção deve ter o sufixo `Exception`.
+- Each exception class name must end with `Exception`.
 - Use mensagens de erro gramaticalmente corretas, incluindo a pontuação
   final, ou seja, a maioria das exceções deve terminar com ponto.
-- `\InvalidArgumentException` deve ser usada diretamente. Não deve haver
-  exceções herdadas dela.
-- `\InvalidArgumentException` nunca deve ser capturada.
+- You must use `\InvalidArgumentException` directly. You should avoid
+  subclassing it.
+- Never catch `\InvalidArgumentException`.
 
 ## Referências
 

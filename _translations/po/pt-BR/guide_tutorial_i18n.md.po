@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-02 22:29+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-06-02 22:29+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,7 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Fenced code block (sh)
-#: ../src/cookbook/using-yii-in-third-party-apps.md ../src/guide/structure/designing-packages.md ../src/guide/structure/module.md ../src/guide/structure/package.md ../src/guide/tutorial/i18n.md
+#: ../src/cookbook/custom-migration-template.md
+#: ../src/cookbook/using-yii-in-third-party-apps.md
+#: ../src/guide/structure/designing-packages.md
+#: ../src/guide/structure/module.md ../src/guide/structure/package.md
+#: ../src/guide/tutorial/i18n.md
 #, no-wrap
 msgid "composer yii-config-rebuild\n"
 msgstr "composer yii-config-rebuild\n"
@@ -92,7 +96,9 @@ msgstr "composer require --dev yiisoft/translator-extractor\n"
 
 #. type: Plain text
 #: ../src/guide/tutorial/i18n.md
-msgid "The examples use ICU message formatting for plural forms. Make sure the PHP `intl` extension is enabled. For simple placeholders only, use `Yiisoft\\Translator\\SimpleMessageFormatter` in the configuration below."
+#, fuzzy
+#| msgid "The examples use ICU message formatting for plural forms. Make sure the PHP `intl` extension is enabled. For simple placeholders only, use `Yiisoft\\Translator\\SimpleMessageFormatter` in the configuration below."
+msgid "The examples use ICU message formatting for plural forms. Enable the PHP `intl` extension. For simple placeholders only, use `Yiisoft\\Translator\\SimpleMessageFormatter` in the configuration below."
 msgstr "Os exemplos usam a formatação de mensagens ICU para as formas de plural. Confira se a extensão `intl` do PHP está habilitada. Se você só precisa de placeholders simples, use `Yiisoft\\Translator\\SimpleMessageFormatter` na configuração abaixo."
 
 #. type: Title ##
@@ -165,7 +171,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/i18n.md
-msgid "`locale` is the default translation locale. `fallbackLocale` is used when a translation is missing for the current locale. `defaultCategory` is the category used when a call to `translate()` does not specify one."
+#, fuzzy
+#| msgid "`locale` is the default translation locale. `fallbackLocale` is used when a translation is missing for the current locale. `defaultCategory` is the category used when a call to `translate()` does not specify one."
+msgid "`locale` sets the default translation locale. The translator can use `fallbackLocale` if the current locale lacks a translation. If you omit the category in a call to `translate()`, the translator uses `defaultCategory`."
 msgstr "`locale` é o idioma padrão das traduções. `fallbackLocale` é usado quando falta uma tradução para o idioma atual. `defaultCategory` é a categoria usada quando uma chamada a `translate()` não especifica nenhuma."
 
 #. type: Title ##
@@ -587,7 +595,9 @@ msgstr "<html lang=\"<?= Html::encode($this->getLocale()) ?>\">\n"
 
 #. type: Plain text
 #: ../src/guide/tutorial/i18n.md
-msgid "Use the same approach when locale is stored in a session, a cookie, a user profile, or a route parameter."
+#, fuzzy
+#| msgid "Use the same approach when locale is stored in a session, a cookie, a user profile, or a route parameter."
+msgid "Use the same approach if you store the locale in a session, a cookie, a user profile, or a route parameter."
 msgstr "Use a mesma abordagem quando o idioma estiver guardado na sessão, num cookie, no perfil do usuário ou num parâmetro de rota."
 
 #. type: Plain text
@@ -633,7 +643,9 @@ msgstr "Use tradução de mensagens para rótulos, títulos, botões, mensagens 
 
 #. type: Plain text
 #: ../src/guide/tutorial/i18n.md
-msgid "`yiisoft/view` looks for localized files in a locale subdirectory next to the original view file. For example, when `src/Web/HomePage/template.php` is rendered with locale `de-DE`, Yii checks:"
+#, fuzzy
+#| msgid "`yiisoft/view` looks for localized files in a locale subdirectory next to the original view file. For example, when `src/Web/HomePage/template.php` is rendered with locale `de-DE`, Yii checks:"
+msgid "`yiisoft/view` looks for localized files in a locale subdirectory next to the original view file. For example, when you render `src/Web/HomePage/template.php` with locale `de-DE`, Yii checks:"
 msgstr "O `yiisoft/view` procura arquivos localizados num subdiretório com o nome do locale, ao lado do arquivo de view original. Por exemplo, quando `src/Web/HomePage/template.php` é renderizado com o locale `de-DE`, o Yii verifica:"
 
 #. type: Bullet: '1. '
@@ -675,8 +687,8 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/i18n.md
-msgid "When the locale is set on `WebView` in middleware, the same locale is applied to views rendered by `WebViewRenderer`."
-msgstr "Quando o idioma é definido no `WebView` dentro de um middleware, o mesmo idioma é aplicado às views renderizadas pelo `WebViewRenderer`."
+msgid "When middleware sets the locale on `WebView`, `WebViewRenderer` uses the same locale for the views it renders."
+msgstr ""
 
 #. type: Title ##
 #: ../src/guide/tutorial/i18n.md
@@ -898,8 +910,8 @@ msgstr "$translator->translate('checkout.submit', category: 'shop');\n"
 
 #. type: Plain text
 #: ../src/guide/tutorial/i18n.md
-msgid "The message files are stored as:"
-msgstr "Os arquivos de mensagens ficam assim:"
+msgid "Store the message files in the following locations."
+msgstr ""
 
 #. type: Fenced code block
 #: ../src/guide/tutorial/i18n.md

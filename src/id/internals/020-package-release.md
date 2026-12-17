@@ -7,11 +7,11 @@
   that may require API changes.
 - All dependencies are stable.
 - Close to 100% test coverage with, ideally, a 100% MSI score.
-- README is alright.
+- The README is ready for release.
 - Everything is type-hinted unless special cases.
 - Psalm analysis passes on at least level 2.
-- phpdoc is alright.
-- Public API is alright.
+- The PHPDoc is ready for release.
+- The public API is ready for release.
 
 ## Release branch policy
 
@@ -49,8 +49,8 @@ release branch policy instead of `master`.
 
 5. Select the version type (major, minor or patch).
 
-6. On the question "Push commits and tags, and release on GitHub?" check a
-   diff. If the diff is alright, answer "yes."
+6. When asked "Push commits and tags, and release on GitHub?" review the
+   diff. If it looks correct, answer `yes`.
 
 7. For major and minor releases, add a record with release notes on [Yii
    Framework News](https://www.yiiframework.com/news).

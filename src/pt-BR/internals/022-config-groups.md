@@ -1,10 +1,9 @@
 # 022 — Grupos de configuração
 
-Este documento define a convenção de nomes para os grupos do framework
-usados com o [yiisoft/config](https://github.com/yiisoft/config).  Observe
-que esta não é uma convenção de nomes para arquivos de configuração.  Eles
-podem ter qualquer nome e são mapeados para os nomes de grupo via
-`composer.json`.
+This document defines naming convention for the framework groups used with
+[yiisoft/config](https://github.com/yiisoft/config).  Note that this isn't a
+naming convention for config files.  You can name these files anything and
+map them to group names in `composer.json`.
 
 ## Sufixos dos nomes de grupos de configuração
 
@@ -17,7 +16,7 @@ podem ter qualquer nome e são mapeados para os nomes de grupo via
 
 ## Parâmetros
 
-Parâmetros de configuração da aplicação usados em todas as configurações.
+Application configuration parameters that all configs use.
 
 - `params` — parâmetros comuns
 - `params-web` — parâmetros da aplicação web

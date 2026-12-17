@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-08 08:49+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-08 08:49+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -348,7 +348,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/testing/environment-setup.md
-msgid "Run coverage locally when Xdebug or another coverage driver is enabled:"
+msgid "To run coverage locally, first enable Xdebug or another coverage driver."
 msgstr ""
 
 #. type: Fenced code block (shell)

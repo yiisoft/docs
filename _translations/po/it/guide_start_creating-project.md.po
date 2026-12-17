@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-04-07 16:34+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-10 21:35+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -30,11 +30,15 @@ msgstr "In questa guida forniremo comandi sia per [Docker](https://docs.docker.c
 
 #. type: Plain text
 #: ../src/guide/start/creating-project.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "> [!NOTE]\n"
+#| "> If you want to use another web server,\n"
+#| "> see [\"Configuring web servers\"](../../cookbook/configuring-webservers/general.md).\n"
 msgid ""
 "> [!NOTE]\n"
 "> If you want to use another web server,\n"
-"> see [\"Configuring web servers\"](../../cookbook/configuring-webservers/general.md).\n"
+"> see [Configuring web servers](../../cookbook/configuring-webservers/general.md).\n"
 msgstr ""
 "> [!NOTE]\n"
 "> Se si desidera utilizzare un altro server web,\n"

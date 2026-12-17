@@ -58,7 +58,7 @@ Yii](https://www.yiiframework.com/license#docs).
 
 - [Resumen de seguridad](security/overview.md)
 - [Autenticación](security/authentication.md)
-- [Autorización](security/authorization.md) TODO: verify and complete!
+- [Authorization](security/authorization.md) TODO: verify and complete
 - [Trabajar con contraseñas](security/passwords.md)
 - [Criptografía](security/cryptography.md)
 - [Solicitud de confianza](security/trusted-request.md)
@@ -78,17 +78,16 @@ Yii](https://www.yiiframework.com/license#docs).
   DB](https://github.com/yiisoft/db/blob/master/docs/guide/en/README.md)
 - [Active
   Record](https://github.com/yiisoft/active-record/blob/master/README.md)
-- [Migraciones](databases/db-migrations.md) TODO: verify/update!
+- [Migrations](databases/db-migrations.md) TODO: verify and update
 
 ## Vistas
 
 - [Vista](views/view.md)
-- [Assets](views/asset.md) TODO: verify!
-- [Scripts, estilos y metaetiquetas](views/script-style-meta.md) TODO:
-  verify!
-- [Motores de plantillas](views/template-engines.md) TODO: verify!
+- [Assets](views/asset.md) TODO: verify
+- [Scripts, styles, and meta tags](views/script-style-meta.md) TODO: verify
+- [Template engines](views/template-engines.md) TODO: verify
 - [Inyecciones de vista](views/view-injections.md)
-- [Widgets](views/widget.md) TODO: verify!
+- [Widgets](views/widget.md) TODO: verify
 
 ## Obtener datos de los usuarios
 

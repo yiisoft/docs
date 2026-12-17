@@ -1,6 +1,7 @@
 # 控制台应用程序
 
-控制台应用程序主要用于创建实用工具、后台处理和维护任务。
+Console applications are mainly used to create utility, background
+processing, and maintenance tasks.
 
 ## 入门
 
@@ -26,7 +27,8 @@ documentation](https://github.com/yiisoft/yii-console).
 
 开箱即用只有 `serve` 命令可用。它启动 PHP 内置 Web 服务器在本地提供应用程序服务。
 
-命令使用 `symfony/console` 执行。要创建自己的控制台命令，您需要定义一个命令：
+Yii uses `symfony/console` to run commands. To create your own command,
+define it as follows.
 
 ```php
 <?php
@@ -77,7 +79,7 @@ return [
 ];
 ```
 
-完成后，命令可以通过以下方式执行：
+You can then run the command as follows.
 
 ```
 ./yii demo:hello Alice

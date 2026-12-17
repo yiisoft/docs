@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-02 22:29+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-30 08:13+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,6 +17,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #. type: Fenced code block (sh)
+#: ../src/cookbook/custom-migration-template.md
 #: ../src/cookbook/using-yii-in-third-party-apps.md
 #: ../src/guide/structure/designing-packages.md
 #: ../src/guide/structure/module.md ../src/guide/structure/package.md
@@ -61,7 +62,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/module.md
-msgid "Use a module when a group of actions, domain services, repositories, event handlers, views, assets, commands, and related configuration changes together and has a name that makes sense to the business."
+msgid "Use a module for code and configuration that change together and have a common name that makes sense to the business.  A module can group actions, domain services, repositories, event handlers, views, assets, commands, and their configuration."
 msgstr ""
 
 #. type: Plain text
@@ -102,7 +103,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/module.md
-msgid "Treat module classes as a public API only when another module is expected to use them. Good public API classes are usually:"
+msgid "Treat module classes as a public API only when you expect another module to use them. Good public API classes are usually:"
 msgstr ""
 
 #. type: Bullet: '- '
@@ -143,7 +144,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/structure/module.md
-msgid "If the interface describes a capability provided by a module, place it in that module. For example, `App\\Blog\\Post\\PostRepositoryInterface` belongs to the blog module because it describes how blog posts are read."
+msgid "If the interface describes a capability provided by a module, place it in that module. For example, `App\\Blog\\Post\\PostRepositoryInterface` belongs to the blog module because it describes how to read blog posts."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -385,7 +386,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/structure/module.md
-msgid "package module configuration lives in the package and is declared in `extra.config-plugin`."
+msgid "the package stores its own module configuration and declares it in `extra.config-plugin`."
 msgstr ""
 
 #. type: Plain text
@@ -484,7 +485,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/structure/module.md
-msgid "Use a package when the module must be reused by more than one application."
+msgid "Use a package when several applications need to reuse the module."
 msgstr ""
 
 #. type: Plain text

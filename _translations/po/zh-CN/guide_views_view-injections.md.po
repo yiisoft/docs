@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 13:00+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 13:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,6 +17,8 @@ msgstr ""
 
 #. type: Title ##
 #: ../src/cookbook/sentry-integration.md ../src/guide/concept/configuration.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #: ../src/guide/views/view-injections.md
 #, no-wrap
@@ -31,12 +33,16 @@ msgstr "视图注入"
 
 #. type: Plain text
 #: ../src/guide/views/view-injections.md
-msgid "The view injections are designed to provide a standardized way to pass parameters to the common layer of views in an application. It allows developers to manage the data that will be available across various views, ensuring flexibility and reusability of code."
+#, fuzzy
+#| msgid "The view injections are designed to provide a standardized way to pass parameters to the common layer of views in an application. It allows developers to manage the data that will be available across various views, ensuring flexibility and reusability of code."
+msgid "View injections provide a standard way to pass parameters to the common view layer of an application.  You can manage which data different views share, making your code more flexible and reusable."
 msgstr "视图注入旨在提供一种标准化的方式，将参数传递给应用程序的公共视图层。它允许开发者管理在各个视图中可用的数据，从而确保代码的灵活性和可复用性。"
 
 #. type: Plain text
 #: ../src/guide/views/view-injections.md
-msgid "The view injections could be used if you require `yiisoft/yii-view-renderer` package:"
+#, fuzzy
+#| msgid "The view injections could be used if you require `yiisoft/yii-view-renderer` package:"
+msgid "To use view injections, require the `yiisoft/yii-view-renderer` package."
 msgstr "使用视图注入需要引入 `yiisoft/yii-view-renderer` 包："
 
 #. type: Fenced code block (sh)
@@ -124,7 +130,9 @@ msgstr "为不同布局使用独立注入"
 
 #. type: Plain text
 #: ../src/guide/views/view-injections.md
-msgid "If your application has multiple layouts, you can create separate parameter injections for each layout. This approach allows you to tailor the parameters injected into each layout according to its specific needs, enhancing the flexibility and maintainability of your application."
+#, fuzzy
+#| msgid "If your application has multiple layouts, you can create separate parameter injections for each layout. This approach allows you to tailor the parameters injected into each layout according to its specific needs, enhancing the flexibility and maintainability of your application."
+msgid "If your application has multiple layouts, you can create a separate parameter injection for each one.  You can then tailor each layout's parameters independently. This makes the application more flexible and easier to maintain."
 msgstr "如果您的应用程序有多个布局，可以为每个布局创建独立的参数注入类。这种方式允许您根据每个布局的具体需求定制注入的参数，从而提高应用程序的灵活性和可维护性。"
 
 #. type: Plain text

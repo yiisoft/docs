@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-09-25 14:35+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-27 10:28+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,7 +31,7 @@ msgstr "010 — 代码风格"
 #: ../src/internals/010-code-style.md
 #, fuzzy
 #| msgid "Code formatting used in Yii 3 packages is based on [PSR-1](https://www.php-fig.org/psr/psr-1/) and [PSR-12](https://www.php-fig.org/psr/psr-12/) with extra rules added on top of it."
-msgid "Code formatting used in Yii 3 packages is based on [PER Coding Style 3.0](https://www.php-fig.org/per/coding-style/)  with extra rules added on top of it."
+msgid "Yii3 packages follow [PER Coding Style 3.0](https://www.php-fig.org/per/coding-style/)  with the additional rules in this document."
 msgstr "Yii 3 包中使用的代码格式基于 [PSR-1](https://www.php-fig.org/psr/psr-1/) 和 [PSR-12](https://www.php-fig.org/psr/psr-12/)，并在此基础上添加了额外的规则。"
 
 #. type: Title ###
@@ -52,7 +52,9 @@ msgstr "仅使用英语。"
 
 #. type: Bullet: '- '
 #: ../src/internals/010-code-style.md
-msgid "Use camelCase notation, including abbreviations (e.g., `enableIdn`)."
+#, fuzzy
+#| msgid "Use camelCase notation, including abbreviations (e.g., `enableIdn`)."
+msgid "Use camelCase notation, including abbreviations (for example, `enableIdn`)."
 msgstr "使用驼峰命名法，包括缩写（例如，`enableIdn`）。"
 
 #. type: Bullet: '- '
@@ -104,7 +106,9 @@ msgstr "注释"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Inline comments are to be avoided unless code couldn't be understood without them.  A good example is a workaround for a bug in a certain PHP version."
+#, fuzzy
+#| msgid "Inline comments are to be avoided unless code couldn't be understood without them.  A good example is a workaround for a bug in a certain PHP version."
+msgid "Avoid inline comments unless readers can't understand the code without them.  A good example is a workaround for a bug in a certain PHP version."
 msgstr "除非没有注释就无法理解代码，否则应避免内联注释。一个好的例子是针对某个 PHP 版本中的 bug 的解决方法。"
 
 #. type: Plain text
@@ -165,8 +169,8 @@ msgstr "不对齐"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Property, variable and constant value assignments shouldn't be aligned.  The same applies to phpdoc tags. The reason is that aligned statements often cause larger diff and even conflicts."
-msgstr "属性、变量和常量值赋值不应对齐。phpdoc 标签也是如此。原因是对齐的语句通常会导致更大的差异甚至冲突。"
+msgid "You shouldn't align assignments to properties, variables, or constants. The same applies to PHPDoc tags.  Alignment often makes diffs larger and can cause merge conflicts."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/internals/010-code-style.md
@@ -200,7 +204,9 @@ msgstr "链式调用"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Chained calls should be formatted for better readability.  If it's a long chain that doesn't fit the line length of 120 characters, then each call should on a new line:"
+#, fuzzy
+#| msgid "Chained calls should be formatted for better readability.  If it's a long chain that doesn't fit the line length of 120 characters, then each call should on a new line:"
+msgid "Format chained calls for readability. If a chain exceeds the 120-character line limit, put each call on a new line."
 msgstr "链式调用应格式化以提高可读性。如果是不适合 120 个字符行长度的长链，则每个调用应在新行上："
 
 #. type: Fenced code block (php)
@@ -217,7 +223,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "If it's a short chain, it's alright for it to be on a single line:"
+#, fuzzy
+#| msgid "If it's a short chain, it's alright for it to be on a single line:"
+msgid "You can write a short chain on a single line."
 msgstr "如果是短链，可以在单行上："
 
 #. type: Fenced code block (php)
@@ -261,7 +269,9 @@ msgstr "默认为 private"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Constants, properties and methods should be private by default."
+#, fuzzy
+#| msgid "Constants, properties and methods should be private by default."
+msgid "Constants, properties, and methods should be private by default."
 msgstr "常量、属性和方法默认应该是 private 的。"
 
 #. type: Title ###
@@ -307,7 +317,9 @@ msgstr "方法"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Within each category, items should be sorted by visibility:"
+#, fuzzy
+#| msgid "Within each category, items should be sorted by visibility:"
+msgid "Within each category, sort items by visibility."
 msgstr "在每个类别中，项目应按可见性排序："
 
 #. type: Bullet: '- '
@@ -333,8 +345,8 @@ msgstr "抽象类"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Abstract classes *shouldn't* be prefixed or postfixed with `Abstract`."
-msgstr "抽象类*不应该*使用 `Abstract` 前缀或后缀。"
+msgid "You *shouldn't* use `Abstract` as a prefix or suffix for abstract class names."
+msgstr ""
 
 #. type: Title ####
 #: ../src/internals/010-code-style.md
@@ -377,8 +389,8 @@ msgstr "布尔检查方法"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Methods that are there to check if something is true should be named like the following:"
-msgstr "用于检查某事是否为真的方法应命名如下："
+msgid "Use the following naming patterns for methods that check whether a condition holds."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/internals/010-code-style.md
@@ -397,8 +409,8 @@ msgstr "方法中的标志"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Boolean flags in methods are better to be avoided. It's a sign the method may be doing too much, and there should be two methods instead of one."
-msgstr "最好避免在方法中使用布尔标志。这表明该方法可能做得太多，应该有两个方法而不是一个。"
+msgid "Avoid boolean flags in methods. A flag can indicate that a method does too much.  If so, you should split it into two methods."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/internals/010-code-style.md

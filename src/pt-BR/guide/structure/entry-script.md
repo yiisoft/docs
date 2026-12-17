@@ -5,10 +5,9 @@ aplicação. Uma aplicação (seja web ou de console) tem um único script de
 entrada. Os usuários finais fazem requisições aos scripts de entrada, que
 instanciam a aplicação e encaminham as requisições para ela.
 
-Os scripts de entrada de aplicações web devem ficar em pastas acessíveis
-pela web, para que os usuários finais possam acessá-los. Eles costumam se
-chamar `index.php`, mas podem ter qualquer outro nome, desde que os
-servidores web consigam localizá-los.
+Put web application entry scripts in web-accessible directories so users can
+reach them.  The usual file name is `index.php`, but you can choose another
+name if the web server can locate the script.
 
 O script de entrada da aplicação de console é `./yii`.
 
@@ -108,8 +107,8 @@ try {
 
 ## Runtimes alternativos
 
-Para runtimes alternativos como FrankenPHP, Rapira, RoadRunner ou Swoole,
-devem ser usados scripts de entrada especiais. Veja:
+Use the appropriate entry script for alternative runtimes such as
+FrankenPHP, Rapira, RoadRunner, or Swoole.
 
 - [Usando o Yii com FrankenPHP](../tutorial/using-yii-with-frankenphp.md)
 - [Usando o Yii com Rapira](../tutorial/using-yii-with-rapira.md)

@@ -186,8 +186,7 @@ falhas difíceis de reproduzir.
 
 ## Cobertura
 
-Execute a cobertura localmente quando o Xdebug ou outro driver de cobertura
-estiver habilitado:
+To run coverage locally, first enable Xdebug or another coverage driver.
 
 ```shell
 APP_ENV=test APP_C3=true XDEBUG_MODE=coverage vendor/bin/codecept run --coverage --coverage-html --disable-coverage-php

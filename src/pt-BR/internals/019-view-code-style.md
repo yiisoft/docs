@@ -1,13 +1,13 @@
 # 019 — Estilo de código das views
 
-O código PHP nos arquivos de view não deve ser complicado.  O código deve
-conter a lógica responsável por formatar os dados, mas não a lógica para
-buscar esses dados.
+Keep the PHP code in view files simple.  The code must contain the logic
+responsible for formatting the data, but not the logic for requesting this
+data.
 
 ## Cabeçalho
 
-O cabeçalho do arquivo de view é usado para colocar o phpdoc que descreve as
-variáveis disponíveis e para importar classes:
+At the top of the view file, describe the available variables in PHPDoc and
+import the classes you need.
 
 ```php
 <?php
@@ -22,8 +22,8 @@ use Yiisoft\Html\Html;
 
 ## Estruturas de controle
 
-Prefira a sintaxe alternativa para estruturas de controle como `foreach` e
-`if`:
+Prefer the alternative syntax for control structures such as `foreach` and
+`if`.
 
 ```php
 <?php foreach ($posts as $post): ?>   
@@ -34,7 +34,7 @@ Prefira a sintaxe alternativa para estruturas de controle como `foreach` e
 
 ## Short echo
 
-Prefira o short echo:
+Prefer the short echo syntax.
 
 ```php
 <?= Html::encode($name) ?>
@@ -42,5 +42,5 @@ Prefira o short echo:
 
 ## Métodos de classe
 
-Todos os métodos de classe usados em arquivos de view devem ser públicos,
-mesmo que a view seja renderizada pela própria classe.
+All class methods you use in view files must be public, even if the class
+itself renders the view.

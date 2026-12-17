@@ -67,7 +67,8 @@ guide.  Specify a handler with `action()` as:
 - 处理器操作（`[HandlerClass, handlerMethod]` 数组）。
 - 可调用对象。
 
-当使用处理器操作时，会实例化 `HandlerClass` 类型的类并调用其 `handlerMethod`：
+For a handler action, Yii creates an instance of `HandlerClass` and calls
+its `handlerMethod`.
 
 ```php
 use Psr\Http\Message\ServerRequestInterface;
@@ -82,7 +83,7 @@ final readonly class HandlerClass
 }
 ```
 
-可调用对象直接被调用：
+Yii invokes the callable directly.
 
 ```php
 static function (ServerRequestInterface $request, RequestHandlerInterface $next) use ($responseFactory) {
@@ -99,8 +100,8 @@ and `RequestHandlerInterface`.
 
 ### Route arguments in actions
 
-Named route parameters are stored in `CurrentRoute`.  To pass a route
-parameter to an action method parameter, use the `RouteArgument` attribute:
+`CurrentRoute` stores named route parameters.  To pass a route parameter to
+an action method parameter, use the `RouteArgument` attribute:
 
 ```php
 <?php
@@ -267,9 +268,9 @@ HTTP/1.1 204 No Content
 Allow: GET
 ```
 
-This response is generated from the configured routes before the route
-action runs.  If an API endpoint needs CORS headers, attach CORS middleware
-to a route group:
+The router generates this response from the configured routes before the
+route action runs.  If an API endpoint needs CORS headers, attach CORS
+middleware to a route group:
 
 ```php
 <?php
@@ -350,9 +351,9 @@ Then we use `generate()` method to get the actual URL.  It accepts a route
 name, route arguments, query parameters, and a hash fragment.  The code will
 return `/test/submit/42`.
 
-Route arguments are used to fill placeholders in the route pattern.
-Arguments that aren't used in the pattern are added to the query string when
-the query parameters array doesn't already contain the same name:
+The URL generator fills placeholders in the route pattern with route
+arguments.  It adds any remaining arguments to the query string unless the
+query parameters array already contains a parameter with the same name.
 
 ```php
 $url = $urlGenerator->generate(
@@ -515,19 +516,21 @@ $url = $urlGenerator->generateFromCurrent(
 
 ### Named Parameters
 
-模式中可以包含一个或多个命名参数，格式为 `{ParamName:RegExp}`，其中 `ParamName` 指定参数名称，`RegExp`
-是用于匹配参数值的可选正则表达式。如果未指定 `RegExp`，则表示参数值应为不含斜杠的字符串。
+A pattern can include one or more named parameters in the form
+`{ParamName:RegExp}`.  Here, `ParamName` is the parameter name and `RegExp`
+is an optional regular expression that matches parameter values.  If you
+omit `RegExp`, the value should be a string without a slash.
 
 > [!NOTE]
-> 您只能在参数内部使用正则表达式，模式的其余部分被视为纯文本。
+> You can only use regular expressions inside parameters. The router treats the rest of the pattern as plain text.
 
 不能使用捕获组。例如 `{lang:(en|de)}` 不是有效的占位符，因为 `()` 是捕获组。应改用 `{lang:en|de}` 或
 `{lang:(?:en|de)}`。
 
 On a route match router fills `CurrentRoute` arguments with values matching
 the corresponding parts of the URL.  When you use the rule to create a URL,
-it will take the values of the provided parameters and insert them at the
-places where the parameters are declared.
+it inserts each parameter value where the corresponding parameter appears in
+the pattern.
 
 让我们通过示例来说明命名参数的工作方式。假设您声明了以下三个模式：
 

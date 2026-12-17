@@ -1,11 +1,10 @@
 # Actions
 
-Em uma aplicação web, a URL da requisição determina o que é executado. A
-correspondência é feita por um router configurado com várias rotas. Cada
-rota pode ser associada a um middleware que, dada a requisição, produz uma
-resposta. Como os middlewares podem ser encadeados e podem passar o
-tratamento efetivo para o próximo middleware, chamamos de action o
-middleware que realmente faz o trabalho.
+In a web application, the router matches the request URL to one of the
+configured routes.  You can attach middleware to each route to produce a
+response from the request.  Middleware can pass the request along a chain to
+the next middleware.  We call the middleware that actually handles the
+request an action.
 
 Há várias formas de descrever uma action. A mais simples é usando uma
 closure:
@@ -22,10 +21,9 @@ Route::get('/')->action(function (ServerRequestInterface $request) use ($respons
 });
 ```
 
-Isso funciona bem para um tratamento simples, já que qualquer coisa mais
-complicada exigiria obter dependências; então, uma boa ideia é mover o
-tratamento para um método de classe. Um middleware de callback pode ser
-usado para isso:
+A closure works well for simple requests. For more complex logic that
+requires dependencies, consider moving the handler to a class method. You
+can use callback middleware for this.
 
 ```php
 use Yiisoft\Router\Route;
@@ -125,6 +123,6 @@ final readonly class PostController
 }
 ```
 
-No exemplo acima, `PostRepository` é injetado automaticamente pelo
-construtor. Isso significa que ele fica disponível em todas as actions. O
-logger é injetado apenas na action `index`.
+In this example, Yii automatically injects `PostRepository` through the
+constructor, so every action can use it.  Yii injects the logger only into
+the `index` action.

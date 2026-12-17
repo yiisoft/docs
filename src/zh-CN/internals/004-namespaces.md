@@ -2,20 +2,21 @@
 
 包命名空间规则如下：
 
-1. 命名空间部分使用 PascalCase（帕斯卡命名法）。
-2. 根供应商命名空间是 `Yiisoft`。
-3. 包名称部分用于命名空间。
-4. 形容词添加到名词后，作为单个部分。
+1. Use PascalCase for namespace parts.
+2. Use `Yiisoft` as the root vendor namespace.
+3. Include the parts of the package name in the namespace.
+4. Combine an adjective and the noun it modifies into a single namespace
+   part.
 
 
 一些示例：
 
-| Package                    | Namespace                 |
-|----------------------------|---------------------------|
-| yiisoft/yii-web            | Yiisoft\Yii\Web           |
-| yiisoft/di                 | Yiisoft\Di                |
-| yiisoft/db-mysql           | Yiisoft\Db\Mysql          |
-| yiisoft/friendly-exception | Yiisoft\FriendlyException |
+| Package                      | Namespace                   |
+|------------------------------|-----------------------------|
+| `yiisoft/yii-web`            | `Yiisoft\Yii\Web`           |
+| `yiisoft/di`                 | `Yiisoft\Di`                |
+| `yiisoft/db-mysql`           | `Yiisoft\Db\Mysql`          |
+| `yiisoft/friendly-exception` | `Yiisoft\FriendlyException` |
 
 ## 参考资料
 

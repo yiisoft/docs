@@ -9,12 +9,10 @@ Normalmente, la ejecución consta de:
    realizar inicializaciones adicionales del entorno, como registrar el
    manejador de errores para que pueda gestionar los errores que se
    produzcan. Lanzar el evento `ApplicationStartup`.
-2. Gestionar las solicitudes pasando los objetos de solicitud al despachador
-   de middlewares para que ejecute la [pila de middlewares](middleware.md) y
-   obtener un objeto de respuesta. En las aplicaciones PHP habituales, esto
-   se hace una sola vez. En [entornos como
-   RoadRunner](../tutorial/using-with-event-loop.md), puede hacerse varias
-   veces con la misma instancia de la aplicación. El objeto de respuesta se
-   convierte en una respuesta HTTP real mediante un emisor. Lanzar el evento
-   `AfterEmit`.
+2. Handle requests via passing request objects to middleware dispatcher to
+   execute [middleware stack](middleware.md) and get a response object. A
+   typical PHP application does this once. In [environments such as
+   RoadRunner](../tutorial/using-with-event-loop.md), the same application
+   instance can handle multiple requests. The emitter converts each response
+   object into an HTTP response.  Fire `AfterEmit` event.
 3. Cierre. Lanzar el evento `ApplicationShutdown`.

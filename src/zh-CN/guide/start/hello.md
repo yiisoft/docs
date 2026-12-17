@@ -1,6 +1,8 @@
 # 说声 Hello
 
-本节描述如何在应用程序中创建一个新的“Hello”页面。这是一个简单的页面，它会回显您传递给它的任何内容，或者如果没有传递任何内容，则显示“Hello!”。
+This section describes how to create a new "Hello" page in your
+application.  The page displays whatever you pass to it. If you pass
+nothing, it displays `Hello!`.
 
 为实现这个目标，您将定义一个路由并创建一个 [处理器](../structure/action.md)
 来完成工作并形成响应。然后您将改进它，使用[视图](../views/view.md)来构建响应。
@@ -48,10 +50,14 @@ final readonly class Action
 }
 ```
 
-在您的示例中，`__invoke` 方法接收 `$message` 参数，借助 `RouteArgument` 属性从 URL 中获取消息。该值默认为
-`“Hello!”`。如果请求发送到 `/say/Goodbye`，操作将值“Goodbye”赋给 `$message` 变量。
+In this example, the `RouteArgument` attribute supplies the message from the
+URL to the `$message` parameter of `__invoke`. The default value is
+`"Hello!"`. When you request `/say/Goodbye`, the action assigns "Goodbye" to
+`$message`.
 
-应用程序将响应通过[中间件栈](../structure/middleware.md)传递给发射器，由发射器将响应输出给最终用户。
+The application passes the response through the [middleware
+stack](../structure/middleware.md) to the emitter that sends the response to
+the user.
 
 ## 配置路由器
 
@@ -91,9 +97,10 @@ marks this part of the pattern as optional.
 
 创建操作和视图后，在浏览器中打开 `http://localhost/say/Hello+World`。
 
-此 URL 显示一个包含“The message is: Hello World”的页面。
+This URL displays a page with `The message is: Hello World`.
 
-如果您在 URL 中省略 `message` 参数，页面将显示“The message is: Hello!”。
+If you omit the `message` parameter in the URL, the page displays `The
+message is: Hello!`.
 
 ## Creating a View Template
 
@@ -110,8 +117,10 @@ use Yiisoft\Html\Html;
 <p>The message is: <?= Html::encode($message) ?></p>
 ```
 
-在上面的代码中，`message` 参数在打印之前使用 HTML 编码。这是必要的，因为该参数来自最终用户，通过在参数中嵌入恶意 JavaScript
-容易受到 [跨站脚本（XSS）攻击](https://en.wikipedia.org/wiki/Cross-site_scripting)。
+The template HTML-encodes the `message` parameter before printing it. A user
+could embed malicious JavaScript in this parameter. Encoding it helps
+prevent [cross-site scripting (XSS)
+attacks](https://en.wikipedia.org/wiki/Cross-site_scripting).
 
 当然，您可以在 `say` 视图中放置更多内容。内容可以由 HTML 标签、纯文本甚至 PHP 语句组成。实际上，视图服务将 `say` 视图作为
 PHP 脚本执行。
@@ -153,9 +162,11 @@ final readonly class Action
 
 ## 总结
 
-在本节中，您接触了典型 Web
-应用程序的处理器和模板部分。您创建了一个处理器类来处理特定请求。您还创建了一个视图来组成响应的内容。在这个简单的示例中，没有涉及数据源，因为使用的唯一数据是
-`message` 参数。
+In this section, you've touched the handler and template parts of the
+typical web application.  You created a handler as part of a class to handle
+a specific request. You also created a view to compose the response's
+content. This example didn't need a separate data source because it used
+only the `message` parameter.
 
 您还了解了 Yii 中的路由，它充当用户请求和处理器之间的桥梁。
 

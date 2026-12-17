@@ -1,7 +1,10 @@
 # 动作
 
-在 Web 应用程序中，请求 URL
-决定了要执行的内容。匹配由配置了多条路由的路由器完成。每条路由可以绑定一个中间件，该中间件接收请求并产生响应。由于中间件可以链式调用并将实际处理传递给下一个中间件，我们将真正执行任务的中间件称为动作。
+In a web application, the router matches the request URL to one of the
+configured routes.  You can attach middleware to each route to produce a
+response from the request.  Middleware can pass the request along a chain to
+the next middleware.  We call the middleware that actually handles the
+request an action.
 
 描述动作有多种方式，最简单的是使用闭包：
 
@@ -17,7 +20,9 @@ Route::get('/')->action(function (ServerRequestInterface $request) use ($respons
 });
 ```
 
-对于简单的处理，这种方式完全可以，但更复杂的处理通常需要获取依赖，因此将处理逻辑移至类方法是一个好主意。为此可以使用回调中间件：
+A closure works well for simple requests. For more complex logic that
+requires dependencies, consider moving the handler to a class method. You
+can use callback middleware for this.
 
 ```php
 use Yiisoft\Router\Route;
@@ -116,4 +121,6 @@ final readonly class PostController
 }
 ```
 
-在上面的示例中，`PostRepository` 通过构造函数自动注入，因此在每个动作中都可用。而 Logger 仅注入到 `index` 动作中。
+In this example, Yii automatically injects `PostRepository` through the
+constructor, so every action can use it.  Yii injects the logger only into
+the `index` action.

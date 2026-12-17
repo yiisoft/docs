@@ -14,7 +14,9 @@ Accept-Encoding: gzip, deflate
 }
 ```
 
-方法为 `POST`，URI 为 `/contact`。额外的请求头指定了主机、首选语言和编码。正文可以是任何内容，此处为 JSON 数据。
+The method is `POST`, URI is `/contact`.  Extra headers specify the host,
+preferred language, and encoding.  The body could be anything.  In this
+case, it's a JSON payload.
 
 Yii 使用 [PSR-7 `ServerRequest`](https://www.php-fig.org/psr/psr-7/)
 作为请求的表示。该对象可在控制器操作和其他类型的中间件中使用：
@@ -28,7 +30,7 @@ public function view(ServerRequestInterface $request): ResponseInterface
 
 ## 方法
 
-可以从请求对象中获取方法：
+You can get the method from the request object.
 
 ```php
 $method = $request->getMethod();
@@ -162,7 +164,8 @@ final readonly class JsonBodyParserMiddleware implements MiddlewareInterface
 
 ## 文件上传
 
-用户通过 `enctype` 属性为 `multipart/form-data` 的表单上传的文件，可通过专用请求方法处理：
+When a user uploads files through a form with the `enctype` attribute set to
+`multipart/form-data`, use the following request method to access the files.
 
 ```php
 $files = $request->getUploadedFiles();
@@ -303,9 +306,8 @@ Notes:
 - Do not rely on `getClientMediaType()` alone. It comes from the client. Use
   `File` MIME type validation, `Image` for image validation and dimension
   checks, or another server-side parser appropriate for the file format.
-- Check PHP limits such as `upload_max_filesize`, `post_max_size`, and
-  `max_file_uploads` when expected files are rejected before the action
-  runs.
+- If an upload fails before the action runs, check PHP limits such as
+  `upload_max_filesize`, `post_max_size`, and `max_file_uploads`.
 - When a form uploads several files, the array returned by
   `getUploadedFiles()` has the same shape as the file input names. Validate
   them with `Each(new File(...))` and move each `UploadedFileInterface`

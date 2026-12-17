@@ -4,23 +4,33 @@
 
 ## 移除魔术属性
 
-Yii 2 中的魔术属性是一个有趣的想法，它允许开发者从公共属性开始，然后无缝迁移到通过魔术方法调用的 getter/setter，而无需更改代码。
+In Yii2, magic properties let you start with a public property.  Later, you
+could use magic methods to call a getter and setter without changing the
+calling code.
 
-在 Yii 3 中移除它的主要原因是它导致到处使用公共属性，从而缺乏封装性和代码脆弱性。
+The main reason for removal in Yii3 is that it resulted in using public
+properties everywhere, thus lack of encapsulation and code fragility.
 
 ## 移除服务定位器
 
-Yii 1 和 Yii 2 中的服务定位器很方便，但也被大量滥用。尽管 Yii 2
-中提供了依赖注入容器，但服务定位器通常更受欢迎，这导致了对服务定位器本身的依赖、高耦合和难以测试的代码。
+Service locator both Yii 1 and Yii2 was convenient but was also abused a
+lot.  Yii2 offered a dependency injection container, but developers
+generally preferred the service locator.  Depending on the locator itself
+coupled components tightly and made the code hard to test.
 
-Yii 3 仅依赖依赖注入，显著降低了耦合度，使代码更易于测试。
+Yii3 relies on dependency injection only lowering coupling significantly and
+making code way more testable.
 
 ## 提取通用包
 
-Yii 1 和 Yii 2 是完全封闭的社区。我们拥有的所有代码在 Yii 之外都没有用处，而大多数“外部”代码在没有包装器的情况下在 Yii
-中也没有用处。Yii 外部的社区多次指出，Yii 的许多部分设计良好且独特，如果这些部分作为独立包提供，他们会使用它们。
+Yii 1 and Yii2 were fully closed communities. All the code we had wasn't
+useful outside Yii, and most of the "external" code wasn't useful in Yii
+without wrappers. Other communities often praised the design and unique
+features of many parts of Yii.  They wanted to use these parts as standalone
+packages.
 
-作为 Yii 3 的一部分，缓存、RBAC、视图等包被提取为独立于框架的包。好处是：
+For Yii3, the team extracted components such as cache, RBAC, and view into
+framework-independent packages.  This has several benefits.
 
 - 增加使用和贡献
 - Yii 团队可以委托维护
@@ -28,31 +38,37 @@ Yii 1 和 Yii 2 是完全封闭的社区。我们拥有的所有代码在 Yii �
 
 ## 采用 PSR
 
-团队在 Yii 2 中采用了一些 PSR，例如 PSR-4 和 PSR-2。尽管 Yii 是 PHP-FIG 的一部分，但通常没有采用接口。主要是因为当
-Yii 2 发布时，这些要么正在制定中，要么还没有被充分采用。
+The team adopted some PSRs in Yii2, such as PSR-4 and PSR-2.  Although Yii
+is part of PHP-FIG, the team generally didn't adopt PSR interfaces at the
+time.  When Yii2 came out, these interfaces were still in development or
+lacked widespread adoption.
 
 Yii3 从 PSR 中受益，因为现在有许多可以通过 Composer 获得的即用型库：缓存后端、中间件、日志记录器、DI 容器等。
 
-通过在通用包中实现 PSR，我们允许这些包在更多项目中使用，从而提高贡献水平。
+Implementing PSRs lets more projects use these general packages and
+encourages more contributions.
 
 ## 改进 DI 容器
 
-Yii 2 容器的问题在于它是为与 Yii 2 组件一起使用而定制的。API 设计不适合与通用 PHP 类一起使用。
+The Yii2 container focused on Yii2 components. Its API made configuring
+general PHP classes awkward.
 
-在 Yii3 中，我们确保容器可以方便地配置任何 PHP 类。
+In Yii3, we designed the container to make it easy to configure any PHP
+class.
 
 这应该会导致不再需要 Yii 特定的包装器包，并更直接地使用 Composer 包。
 
 ## 采用严格类型
 
-引入严格类型是因为：
+We introduced strict types for the following reasons.
 
 - PHP 7 现在已成为主流
-- 虽然它们没有解决 Yii 2 的重大问题，但它们有助于避免许多日常开发问题
+- While they solve no significant Yii2 problems, they help to avoid many
+  day-to-day development issues
 
 ## 采用 SemVer
 
-Yii 2 有自己的版本策略。问题：
+Yii2 has its own version policy. Problems:
 
 - 它不是标准的
 - Composer 依赖于 SemVer
@@ -60,6 +76,8 @@ Yii 2 有自己的版本策略。问题：
 
 ## 防止验证器改变数据
 
-在 Yii 1 和 Yii 2 中，诸如“date”之类的验证器会改变数据。对于最初不打算改变其验证的数据的验证过程来说，这令人困惑。
+In Yii 1 and Yii2, validators such as "date" were mutating data.  It was
+confusing for a validation process not initially meant to mutate data it
+validates.
 
 [查看相关讨论](https://forum.yiiframework.com/t/saving-or-killing-non-validation-in-validators/126086)。

@@ -1,10 +1,8 @@
 # Autenticação
 
-Autenticação é o processo de verificar a identidade de um
-usuário. Normalmente ela usa um identificador (por exemplo, um nome de
-usuário ou um endereço de e-mail) e um token secreto (como uma senha ou um
-token de acesso) para decidir se o usuário é quem diz ser. A autenticação é
-a base do recurso de login.
+Authentication verifies a user's identity and forms the basis of
+login. Typically, the user provides an identifier such as a username or
+email address and a secret such as a password or access token.
 
 O Yii fornece um framework de autenticação que conecta vários componentes
 para dar suporte ao login. Para usar esse framework, você precisa
@@ -62,8 +60,7 @@ que tem um único método:
 * [[yii\web\IdentityInterface::getId()|getId()]]: retorna o ID do usuário
   representado por esta instância de identidade.
 
-No exemplo a seguir, a classe de identidade é implementada como um objeto
-PHP puro.
+The following example uses a plain PHP object to represent an identity.
 
 ```php
 <?php
@@ -91,13 +88,13 @@ final readonly class Identity implements IdentityInterface
 A classe de repositório de identidades deve implementar a
 `\Yiisoft\Auth\IdentityRepositoryInterface`, que tem os seguintes métodos:
 
-* `findIdentity(string $id): ?IdentityInterface`: procura uma instância da
-  classe de identidade usando o ID informado. Esse método é usado quando
-  você precisa manter o estado de login via sessão.
-* `findIdentityByToken(string $token, string $type): ?IdentityInterface`:
-  procura uma instância da classe de identidade usando o token de acesso
-  informado. Esse método é usado quando você precisa autenticar um usuário
-  por um único token secreto (por exemplo, numa API REST sem estado).
+* `findIdentity(string $id): ?IdentityInterface`: it looks for an instance
+  of the identity class using the specified ID. Use this method to maintain
+  the login status across requests through a session.
+* `findIdentityByToken(string $token, string $type): ?IdentityInterface`: it
+  looks for an instance of the identity class using the specified access
+  token. Use this method when you need to authenticate a user by a single
+  secret token (for example, in a stateless REST API).
   
 Uma implementação fictícia pode ficar assim:
 
@@ -147,10 +144,9 @@ final readonly class IdentityRepository implements IdentityRepositoryInterface
 
 ## Usando `Yiisoft\User\CurrentUser`
 
-Você pode usar o serviço `Yiisoft\User\CurrentUser` para obter a identidade
-do usuário atual.  Como qualquer serviço, ele pode ser injetado
-automaticamente (autowiring) no construtor ou no método do handler da
-action:
+You can use `Yiisoft\User\CurrentUser` service to get current user
+identity.  Like other services, it supports autowiring in the action
+handler's constructor or method.
 
 ```php
 use Psr\Http\Message\ServerRequestInterface;
@@ -172,8 +168,8 @@ final readonly class SiteController
 }
 ```
 
-`isGuest()` determina se o usuário está logado ou não. `getIdentity()`
-retorna uma instância da identidade.
+`isGuest()` tells you whether the user is a guest. `getIdentity()` returns
+the user's identity object.
 
 Para fazer o login de um usuário, você pode usar o seguinte código:
 
@@ -184,9 +180,8 @@ $identity = $identityRepository->findByEmail($email);
 $user->login($identity);
 ```
 
-O método `login()` define a identidade no serviço de usuário.  Ele armazena
-a identidade na sessão, para que o estado de autenticação do usuário seja
-mantido.
+The `login()` method sets the identity to the User service.  It stores the
+identity in the session to maintain the user's authentication status.
 
 Para fazer o logout de um usuário, chame
 
@@ -197,8 +192,8 @@ $user->logout();
 
 ## Protegendo rotas
 
-O middleware `Yiisoft\Auth\Middleware\Authentication` pode ser usado para
-restringir o acesso a uma rota apenas a usuários autenticados.
+Use `Yiisoft\Auth\Middleware\Authentication` to restrict access to a route
+to authenticated users.
 
 Primeiro, configure a `Yiisoft\Auth\AuthenticationMethodInterface`:
 
@@ -247,13 +242,13 @@ O serviço de usuário dispara alguns eventos durante os processos de login e
 logout.
 
 
-* `\Yiisoft\User\Event\BeforeLogin`: disparado no início de `login()`.  Se o
-  handler do evento chamar `invalidate()` no objeto do evento, o processo de
-  login será cancelado.
+* `\Yiisoft\User\Event\BeforeLogin`: raised at the beginning of `login()`.
+  The event handler can cancel login by calling `invalidate()` on the event
+  object.
 * `\Yiisoft\User\Event\AfterLogin`: disparado após um login bem-sucedido.
-* `\Yiisoft\User\Event\BeforeLogout`: disparado no início de `logout()`.  Se
-  o handler do evento chamar `invalidate()` no objeto do evento, o processo
-  de logout será cancelado.
+* `\Yiisoft\User\Event\BeforeLogout`: raised at the beginning of
+  `logout()`.  The event handler can cancel logout by calling `invalidate()`
+  on the event object.
 * `\Yiisoft\User\Event\AfterLogout`: disparado após um logout bem-sucedido.
 
 Você pode responder a esses eventos para implementar recursos como auditoria

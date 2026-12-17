@@ -20,12 +20,11 @@ private function actionProfile(\Psr\Http\Message\ServerRequestInterface $request
 }
 ```
 
-Além de obter os valores dos cookies direto da requisição do servidor, você
-também pode usar o pacote
-[yiisoft/request-provider](https://github.com/yiisoft/request-provider), que
-oferece uma forma mais estruturada de lidar com cookies por meio do
-`\Yiisoft\RequestProvider\RequestCookieProvider`.  Essa abordagem pode
-simplificar o código e melhorar a legibilidade.
+You can read cookie values directly from the server request or use
+`\Yiisoft\RequestProvider\RequestCookieProvider` from the
+[yiisoft/request-provider](https://github.com/yiisoft/request-provider)
+package.  The provider offers a more structured way to handle cookies that
+can make your code simpler and easier to read.
 
 Veja um exemplo de como trabalhar com cookies usando o
 `\Yiisoft\RequestProvider\RequestCookieProvider`:
@@ -106,11 +105,10 @@ $cookie = $signer->validate($signedCookie);
 $cookie = $encryptor->decrypt($encryptedCookie);
 ```
 
-Se o valor do cookie tiver sido adulterado ou não tiver sido
-assinado/criptografado antes, uma `\RuntimeException` será lançada.  Por
-isso, se você não tem certeza de que o valor do cookie foi
-assinado/criptografado antes, use primeiro os métodos `isSigned()` e
-`isEncrypted()`, respectivamente.
+These methods throw a `\RuntimeException` if someone has tampered with the
+cookie value or if the value lacks the expected signature or encryption. If
+you don't know which format to expect, use `isSigned()` or `isEncrypted()`
+to check the format before you try to validate or decrypt the value.
 
 ```php
 if ($signer->isSigned($cookie)) {
@@ -135,16 +133,14 @@ valores dos cookies, use uma instância de
 Esse middleware oferece os seguintes recursos:
 
 - Valida e descriptografa os valores dos cookies vindos da requisição.
-- Remove o cookie da requisição se ele tiver sido adulterado e registra essa
-  informação no log.
+- Removes the cookie parameter from the request if it detects tampering and
+  logs the incident.
 - Criptografa/assina os valores dos cookies e substitui os valores puros nos
   headers `Set-Cookie` da resposta.
 
-Para o middleware saber quais valores de quais cookies precisam ser
-criptografados/assinados, é preciso passar um array de configurações para o
-construtor dele. As chaves do array são padrões de nomes de cookies e os
-valores são as constantes `CookieMiddleware::ENCRYPT` ou
-`CookieMiddleware::SIGN`.
+Pass an array of settings to the middleware constructor to specify which
+cookie values to encrypt or sign.  Use cookie name patterns as keys and
+either `CookieMiddleware::ENCRYPT` or `CookieMiddleware::SIGN` as values.
 
 ```php
 use Yiisoft\Cookies\CookieMiddleware;
@@ -194,8 +190,8 @@ $middleware = new \Yiisoft\Cookies\CookieMiddleware(
 $response = $middleware->process($request, $handler);
 ```
 
-Se o array `$cookiesSettings` estiver vazio, nenhum cookie será
-criptografado ou assinado.
+If the `$cookiesSettings` array is empty, the middleware neither encrypts
+nor signs any cookies.
 
 ## Segurança dos cookies
 
@@ -204,12 +200,12 @@ segurança importantes são:
 
 - `httpOnly`. Definir como `true` impede que o JavaScript acesse o valor do
   cookie.
-- `secure`. Definir como `true` impede o envio do cookie via `HTTP`. Ele só
-  será enviado via `HTTPS`.
-- `sameSite`, se definido como `SAME_SITE_LAX` ou `SAME_SITE_STRICT`, impede
-  o envio do cookie em contexto de navegação entre sites. `SAME_SITE_LAX`
-  impede o envio do cookie em métodos de requisição sujeitos a CSRF (por
-  exemplo, POST, PUT, PATCH etc.). `SAME_SITE_STRICT` impede o envio dos
-  cookies em todos os métodos.
-- Assine ou criptografe o valor do cookie para evitar falsificação quando os
-  dados não puderem ser adulterados.
+- `secure`. If you set it to `true`, the browser sends the cookie only over
+  `HTTPS` and never over `HTTP`.
+- `sameSite`, if set to either `SAME_SITE_LAX` or `SAME_SITE_STRICT` would
+  prevent sending a cookie in cross-site browsing context. `SAME_SITE_LAX`
+  would prevent cookie sending during CSRF-prone request methods such as
+  POST, PUT, and PATCH. `SAME_SITE_STRICT` would prevent cookies sending for
+  all methods.
+- If you need to prevent spoofing of a cookie value, sign or encrypt it to
+  protect it from tampering.

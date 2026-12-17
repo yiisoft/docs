@@ -1,13 +1,13 @@
 # 010 — Estilo de código
 
-A formatação de código usada nos pacotes do Yii 3 é baseada no [PER Coding
-Style 3.0](https://www.php-fig.org/per/coding-style/)  com regras extras
-adicionadas por cima.
+Yii3 packages follow [PER Coding Style
+3.0](https://www.php-fig.org/per/coding-style/)  with the additional rules
+in this document.
 
 ## Nomes
 
 - Use apenas inglês.
-- Use a notação camelCase, inclusive em abreviações (por exemplo,
+- Use camelCase notation, including abbreviations (for example,
   `enableIdn`).
 - Use o nome mais curto possível, mas que seja explicativo.
 - Nunca corte ou abrevie um nome.
@@ -28,9 +28,8 @@ adicionadas por cima.
 
 ## Comentários
 
-Evite comentários inline, a menos que o código não possa ser entendido sem
-eles.  Um bom exemplo é um contorno para um bug em determinada versão do
-PHP.
+Avoid inline comments unless readers can't understand the code without
+them.  A good example is a workaround for a bug in a certain PHP version.
 
 O comentário de método é necessário, exceto quando não acrescenta nada ao
 que o nome e a assinatura do método já dizem.
@@ -57,9 +56,9 @@ $this->assertSame(
 
 ### Sem alinhamento
 
-Atribuições de valores a propriedades, variáveis e constantes não devem ser
-alinhadas.  O mesmo vale para as tags phpdoc. O motivo é que instruções
-alinhadas costumam gerar diffs maiores e até conflitos.
+You shouldn't align assignments to properties, variables, or constants. The
+same applies to PHPDoc tags.  Alignment often makes diffs larger and can
+cause merge conflicts.
 
 ```php
 final class X
@@ -84,9 +83,8 @@ final class X
 
 ### Chamadas encadeadas
 
-Chamadas encadeadas devem ser formatadas para melhor legibilidade.  Se for
-uma cadeia longa que não cabe no limite de 120 caracteres por linha, cada
-chamada deve ficar em uma nova linha:
+Format chained calls for readability. If a chain exceeds the 120-character
+line limit, put each call on a new line.
 
 ```php
 $object
@@ -97,7 +95,7 @@ $object
     ->withDeadline($deadline);
 ```
 
-Se for uma cadeia curta, não há problema em deixá-la em uma única linha:
+You can write a short chain on a single line.
 
 ```php
 $object = $object->withName('test');
@@ -116,7 +114,7 @@ As classes devem ser `final` por padrão.
 
 ### Private por padrão
 
-Constantes, propriedades e métodos devem ser private por padrão.
+Constants, properties, and methods should be private by default.
 
 ### Composição em vez de herança
 
@@ -130,7 +128,7 @@ A ordem deve ser a seguinte:
 - Propriedades
 - Métodos
 
-Dentro de cada categoria, os itens devem ser ordenados por visibilidade:
+Within each category, sort items by visibility.
 
 - public
 - protected
@@ -138,7 +136,8 @@ Dentro de cada categoria, os itens devem ser ordenados por visibilidade:
 
 ### Classes abstratas
 
-Classes abstratas *não devem* ter o prefixo ou sufixo `Abstract`.
+You *shouldn't* use `Abstract` as a prefix or suffix for abstract class
+names.
 
 #### Métodos imutáveis
 
@@ -158,8 +157,8 @@ public function withName(string $name): self
 
 #### Métodos de verificação booleana
 
-Métodos que servem para verificar se algo é verdadeiro devem ser nomeados
-assim:
+Use the following naming patterns for methods that check whether a condition
+holds.
 
 ```php
 public function isDeleted(): bool;
@@ -169,9 +168,8 @@ public function canDoIt(): bool;
 
 #### Flags em métodos 
 
-É melhor evitar flags booleanas em métodos. Elas são um sinal de que o
-método pode estar fazendo coisas demais e de que deveria haver dois métodos
-em vez de um.
+Avoid boolean flags in methods. A flag can indicate that a method does too
+much.  If so, you should split it into two methods.
 
 ```php
 public function login(bool $refreshPage = true): void;

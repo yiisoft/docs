@@ -5,8 +5,8 @@ In questa guida forniremo comandi sia per
 di sviluppo integrato con tutto installato localmente.
 
 > [!NOTE]
-> Se si desidera utilizzare un altro server web,
-> consultare ["Configurazione dei server Web"](../../cookbook/configuring-webservers/general.md).
+> If you want to use another web server,
+> see [Configuring web servers](../../cookbook/configuring-webservers/general.md).
 
 Si consiglia di iniziare con un template di progetto che sia un progetto Yii
 minimale funzionante che implementa alcune funzionalità di base. Può fungere

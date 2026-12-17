@@ -11,36 +11,35 @@ aplicação.  Há muitas formas de trabalhar com bancos de dados relacionais:
   Doctrine](https://github.com/stargazer-team/yii-doctrine)
 - [PDO](https://www.php.net/manual/en/book.pdo.php)
 
-Para os não relacionais, geralmente existem bibliotecas oficiais:
+Examples of official libraries for non-relational databases include the
+following.
 
 - [ElasticSearch](https://github.com/elastic/elasticsearch-php)
 - [Redis](https://redis.io/docs/latest/develop/clients/php/)
-- ...
 
 ## Escolhendo uma forma de acesso aos dados
 
 O Yii3 deixa o acesso ao banco de dados em pacotes opcionais. Uma aplicação nova não ganha automaticamente um componente global `Yii::$app->db`
 nem uma camada de Active Record embutida, então escolha o pacote e a fronteira que fazem sentido para a sua aplicação.
 
-Se você usava a camada de acesso ao banco de dados do Yii 2.0, o `yiisoft/db` é o equivalente mais próximo no Yii3. Ele oferece
-conexões, comandos, suporte a esquema e um query builder. Em vez de chamar `Yii::$app->db`, configure uma
-conexão como serviço e injete `ConnectionInterface` onde o banco de dados for necessário.
+If you used Yii2 database access layer, `yiisoft/db` is the closest Yii3 equivalent. It provides database
+connections, commands, schema support, and a query builder. Instead of calling `Yii::$app->db`, configure a
+connection as a service and inject `ConnectionInterface` wherever you need database access.
 
-Se você usava o Active Record do Yii 2.0, pode instalar o
-`yiisoft/active-record`. Ele é útil quando suas classes de model descrevem
-principalmente tabelas e relações. Em aplicações em que as classes Active
-Record do Yii 2.0 também contêm validação de formulário, cenários de
-requisição, verificações de autorização ou fluxos de negócio, mova essas
-responsabilidades para form models, serviços e objetos de domínio em vez de
-colocá-las de volta na classe do registro.
+If you used Yii2 Active Record, you can install `yiisoft/active-record`. It
+is useful when your model classes mostly describe tables and relations. Your
+Yii2 Active Record classes might also handle form validation, request
+scenarios, authorization checks, or business workflows. When you migrate,
+move these responsibilities out of the record class and into form models,
+services, and domain objects.
 
 Na maior parte do código da aplicação, coloque um repositório ou serviço de
 consulta entre a camada de actions/serviços e o armazenamento:
 
 - actions e serviços da aplicação dependem de métodos do repositório como
   `findOneBySlug()`, `findAll()`, `save()` e `deleteBySlug()`;
-- o repositório esconde se a persistência é feita com `yiisoft/db`, Active
-  Record, Cycle, Doctrine ou outro armazenamento;
+- the repository hides whether the application uses `yiisoft/db`, Active
+  Record, Cycle, Doctrine, or another storage system for persistence;
 - o repositório é o lugar para converter as linhas brutas do banco de dados
   ou os registros em objetos tipados usados pelo resto do código.
 
@@ -55,9 +54,9 @@ read, update, delete: criar, ler, atualizar e excluir).
 
 ## Instalando o PostgreSQL
 
-Você precisa instalar o PostgreSQL. Se preferir não usar Docker, [baixe o
-instalador no site oficial](https://www.postgresql.org/download/), instale e
-crie um banco de dados.
+You need to install PostgreSQL. If you prefer not to use Docker, [get the
+installer from official website](https://www.postgresql.org/download/),
+install it, and create a database.
 
 Se você usa Docker, é um pouco mais simples. Altere
 `docker/dev/compose.yml`:
@@ -142,7 +141,7 @@ make build && make down && make up
 
 Agora que temos o banco de dados, é hora de definir a conexão.
 
-Primeiro, precisamos instalar um pacote:
+First, install the following package.
 
 ```sh
 make composer require yiisoft/db-pgsql:2.*
@@ -189,7 +188,7 @@ return [
 ];
 ```
 
-O host `db` é resolvido automaticamente dentro da rede do Docker.
+Docker automatically resolves the host name `db` within its network.
 
 Em uma instalação local sem Docker, o host no Dsn seria `localhost`. Ajuste
 o resto conforme a forma como você configurou o banco de dados.
@@ -241,8 +240,8 @@ return [
 ];
 ```
 
-Os nomes das classes alias são usados como IDs de serviço e type hints. Eles
-não precisam de arquivos PHP próprios.
+Use the alias class names as service IDs and type hints. They don't need PHP
+files of their own.
 
 Defina os parâmetros correspondentes:
 
@@ -289,11 +288,10 @@ final readonly class ReportRepository
 
 ## Criando e aplicando migrations
 
-Para o estado inicial da aplicação e para as mudanças seguintes no banco de
-dados, é uma boa ideia usar migrations.  Elas são arquivos que aplicam
-mudanças no banco de dados. As migrations aplicadas ficam registradas no
-banco, o que permite saber o estado atual e quais migrations ainda faltam
-aplicar.
+For the initial state of the application and for further database changes,
+it is a good idea to use migrations.  These files change the database. Yii
+tracks the migrations it applies in the database, so you can see the current
+state and identify pending migrations.
 
 Para usar migrations, precisamos instalar outro pacote:
 
@@ -348,10 +346,11 @@ final class M251102141707Page implements RevertibleMigrationInterface
 }
 ```
 
-O nome `M251102141707Page` da classe da migration é gerado, então substitua
-o sufixo `Page` pelo nome real da migration. O prefixo `M251102141707` é
-necessário para encontrar e ordenar as migrations na ordem em que foram
-adicionadas.
+When copying the example, keep the class name that `migrate:create`
+generated for your migration.  In `M251102141707Page`, the suffix `Page`
+comes from the migration name.  Yii uses the timestamp prefix
+(`M251102141707` in this example) to find migrations and sort them in
+creation order.
 
 Repare que usamos UUID como chave primária. Vamos gerar esses IDs nós
 mesmos, em vez de depender do banco de dados, então precisamos de um pacote
@@ -361,11 +360,10 @@ extra do Composer para isso.
 make composer require ramsey/uuid
 ```
 
-O espaço de armazenamento é um pouco maior do que com int, mas o fluxo de
-trabalho com esse tipo de ID compensa. Como você mesmo gera o ID, pode
-definir um conjunto de dados relacionados e salvá-lo em uma única
-transação.  As entidades que definem esse conjunto de dados no código
-costumam ser chamadas de "agregado".
+While the storage space is a bit bigger than using int, the workflow with
+such IDs is beneficial. Since you generate the ID yourself so you can define
+a set of related data and save it in a single transaction.  The entities
+that define this set of data in the code are often called an *aggregate*.
 
 Aplique a migration com `make yii migrate:up`.
 
@@ -419,10 +417,10 @@ final readonly class Page
 
 ## Repositório
 
-Agora que temos uma entidade, precisamos de um lugar para os métodos que a
-salvam, a excluem e selecionam uma única página ou várias. Essa é a
-fronteira de repositório descrita antes: o resto da aplicação trabalha com
-objetos `Page` e não precisa saber como eles são armazenados.
+Now that we have an entity, we need methods to save a page, delete it, and
+retrieve one or more pages.  These methods belong in the repository. As
+described earlier, this lets the rest of the application work with `Page`
+objects without knowing how the repository stores them.
 
 Crie `src/Web/Page/PageRepository.php`:
 
@@ -667,12 +665,11 @@ use Yiisoft\Yii\View\Renderer\Csrf;
 <?= $deleteForm->close() ?>
 ```
 
-Nesta view há um formulário que envia uma requisição para excluir a
-página. Tratar isso com `GET` também é comum, mas é muito errado. Como a
-exclusão altera dados, ela precisa ser tratada por um dos métodos HTTP não
-idempotentes.  No nosso exemplo usamos POST e um formulário, mas poderia ser
-`DELETE` e uma requisição assíncrona feita com JavaScript.  Depois, o botão
-pode ganhar um estilo adequado para ficar parecido com o "Edit".
+Deleting a page changes data, so never use `GET` for this operation. The
+form in this view sends a `POST` request to delete the page. To send an
+asynchronous `DELETE` request from JavaScript, you would also need to
+configure the route to accept `DELETE`.  You can style the button later to
+look like the **Edit** button.
 
 ### Excluir uma página
 
@@ -823,12 +820,11 @@ final readonly class EditAction
 
 Repare que `Uuid::uuid7()->toString()` não funciona no MySQL; lá você vai precisar dos bytes, com `Uuid::uuid7()->getBytes()`.
 
-Acima, usamos um slug especial na URL para páginas novas, então a URL fica
-como `http://localhost/pages/new`. Se a página não for nova, preenchemos o
-formulário com os dados do banco de dados. Assim como fizemos em
-[Trabalhando com formulários](forms.md), tratamos o envio do
-formulário. Depois de salvar com sucesso, redirecionamos para a view da
-página.
+The **Create** link uses the special slug `new` to open the form at
+`http://localhost/pages/new/edit`.  For an existing page, the action fills
+in the form with data from the database.  It handles submission as in
+[Working with forms](forms.md) and redirects to the page view after a
+successful save.
 
 Agora, um template em `src/Web/Page/edit.php`:
 

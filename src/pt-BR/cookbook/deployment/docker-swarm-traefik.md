@@ -1,10 +1,10 @@
 # Fazendo deploy de aplicações Yii no Docker Swarm com Traefik
 
-Este guia mostra como fazer o deploy de uma aplicação Yii no [Docker
-Swarm](https://docs.docker.com/engine/swarm/)  a partir de um servidor
-vazio, usando o [Traefik](https://traefik.io/traefik) como proxy reverso e
-fazendo o deploy a partir de um registro de containers
-([Forgejo](https://forgejo.org/) ou [Gitea](https://about.gitea.com/)).
+This guide walks you through deploying a Yii application to [Docker
+Swarm](https://docs.docker.com/engine/swarm/)  starting from a blank
+server. You'll use [Traefik](https://traefik.io/traefik) as a reverse proxy
+and deploy from a container registry ([Forgejo](https://forgejo.org/) or
+[Gitea](https://about.gitea.com/)).
 
 ```mermaid
 graph LR

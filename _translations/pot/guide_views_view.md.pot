@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-02-25 03:25+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,6 +19,10 @@ msgstr ""
 #. type: Title ##
 #: ../src/cookbook/making-http-requests.md
 #: ../src/cookbook/sentry-integration.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
 #: ../src/guide/views/view.md ../src/guide/views/widget.md
@@ -92,11 +96,10 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/views/view.md
 msgid ""
-"View is responsible for presenting data to end users. You give it a template "
-"with some placeholders and presentation logic and some data. The view is "
-"passing data to the template executing template logic. The end result is "
-"ready to be passed to end user, be it a browser, a file to download, an "
-"email to send or something else."
+"A view presents data to users. You provide the data and a template with "
+"placeholders and presentation logic.  The view passes the data to the "
+"template and runs its logic. You can send the result to a browser, offer it "
+"as a file to download, use it in an email, or present it in another form."
 msgstr ""
 
 #. type: Fenced code block (mermaid)
@@ -116,9 +119,8 @@ msgid ""
 "In Yii3 views are typically PHP files that contain presentation logic and "
 "HTML markup. The view system provides a flexible way to organize your "
 "presentation layer and supports features like layouts and partial views. "
-"Instead of using plain PHP templates, you can leverage one of the template "
-"engines such as [Twig](template-engines.md)  or [Blade](https://github.com/"
-"lee-to/yii-blade)."
+"Instead of using plain PHP templates, you can use a template engine such as "
+"[Twig](template-engines.md)  or [Blade](https://github.com/lee-to/yii-blade)."
 msgstr ""
 
 #. type: Plain text
@@ -143,33 +145,32 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/views/view.md ../src/guide/views/widget.md
 msgid ""
-"These packages are included by default in the `yiisoft/app` application "
-"template."
+"The `yiisoft/app` application template includes these packages by default."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/view.md
 msgid ""
 "A view template file contains presentation logic.  In the `yiisoft/app` "
-"template, view files are typically stored alongside their controllers (e.g., "
-"`src/Web/Echo/Action.php`). Here's a simple view file example, `src/Web/Echo/"
-"template.php`:"
+"template, view files are typically stored alongside their controllers (for "
+"example, `src/Web/Echo/Action.php`). Here's a simple view file example, `src/"
+"Web/Echo/template.php`:"
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/view.md
 msgid ""
-"Here `$message` is a view data that is passed when you render a template "
-"with the help of `WebViewRenderer`. For example, `src/Web/Echo/Action.php`:"
+"Here, `$message` is part of the data you pass to the template when you "
+"render it with `WebViewRenderer`.  For example, consider `src/Web/Echo/"
+"Action.php`."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/view.md
 msgid ""
-"First argument of the `render()` method is a path to the template file. In "
-"the `yiisoft/app`, template files are typically stored alongside their "
-"actions. The result is ready to be rendered to the browser so we return it "
-"immediately."
+"The first argument of `render()` is the path to the template file. In "
+"`yiisoft/app`, template files typically reside alongside their actions. We "
+"return the result immediately because it is ready to send to the browser."
 msgstr ""
 
 #. type: Title ##
@@ -182,8 +183,8 @@ msgstr ""
 #: ../src/guide/views/view.md
 msgid ""
 "Most web applications use a common layout for all pages. In the `yiisoft/"
-"app` template, layouts are stored in `src/Web/Shared/Layout/Main/` "
-"directory. You can set a default layout in `config/common/params.php`:"
+"app` template, you can find layouts in `src/Web/Shared/Layout/Main/`. You "
+"can set a default layout in `config/common/params.php`."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -279,8 +280,9 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/views/view.md
 msgid ""
-"`$aliases` refers to [aliases component](../concept/aliases.md) that is used "
-"to get the base URL of the application at the server for URLs."
+"`$aliases` refers to the [aliases component](../concept/aliases.md). The "
+"template uses it to get the application's base URL on the server when "
+"building URLs."
 msgstr ""
 
 #. type: Plain text
@@ -304,15 +306,14 @@ msgstr ""
 #, no-wrap
 msgid ""
 "> [!IMPORTANT]\n"
-"> No output in plain PHP templates is encoded you should not forget to use `Html::encode()` to prevent\n"
-"XSS security vulnerabilities.\n"
+"> Plain PHP templates don't encode output automatically. Use `Html::encode()` to prevent XSS vulnerabilities.\n"
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/view.md
 msgid ""
-"More about what's available in layout could be read in [yiisoft/view]"
-"(https://github.com/yiisoft/view) documentation."
+"See the [yiisoft/view](https://github.com/yiisoft/view) documentation for "
+"more about what you can use in a layout."
 msgstr ""
 
 #. type: Title ###

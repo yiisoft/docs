@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-30 23:32+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -32,7 +32,9 @@ msgstr "Настройка"
 
 #. type: Plain text
 #: ../src/guide/start/workflow.md
-msgid "After installing Yii, you have a working Yii application.  This section introduces the application's built-in functionality, how the code is organized, and how the application handles requests in general."
+#, fuzzy
+#| msgid "After installing Yii, you have a working Yii application.  This section introduces the application's built-in functionality, how the code is organized, and how the application handles requests in general."
+msgid "After installing Yii, you have a working Yii application.  This section introduces the application's built-in functionality, code structure, and request handling."
 msgstr "После установки Yii у вас будет работающее приложение Yii. В этом разделе описывается встроенная функциональность приложения, организация кода, а также общий процесс обработки запросов."
 
 #. type: Plain text
@@ -72,7 +74,7 @@ msgstr ""
 #: ../src/guide/start/workflow.md
 #, fuzzy
 #| msgid "In addition to the web application, you can access a console script via `APP_ENV=dev ./yii` or, in case of Docker, `make yii`.  Use this script to run background and maintenance tasks for the application, which the [Console Application Section](../tutorial/console-applications.md) describes."
-msgid "In addition to the web application, you can access a console script via `./yii` or, in case of Docker, `make yii`.  Use this script to run background and maintenance tasks for the application, which the [Console Application Section](../tutorial/console-applications.md) describes."
+msgid "The project also includes a console script. Run it with `./yii` or, in case of Docker, `make yii`.  Use this script to run background and maintenance tasks for the application, which the [Console Application Section](../tutorial/console-applications.md) describes."
 msgstr "Помимо веб-приложения, вы можете получить доступ к консольному скрипту с помощью `APP_ENV=dev ./yii` или, в случае использования Docker, `make yii`. Этот скрипт используется для запуска фоновых и обслуживающих задач приложения, что описано в разделе [Консольное приложение](../tutorial/console-applications.md)."
 
 #. type: Title ##
@@ -187,12 +189,16 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/workflow.md
-msgid "In general, the files in the application fall into two groups: those under `app/public` and those under other directories. You can access the former directly via HTTP (i.e., in a browser), while you shouldn't expose the latter."
+#, fuzzy
+#| msgid "In general, the files in the application fall into two groups: those under `app/public` and those under other directories. You can access the former directly via HTTP (i.e., in a browser), while you shouldn't expose the latter."
+msgid "In general, the files in the application fall into two groups: those under `app/public` and those under other directories. A browser can access files in `app/public` directly over HTTP.  Keep files in other directories private."
 msgstr "В целом файлы приложения можно разделить на две группы: находящиеся в `app/public` и расположенные в других каталогах. К первым можно получить прямой доступ по HTTP (например, через браузер), тогда как вторые не следует делать доступными извне."
 
 #. type: Plain text
 #: ../src/guide/start/workflow.md
-msgid "Each application has an entry script `public/index.php`, the only web-accessible PHP script in the application.  The entry script uses an [application runner](https://github.com/yiisoft/yii-runner) to create an instance of an incoming request with the help of one of PSR-7 packages and passes it to an [application](../structure/application.md)  instance. The application executes a set of middleware sequentially to process the request.  It then passes the result to the emitter, which sends the response to the browser."
+#, fuzzy
+#| msgid "Each application has an entry script `public/index.php`, the only web-accessible PHP script in the application.  The entry script uses an [application runner](https://github.com/yiisoft/yii-runner) to create an instance of an incoming request with the help of one of PSR-7 packages and passes it to an [application](../structure/application.md)  instance. The application executes a set of middleware sequentially to process the request.  It then passes the result to the emitter, which sends the response to the browser."
+msgid "Each application has an entry script `public/index.php`, the only web-accessible PHP script in the application.  The entry script uses an [application runner](https://github.com/yiisoft/yii-runner) and a PSR-7 package to create an object that represents the incoming request. It passes this object to an [application](../structure/application.md)  instance. The application executes a set of middleware sequentially to process the request.  It then passes the result to the emitter, which sends the response to the browser."
 msgstr "Каждое приложение имеет входной скрипт `public/index.php` — единственный PHP-скрипт приложения, доступный через веб. Входной скрипт с помощью [application runner](https://github.com/yiisoft/yii-runner) создает экземпляр входящего запроса с использованием одного из пакетов PSR-7 и передает его экземпляру [приложения](../structure/application.md). Приложение последовательно выполняет набор middleware для обработки запроса, после чего передает результат эмиттеру, который отправляет ответ в браузер."
 
 #. type: Plain text

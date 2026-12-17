@@ -11,36 +11,35 @@ application.  There are many ways you can work with relational databases:
   package](https://github.com/stargazer-team/yii-doctrine)
 - [PDO](https://www.php.net/manual/en/book.pdo.php)
 
-For non-relational ones, there are usually official libraries available:
+Examples of official libraries for non-relational databases include the
+following.
 
 - [ElasticSearch](https://github.com/elastic/elasticsearch-php)
 - [Redis](https://redis.io/docs/latest/develop/clients/php/)
-- ...
 
 ## Choosing a data access approach
 
 Yii3 keeps database access in optional packages. A new application doesn't get a global `Yii::$app->db` component
 or a built-in Active Record layer automatically, so choose the package and boundary that fit your application.
 
-If you used Yii 2.0 database access layer, `yiisoft/db` is the closest Yii3 equivalent. It provides database
+If you used Yii2 database access layer, `yiisoft/db` is the closest Yii3 equivalent. It provides database
 connections, commands, schema support, and a query builder. Instead of calling `Yii::$app->db`, configure a
-connection as a service and inject `ConnectionInterface` where the database is needed.
+connection as a service and inject `ConnectionInterface` wherever you need database access.
 
-If you used Yii 2.0 Active Record, you can install
-`yiisoft/active-record`. It is useful when your model classes mostly
-describe tables and relations. For applications where Yii 2.0 Active Record
-classes also contain form validation, request scenarios, authorization
-checks, or business workflows, move those responsibilities to form models,
-services, and domain objects instead of putting them back into the record
-class.
+If you used Yii2 Active Record, you can install `yiisoft/active-record`. It
+is useful when your model classes mostly describe tables and relations. Your
+Yii2 Active Record classes might also handle form validation, request
+scenarios, authorization checks, or business workflows. When you migrate,
+move these responsibilities out of the record class and into form models,
+services, and domain objects.
 
 For most application code, put a repository or query service between the
 action/service layer and storage:
 
 - actions and application services depend on repository methods such as
   `findOneBySlug()`, `findAll()`, `save()`, and `deleteBySlug()`;
-- the repository hides whether persistence is implemented with `yiisoft/db`,
-  Active Record, Cycle, Doctrine, or another storage;
+- the repository hides whether the application uses `yiisoft/db`, Active
+  Record, Cycle, Doctrine, or another storage system for persistence;
 - the repository is the place to map raw database rows or records to typed
   objects used by the rest of the code.
 
@@ -56,7 +55,7 @@ delete).
 
 You need to install PostgreSQL. If you prefer not to use Docker, [get the
 installer from official website](https://www.postgresql.org/download/),
-install it and create a database.
+install it, and create a database.
 
 If you use Docker, it is a bit simpler. Modify `docker/dev/compose.yml`:
 
@@ -139,7 +138,7 @@ make build && make down && make up
 
 Now that we have the database, it's time to define the connection.
 
-First we need a package to be installed:
+First, install the following package.
 
 ```sh
 make composer require yiisoft/db-pgsql:2.*
@@ -186,7 +185,7 @@ return [
 ];
 ```
 
-`db` host is resolved automatically within the Docker network.
+Docker automatically resolves the host name `db` within its network.
 
 For local installation without Docker the host in Dsn would be
 `localhost`. You'll have to adjust the rest to match how you configured the
@@ -239,8 +238,8 @@ return [
 ];
 ```
 
-The alias class names are used as service IDs and type hints. They don't
-need PHP files of their own.
+Use the alias class names as service IDs and type hints. They don't need PHP
+files of their own.
 
 Define matching parameters:
 
@@ -288,9 +287,9 @@ final readonly class ReportRepository
 ## Creating and applying migrations
 
 For the initial state of the application and for further database changes,
-it is a good idea to use migrations.  These are files that create database
-changes. Applied migrations are tracked in the database, allowing us to know
-the current state and which migrations remain to be applied.
+it is a good idea to use migrations.  These files change the database. Yii
+tracks the migrations it applies in the database, so you can see the current
+state and identify pending migrations.
 
 To use migrations we need another package installed:
 
@@ -344,9 +343,11 @@ final class M251102141707Page implements RevertibleMigrationInterface
 }
 ```
 
-The `M251102141707Page` name of the migration class is generated so replace
-the `Page` suffix with the actual migration name. The `M251102141707` prefix
-is needed to find and sort migrations in the order they were added.
+When copying the example, keep the class name that `migrate:create`
+generated for your migration.  In `M251102141707Page`, the suffix `Page`
+comes from the migration name.  Yii uses the timestamp prefix
+(`M251102141707` in this example) to find migrations and sort them in
+creation order.
 
 Note that we use UUID as the primary key. We are going to generate these IDs
 ourselves instead of relying on database so we'll need an extra compose
@@ -359,7 +360,7 @@ make composer require ramsey/uuid
 While the storage space is a bit bigger than using int, the workflow with
 such IDs is beneficial. Since you generate the ID yourself so you can define
 a set of related data and save it in a single transaction.  The entities
-that define this set of data in the code are often called an "aggregate".
+that define this set of data in the code are often called an *aggregate*.
 
 Apply the migration with `make yii migrate:up`.
 
@@ -413,10 +414,10 @@ final readonly class Page
 
 ## Repository
 
-Now that we have an entity, we need a place for methods to save it, delete
-it, and select either a single page or multiple pages. This is the
-repository boundary described earlier: the rest of the application works
-with `Page` objects and doesn't need to know how they are stored.
+Now that we have an entity, we need methods to save a page, delete it, and
+retrieve one or more pages.  These methods belong in the repository. As
+described earlier, this lets the rest of the application work with `Page`
+objects without knowing how the repository stores them.
 
 Create `src/Web/Page/PageRepository.php`:
 
@@ -661,12 +662,11 @@ use Yiisoft\Yii\View\Renderer\Csrf;
 <?= $deleteForm->close() ?>
 ```
 
-In this view we have a form that submits a request for page
-deletion. Handing it with `GET` is common as well, but it is very
-wrong. Since deletion changes data, it needs to be handled by one of the
-non-idempotent HTTP methods.  We use POST and a form in our example, but it
-could be `DELETE` and async request made with JavaScript.  The button could
-be later styled properly to look similar to the "Edit".
+Deleting a page changes data, so never use `GET` for this operation. The
+form in this view sends a `POST` request to delete the page. To send an
+asynchronous `DELETE` request from JavaScript, you would also need to
+configure the route to accept `DELETE`.  You can style the button later to
+look like the **Edit** button.
 
 ### Delete a page
 
@@ -817,11 +817,11 @@ final readonly class EditAction
 
 Note that `Uuid::uuid7()->toString()` won't work for MySQL and you'll need bytes instead, `Uuid::uuid7()->getBytes()`.
 
-In the above we use a special slug in the URL for new pages so the URL looks
-like `http://localhost/pages/new`. If the page isn't new, we pre-fill the
-form with the data from the database. Similar to how we did in [Working with
-forms](forms.md), we handle the form submission. After successful save we
-redirect to the page view.
+The **Create** link uses the special slug `new` to open the form at
+`http://localhost/pages/new/edit`.  For an existing page, the action fills
+in the form with data from the database.  It handles submission as in
+[Working with forms](forms.md) and redirects to the page view after a
+successful save.
 
 Now, a template in `src/Web/Page/edit.php`:
 

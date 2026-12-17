@@ -33,8 +33,9 @@ Use a package name in the `vendor-name/project-name` format:
 }
 ```
 
-Use stable dependency constraints for stable releases. Avoid using `yiisoft`
-as your vendor name because it is reserved for Yii packages.
+Use stable dependency constraints for stable releases. The Yii team reserves
+the vendor name `yiisoft` for Yii packages. Choose a different vendor name
+for your package.
 
 If your package requires a Yii application, prefixing the project name with
 `yii-` can make that clear on Packagist.
@@ -464,8 +465,8 @@ return [
 ```
 
 Themes replace view paths according to a path map. Document which
-application view paths your theme replaces and which asset URL must be
-published or exposed by the application.
+application view paths your theme replaces and which asset URL the
+application must publish or expose.
 
 Do not set `yiisoft/view.theme` directly in vendor package
 configuration. `yiisoft/view` already defines that key, and duplicate keys
@@ -510,9 +511,9 @@ in its root package configuration.  Design for that:
 - Avoid doing irreversible work during service registration.
 - Put optional integrations in separate config files or providers when they
   require optional Composer packages.
-- Test the package inside a minimal Yii application so the config plugin, DI
-  container, routes, console commands, migrations, translations, and assets
-  are exercised together.
+- Test the package inside a minimal Yii application to exercise the config
+  plugin, DI container, routes, console commands, migrations, translations,
+  and assets together.
 
 When a user needs to customize package configuration, they usually do not
 need to copy the package config file. They can partially redefine the needed
@@ -532,5 +533,5 @@ Yii application. Include a `README.md`, `CHANGELOG.md`, and `UPGRADE.md`
 when behavior or configuration changes require explanation.
 
 Use [semantic versioning](https://semver.org) for public releases. After the
-first release, do not edit migrations that users may already have applied;
-add new migrations instead.
+first release, do not edit migrations that users may already have
+applied. Add new migrations instead.

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 08:02+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,66 +16,70 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/en/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices.md
-#: ../src/en/guide/concept/autoloading.md
-#: ../src/en/guide/security/best-practices.md
-#: ../src/en/guide/structure/domain.md
-#: ../src/en/guide/tutorial/console-applications.md
-#: ../src/en/internals/004-namespaces.md ../src/en/internals/007-exceptions.md
-#: ../src/en/internals/008-interfaces.md
+#: ../src/cookbook/organizing-code/domain.md
+#: ../src/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices.md
+#: ../src/guide/concept/autoloading.md ../src/guide/concept/di-container.md
+#: ../src/guide/security/best-practices.md
+#: ../src/guide/tutorial/console-applications.md
+#: ../src/internals/004-namespaces.md ../src/internals/007-exceptions.md
+#: ../src/internals/008-interfaces.md
 #, no-wrap
 msgid "References"
 msgstr "参考资料"
 
 #. type: Title #
-#: ../src/en/internals/004-namespaces.md
+#: ../src/internals/004-namespaces.md
 #, no-wrap
 msgid "004 — Namespaces"
 msgstr "004 — 命名空间"
 
 #. type: Plain text
-#: ../src/en/internals/004-namespaces.md
+#: ../src/internals/004-namespaces.md
 msgid "Package namespace rules are the following:"
 msgstr "包命名空间规则如下："
 
 #. type: Bullet: '1. '
-#: ../src/en/internals/004-namespaces.md
-msgid "PascalCase is used for namespace parts."
+#: ../src/internals/004-namespaces.md
+#, fuzzy
+#| msgid "PascalCase is used for namespace parts."
+msgid "Use PascalCase for namespace parts."
 msgstr "命名空间部分使用 PascalCase（帕斯卡命名法）。"
 
 #. type: Bullet: '2. '
-#: ../src/en/internals/004-namespaces.md
-msgid "Root vendor namespace is `Yiisoft`."
-msgstr "根供应商命名空间是 `Yiisoft`。"
+#: ../src/internals/004-namespaces.md
+msgid "Use `Yiisoft` as the root vendor namespace."
+msgstr ""
 
 #. type: Bullet: '3. '
-#: ../src/en/internals/004-namespaces.md
-msgid "Package name parts are used in namespace."
+#: ../src/internals/004-namespaces.md
+#, fuzzy
+#| msgid "Package name parts are used in namespace."
+msgid "Include the parts of the package name in the namespace."
 msgstr "包名称部分用于命名空间。"
 
 #. type: Bullet: '4. '
-#: ../src/en/internals/004-namespaces.md
-msgid "Adjective is added to a noun and is a single part."
-msgstr "形容词添加到名词后，作为单个部分。"
+#: ../src/internals/004-namespaces.md
+msgid "Combine an adjective and the noun it modifies into a single namespace part."
+msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/004-namespaces.md
+#: ../src/internals/004-namespaces.md
 msgid "Some examples:"
 msgstr "一些示例："
 
 #. type: Plain text
-#: ../src/en/internals/004-namespaces.md
+#: ../src/internals/004-namespaces.md
 #, no-wrap
 msgid ""
-"| Package                    | Namespace                 |\n"
-"|----------------------------|---------------------------|\n"
-"| yiisoft/yii-web            | Yiisoft\\Yii\\Web           |\n"
-"| yiisoft/di                 | Yiisoft\\Di                |\n"
-"| yiisoft/db-mysql           | Yiisoft\\Db\\Mysql          |\n"
-"| yiisoft/friendly-exception | Yiisoft\\FriendlyException |\n"
+"| Package                      | Namespace                   |\n"
+"|------------------------------|-----------------------------|\n"
+"| `yiisoft/yii-web`            | `Yiisoft\\Yii\\Web`           |\n"
+"| `yiisoft/di`                 | `Yiisoft\\Di`                |\n"
+"| `yiisoft/db-mysql`           | `Yiisoft\\Db\\Mysql`          |\n"
+"| `yiisoft/friendly-exception` | `Yiisoft\\FriendlyException` |\n"
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/004-namespaces.md
+#: ../src/internals/004-namespaces.md
 msgid "[International forum discussion](https://forum.yiiframework.com/t/use-yiisoft-as-a-root-namespace-instead-of-yii-for-yii-3-packages/125734)"
 msgstr "[国际论坛讨论](https://forum.yiiframework.com/t/use-yiisoft-as-a-root-namespace-instead-of-yii-for-yii-3-packages/125734)"

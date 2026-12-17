@@ -88,7 +88,8 @@
 
 ## PHPDoc
 
-如果 PHPDoc 没有为其描述的内容添加任何内容，则不得添加。以下是一个不好的例子：
+Do not add PHPDoc that merely repeats what it describes. Here is a bad
+example.
 
 ```php
 use Psr\Log\LoggerInterface;
@@ -189,7 +190,8 @@ final class Example
 
 ## Readme 检查清单
 
-每个包的 readme 应放置在 `README.md` 中并包含以下内容：
+Put the readme for each package in `README.md` and include the following
+items.
 
 - [ ] Logo.
 - [ ] 包的简短描述。它做什么？
@@ -197,7 +199,7 @@ final class Example
 - [ ] 截图（如果适用）。
 - [ ] 要求。
 - [ ] 安装。通常是 `composer require`。
-- [ ] 入门。演示一两个常见的使用示例。
+- [ ] Getting started. Show one or two common usage examples.
 - [ ] 配置。
 - [ ] 贡献。它应该包含指南的链接。
 - [ ] 运行测试。

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-09-25 14:35+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-09-25 14:35+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,25 +16,41 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/cookbook/making-http-requests.md ../src/cookbook/sentry-integration.md ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md ../src/guide/views/view.md ../src/guide/views/widget.md
+#: ../src/cookbook/making-http-requests.md
+#: ../src/cookbook/sentry-integration.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
+#: ../src/guide/views/view.md ../src/guide/views/widget.md
 #, no-wrap
 msgid "Installation"
 msgstr "Instalação"
 
 #. type: Title ##
-#: ../src/cookbook/sentry-integration.md ../src/guide/concept/configuration.md ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/views/view-injections.md
+#: ../src/cookbook/sentry-integration.md ../src/guide/concept/configuration.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/views/view-injections.md
 #, no-wrap
 msgid "Configuration"
 msgstr "Configuração"
 
 #. type: Title ##
-#: ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/tutorial/using-yii-with-swoole.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #, no-wrap
 msgid "Starting a server"
 msgstr "Iniciando o servidor"
 
 #. type: Title ##
-#: ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #, no-wrap
 msgid "On worker scope"
 msgstr "Sobre o escopo do worker"
@@ -61,7 +77,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "RoadRunner works on Linux, macOS and Windows. The best way to install it is to use a Composer:"
+#, fuzzy
+#| msgid "RoadRunner works on Linux, macOS and Windows. The best way to install it is to use a Composer:"
+msgid "RoadRunner works on Linux, macOS, and Windows. We recommend installing it with Composer."
 msgstr "O RoadRunner funciona no Linux, macOS e Windows. A melhor forma de instalá-lo é pelo Composer:"
 
 #. type: Fenced code block
@@ -72,7 +90,9 @@ msgstr "composer require yiisoft/yii-runner-roadrunner\n"
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "After installation is done, run"
+#, fuzzy
+#| msgid "After installation is done, run"
+msgid "After installation, run"
 msgstr "Terminada a instalação, execute"
 
 #. type: Fenced code block
@@ -159,7 +179,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "We're specifying that the entry script is `worker.php`, the server listens on port 8080, `public` directory files are served statically except `.php` and `.htaccess`. The `max_worker_memory` is a soft limit: if a worker exceeds 192 MB, it will restart after finishing its current request. Also, we're sending an additional header."
+#, fuzzy
+#| msgid "We're specifying that the entry script is `worker.php`, the server listens on port 8080, `public` directory files are served statically except `.php` and `.htaccess`. The `max_worker_memory` is a soft limit: if a worker exceeds 192 MB, it will restart after finishing its current request. Also, we're sending an additional header."
+msgid "This configuration sets `worker.php` as the entry script. The server listens on port 8080 and serves files from `public` as static files except for `.php` and `.htaccess`. The `max_worker_memory` setting is a soft limit.  If a worker exceeds 192 MB, it restarts after finishing its current request. We also send an additional header."
 msgstr "Estamos definindo que o script de entrada é o `worker.php`, que o servidor escuta na porta 8080 e que os arquivos do diretório `public` são servidos estaticamente, exceto `.php` e `.htaccess`. O `max_worker_memory` é um limite flexível: se um worker passar de 192 MB, ele reinicia depois de terminar a requisição atual. Também estamos enviando um header adicional."
 
 #. type: Title ##
@@ -170,7 +192,9 @@ msgstr "Cache KV"
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "RoadRunner has a [KV plugin](https://docs.roadrunner.dev/docs/key-value/overview-kv) that can be used as a PSR-16 cache storage. It is useful when the application already runs under RoadRunner and needs a cache shared by workers."
+#, fuzzy
+#| msgid "RoadRunner has a [KV plugin](https://docs.roadrunner.dev/docs/key-value/overview-kv) that can be used as a PSR-16 cache storage. It is useful when the application already runs under RoadRunner and needs a cache shared by workers."
+msgid "You can use RoadRunner's [KV plugin](https://docs.roadrunner.dev/docs/key-value/overview-kv) as PSR-16 cache storage. It is useful when the application already runs under RoadRunner and needs a cache shared by workers."
 msgstr "O RoadRunner tem um [plugin KV](https://docs.roadrunner.dev/docs/key-value/overview-kv) que pode ser usado como armazenamento de cache PSR-16. Ele é útil quando a aplicação já roda no RoadRunner e precisa de um cache compartilhado entre os workers."
 
 #. type: Plain text
@@ -207,7 +231,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "The `memory` driver stores values inside the RoadRunner process, so its data is lost when RoadRunner stops.  For persistent cache storage, use another KV driver from the RoadRunner documentation."
+#, fuzzy
+#| msgid "The `memory` driver stores values inside the RoadRunner process, so its data is lost when RoadRunner stops.  For persistent cache storage, use another KV driver from the RoadRunner documentation."
+msgid "The `memory` driver stores values inside the RoadRunner process, so stopping RoadRunner clears the data.  For persistent cache storage, use another KV driver from the RoadRunner documentation."
 msgstr "O driver `memory` guarda os valores dentro do processo do RoadRunner, então os dados se perdem quando o RoadRunner para.  Para um armazenamento de cache persistente, use outro driver KV da documentação do RoadRunner."
 
 #. type: Plain text
@@ -358,7 +384,7 @@ msgstr ""
 "))->run();\n"
 
 #. type: Plain text
-#: ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/tutorial/using-yii-with-swoole.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
 msgid "To start a server, execute the following command:"
 msgstr "Para iniciar o servidor, execute o seguinte comando:"
 
@@ -370,12 +396,16 @@ msgstr "./rr serve\n"
 
 #. type: Bullet: '- '
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "Each worker's scope is isolated from other workers. Memory isn't shared."
+#, fuzzy
+#| msgid "Each worker's scope is isolated from other workers. Memory isn't shared."
+msgid "Each worker has its own scope and memory. Workers don't share memory."
 msgstr "O escopo de cada worker é isolado dos outros workers. A memória não é compartilhada."
 
 #. type: Bullet: '- '
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "A single worker serves multiple requests where the scope is shared."
+#, fuzzy
+#| msgid "A single worker serves multiple requests where the scope is shared."
+msgid "A single worker shares its scope across the multiple requests it handles."
 msgstr "Um único worker atende várias requisições, e nelas o escopo é compartilhado."
 
 #. type: Bullet: '- '

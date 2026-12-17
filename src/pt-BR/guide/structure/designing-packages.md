@@ -33,9 +33,9 @@ Use um nome de pacote no formato `vendor-name/project-name`:
 }
 ```
 
-Use restrições de dependência estáveis em releases estáveis. Evite usar
-`yiisoft` como nome de vendor, porque ele é reservado para os pacotes do
-Yii.
+Use stable dependency constraints for stable releases. The Yii team reserves
+the vendor name `yiisoft` for Yii packages. Choose a different vendor name
+for your package.
 
 Se o seu pacote exige uma aplicação Yii, prefixar o nome do projeto com
 `yii-` pode deixar isso claro no Packagist.
@@ -469,9 +469,9 @@ return [
 ];
 ```
 
-Os temas substituem caminhos de views de acordo com um mapa de
-caminhos. Documente quais caminhos de views da aplicação o seu tema
-substitui e qual URL de assets a aplicação precisa publicar ou expor.
+Themes replace view paths according to a path map. Document which
+application view paths your theme replaces and which asset URL the
+application must publish or expose.
 
 Não defina `yiisoft/view.theme` diretamente na configuração do pacote em
 vendor. O `yiisoft/view` já define essa chave, e chaves duplicadas na mesma
@@ -516,9 +516,9 @@ na configuração do pacote raiz.  Projete pensando nisso:
 - Evite fazer trabalho irreversível durante o registro de serviços.
 - Coloque integrações opcionais em arquivos de configuração ou providers
   separados quando elas exigirem pacotes Composer opcionais.
-- Teste o pacote dentro de uma aplicação Yii mínima, para que o plugin de
-  configuração, o container de DI, as rotas, os comandos de console, as
-  migrations, as traduções e os assets sejam exercitados juntos.
+- Test the package inside a minimal Yii application to exercise the config
+  plugin, DI container, routes, console commands, migrations, translations,
+  and assets together.
 
 Quando um usuário precisa personalizar a configuração do pacote, normalmente
 não precisa copiar o arquivo de configuração do pacote. Ele pode redefinir
@@ -538,6 +538,6 @@ uma aplicação Yii mínima. Inclua `README.md`, `CHANGELOG.md` e `UPGRADE.md`
 quando mudanças de comportamento ou de configuração precisarem de
 explicação.
 
-Use [versionamento semântico](https://semver.org) nos releases
-públicos. Depois do primeiro release, não edite migrations que os usuários
-talvez já tenham aplicado; adicione novas migrations.
+Use [semantic versioning](https://semver.org) for public releases. After the
+first release, do not edit migrations that users may already have
+applied. Add new migrations instead.

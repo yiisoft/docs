@@ -1,7 +1,9 @@
 # 022 — 配置组
 
-本文档定义了与 [yiisoft/config](https://github.com/yiisoft/config)
-一起使用的框架组的命名约定。请注意，这不是配置文件的命名约定。这些可以是任何内容，并通过 `composer.json` 映射到组名称。
+This document defines naming convention for the framework groups used with
+[yiisoft/config](https://github.com/yiisoft/config).  Note that this isn't a
+naming convention for config files.  You can name these files anything and
+map them to group names in `composer.json`.
 
 ## 配置组名称后缀
 
@@ -12,7 +14,7 @@
 
 ## 参数
 
-在所有配置中使用的应用程序配置参数。
+Application configuration parameters that all configs use.
 
 - `params` — 通用参数
 - `params-web` — web 应用程序参数

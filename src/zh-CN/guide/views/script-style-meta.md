@@ -1,4 +1,4 @@
-# 脚本、样式与 meta 标签
+# Scripts, styles, and meta tags
 
 现代 Web 应用程序需要对 CSS 样式、JavaScript 代码和 HTML meta 标签进行精细管理。Yii3 通过
 `yiisoft/view` 包中的 `WebView` 类提供了一套完整的系统，用于注册和组织这些资源。
@@ -10,14 +10,14 @@
 - 注册 CSS 文件和内联样式
 - 注册 JavaScript 文件和内联脚本
 - 管理 HTML meta 标签和 link 标签
-- 控制资源的渲染位置
+- Control where resources appear in the output
 - 处理资源之间的依赖关系
 
 ## CSS 管理
 
 ### 注册 CSS 文件
 
-你可以注册需要包含在 HTML 页面中的 CSS 文件：
+You can register CSS files to include in your HTML pages.
 
 ```php
 <?php
@@ -191,7 +191,7 @@ $this->registerScriptTag($scriptTag, WebView::POSITION_END);
 
 ## 位置常量
 
-资源可以定位到 HTML 文档的不同位置：
+You can place resources at different positions in the HTML document.
 
 ```php
 use Yiisoft\View\WebView;
@@ -212,7 +212,7 @@ WebView::POSITION_READY
 WebView::POSITION_LOAD
 ```
 
-以下布局示例展示了各位置的渲染位置：
+This example layout shows where each position appears.
 
 ```php
 <?php
@@ -480,7 +480,8 @@ $this->registerJsVar('userPermissions', [
 4. **优化加载**：对非关键 JavaScript 使用 `async` 和 `defer` 属性
 5. **分组管理相关资源**：将相关的 CSS 和 JS 文件放在一起
 6. **合理使用 CDN**：在性能与可靠性之间取得平衡
-7. **验证 meta 标签**：确保正确设置 SEO 所需的 meta 标签
+7. **Validate meta tags**: Check that the page includes the correct SEO meta
+   tags
 8. **注意安全性**：谨慎处理内联脚本与 CSP 策略
 
 ## 使用资源包

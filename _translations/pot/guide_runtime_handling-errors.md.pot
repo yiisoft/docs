@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-05 22:01+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -120,10 +120,9 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/runtime/handling-errors.md
 msgid ""
-"Error handler is registered in the application itself. Usually it happens in "
-"`ApplicationRunner`. By default, the handler configuration comes from the "
-"container. You may configure it in the application configuration, `config/"
-"web.php` like the following:"
+"The application registers the error handler, usually in `ApplicationRunner`. "
+"By default, the container provides the handler configuration. You can "
+"configure the handler in the application configuration file `config/web.php`."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -269,13 +268,13 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/runtime/handling-errors.md
 msgid ""
-"The renderer produces detailed error data depending on whether debug mode is "
-"enabled or disabled."
+"Debug mode controls how much detail the renderer includes in the error "
+"response."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/handling-errors.md
-msgid "An Example of header rendering with a debugging mode turned off:"
+msgid "With debug mode off, the header renderer returns a generic message."
 msgstr ""
 
 #. type: Fenced code block
@@ -289,7 +288,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/handling-errors.md
-msgid "An Example of header rendering with a debugging mode turned on:"
+msgid ""
+"With debug mode on, the headers include the error type, message, code, file, "
+"and line number."
 msgstr ""
 
 #. type: Fenced code block
@@ -307,7 +308,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/handling-errors.md
-msgid "Example of JSON rendering output with a debugging mode turned off:"
+msgid "With debug mode off, the JSON renderer also returns a generic message."
 msgstr ""
 
 #. type: Fenced code block (json)
@@ -318,7 +319,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/handling-errors.md
-msgid "An Example of JSON rendering output with debugging mode turned on:"
+msgid ""
+"With debug mode on, the JSON response includes error details and a stack "
+"trace."
 msgstr ""
 
 #. type: Fenced code block (json)

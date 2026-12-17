@@ -30,21 +30,20 @@ knowing how Yii compares:
   Yii will never try to over-design things mainly to follow some design patterns.
 - Yii extensively uses PSR interfaces with the ability to reuse what PHP community created and even
   replace core implementations if needed.
-- Yii is both a set of libraries and a full-stack framework providing many proven and ready-to-use features:
-  caching, logging, template engine, data abstraction, development tools, code generation, and more.
+- Yii is both a set of libraries and a full-stack framework. Its proven, ready-to-use features
+  include caching, logging, template engine, data abstraction, development tools, code generation, and more.
 - Yii is extensible. You can customize or replace every piece of the core's code. You can also
   take advantage of Yii's solid architecture to use or develop redistributable packages.
 - High performance is always a primary goal of Yii.
 
-Yii is backed up by a [strong core developer
-team](https://www.yiiframework.com/team/) financially backed from an
-[OpenCollective foundation](https://opencollective.com/yiisoft), as well as
-a large community of professionals constantly contributing to Yii's
-development. The Yii developer team keeps a close eye on the latest Web
-development trends and on the best practices and features found in other
-frameworks and projects. The most relevant best practices and features found
-elsewhere are incorporated into the core framework and exposed via simple
-and elegant interfaces.
+A [strong core developer team](https://www.yiiframework.com/team/) supports
+Yii with funding from the [OpenCollective
+foundation](https://opencollective.com/yiisoft). A large community of
+professionals also contributes to Yii's ongoing development. The team
+follows web development trends and studies the best practices and features
+of other frameworks and projects. It incorporates the most relevant ones
+into the core framework and makes them available through simple, elegant
+interfaces.
 
 
 ## Yii versions

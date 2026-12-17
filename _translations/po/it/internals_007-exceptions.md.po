@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 08:02+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,54 +17,54 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. type: Title ##
-#: ../src/en/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices.md
-#: ../src/en/guide/concept/autoloading.md
-#: ../src/en/guide/security/best-practices.md
-#: ../src/en/guide/structure/domain.md
-#: ../src/en/guide/tutorial/console-applications.md
-#: ../src/en/internals/004-namespaces.md ../src/en/internals/007-exceptions.md
-#: ../src/en/internals/008-interfaces.md
+#: ../src/cookbook/organizing-code/domain.md
+#: ../src/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices.md
+#: ../src/guide/concept/autoloading.md ../src/guide/concept/di-container.md
+#: ../src/guide/security/best-practices.md
+#: ../src/guide/tutorial/console-applications.md
+#: ../src/internals/004-namespaces.md ../src/internals/007-exceptions.md
+#: ../src/internals/008-interfaces.md
 #, no-wrap
 msgid "References"
 msgstr ""
 
 #. type: Title #
-#: ../src/en/internals/007-exceptions.md
+#: ../src/internals/007-exceptions.md
 #, no-wrap
 msgid "007 — Exceptions"
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/007-exceptions.md
+#: ../src/internals/007-exceptions.md
 msgid "Throw exceptions instead of returning an error code."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/007-exceptions.md
-msgid "Exception class name must be suffixed with `Exception`."
+#: ../src/internals/007-exceptions.md
+msgid "Each exception class name must end with `Exception`."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/007-exceptions.md
+#: ../src/internals/007-exceptions.md
 msgid "Use grammatically correct error messages including ending punctuation, that's most exceptions must end with a period."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/007-exceptions.md
-msgid "`\\InvalidArgumentException` must be used directly. There should be no exceptions inherited from it."
+#: ../src/internals/007-exceptions.md
+msgid "You must use `\\InvalidArgumentException` directly. You should avoid subclassing it."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/007-exceptions.md
-msgid "`\\InvalidArgumentException` must never be caught."
+#: ../src/internals/007-exceptions.md
+msgid "Never catch `\\InvalidArgumentException`."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/007-exceptions.md
+#: ../src/internals/007-exceptions.md
 msgid "[International community discussion and poll](https://forum.yiiframework.com/t/naming-exceptions/126613/6)"
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/007-exceptions.md
+#: ../src/internals/007-exceptions.md
 msgid "[Russian community discussion and poll](https://yiiframework.ru/forum/viewtopic.php?f=39&t=51290)"
 msgstr ""

@@ -1,15 +1,14 @@
 # Alias
 
-Los alias son utilizados para representar rutas o URLs de manera que no
-tengas que escribir explícitamente rutas absolutas o URLs en tu
-proyecto. Un alias debe comenzar con el signo `@` para ser diferenciado de
-una ruta normal de archivo y de URLs. Los alias definidos
-sin el `@` del principio, serán prefijados con el signo `@`.
+Aliases let you avoid hard-coding absolute file paths or URLs in your
+project.  An alias must start with `@` to distinguish it from a regular file
+path or URL.  If you define an alias without a leading `@`, Yii adds the `@`
+for you.
 
-La aplicación Yii predeterminada tiene algunos alias predefinidos en
-`config/params.php`. Por ejemplo, el alias `@public` representa la ruta de
-la raíz web y `@baseUrl` representa la URL base de la aplicación web que se
-está ejecutando.
+Default Yii application has some aliases pre-defined in
+`config/params.php`. For example, the alias `@public` represents the web
+root path. The alias `@baseUrl` represents the base URL of the current web
+application.
 
 ## Definir alias
 
@@ -37,7 +36,7 @@ return [
 ```
 
 > [!NOTE]
-> Una ruta de archivo o URL en alias *no* se refiere necesariamente a un archivo o recurso existente.
+> An alias can refer to a file or resource that doesn't exist.
 
 Dado un alias, puedes derivar un nuevo alias anexando una barra diagonal `/`
 seguida por uno o varios segmentos de la ruta.
@@ -102,9 +101,8 @@ public function actionIndex(Aliases $aliases)
 }
 ```
 
-La ruta de archivo/URL representado por un alias derivado está determinado
-por la sustitución de la parte de su alias raíz con su correspondiente
-ruta/Url en el alias derivado.
+To resolve a derived alias, replace its root alias with the corresponding
+path or URL.
 
 > [!NOTE]
 > El método `get()` no comprueba si la ruta/URL resultante hace referencia a un archivo o recurso existente.
@@ -151,6 +149,5 @@ alias para referirse a las rutas de archivos y URL de uso habitual:
 - `@runtime`, la ruta de ejecución de la aplicación en ejecución. Por
   defecto, `@root/runtime`.
 - `@layout`, el directorio con los layouts.
-- `@resources`, el directorio con las vistas, las fuentes de los assets y
-  otros recursos.
+- `@resources` - directory with views, asset sources, and other resources.
 - `@views`, el directorio base de las plantillas de vista de la aplicación.

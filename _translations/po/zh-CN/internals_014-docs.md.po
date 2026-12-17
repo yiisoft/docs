@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-05 22:22+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-23 12:30+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -202,7 +202,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/internals/014-docs.md
-msgid "PHPDoc mustn't be added if it doesn't add anything to what it describes. The following is a bad example:"
+#, fuzzy
+#| msgid "PHPDoc mustn't be added if it doesn't add anything to what it describes. The following is a bad example:"
+msgid "Do not add PHPDoc that merely repeats what it describes. Here is a bad example."
 msgstr "如果 PHPDoc 没有为其描述的内容添加任何内容，则不得添加。以下是一个不好的例子："
 
 #. type: Fenced code block (php)
@@ -333,7 +335,9 @@ msgstr "Readme 检查清单"
 
 #. type: Plain text
 #: ../src/internals/014-docs.md
-msgid "Each package readme should be placed into `README.md` and contain the following:"
+#, fuzzy
+#| msgid "Each package readme should be placed into `README.md` and contain the following:"
+msgid "Put the readme for each package in `README.md` and include the following items."
 msgstr "每个包的 readme 应放置在 `README.md` 中并包含以下内容："
 
 #. type: Bullet: '- '
@@ -368,7 +372,9 @@ msgstr "[ ] 安装。通常是 `composer require`。"
 
 #. type: Bullet: '- '
 #: ../src/internals/014-docs.md
-msgid "[ ] Getting started. One or two common usage examples are demonstrated."
+#, fuzzy
+#| msgid "[ ] Getting started. One or two common usage examples are demonstrated."
+msgid "[ ] Getting started. Show one or two common usage examples."
 msgstr "[ ] 入门。演示一两个常见的使用示例。"
 
 #. type: Bullet: '- '

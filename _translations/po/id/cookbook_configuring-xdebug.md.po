@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-07 14:37+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-07 14:37+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -117,7 +117,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/configuring-xdebug.md
-msgid "Rebuild the development image if Xdebug was added after the image had already been built:"
+msgid "If you added Xdebug after building the development image, rebuild the image."
 msgstr ""
 
 #. type: Fenced code block (shell)
@@ -181,7 +181,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/configuring-xdebug.md
-msgid "Use the project root for the mapping. Mapping only `public/` leaves files under `src/`, `config/`, and `vendor/` unmapped. The path in the container must match the path used by PHP. In the default template, the project is mounted into `/app`."
+msgid "Use the project root for the mapping. Mapping only `public/` leaves files under `src/`, `config/`, and `vendor/` unmapped. The path in the container must match the path PHP uses. The default template mounts the project into `/app`."
 msgstr ""
 
 #. type: Plain text
@@ -347,7 +347,9 @@ msgid "The `--xdebug` option passes `XDEBUG_MODE=debug XDEBUG_TRIGGER=yes` to th
 msgstr ""
 
 #. type: Plain text
-#: ../src/cookbook/configuring-xdebug.md
+#: ../src/cookbook/configuring-xdebug.md ../src/guide/testing/end-to-end.md
+#: ../src/guide/testing/environment-setup.md
+#: ../src/guide/testing/quality-tools.md
 msgid "With Docker:"
 msgstr ""
 

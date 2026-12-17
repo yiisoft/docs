@@ -102,8 +102,8 @@ following shows an example for German:
 
 ## PHPDoc
 
-PHPDoc mustn't be added if it doesn't add anything to what it describes. The
-following is a bad example:
+Do not add PHPDoc that merely repeats what it describes. Here is a bad
+example.
 
 ```php
 use Psr\Log\LoggerInterface;
@@ -207,8 +207,8 @@ final class Example
 
 ## Readme checklist
 
-Each package readme should be placed into `README.md` and contain the
-following:
+Put the readme for each package in `README.md` and include the following
+items.
 
 - [ ] Logo.
 - [ ] Short description of the package. What does it do?
@@ -216,7 +216,7 @@ following:
 - [ ] Screenshot (if applicable).
 - [ ] Requirements.
 - [ ] Installation. Usually `composer require`.
-- [ ] Getting started. One or two common usage examples are demonstrated.
+- [ ] Getting started. Show one or two common usage examples.
 - [ ] Configuration.
 - [ ] Contributing. It should contain a link to guidelines.
 - [ ] Running tests.

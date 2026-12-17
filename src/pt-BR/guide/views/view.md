@@ -1,11 +1,9 @@
 # Views
 
-A view é responsável por apresentar os dados ao usuário final. Você entrega
-a ela um template com alguns placeholders e lógica de apresentação, além de
-alguns dados. A view passa os dados para o template e executa a lógica do
-template. O resultado final está pronto para ser entregue ao usuário final,
-seja um navegador, um arquivo para download, um e-mail a ser enviado ou
-outra coisa.
+A view presents data to users. You provide the data and a template with
+placeholders and presentation logic.  The view passes the data to the
+template and runs its logic. You can send the result to a browser, offer it
+as a file to download, use it in an email, or present it in another form.
 
 ```mermaid
 flowchart LR
@@ -15,11 +13,11 @@ flowchart LR
   C --> D[Navegador]
 ```
 
-No Yii3, as views normalmente são arquivos PHP com lógica de apresentação e
-marcação HTML. O sistema de views oferece uma forma flexível de organizar a
-camada de apresentação e suporta recursos como layouts e views parciais. Em
-vez de templates PHP puros, você pode usar uma das template engines, como
-[Twig](template-engines.md)  ou
+In Yii3 views are typically PHP files that contain presentation logic and
+HTML markup. The view system provides a flexible way to organize your
+presentation layer and supports features like layouts and partial
+views. Instead of using plain PHP templates, you can use a template engine
+such as [Twig](template-engines.md)  or
 [Blade](https://github.com/lee-to/yii-blade).
 
 ## Instalação
@@ -39,15 +37,14 @@ recursos específicos para a web:
 composer require yiisoft/yii-view-renderer
 ```
 
-Esses pacotes já vêm incluídos por padrão no template de aplicação
-`yiisoft/app`.
+The `yiisoft/app` application template includes these packages by default.
 
 ## Conceitos básicos
 
-Um arquivo de template de view contém lógica de apresentação.  No template
-`yiisoft/app`, os arquivos de view normalmente ficam junto dos seus
-controllers (por exemplo, `src/Web/Echo/Action.php`). Este é um exemplo
-simples de arquivo de view, `src/Web/Echo/template.php`:
+A view template file contains presentation logic.  In the `yiisoft/app`
+template, view files are typically stored alongside their controllers (for
+example, `src/Web/Echo/Action.php`). Here's a simple view file example,
+`src/Web/Echo/template.php`:
 
 ```php
 <?php
@@ -58,8 +55,9 @@ use Yiisoft\Html\Html;
 <p>The message is: <?= Html::encode($message) ?></p>
 ```
 
-Aqui, `$message` é um dado da view passado quando você renderiza um template
-com o `WebViewRenderer`. Por exemplo, `src/Web/Echo/Action.php`:
+Here, `$message` is part of the data you pass to the template when you
+render it with `WebViewRenderer`.  For example, consider
+`src/Web/Echo/Action.php`.
 
 ```php
 <?php
@@ -90,17 +88,16 @@ final readonly class Action
 }
 ```
 
-O primeiro argumento do método `render()` é o caminho do arquivo de
-template. No `yiisoft/app`, os arquivos de template normalmente ficam junto
-das suas actions. O resultado já está pronto para ser enviado ao navegador,
-então o devolvemos imediatamente.
+The first argument of `render()` is the path to the template file. In
+`yiisoft/app`, template files typically reside alongside their actions. We
+return the result immediately because it is ready to send to the browser.
 
 ## Trabalhando com layouts
 
-A maioria das aplicações web usa um layout comum para todas as páginas. No
-template `yiisoft/app`, os layouts ficam no diretório
-`src/Web/Shared/Layout/Main/`. Você pode definir um layout padrão em
-`config/common/params.php`:
+Most web applications use a common layout for all pages. In the
+`yiisoft/app` template, you can find layouts in
+`src/Web/Shared/Layout/Main/`. You can set a default layout in
+`config/common/params.php`.
 
 ```php
 return [
@@ -178,8 +175,9 @@ $this->beginPage()
 No template acima, `$applicationParams` é um array de parâmetros de
 `config/common/application.php`.
 
-`$aliases` se refere ao [componente de aliases](../concept/aliases.md),
-usado para obter a URL base da aplicação no servidor para montar URLs.
+`$aliases` refers to the [aliases component](../concept/aliases.md). The
+template uses it to get the application's base URL on the server when
+building URLs.
 
 `$this` é uma instância da view que usamos para obter o título da página e
 gerar a saída dos assets, tanto os padrão quanto os personalizados.
@@ -189,11 +187,10 @@ copiado automaticamente para `public/assets` no primeiro uso. Isso não ajuda mu
 conforme o número de assets cresce.
 
 > [!IMPORTANT]
-> Nenhuma saída em templates PHP puros é codificada, então não se esqueça de usar `Html::encode()` para evitar
-vulnerabilidades de segurança do tipo XSS.
+> Plain PHP templates don't encode output automatically. Use `Html::encode()` to prevent XSS vulnerabilities.
 
-Você encontra mais detalhes sobre o que está disponível no layout na
-documentação do [yiisoft/view](https://github.com/yiisoft/view).
+See the [yiisoft/view](https://github.com/yiisoft/view) documentation for
+more about what you can use in a layout.
 
 ### Renderizando sem layout
 

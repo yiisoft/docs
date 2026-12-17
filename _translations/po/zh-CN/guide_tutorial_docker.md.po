@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-04-07 16:34+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-04-07 16:34+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,7 +16,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ###
-#: ../src/guide/index.md ../src/guide/tutorial/docker.md
+#: ../src/cookbook/making-http-requests.md ../src/guide/index.md
+#: ../src/guide/intro/upgrade-from-v2.md ../src/guide/testing/overview.md
+#: ../src/guide/tutorial/docker.md
 #, no-wrap
 msgid "Testing"
 msgstr "测试"
@@ -119,7 +121,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/docker.md
-msgid "The `.env` file is loaded automatically by `src/bootstrap.php` using [phpdotenv](https://github.com/vlucas/phpdotenv) only when `APP_ENV` is not already present in the process environment. This means **Docker-provided environment variables always take precedence** over the root `.env` file — both workflows can coexist safely in the same project directory."
+msgid "`src/bootstrap.php` automatically loads the `.env` file using [phpdotenv](https://github.com/vlucas/phpdotenv) only when `APP_ENV` is not already present in the process environment. This means **Docker-provided environment variables always take precedence** over the root `.env` file — both workflows can coexist safely in the same project directory."
 msgstr ""
 
 #. type: Plain text
@@ -174,7 +176,7 @@ msgid ""
 "| `PROD_HOST`  | Hostname used by Caddy labels for automatic HTTPS in production.        |\n"
 "| `PROD_SSH`   | Remote Docker host for deploying to a Swarm node via SSH.               |\n"
 "| `IMAGE`      | Docker image name used during build and push.                           |\n"
-"| `IMAGE_TAG`  | Docker image tag (`latest` by default; use a version string in CI/CD).  |\n"
+"| `IMAGE_TAG`  | Docker image tag. Defaults to `latest`. Use a version string in CI/CD.  |\n"
 msgstr ""
 
 #. type: Title ###
@@ -248,7 +250,7 @@ msgid ""
 "| Variable             | Purpose                                                                                       |\n"
 "|----------------------|-----------------------------------------------------------------------------------------------|\n"
 "| `APP_ENV`            | Sets the environment to `test` so the application loads test-specific configuration.         |\n"
-"| `APP_DEBUG`          | Disabled in tests to match a realistic execution context.                                    |\n"
+"| `APP_DEBUG`          | Set to `false` so tests run in a realistic environment.                                      |\n"
 "| `APP_C3`             | Enables [c3](https://github.com/Codeception/c3) remote code coverage collection.            |\n"
 "| `SERVER_NAME`        | Caddy server address.                                                                         |\n"
 "| `XDEBUG_MODE`        | `coverage` activates Xdebug's code coverage driver required for coverage reports.            |\n"
@@ -280,7 +282,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/docker.md
-msgid "The production environment intentionally uses a minimal configuration. Secrets and host-specific overrides should be managed through deployment tooling and never committed to version control."
+msgid "The production environment intentionally uses a minimal configuration. Manage secrets and host-specific overrides with deployment tools. Never commit them to version control."
 msgstr ""
 
 #. type: Title ###
@@ -291,7 +293,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/docker.md
-msgid "Each environment directory contains a `.gitignore` that excludes an `override.env` file.  This file is optional and, when present, is merged on top of the main `.env` for that environment:"
+msgid "Each environment directory contains a `.gitignore` that excludes an `override.env` file.  If you supply this optional file, its values override those in the environment's main `.env` file."
 msgstr ""
 
 #. type: Fenced code block
@@ -315,7 +317,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/docker.md
-msgid "Use override files for developer-specific settings such as Xdebug IDE keys or local bind paths that should not be shared with the team."
+msgid "Use override files for developer-specific settings that you shouldn't share with the team, such as Xdebug IDE keys or local bind paths."
 msgstr ""
 
 #. type: Title ##
@@ -327,7 +329,7 @@ msgstr "配置文件"
 
 #. type: Plain text
 #: ../src/guide/tutorial/docker.md
-msgid "The Compose configuration is split across multiple files that Docker Compose merges at runtime.  This approach avoids duplicating shared settings and keeps each environment's file focused and small."
+msgid "Docker Compose merges several configuration files at runtime.  This approach avoids duplicating shared settings and keeps each environment's file focused and small."
 msgstr ""
 
 #. type: Title ###
@@ -434,7 +436,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/tutorial/docker.md
-msgid "**`volumes`** — Mounts the entire project into `/app` so code changes are reflected immediately without rebuilding the image."
+msgid "**`volumes`** — Mounts the entire project into `/app` so you see code changes immediately without rebuilding the image."
 msgstr ""
 
 #. type: Title ###
@@ -508,7 +510,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/docker.md
-msgid "Instead of building an image, the production file references a pre-built image (`${IMAGE}:${IMAGE_TAG}`).  The `deploy` block configures Docker Swarm behaviour: two replicas with a rolling `start-first` update strategy and automatic rollback on failure. The `caddy` labels are picked up by a [Caddy Docker Proxy](https://github.com/lucaslorentz/caddy-docker-proxy) running in the same Swarm to configure automatic HTTPS routing."
+msgid "Instead of building an image, the production file references a pre-built image (`${IMAGE}:${IMAGE_TAG}`).  The `deploy` block configures Docker Swarm behaviour: two replicas with a rolling `start-first` update strategy and automatic rollback on failure. A [Caddy Docker Proxy](https://github.com/lucaslorentz/caddy-docker-proxy)  in the same Swarm reads the `caddy` labels to configure automatic HTTPS routing."
 msgstr ""
 
 #. type: Plain text
@@ -600,7 +602,7 @@ msgid ""
 "| `composer`     | Copies the Composer binary from the official image to avoid installing it in other stages.       |\n"
 "| `base`         | Installs FrankenPHP, common PHP extensions, and system packages shared by all environments.      |\n"
 "| `dev`          | Extends `base` with Xdebug and Composer. Creates a non-root user matching the host user's UID/GID to prevent permission issues with mounted volumes. |\n"
-"| `prod-builder` | Extends `base`, copies the application source, and runs `composer install --no-dev` using a build cache. Removes `composer.lock` and `composer.json` afterwards to keep the final image clean. |\n"
+"| `prod-builder` | Extends `base`, copies the application source, and runs `composer install --no-dev` using a build cache. Removes `composer.lock` and `composer.json` afterward to keep the final image clean. |\n"
 "| `prod`         | Copies only the built application from `prod-builder` into a clean `base` image. This produces a small final image because the Composer binary and intermediate files are not included. |\n"
 msgstr ""
 
@@ -615,7 +617,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/docker.md
-msgid "The `dev` target is selected when running `make up` or `make build`, while `make prod-build` targets `prod`."
+msgid "Both `make up` and `make build` select the `dev` target, while `make prod-build` selects `prod`."
 msgstr ""
 
 #. type: Title ##

@@ -1,12 +1,10 @@
 # Injeções de view
 
-As injeções de view oferecem uma forma padronizada de passar parâmetros para
-a camada comum das views de uma aplicação. Com elas, você gerencia os dados
-que ficarão disponíveis em várias views, o que garante flexibilidade e
-reaproveitamento de código.
+View injections provide a standard way to pass parameters to the common view
+layer of an application.  You can manage which data different views share,
+making your code more flexible and reusable.
 
-Você pode usar as injeções de view se a sua aplicação exige o pacote
-`yiisoft/yii-view-renderer`:
+To use view injections, require the `yiisoft/yii-view-renderer` package.
 
 
 ```sh
@@ -70,10 +68,10 @@ Adicione a nova injeção ao `params.php`:
 
 ## Usando injeções separadas para layouts diferentes
 
-Se a sua aplicação tem vários layouts, você pode criar injeções de
-parâmetros separadas para cada um. Assim, os parâmetros injetados em cada
-layout atendem às necessidades específicas dele, o que deixa a aplicação
-mais flexível e fácil de manter.
+If your application has multiple layouts, you can create a separate
+parameter injection for each one.  You can then tailor each layout's
+parameters independently. This makes the application more flexible and
+easier to maintain.
 
 Crie a sua ViewInjection personalizada para um layout específico:
 

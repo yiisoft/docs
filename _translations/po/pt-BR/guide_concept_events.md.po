@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-06-05 20:33+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,14 +16,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/guide/concept/configuration.md ../src/guide/concept/events.md ../src/guide/structure/designing-packages.md ../src/internals/022-config-groups.md
+#: ../src/guide/concept/configuration.md ../src/guide/concept/events.md
+#: ../src/guide/structure/designing-packages.md
+#: ../src/internals/022-config-groups.md
 #, no-wrap
 msgid "Events"
 msgstr "Eventos"
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "Events allow you to run custom code at certain execution points without changing the code that emits the event.  You attach a custom code called a listener to an event. When the event is dispatched, the listener is executed."
+#, fuzzy
+#| msgid "Events allow you to run custom code at certain execution points without changing the code that emits the event.  You attach a custom code called a listener to an event. When the event is dispatched, the listener is executed."
+msgid "Events allow you to run custom code at certain execution points without changing the code that emits the event.  You attach custom code called a listener to an event. When you dispatch the event, the dispatcher calls the listener."
 msgstr "Eventos permitem executar código personalizado em determinados pontos da execução, sem alterar o código que emite o evento.  Você associa a um evento um código personalizado chamado listener. Quando o evento é disparado, o listener é executado."
 
 #. type: Plain text
@@ -33,7 +37,9 @@ msgstr "Por exemplo, quando um usuário se cadastra, você precisa enviar um e-m
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "A cleaner flow is to dispatch a `UserSignedUp` event from `SignupService`. The welcome email sender and the avatar processor listen to this event. Additional signup-related work can be added by registering another listener."
+#, fuzzy
+#| msgid "A cleaner flow is to dispatch a `UserSignedUp` event from `SignupService`. The welcome email sender and the avatar processor listen to this event. Additional signup-related work can be added by registering another listener."
+msgid "A cleaner flow is to dispatch a `UserSignedUp` event from `SignupService`. The welcome email sender and the avatar processor listen to this event. To handle more work during signup, register another listener."
 msgstr "Um fluxo mais limpo é disparar um evento `UserSignedUp` a partir do `SignupService`. O remetente do e-mail de boas-vindas e o processador de avatar escutam esse evento. Trabalho adicional relacionado ao cadastro pode ser incluído registrando outro listener."
 
 #. type: Plain text
@@ -185,13 +191,13 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "The listener may be a closure, a callable array, an invokable object, an invokable class name, or a DI alias.  For closure and callable array listeners, parameters after the first event parameter are resolved from the DI container.  Invokable class names are instantiated by the container."
-msgstr "O listener pode ser uma closure, um array callable, um objeto invocável, o nome de uma classe invocável ou um alias de DI.  Para listeners do tipo closure e array callable, os parâmetros depois do primeiro (o evento) são resolvidos pelo container de DI.  Nomes de classes invocáveis são instanciados pelo container."
+msgid "The listener may be a closure, a callable array, an invokable object, an invokable class name, or a DI alias."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "Dependencies are resolved when the event is dispatched."
-msgstr "As dependências são resolvidas quando o evento é disparado."
+msgid "Yii resolves listener dependencies at dispatch time.  For closures and callable arrays, Yii passes the event as the first argument.  The injector resolves the remaining parameters using the DI container.  For invokable class names, the container provides an instance of the class."
+msgstr ""
 
 #. type: Title ##
 #: ../src/guide/concept/events.md
@@ -253,7 +259,9 @@ msgstr "Ordem dos listeners"
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "When several listeners are configured for the same event, they are called in the order they are listed in the config.  If an event implements `Psr\\EventDispatcher\\StoppableEventInterface`, the dispatcher checks `isPropagationStopped()` before calling the next listener. When it returns `true`, the dispatcher stops processing the event."
+#, fuzzy
+#| msgid "When several listeners are configured for the same event, they are called in the order they are listed in the config.  If an event implements `Psr\\EventDispatcher\\StoppableEventInterface`, the dispatcher checks `isPropagationStopped()` before calling the next listener. When it returns `true`, the dispatcher stops processing the event."
+msgid "If you configure several listeners for one event, the dispatcher calls them in configuration order.  If an event implements `Psr\\EventDispatcher\\StoppableEventInterface`, the dispatcher checks `isPropagationStopped()` before calling the next listener. When it returns `true`, the dispatcher stops processing the event."
 msgstr "Quando vários listeners são configurados para o mesmo evento, eles são chamados na ordem em que aparecem na configuração.  Se um evento implementa `Psr\\EventDispatcher\\StoppableEventInterface`, o dispatcher verifica `isPropagationStopped()` antes de chamar o próximo listener. Quando ele retorna `true`, o dispatcher para de processar o evento."
 
 #. type: Plain text
@@ -269,7 +277,9 @@ msgstr "Hierarquia de eventos"
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "Events don't have names or wildcard matching. Event class names, interfaces, and inheritance can be used when one listener should handle several related events:"
+#, fuzzy
+#| msgid "Events don't have names or wildcard matching. Event class names, interfaces, and inheritance can be used when one listener should handle several related events:"
+msgid "Events don't have names or wildcard matching. To handle several related events with one listener, use event class names, interfaces, and inheritance."
 msgstr "Eventos não têm nomes nem correspondência por curinga. Nomes de classes de evento, interfaces e herança podem ser usados quando um listener precisa tratar vários eventos relacionados:"
 
 #. type: Fenced code block (php)

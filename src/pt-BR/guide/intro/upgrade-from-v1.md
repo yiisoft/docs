@@ -3,11 +3,11 @@
 > Se você não usou o Yii 1.1, pode pular esta seção e ir direto para a seção
 > "[primeiros passos](../start/prerequisites.md)".
 
-O Yii3 não é um upgrade incremental do Yii 1.1. O Yii 2.0 foi uma reescrita
-completa, e o Yii3 muda a arquitetura de novo: pacotes Composer, namespaces,
-PHP 8, interfaces PSR, injeção de dependência, rotas explícitas, middleware
-e pacotes separados para funcionalidades que no Yii 1.1 eram embutidas no
-framework.
+Yii3 is not an incremental upgrade from Yii 1.1. Yii2 was a full rewrite,
+and Yii3 changes the architecture again.  Yii3 uses Composer packages,
+namespaces, PHP 8, PSR interfaces, dependency injection, explicit routes,
+and middleware.  Features that Yii 1.1 built into the framework now come in
+separate packages.
 
 Encare isso como a construção de uma nova aplicação Yii3 aproveitando a
 experiência com o Yii 1.1. Reaproveite o conhecimento do domínio, o esquema
@@ -15,13 +15,13 @@ do banco de dados, os fluxos dos usuários e partes selecionadas do código
 após refatorá-las. Não tente reproduzir a estrutura da aplicação Yii 1.1 no
 Yii3. Uma conversão direta por busca e substituição não é realista.
 
-Para mais contexto, leia a seção do guia do Yii 2.0 [Upgrading from Version
+For additional background, read the Yii2 guide section [Upgrading from
+Version
 1.1](https://www.yiiframework.com/doc/guide/2.0/en/intro-upgrade-from-v1).
-Ela explica a primeira grande ruptura com o Yii 1.1: Composer, namespaces,
-configuração de objetos, mudanças nas views, valores de retorno dos
-controllers, widgets, assets, helpers, formulários, query builder, Active
-Record e gerenciamento de URLs. O Yii3 se apoia em muitas dessas mudanças e
-torna as dependências mais explícitas.
+It explains the first major break from Yii 1.1: Composer, namespaces, object
+configuration, view changes, controller return values, widgets, assets,
+helpers, forms, query builder, Active Record, and URL management. Yii3
+builds on many of those changes and makes dependencies more explicit.
 
 ## Abordagem recomendada
 
@@ -29,16 +29,16 @@ Escolha um destes caminhos:
 
 - Construa uma nova aplicação Yii3 diretamente quando a aplicação Yii 1.1
   for pequena ou você já estiver reescrevendo os fluxos de requisição.
-- Migre primeiro os conceitos do Yii 1.1 para o Yii 2.0 quando o time
-  precisar de um passo conceitual menor.
+- Move Yii 1.1 concepts to Yii2 first when the team needs a smaller
+  conceptual step.
 - Mantenha o Yii 1.1 rodando e reconstrua os fluxos críticos no Yii3 um a
   um.
 
-Para a maioria das aplicações de longa duração, a terceira opção é a de
-menor risco. Crie uma aplicação Yii3, conecte-a ao mesmo banco de dados e
-construa vertical slices: rota, action, validação de entrada, persistência,
-view, assets e testes.  Cada slice deve ser Yii3 idiomático, mesmo quando se
-baseia no comportamento da aplicação Yii 1.1.
+For most long-lived applications, the third option is the least
+risky. Create a Yii3 application, connect it to the same database, and build
+vertical slices: route, action, input validation, persistence, view, assets,
+and tests.  Follow Yii3 conventions in each slice, even when you reproduce
+behavior from the Yii 1.1 application.
 
 ## Prepare a aplicação Yii 1.1
 
@@ -58,10 +58,10 @@ para o código novo:
 - Separe as regras de negócio da infraestrutura do framework. Código que não
   estende `CComponent`, não lê o estado global da aplicação nem renderiza
   views é mais fácil de reutilizar como especificação para o código Yii3.
-- Mova o comportamento reutilizável de controllers e classes Active Record
-  grandes para componentes de aplicação do Yii 1.1 ou serviços simples. Os
-  serviços do Yii3 são configurados e injetados de outra forma, mas a
-  fronteira de responsabilidade é parecida.
+- Move reusable behavior out of large controllers and Active Record classes
+  into Yii 1.1 application components or plain services. You configure and
+  inject services differently in Yii3, but the responsibility boundary is
+  similar.
 - Adicione testes ou verificações de caracterização em torno das rotas e
   fluxos que você planeja reconstruir primeiro. Eles se tornam a
   especificação executável do slice Yii3.
@@ -94,11 +94,11 @@ precisem mais conhecer esse detalhe.
 Algumas escolhas do template de aplicação do Yii3 provavelmente serão
 novidade para uma base de código Yii 1.1:
 
-- [Composer](https://getcomposer.org/). Aplicações e pacotes Yii3 são
-  instalados pelo Composer e carregados com autoloading PSR-4.
-- [Namespaces](https://www.php.net/manual/en/language.namespaces.php). As
-  classes do Yii3 usam namespaces em vez dos prefixos de classe e path
-  aliases do Yii 1.1 para o carregamento de classes.
+- [Composer](https://getcomposer.org/). Composer installs Yii3 applications
+  and packages and loads classes through PSR-4 autoloading.
+- [Namespaces](https://www.php.net/manual/en/language.namespaces.php). Yii3
+  uses namespaces for class loading in place of Yii 1.1-style class prefixes
+  and path aliases.
 - [Docker](https://www.docker.com/get-started/). O template de aplicação
   padrão do Yii3 inclui configuração do Docker.  Usá-lo dá a cada aplicação
   seu próprio ambiente reproduzível e reduz as diferenças entre o
@@ -236,8 +236,8 @@ return [
 ];
 ```
 
-No Yii3, a configuração é dividida por finalidade e os serviços são
-conectados pelo container:
+In Yii3, organize configuration by purpose and use the container to wire
+services together.
 
 - aliases em `config/common/aliases.php`;
 - parâmetros em `config/common/params.php` e nos arquivos de ambiente;
@@ -372,9 +372,10 @@ Yii::app()->user->setFlash('success', 'Saved.');
 $this->redirect(['post/view', 'id' => $id]);
 ```
 
-O Yii3 usa objetos de requisição e resposta PSR-7 e serviços injetáveis. A
-entrada da requisição está disponível em `ServerRequestInterface`;
-redirecionamentos, sessões, cookies e respostas são dependências explícitas.
+Yii3 uses PSR-7 request and response objects and injectable
+services. Request input is available from
+`ServerRequestInterface`. Redirects, sessions, cookies, and responses are
+explicit dependencies.
 
 Veja [Requisição](../runtime/request.md),
 [Resposta](../runtime/response.md), [Sessões](../runtime/sessions.md) e
@@ -382,8 +383,8 @@ Veja [Requisição](../runtime/request.md),
 
 ## Views e layouts
 
-As views do Yii 1.1 usam `$this` como o contexto do controller ou do
-widget. Layouts e partials são renderizados por métodos do controller:
+Yii 1.1 views use `$this` as the controller or widget context. Controller
+methods render layouts and partials.
 
 ```php
 <?php
@@ -448,8 +449,8 @@ final class MainAsset extends AssetBundle
 
 Registre os bundles pelo gerenciador de assets nos layouts ou views.
 
-Veja [Assets](../views/asset.md) e [Scripts, estilos e
-metatags](../views/script-style-meta.md).
+See [Assets](../views/asset.md) and [Scripts, styles, and meta
+tags](../views/script-style-meta.md).
 
 ## Models, formulários e validação
 
@@ -457,7 +458,7 @@ O Yii 1.1 tem `CModel`, `CFormModel` e `CActiveRecord`. É comum uma única
 classe de model conter os dados de entrada, rótulos, regras de validação,
 persistência no banco de dados e lógica de negócio.
 
-O Yii3 funciona melhor quando essas responsabilidades são separadas:
+Yii3 works better when you separate these responsibilities.
 
 - dados e rótulos do formulário: `yiisoft/form-model`;
 - regras de validação: `yiisoft/validator`;
@@ -696,8 +697,8 @@ extensões. No Yii3:
 - substitua as extensões por pacotes Composer;
 - reconstrua widgets personalizados com `yiisoft/widget` ou com
   serviços/templates simples;
-- substitua os widgets do jQuery UI e do Bootstrap por pacotes de frontend
-  atuais ou pacotes de widgets do Yii3, quando disponíveis.
+- replace jQuery UI and Bootstrap widgets with current front-end packages or
+  Yii3 widget packages where available.
 
 Veja [Widgets](../views/widget.md).
 
@@ -739,11 +740,11 @@ Veja [Aplicações de console](../tutorial/console-applications.md).
 
 ## Internacionalização
 
-Os arquivos de mensagens do Yii 1.1 em `protected/messages` geralmente podem
-ser mantidos conceitualmente, mas a configuração muda. O Yii3 usa pacotes de
-tradução e fontes de mensagens explícitas. Mova os arquivos de mensagens
-para a estrutura esperada pelo pacote de mensagens do tradutor escolhido e
-injete os serviços de tradução onde for necessário.
+You can usually keep the approach you used for Yii 1.1 message files under
+`protected/messages`, but the configuration changes. Yii3 uses translator
+packages and explicit message sources. Move message files into the structure
+your chosen translator message package expects and inject translation
+services where needed.
 
 Veja [Internacionalização](../tutorial/i18n.md).
 

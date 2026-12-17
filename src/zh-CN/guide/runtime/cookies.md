@@ -16,10 +16,11 @@ private function actionProfile(\Psr\Http\Message\ServerRequestInterface $request
 }
 ```
 
-除了直接从服务器请求获取 Cookie 值外，您还可以使用
+You can read cookie values directly from the server request or use
+`\Yiisoft\RequestProvider\RequestCookieProvider` from the
 [yiisoft/request-provider](https://github.com/yiisoft/request-provider)
-包，该包通过 `\Yiisoft\RequestProvider\RequestCookieProvider` 提供了一种更结构化的 Cookie
-处理方式，能简化代码并提高可读性。
+package.  The provider offers a more structured way to handle cookies that
+can make your code simpler and easier to read.
 
 以下是使用 `\Yiisoft\RequestProvider\RequestCookieProvider` 处理 Cookie 的示例：
 
@@ -94,8 +95,10 @@ $cookie = $signer->validate($signedCookie);
 $cookie = $encryptor->decrypt($encryptedCookie);
 ```
 
-如果 Cookie 值被篡改，或之前未经过签名/加密，则会抛出 `\RuntimeException`。因此，如果不确定 Cookie
-值之前是否已签名/加密，请先分别使用 `isSigned()` 和 `isEncrypted()` 方法进行检查。
+These methods throw a `\RuntimeException` if someone has tampered with the
+cookie value or if the value lacks the expected signature or encryption. If
+you don't know which format to expect, use `isSigned()` or `isEncrypted()`
+to check the format before you try to validate or decrypt the value.
 
 ```php
 if ($signer->isSigned($cookie)) {
@@ -117,11 +120,13 @@ if ($encryptor->isEncrypted($cookie)) {
 该中间件提供以下功能：
 
 - 验证并解密请求中的 Cookie 参数值。
-- 如果 Cookie 参数被篡改，则将其从请求中排除并记录相关信息。
+- Removes the cookie parameter from the request if it detects tampering and
+  logs the incident.
 - 对 Cookie 值进行加密/签名，并在响应的 `Set-Cookie` 头中替换原始值。
 
-为了让中间件知道哪些 Cookie 的值需要加密/签名，必须向其构造函数传入一个配置数组。数组的键是 Cookie 名称匹配模式，值为
-`CookieMiddleware::ENCRYPT` 或 `CookieMiddleware::SIGN` 常量。
+Pass an array of settings to the middleware constructor to specify which
+cookie values to encrypt or sign.  Use cookie name patterns as keys and
+either `CookieMiddleware::ENCRYPT` or `CookieMiddleware::SIGN` as values.
 
 ```php
 use Yiisoft\Cookies\CookieMiddleware;
@@ -172,15 +177,20 @@ $middleware = new \Yiisoft\Cookies\CookieMiddleware(
 $response = $middleware->process($request, $handler);
 ```
 
-如果 `$cookiesSettings` 数组为空，则不会对任何 Cookie 进行加密或签名。
+If the `$cookiesSettings` array is empty, the middleware neither encrypts
+nor signs any cookies.
 
 ## Cookie 安全
 
 应将每个 Cookie 配置为安全的。重要的安全设置包括：
 
 - `httpOnly`。设为 `true` 可防止 JavaScript 访问 Cookie 值。
-- `secure`。设为 `true` 可防止通过 `HTTP` 发送 Cookie，仅允许通过 `HTTPS` 发送。
-- `sameSite`，设为 `SAME_SITE_LAX` 或 `SAME_SITE_STRICT` 可防止在跨站浏览上下文中发送
-  Cookie。`SAME_SITE_LAX` 会阻止在易受 CSRF 攻击的请求方法（如 POST、PUT、PATCH 等）中发送
-  Cookie；`SAME_SITE_STRICT` 会阻止所有方法发送 Cookie。
-- 如果 Cookie 值中的数据不应被篡改，请对其进行签名或加密，以防止值被伪造。
+- `secure`. If you set it to `true`, the browser sends the cookie only over
+  `HTTPS` and never over `HTTP`.
+- `sameSite`, if set to either `SAME_SITE_LAX` or `SAME_SITE_STRICT` would
+  prevent sending a cookie in cross-site browsing context. `SAME_SITE_LAX`
+  would prevent cookie sending during CSRF-prone request methods such as
+  POST, PUT, and PATCH. `SAME_SITE_STRICT` would prevent cookies sending for
+  all methods.
+- If you need to prevent spoofing of a cookie value, sign or encrypt it to
+  protect it from tampering.

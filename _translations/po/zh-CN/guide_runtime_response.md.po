@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-09 20:32+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-26 22:37+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -61,7 +61,9 @@ msgstr "Yii 在 Web 应用程序中使用 [PSR-7 `Response`](https://www.php-fig
 
 #. type: Plain text
 #: ../src/guide/runtime/response.md
-msgid "The object should be constructed and returned as a result of the execution of controller actions or other middleware.  Usually, the middleware has a response factory injected into its constructor."
+#, fuzzy
+#| msgid "The object should be constructed and returned as a result of the execution of controller actions or other middleware.  Usually, the middleware has a response factory injected into its constructor."
+msgid "Controller actions or other middleware should construct and return the response object.  Usually, the middleware has a response factory injected into its constructor."
 msgstr "该对象应在控制器操作或其他中间件执行后构建并返回。通常，中间件会通过构造函数注入一个响应工厂。"
 
 #. type: Fenced code block (php)
@@ -143,8 +145,10 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/response.md
-msgid "And, if needed, headers could be removed:"
-msgstr "如果需要，也可以移除响应头："
+#, fuzzy
+#| msgid "You can set headers like this:"
+msgid "You can also remove headers if needed."
+msgstr "您可以按如下方式设置响应头："
 
 #. type: Fenced code block (php)
 #: ../src/guide/runtime/response.md
@@ -200,13 +204,21 @@ msgstr "请注意，重定向使用不同的状态码："
 
 #. type: Plain text
 #: ../src/guide/runtime/response.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| Code | Usage                        | What is it for                                                                                                                                                          |\n"
+#| "|------|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n"
+#| "| 301  | `Status::MOVED_PERMANENTLY`  | Permanently changed a URL structure. Search engines update their indexes, and browsers cache it.                                                                        |\n"
+#| "| 308  | `Status::PERMANENT_REDIRECT` | Like 301, but guarantees the HTTP method won't change.                                                                                                                  |\n"
+#| "| 302  | `Status::FOUND`              | Temporary changes like maintenance pages. Original URL should still be used for future requests. Search engines typically don't update their indexes.                   |\n"
+#| "| 307  | `Status::TEMPORARY_REDIRECT` | Like 302, but guarantees the HTTP method won't change.                                                                                                                  |\n"
+#| "| 303  | `Status::SEE_OTHER`          | After form submissions to prevent duplicate submissions if the user refreshes. Explicitly tells to use `GET` for the redirect, even if the original request was `POST`. |\n"
 msgid ""
 "| Code | Usage                        | What is it for                                                                                                                                                          |\n"
 "|------|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n"
 "| 301  | `Status::MOVED_PERMANENTLY`  | Permanently changed a URL structure. Search engines update their indexes, and browsers cache it.                                                                        |\n"
 "| 308  | `Status::PERMANENT_REDIRECT` | Like 301, but guarantees the HTTP method won't change.                                                                                                                  |\n"
-"| 302  | `Status::FOUND`              | Temporary changes like maintenance pages. Original URL should still be used for future requests. Search engines typically don't update their indexes.                   |\n"
+"| 302  | `Status::FOUND`              | Temporary changes like maintenance pages. Future requests should use the original URL. Search engines typically don't update their indexes.                           |\n"
 "| 307  | `Status::TEMPORARY_REDIRECT` | Like 302, but guarantees the HTTP method won't change.                                                                                                                  |\n"
 "| 303  | `Status::SEE_OTHER`          | After form submissions to prevent duplicate submissions if the user refreshes. Explicitly tells to use `GET` for the redirect, even if the original request was `POST`. |\n"
 msgstr ""

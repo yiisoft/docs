@@ -10,36 +10,35 @@ Yii 不强制您的应用程序使用特定的数据库或存储。有许多方�
   package](https://github.com/stargazer-team/yii-doctrine)
 - [PDO](https://www.php.net/manual/en/book.pdo.php)
 
-对于非关系型数据库，通常也有官方库可用：
+Examples of official libraries for non-relational databases include the
+following.
 
 - [ElasticSearch](https://github.com/elastic/elasticsearch-php)
 - [Redis](https://redis.io/docs/latest/develop/clients/php/)
-- ...
 
 ## Choosing a data access approach
 
 Yii3 keeps database access in optional packages. A new application doesn't get a global `Yii::$app->db` component
 or a built-in Active Record layer automatically, so choose the package and boundary that fit your application.
 
-If you used Yii 2.0 database access layer, `yiisoft/db` is the closest Yii3 equivalent. It provides database
+If you used Yii2 database access layer, `yiisoft/db` is the closest Yii3 equivalent. It provides database
 connections, commands, schema support, and a query builder. Instead of calling `Yii::$app->db`, configure a
-connection as a service and inject `ConnectionInterface` where the database is needed.
+connection as a service and inject `ConnectionInterface` wherever you need database access.
 
-If you used Yii 2.0 Active Record, you can install
-`yiisoft/active-record`. It is useful when your model classes mostly
-describe tables and relations. For applications where Yii 2.0 Active Record
-classes also contain form validation, request scenarios, authorization
-checks, or business workflows, move those responsibilities to form models,
-services, and domain objects instead of putting them back into the record
-class.
+If you used Yii2 Active Record, you can install `yiisoft/active-record`. It
+is useful when your model classes mostly describe tables and relations. Your
+Yii2 Active Record classes might also handle form validation, request
+scenarios, authorization checks, or business workflows. When you migrate,
+move these responsibilities out of the record class and into form models,
+services, and domain objects.
 
 For most application code, put a repository or query service between the
 action/service layer and storage:
 
 - actions and application services depend on repository methods such as
   `findOneBySlug()`, `findAll()`, `save()`, and `deleteBySlug()`;
-- the repository hides whether persistence is implemented with `yiisoft/db`,
-  Active Record, Cycle, Doctrine, or another storage;
+- the repository hides whether the application uses `yiisoft/db`, Active
+  Record, Cycle, Doctrine, or another storage system for persistence;
 - the repository is the place to map raw database rows or records to typed
   objects used by the rest of the code.
 
@@ -51,8 +50,9 @@ module and an implementation in the infrastructure layer.
 
 ## 安装 PostgreSQL
 
-您需要安装 PostgreSQL。如果您不想使用
-Docker，请[从官方网站获取安装程序](https://www.postgresql.org/download/)，安装它并创建数据库。
+You need to install PostgreSQL. If you prefer not to use Docker, [get the
+installer from official website](https://www.postgresql.org/download/),
+install it, and create a database.
 
 如果您使用 Docker，则稍微简单一些。修改 `docker/dev/compose.yml`：
 
@@ -135,7 +135,7 @@ make build && make down && make up
 
 现在我们有了数据库，是时候定义连接了。
 
-首先，我们需要安装一个包：
+First, install the following package.
 
 ```sh
 make composer require yiisoft/db-pgsql:2.*
@@ -181,7 +181,7 @@ return [
 ];
 ```
 
-`db` 主机在 Docker 网络中自动解析。
+Docker automatically resolves the host name `db` within its network.
 
 对于不使用 Docker 的本地安装，Dsn 中的主机为 `localhost`。您需要根据数据库的配置方式调整其余部分。
 
@@ -232,8 +232,8 @@ return [
 ];
 ```
 
-The alias class names are used as service IDs and type hints. They don't
-need PHP files of their own.
+Use the alias class names as service IDs and type hints. They don't need PHP
+files of their own.
 
 Define matching parameters:
 
@@ -280,7 +280,10 @@ final readonly class ReportRepository
 
 ## 创建和应用迁移
 
-对于应用程序的初始状态以及后续的数据库变更，使用迁移是个好主意。这些文件描述数据库变更。已应用的迁移在数据库中进行跟踪，使我们了解当前状态以及哪些迁移尚未应用。
+For the initial state of the application and for further database changes,
+it is a good idea to use migrations.  These files change the database. Yii
+tracks the migrations it applies in the database, so you can see the current
+state and identify pending migrations.
 
 要使用迁移，我们需要安装另一个包：
 
@@ -332,8 +335,11 @@ final class M251102141707Page implements RevertibleMigrationInterface
 }
 ```
 
-迁移类的名称 `M251102141707Page` 是自动生成的，请将 `Page` 后缀替换为实际的迁移名称。`M251102141707`
-前缀用于按添加顺序查找和排序迁移。
+When copying the example, keep the class name that `migrate:create`
+generated for your migration.  In `M251102141707Page`, the suffix `Page`
+comes from the migration name.  Yii uses the timestamp prefix
+(`M251102141707` in this example) to find migrations and sort them in
+creation order.
 
 请注意，我们使用 UUID 作为主键。我们将自己生成这些 ID，而不是依赖数据库，因此需要额外安装一个 composer 包。
 
@@ -341,8 +347,10 @@ final class M251102141707Page implements RevertibleMigrationInterface
 make composer require ramsey/uuid
 ```
 
-虽然存储空间比使用 int 稍大，但这种 ID 的工作流程很有益处。由于 ID
-由您自己生成，因此您可以定义一组相关数据并在单个事务中保存。在代码中定义这组数据的实体通常称为“聚合”。
+While the storage space is a bit bigger than using int, the workflow with
+such IDs is beneficial. Since you generate the ID yourself so you can define
+a set of related data and save it in a single transaction.  The entities
+that define this set of data in the code are often called an *aggregate*.
 
 使用 `make yii migrate:up` 应用迁移。
 
@@ -395,10 +403,10 @@ final readonly class Page
 
 ## 仓库
 
-Now that we have an entity, we need a place for methods to save it, delete
-it, and select either a single page or multiple pages. This is the
-repository boundary described earlier: the rest of the application works
-with `Page` objects and doesn't need to know how they are stored.
+Now that we have an entity, we need methods to save a page, delete it, and
+retrieve one or more pages.  These methods belong in the repository. As
+described earlier, this lets the rest of the application work with `Page`
+objects without knowing how the repository stores them.
 
 创建 `src/Web/Page/PageRepository.php`：
 
@@ -641,9 +649,11 @@ use Yiisoft\Yii\View\Renderer\Csrf;
 <?= $deleteForm->close() ?>
 ```
 
-在此视图中，我们有一个提交页面删除请求的表单。用 `GET` 处理也很常见，但这是非常错误的做法。由于删除会更改数据，它需要由非幂等的 HTTP
-方法之一来处理。我们的示例中使用了 POST 和表单，但也可以使用 `DELETE` 和 JavaScript
-发起的异步请求。该按钮后续可以适当设置样式，使其看起来类似于“编辑”按钮。
+Deleting a page changes data, so never use `GET` for this operation. The
+form in this view sends a `POST` request to delete the page. To send an
+asynchronous `DELETE` request from JavaScript, you would also need to
+configure the route to accept `DELETE`.  You can style the button later to
+look like the **Edit** button.
 
 ### 删除页面
 
@@ -794,8 +804,11 @@ final readonly class EditAction
 
 请注意，`Uuid::uuid7()->toString()` 在 MySQL 中不适用，您需要改用字节形式，即 `Uuid::uuid7()->getBytes()`。
 
-在上面，我们在 URL 中为新页面使用了特殊的 slug，因此 URL 看起来像
-`http://localhost/pages/new`。如果页面不是新的，我们会从数据库中预填充表单数据。与[使用表单](forms.md)中的操作类似，我们处理表单提交。保存成功后，我们重定向到页面视图。
+The **Create** link uses the special slug `new` to open the form at
+`http://localhost/pages/new/edit`.  For an existing page, the action fills
+in the form with data from the database.  It handles submission as in
+[Working with forms](forms.md) and redirects to the page view after a
+successful save.
 
 现在，在 `src/Web/Page/edit.php` 中创建模板：
 

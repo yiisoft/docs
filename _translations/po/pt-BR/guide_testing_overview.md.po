@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-08 08:49+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-08 08:49+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,7 +16,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ###
-#: ../src/cookbook/making-http-requests.md ../src/guide/index.md ../src/guide/testing/overview.md ../src/guide/tutorial/docker.md
+#: ../src/cookbook/making-http-requests.md ../src/guide/index.md
+#: ../src/guide/intro/upgrade-from-v2.md ../src/guide/testing/overview.md
+#: ../src/guide/tutorial/docker.md
 #, no-wrap
 msgid "Testing"
 msgstr "Testes"
@@ -167,7 +169,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/testing/overview.md
-msgid "`APP_ENV=test` is required for local commands because `tests/bootstrap.php` prepares the application environment before tests run."
+#, fuzzy
+#| msgid "`APP_ENV=test` is required for local commands because `tests/bootstrap.php` prepares the application environment before tests run."
+msgid "Set `APP_ENV=test` for local commands because `tests/bootstrap.php` prepares the application environment before tests run."
 msgstr "`APP_ENV=test` é obrigatório nos comandos locais porque `tests/bootstrap.php` prepara o ambiente da aplicação antes da execução dos testes."
 
 #. type: Title ##

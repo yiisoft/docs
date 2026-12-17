@@ -10,16 +10,18 @@ IDE 在常规类型和 PHPDoc 标签无法提供帮助的情况下更好地理�
 
 ### 元数据位置
 
-- 元数据应放置在 `/.phpstorm.meta.php` 目录中。
-- 配置应拆分为多个文件。每个文件应以其配置的类命名。
+- Put metadata in the `/.phpstorm.meta.php` directory.
+- Split the configuration into files. Name each file after the class it
+  configures.
 
 > [!NOTE]
 > PhpStorm 目前还不支持子目录。
 
 ### 常量
 
-所有常量字典应命名为 `{类完全限定名}::{组名}`。组名应简短并使用大写字母。使用下划线作为单词分隔符，例如
-`\Yiisoft\Http\Status::STATUSES`。示例：
+Name each constant dictionary `{Class FQN}::{Group name}`. Keep the group
+name short and write it in capital letters.  Use underscore as a word
+separator that's `\Yiisoft\Http\Status::STATUSES`. For example:
 
 ```php
 expectedReturnValues(
@@ -41,8 +43,10 @@ registerArgumentsSet(
 
 ## PhpStorm 属性
 
-[PhpStorm 属性](https://github.com/JetBrains/phpstorm-attributes)
-可以在代码中使用，但必须将 `jetbrains/phpstorm-attributes` 包添加为开发依赖：
+You CAN use [PhpStorm
+attributes](https://github.com/JetBrains/phpstorm-attributes) in your code.
+If you do, you MUST add `jetbrains/phpstorm-attributes` as a development
+dependency.
 
 ```shell
 composer require --dev jetbrains/phpstorm-attributes

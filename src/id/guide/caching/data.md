@@ -60,11 +60,10 @@ Yii menyediakan handler berikut:
   pemeriksaan tambahan.
 - `ArrayCache` — menyediakan caching hanya untuk permintaan saat ini dengan
   menyimpan nilai dalam sebuah array.
-- [APCu](https://github.com/yiisoft/cache-apcu) — menggunakan ekstensi PHP
-  [APC](https://www.php.net/manual/en/book.apcu.php).
-    Ini bisa dianggap sebagai opsi tercepat saat berurusan dengan cache
-  untuk aplikasi terpusat (mis., satu
-    server, tanpa load balancer khusus, dll.).
+- [APCu](https://github.com/yiisoft/cache-apcu) - uses a PHP
+  [APC](https://www.php.net/manual/en/book.apcu.php) extension.  APCu can be
+  the fastest option for a centralized thick application, for example, one
+  with a single server and no dedicated load balancers.
 - [Database](https://github.com/yiisoft/cache-db) — menggunakan tabel basis
   data untuk menyimpan data yang di-cache.
 - [File](https://github.com/yiisoft/cache-file) — menggunakan berkas standar
@@ -72,19 +71,19 @@ Yii menyediakan handler berikut:
     untuk menyimpan potongan data besar, seperti konten halaman.
 - [Memcached](https://github.com/yiisoft/cache-memcached) — uses a PHP
   [memcached](https://secure.php.net/manual/en/book.memcached.php)
-  extension. You can consider this option as the fastest one when dealing
-  with cache in a distributed application
-  (e.g., with several servers, load balancers, etc.)
-- [Wincache](https://github.com/yiisoft/cache-wincache) — uses PHP [WinCache](https://iis.net/downloads/microsoft/wincache-extension)
-  ([see also](https://secure.php.net/manual/en/book.wincache.php)) extension.
+  extension. Memcached can be the fastest option for a distributed
+  application, for example, one with several servers and load balancers.
+- [Wincache](https://github.com/yiisoft/cache-wincache) — uses PHP
+  [WinCache](https://iis.net/downloads/microsoft/wincache-extension)  ([see
+  also](https://secure.php.net/manual/en/book.wincache.php)) extension.
 
 [Anda dapat menemukan lebih banyak handler di
 packagist.org](https://packagist.org/providers/psr/simple-cache-implementation).
 
 > [!TIP]
-> Anda dapat menggunakan penyimpanan cache yang berbeda dalam aplikasi yang sama. Strategi umum adalah:
-> - Gunakan penyimpanan cache berbasis memori untuk menyimpan data kecil tetapi sering digunakan (mis., statistik)
-> - Gunakan penyimpanan cache berbasis berkas atau basis data untuk menyimpan data besar dan jarang digunakan (mis., konten halaman)
+> You can combine storage types in the same application.
+> For example, keep small, frequently used data such as statistics in memory.
+> Store larger, less frequently used data such as page content in files or a database.
 
 Handler cache biasanya disetel dalam [dependency injection
 container](../concept/di-container.md) sehingga dapat
@@ -197,10 +196,9 @@ Berikut ringkasan ketergantungan cache yang tersedia:
     berbeda.
 - `\Yiisoft\Cache\Dependency\FileDependency`: menginvalidasi cache ketika
   waktu modifikasi terakhir berkas berbeda.
-- `\Yiisoft\Cache\Dependency\TagDependency`: mengaitkan item data yang
-  di-cache dengan satu atau banyak tag. Anda dapat menginvalidasi
-    item data yang di-cache dengan tag tertentu dengan memanggil
-  `TagDependency::invalidate()`.
+- `\Yiisoft\Cache\Dependency\TagDependency`: associates a cached data item
+  with one or many tags. You may invalidate the cached data items with one
+  or more of the specified tags by calling `TagDependency::invalidate()`.
 
 Anda dapat mengombinasikan banyak ketergantungan menggunakan
 `\Yiisoft\Cache\Dependency\AnyDependency` atau

@@ -1,10 +1,10 @@
 # Что дальше
 
-Если вы прочитали всю главу «Начало работы», то теперь вы создали
-полноценное Yii-приложение. В процессе вы узнали, как решать ряд типовых
-задач, таких как получение данных от пользователей через HTML-форму,
-извлечение данных из базы данных и отображение данных с постраничной
-навигацией. Вы также узнали, как использовать Gii для автоматической
-генерации кода. Использование Gii для генерации кода превращает значительную
-часть процесса веб-разработки в задачу, сводящуюся к простому заполнению
-форм.
+If you've read through the entire "Getting Started" chapter, you have now
+created a complete Yii application.  You've learned how to collect user
+input with an HTML form, fetch data from a database, and display the
+results.  You've also learned how to use [Gii](gii.md) to generate code
+automatically.  With Gii, much of web development becomes as simple as
+filling out a few forms.
+
+As a next step, you can paginate the results of the database query.

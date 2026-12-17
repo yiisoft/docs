@@ -1,12 +1,14 @@
 # 安全最佳实践
 
-下面，我们将回顾常见的安全原则，并描述在使用 Yii 开发应用程序时如何避免威胁。这些原则中的大多数并非 Yii
-独有，而是适用于一般的网站或软件开发，因此您还会找到有关这些背后一般思想的进一步阅读链接。
+Below, we'll review common security principles and describe how to avoid
+threats when developing applications using Yii.  Most of these principles
+apply to web and software development in general. Follow the links for
+further reading.
 
 
 ## 基本原则
 
-无论开发哪种应用程序，在安全方面都有两个主要原则：
+Two main security principles apply to every application.
 
 1. 过滤输入。
 2. 转义输出。
@@ -14,9 +16,11 @@
 
 ### 过滤输入
 
-过滤输入意味着您永远不应该认为输入是安全的，您应该始终检查您获得的值是否确实在允许的值之中。例如，如果您知道您按三个字段
-`title`、`created_at` 和 `status` 排序，并且该字段来自用户输入，最好在接收它的地方检查您获得的值。就基本 PHP
-而言，看起来如下：
+Filter input means that you should never consider input safe, and you should
+always check if the value you've got is actually among allowed ones.  For
+example, suppose users can sort by `title`, `created_at`, or `status`.
+Check that the field name matches one of these three options as soon as you
+receive it.  In terms of basic PHP, that would look like the following:
 
 ```php
 $sortBy = $_GET['sort'];
@@ -63,9 +67,13 @@ $sql = "SELECT * FROM user WHERE username = '$username'";
 SELECT * FROM user WHERE username = ''; DROP TABLE user; --'
 ```
 
-这是一个有效的查询，它将搜索用户名为空的用户，然后删除 `user` 表，很可能导致网站损坏和数据丢失（您已经设置了定期备份，对吧？）。
+This valid query searches for users with an empty username and then drops
+the `user` table.  That will likely break the website and cause data
+loss. Make sure you have regular backups.
 
-确保直接使用 PDO 预处理语句，或确保您喜欢的库正在这样做。在预处理语句的情况下，不可能像上面演示的那样操纵查询。
+Make sure to either use PDO prepared statements directly or ensure that the
+library you prefer is doing it.  Prepared statements prevent the query
+manipulation in the preceding example.
 
 如果您使用数据来指定列名或表名，最好的做法是只允许预定义的值集：
  
@@ -87,11 +95,11 @@ function actionList($orderBy = null)
 
 ## 避免 XSS
 
-XSS 或跨站脚本攻击发生在向浏览器输出 HTML 时输出未正确转义的情况下。例如，
-如果用户可以输入他的名字，而不是 `Alexander`，他输入 `<script>alert('Hello!');</script>`，每个
-输出用户名而不转义它的页面都将执行 JavaScript `alert('Hello!');`，导致警告框在
-浏览器中弹出。根据网站的不同，这样的脚本可以使用您的名字发送消息，甚至
-执行银行交易，而不是无害的警告。
+Cross-site scripting (XSS) can occur if an application sends HTML to the browser without escaping user input.
+For example, a user might enter `<script>alert('Hello!');</script>` as a name in place of `Alexander`.
+On every page that displays the name without escaping it, the browser runs the JavaScript
+`alert('Hello!');` and displays an alert.
+Depending on the website, a malicious script could send messages in your name or even perform bank transactions.
 
 在 Yii 中避免 XSS 非常容易。有两种情况：
 
@@ -115,24 +123,25 @@ XSS 或跨站脚本攻击发生在向浏览器输出 HTML 时输出未正确转�
 
 ## 避免 CSRF
 
-CSRF 是跨站请求伪造的缩写。其思想是许多应用程序假设来自用户浏览器的请求是由用户自己发出的。这个假设可能是错误的。
+CSRF stands for cross-site request forgery. Many applications assume that
+users initiate every request their browsers send. That assumption can be
+false.
 
-例如，网站 `an.example.com` 有一个 `/logout` URL，当使用简单的 GET 请求访问时，会将用户注销。只要
-它是由用户自己请求的，一切都很好，但有一天坏人以某种方式在用户经常访问的论坛上发布
-`<img src="http://an.example.com/logout">`。浏览器在
-请求图像或请求页面之间没有任何区别，因此当用户打开带有这样一个被操纵的 `<img>` 标签的页面时，
-浏览器将向该 URL 发送 GET 请求，用户将从 `an.example.com` 注销。
+For example, a GET request to `/logout` on `an.example.com` logs the user out. This works as intended when
+the user requests it. Now suppose someone posts `<img src="http://an.example.com/logout">` on a forum the user visits.
+The browser uses GET to request both images and pages. When the user opens the page with the `<img>` tag,
+the browser requests that URL and logs the user out of `an.example.com`.
 
-这就是 CSRF 攻击工作原理的基本思想。有人可能会说注销用户不是什么严重的事情。
-然而，这只是一个例子。
-使用这种方法可以做更多的事情。
-例如，触发付款或更改数据。想象一下某个网站有一个 URL
-`http://an.example.com/purse/transfer?to=anotherUser&amount=2000`。使用 GET 请求访问它，会导致
-从授权用户帐户向用户 `anotherUser` 转账 $2000。
-您知道浏览器总是会发送 GET 请求来加载图像，
-因此您可以更改代码以仅接受该 URL 上的 POST 请求。
-不幸的是，这不会拯救您，因为攻击者
-可以放置一些 JavaScript 代码而不是 `<img>` 标签，这也允许向该 URL 发送 POST 请求。
+That's the basic idea of how a CSRF attack works. One can say that logging out a user isn't a serious thing.
+However, this was just an example.
+There are many more things one could do using this approach.
+For example, triggering payments or changing data. Imagine that some website has a URL
+`http://an.example.com/purse/transfer?to=anotherUser&amount=2000`. A GET request to this URL transfers $2,000
+from an authorized user account to user `anotherUser`.
+You know that the browser will always send a GET request to load an image,
+so you can change the code to accept only POST requests on that URL.
+Unfortunately, this won't save you, because an attacker
+can put some JavaScript code instead of `<img>` tag, which allows sending POST requests to that URL as well.
 
 因此，Yii 应用额外的机制来防止 CSRF 攻击。
 
@@ -146,9 +155,8 @@ Yii has CSRF protection via `Yiisoft\Csrf\CsrfTokenMiddleware` from the
 [`yiisoft/csrf`](https://github.com/yiisoft/csrf) package.  Make sure it's
 in your application middleware stack. For AJAX/SPA backends that use
 cookie-based authentication, the same package provides
-`Yiisoft\Csrf\CsrfHeaderMiddleware` — an alternative approach that relies on
-custom request headers and the CORS preflight mechanism instead of
-token-in-form.
+`Yiisoft\Csrf\CsrfHeaderMiddleware`. This alternative uses custom request
+headers and the CORS preflight mechanism in place of a token in the form.
 
 有关该主题的进一步阅读：
 
@@ -158,15 +166,19 @@ token-in-form.
 
 ## 避免文件暴露
 
-默认情况下，服务器 webroot 应该指向 `index.php` 所在的 `public` 目录。在共享托管
-环境的情况下，这可能无法实现，因此您最终会将所有代码、配置和日志放在服务器 webroot 中。
+By default, the web server's document root should point to the `public`
+directory that contains `index.php`.  Some shared hosting providers prevent
+you from setting the document root. In that case, your code, configuration
+files, and logs may all end up in the document root.
 
 如果是这样，请记住拒绝访问除 `web` 之外的所有内容。如果不可能，请考虑在其他地方托管您的应用程序。
 
 
 ## 避免在生产环境中使用调试信息和工具
 
-在调试模式下，Yii 显示相当详细的错误，这对开发肯定有帮助。问题是这些详细的错误对攻击者也很方便，因为它们可能会泄露数据库结构、配置值和部分代码。
+In debug mode, Yii shows detailed error messages that help during
+development.  These messages can also reveal the database structure,
+configuration values, and parts of your code to an attacker.
 
 永远不要在调试器或 Gii 可供所有人访问的情况下运行生产应用程序。有人可以使用它来获取有关数据库结构、代码的信息，并简单地用 Gii
 生成的内容重写代码。
@@ -181,21 +193,27 @@ token-in-form.
 
 ## 通过 TLS 使用安全连接
 
-Yii 提供依赖于 cookie 和/或 PHP 会话的功能。如果您的连接受到威胁，这些可能会受到攻击。如果应用程序通过 TLS 使用安全连接（通常称为
-[SSL](https://en.wikipedia.org/wiki/Transport_Layer_Security)），则风险会降低。
+Some Yii features rely on cookies, PHP sessions, or both. A compromised
+connection can put these features at risk.  You can reduce the risk by
+securing the connection with TLS (often called
+[SSL](https://en.wikipedia.org/wiki/Transport_Layer_Security)).
 
 如今，任何人都可以免费获得证书并自动更新它，这要归功于 [Let's Encrypt](https://letsencrypt.org/)。
 
 ## 安全的服务器配置
 
-本节的目的是强调在为基于 Yii
-的网站创建服务器配置时需要考虑的风险。除了这里涵盖的要点之外，可能还有其他与安全相关的配置选项需要考虑，因此不要认为本节是完整的。
+Consider the following risks when you configure a server to host a Yii
+website.  This list isn't exhaustive. Your setup may require additional
+security settings.
 
 ### 避免 `Host` 头攻击
 
-如果 Web 服务器配置为独立于 `Host` 头的值提供相同的站点，则此信息可能不可靠，并且[可能被发送 HTTP
-请求的用户伪造](https://www.acunetix.com/vulnerabilities/web/host-header-attack)。在这种情况下，您应该修复您的
-Web 服务器配置，以仅为指定的主机名提供站点。
+If your web server serves the same site for every `Host` header value, you
+cannot rely on that value.  The user sending the HTTP request [can supply a
+false
+value](https://www.acunetix.com/vulnerabilities/web/host-header-attack).  In
+such situations, you should fix your webserver configuration to serve the
+site only for specified host names.
 
 有关服务器配置的更多信息，请参阅您的 Web 服务器的文档：
 
@@ -218,7 +236,9 @@ cURL error 60: SSL certificate problem: unable to get local issuer certificate
 stream_socket_enable_crypto(): SSL operation failed with code 1. OpenSSL Error messages: error:1416F086:SSL routines:tls_process_server_certificate:certificate verify failed
 ```
 
-许多来源错误地建议禁用 SSL 对等验证。这永远不应该这样做，因为它会启用中间人类型的攻击。相反，应该正确配置 PHP：
+Many sources wrongly suggest disabling SSL peer verification.  That
+shouldn't be ever done since it enables man-in-the middle type of attacks.
+Configure PHP properly instead.
 
 1. 下载
    [https://curl.haxx.se/ca/cacert.pem](https://curl.haxx.se/ca/cacert.pem)。

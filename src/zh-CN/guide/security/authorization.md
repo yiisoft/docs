@@ -55,8 +55,9 @@ final readonly class PostController
 Yii 实现了通用分层 RBAC，遵循 [NIST RBAC
 模型](https://csrc.nist.gov/CSRC/media/Publications/conference-paper/2000/07/26/the-nist-model-for-role-based-access-control-towards-a-unified-/documents/sandhu-ferraiolo-kuhn-00.pdf)。
 
-使用 RBAC 涉及两部分工作。第一部分是构建 RBAC 授权数据，第二部分是在必要的地方使用授权数据执行访问检查。由于 RBAC 实现了
-`\Yiisoft\Access\AccessCheckerInterface`，使用它类似于使用任何其他访问检查器的实现。
+First, build the RBAC authorization data. Then use it wherever you need to
+check access.  RBAC implements `\Yiisoft\Access\AccessCheckerInterface`, so
+you can use it like any other access checker.
 
 为了便于接下来的描述，首先介绍一些基本的 RBAC 概念。
 
@@ -71,9 +72,8 @@ Yii 实现了通用分层 RBAC，遵循 [NIST RBAC
 
 ### Configuring RBAC
 
-Yii RBAC 需要提供存储。
-
-可以安装以下存储之一：
+Yii RBAC requires storage. You can install one of the following storage
+implementations.
 
 - [PHP storage](https://github.com/yiisoft/rbac-php) — PHP 文件存储；
 - [DB storage](https://github.com/yiisoft/rbac-db) — 基于 [Yii
@@ -203,8 +203,10 @@ return [
 
 ### 使用控制台命令
 
-如果您的权限层次结构根本不会改变，并且您有固定数量的用户，则可以创建一个[控制台命令](../tutorial/console-applications.md)，通过
-`\Yiisoft\Rbac\ManagerInterface` 提供的 API 一次性初始化授权数据：
+If your permission hierarchy never changes and the number of users stays
+fixed, you can initialize authorization data once. Create a [console
+command](../tutorial/console-applications.md) that uses the APIs of
+`\Yiisoft\Rbac\ManagerInterface` to do this.
 
 ```php
 <?php
@@ -289,12 +291,10 @@ return [
 ./yii rbac:init
 ```
 
-> 如果您不想硬编码哪些用户具有某些角色，请不要在命令中放入 `->assign()` 调用。相反，
-  创建 UI 或控制台命令来管理分配。
+> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls into the command.
+> Use a UI or a console command to manage assignments.
 
 #### 使用迁移
-
-**TODO**：在实现迁移时完成它。
 
 您可以使用 [迁移](../databases/db-migrations.md) 通过
 `\Yiisoft\Rbac\ManagerInterface` 提供的 API 初始化和更改层次结构。
@@ -358,8 +358,8 @@ final class M260112125812InitRbac implements RevertibleMigrationInterface
 }
 ```
 
-> 如果您不想硬编码哪些用户具有某些角色，请不要在迁移中放入 `->assign()` 调用。相反，
-  创建 UI 或控制台命令来管理分配。
+> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls in migrations.
+> Use a UI or a console command to manage assignments.
 
 You could apply migration by using `./yii migrate:up`.
 
@@ -455,7 +455,7 @@ $this->manager->addChild('admin', 'author');
 
 ### Access check
 
-检查的方式与本指南第一部分中的方式类似：
+Check access as you did in the first section of this guide.
 
 ```php
 namespace App\Blog\Post;

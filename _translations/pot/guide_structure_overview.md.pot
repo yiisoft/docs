@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-23 18:03+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -137,14 +137,14 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/structure/overview.md
 msgid ""
-"A context may include sub-contexts. If a class is shared by multiple "
-"contexts, it's moved to the ancestor of both contexts."
+"A context may include sub-contexts. If several contexts share a class, move "
+"it to their common ancestor."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/overview.md
 msgid ""
-"A context may have [an entry point known as \"action\" or \"controller\"]"
+"A context may have [an entry point called an action or a controller]"
 "(action.md). Its job is to take [a request instance](../runtime/request.md), "
 "pass it to [domain layer](../../cookbook/organizing-code/domain.md) in a "
 "suitable format, and create [a response](../runtime/response.md) based on "
@@ -176,6 +176,6 @@ msgstr ""
 #. type: Bullet: '* '
 #: ../src/guide/structure/overview.md
 msgid ""
-"[middleware](middleware.md): they represent a code that needs to be invoked "
-"before and after the actual handling of each request by action handlers."
+"[middleware](middleware.md) runs code before and after action handlers "
+"process each request."
 msgstr ""

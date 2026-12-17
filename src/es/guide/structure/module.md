@@ -8,10 +8,10 @@ diseño, no una clase base obligatoria. Un módulo puede ser:
 - un [paquete de Composer](package.md) instalado en `vendor/`;
 - código que empieza en la aplicación y más adelante se extrae a un paquete.
 
-Usa un módulo cuando un grupo de acciones, servicios de dominio,
-repositorios, manejadores de eventos, vistas, assets, comandos y
-configuración relacionada cambia a la vez y tiene un nombre con sentido para
-el negocio.
+Use a module for code and configuration that change together and have a
+common name that makes sense to the business.  A module can group actions,
+domain services, repositories, event handlers, views, assets, commands, and
+their configuration.
 
 Por ejemplo, un módulo de blog puede vivir en una aplicación así:
 
@@ -43,8 +43,8 @@ pero a la escala más amplia de la estructura de la aplicación. Es preferible
 `App\Repository\PostRepositoryInterface` global cuando el repositorio solo
 pertenece a las publicaciones del blog.
 
-Trata las clases de un módulo como API pública solo cuando se espere que
-otro módulo las use. Las buenas clases de API pública suelen ser:
+Treat module classes as a public API only when you expect another module to
+use them. Good public API classes are usually:
 
 - comandos o consultas que expresan un caso de uso;
 - DTO u objetos de valor que se pasan entre módulos;
@@ -61,10 +61,9 @@ de un evento.
 
 Pon cada interfaz donde corresponda el contrato:
 
-- Si la interfaz describe una capacidad que proporciona un módulo, colócala
-  en ese módulo. Por ejemplo, `App\Blog\Post\PostRepositoryInterface`
-  pertenece al módulo de blog porque describe cómo se leen las publicaciones
-  del blog.
+- If the interface describes a capability provided by a module, place it in
+  that module. For example, `App\Blog\Post\PostRepositoryInterface` belongs
+  to the blog module because it describes how to read blog posts.
 - Si la interfaz describe lo que un módulo necesita del mundo exterior,
   colócala en el módulo que la consume. Por ejemplo,
   `App\Order\Customer\CustomerVerifierInterface` pertenece al módulo de
@@ -234,8 +233,8 @@ paquetes. La diferencia está en dónde reside la configuración:
 
 - la configuración de los módulos de la aplicación reside en la aplicación
   raíz, dentro de `config/`;
-- la configuración de los módulos distribuidos como paquetes reside en el
-  paquete y se declara en `extra.config-plugin`.
+- the package stores its own module configuration and declares it in
+  `extra.config-plugin`.
 
 Las ubicaciones habituales de la configuración de los módulos de la
 aplicación son:
@@ -287,8 +286,7 @@ Elige el acoplamiento más pequeño que permita el comportamiento:
   ha ocurrido.
 - Usa un servicio de la aplicación o una clase de caso de uso cuando la
   orquestación no pertenezca a ninguno de los dos módulos.
-- Usa un paquete cuando el módulo deba reutilizarse en más de una
-  aplicación.
+- Use a package when several applications need to reuse the module.
 
 Evita las llamadas al localizador de servicios y el estado global dentro de
 las clases de los módulos. Deja que las acciones, los comandos y los

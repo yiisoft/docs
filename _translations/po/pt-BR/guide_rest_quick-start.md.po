@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 18:22+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-29 09:35+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -43,7 +43,9 @@ msgstr "Validar o objeto de entrada."
 
 #. type: Bullet: '* '
 #: ../src/guide/rest/quick-start.md
-msgid "Return a response whose data is formatted as JSON."
+#, fuzzy
+#| msgid "Return a response whose data is formatted as JSON."
+msgid "Return a response with the data in JSON format."
 msgstr "Retornar uma resposta cujos dados são formatados como JSON."
 
 #. type: Plain text
@@ -583,7 +585,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/rest/quick-start.md
-msgid "Validation errors are returned as JSON with HTTP status `422 Unprocessable Entity`.  Successful creation usually returns `201 Created`."
+#, fuzzy
+#| msgid "Validation errors are returned as JSON with HTTP status `422 Unprocessable Entity`.  Successful creation usually returns `201 Created`."
+msgid "The application returns validation errors as JSON with HTTP status `422 Unprocessable Entity`.  Successful creation usually returns `201 Created`."
 msgstr "Erros de validação são retornados como JSON com status HTTP `422 Unprocessable Entity`.  Uma criação bem-sucedida normalmente retorna `201 Created`."
 
 #. type: Title ##
@@ -616,7 +620,9 @@ msgstr "make composer require yiisoft/input-http yiisoft/request-body-parser yii
 
 #. type: Plain text
 #: ../src/guide/rest/quick-start.md
-msgid "In `config/web/di/application.php`, add `RequestBodyParser` before `Router` so JSON requests are parsed before actions run:"
+#, fuzzy
+#| msgid "In `config/web/di/application.php`, add `RequestBodyParser` before `Router` so JSON requests are parsed before actions run:"
+msgid "In `config/web/di/application.php`, add `RequestBodyParser` before `Router` so the parser processes JSON requests before actions run."
 msgstr "Em `config/web/di/application.php`, adicione o `RequestBodyParser` antes do `Router`, para que as requisições JSON sejam lidas antes de as actions rodarem:"
 
 #. type: Fenced code block (php)

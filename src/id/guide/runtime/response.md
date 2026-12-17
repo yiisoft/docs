@@ -17,9 +17,9 @@ Hello!
 Yii uses [PSR-7 `Response`](https://www.php-fig.org/psr/psr-7/) in the web
 application to represent response.
 
-The object should be constructed and returned as a result of the execution
-of controller actions or other middleware.  Usually, the middleware has a
-response factory injected into its constructor.
+Controller actions or other middleware should construct and return the
+response object.  Usually, the middleware has a response factory injected
+into its constructor.
 
 ```php
 use Psr\Http\Message\ResponseFactoryInterface;
@@ -76,7 +76,7 @@ If there is a need to append a header value to the existing header:
 $response = $response->withAddedHeader('Set-Cookie', 'qwerty=219ffwef9w0f; Domain=somecompany.co.uk; Path=/; Expires=Wed, 30 Aug 2019 00:00:00 GMT');
 ```
 
-And, if needed, headers could be removed:
+You can also remove headers if needed.
 
 ```php
 $response = $response->withoutHeader('Set-Cookie');
@@ -112,7 +112,7 @@ Note that there are different statuses used for redirection:
 |------|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 301  | `Status::MOVED_PERMANENTLY`  | Permanently changed a URL structure. Search engines update their indexes, and browsers cache it.                                                                        |
 | 308  | `Status::PERMANENT_REDIRECT` | Like 301, but guarantees the HTTP method won't change.                                                                                                                  |
-| 302  | `Status::FOUND`              | Temporary changes like maintenance pages. Original URL should still be used for future requests. Search engines typically don't update their indexes.                   |
+| 302  | `Status::FOUND`              | Temporary changes like maintenance pages. Future requests should use the original URL. Search engines typically don't update their indexes.                           |
 | 307  | `Status::TEMPORARY_REDIRECT` | Like 302, but guarantees the HTTP method won't change.                                                                                                                  |
 | 303  | `Status::SEE_OTHER`          | After form submissions to prevent duplicate submissions if the user refreshes. Explicitly tells to use `GET` for the redirect, even if the original request was `POST`. |
 

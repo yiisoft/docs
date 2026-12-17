@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-06 19:23+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-06 19:23+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -62,7 +62,9 @@ msgstr "O comando deve imprimir um arquivo desktop do Toolbox ou do daemon da Je
 
 #. type: Plain text
 #: ../src/cookbook/opening-files-in-phpstorm.md
-msgid "PhpStorm should be running with the project open when you click stack trace links."
+#, fuzzy
+#| msgid "PhpStorm should be running with the project open when you click stack trace links."
+msgid "PhpStorm should be running with the project open when you select stack trace links."
 msgstr "O PhpStorm deve estar rodando com o projeto aberto quando você clicar nos links do stack trace."
 
 #. type: Title ##
@@ -110,7 +112,9 @@ msgstr "Substitua `my-app` pelo valor de `project` da URL do Toolbox. Se a URL d
 
 #. type: Plain text
 #: ../src/cookbook/opening-files-in-phpstorm.md
-msgid "After that, open a debug error page and click a file link in the stack trace."
+#, fuzzy
+#| msgid "After that, open a debug error page and click a file link in the stack trace."
+msgid "After that, open a debug error page and select a file link in the stack trace."
 msgstr "Depois disso, abra uma página de erro em modo debug e clique em um link de arquivo no stack trace."
 
 #. type: Title ##
@@ -141,7 +145,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/opening-files-in-phpstorm.md
-msgid "`docker/dev/override.env` is for developer-specific settings and shouldn't be committed. See [Override env files](../guide/tutorial/docker.md#override-env-files) for details."
+#, fuzzy
+#| msgid "`docker/dev/override.env` is for developer-specific settings and shouldn't be committed. See [Override env files](../guide/tutorial/docker.md#override-env-files) for details."
+msgid "Use `docker/dev/override.env` for developer-specific settings. Do not commit this file. See [Override env files](../guide/tutorial/docker.md#override-env-files) for details."
 msgstr "O `docker/dev/override.env` é para configurações específicas de cada desenvolvedor e não deve ser commitado. Veja [Arquivos env de override](../guide/tutorial/docker.md#arquivos-env-de-override) para mais detalhes."
 
 #. type: Plain text
@@ -151,7 +157,9 @@ msgstr "Nos parâmetros da aplicação, exponha esses valores de ambiente como `
 
 #. type: Plain text
 #: ../src/cookbook/opening-files-in-phpstorm.md
-msgid "With the default application template, `/app/src/Web/HomePage/Action.php` will be linked as `/home/user/projects/my-app/src/Web/HomePage/Action.php`."
+#, fuzzy
+#| msgid "With the default application template, `/app/src/Web/HomePage/Action.php` will be linked as `/home/user/projects/my-app/src/Web/HomePage/Action.php`."
+msgid "With the default application template, a link for `/app/src/Web/HomePage/Action.php` points to `/home/user/projects/my-app/src/Web/HomePage/Action.php`."
 msgstr "Com o template de aplicação padrão, `/app/src/Web/HomePage/Action.php` será linkado como `/home/user/projects/my-app/src/Web/HomePage/Action.php`."
 
 #. type: Title ##

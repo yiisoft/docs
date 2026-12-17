@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 13:00+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 13:00+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,7 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/cookbook/sentry-integration.md ../src/guide/concept/configuration.md ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/views/view-injections.md
+#: ../src/cookbook/sentry-integration.md ../src/guide/concept/configuration.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/views/view-injections.md
 #, no-wrap
 msgid "Configuration"
 msgstr "Configuração"
@@ -29,12 +33,16 @@ msgstr "Injeções de view"
 
 #. type: Plain text
 #: ../src/guide/views/view-injections.md
-msgid "The view injections are designed to provide a standardized way to pass parameters to the common layer of views in an application. It allows developers to manage the data that will be available across various views, ensuring flexibility and reusability of code."
+#, fuzzy
+#| msgid "The view injections are designed to provide a standardized way to pass parameters to the common layer of views in an application. It allows developers to manage the data that will be available across various views, ensuring flexibility and reusability of code."
+msgid "View injections provide a standard way to pass parameters to the common view layer of an application.  You can manage which data different views share, making your code more flexible and reusable."
 msgstr "As injeções de view oferecem uma forma padronizada de passar parâmetros para a camada comum das views de uma aplicação. Com elas, você gerencia os dados que ficarão disponíveis em várias views, o que garante flexibilidade e reaproveitamento de código."
 
 #. type: Plain text
 #: ../src/guide/views/view-injections.md
-msgid "The view injections could be used if you require `yiisoft/yii-view-renderer` package:"
+#, fuzzy
+#| msgid "The view injections could be used if you require `yiisoft/yii-view-renderer` package:"
+msgid "To use view injections, require the `yiisoft/yii-view-renderer` package."
 msgstr "Você pode usar as injeções de view se a sua aplicação exige o pacote `yiisoft/yii-view-renderer`:"
 
 #. type: Fenced code block (sh)
@@ -154,7 +162,9 @@ msgstr "Usando injeções separadas para layouts diferentes"
 
 #. type: Plain text
 #: ../src/guide/views/view-injections.md
-msgid "If your application has multiple layouts, you can create separate parameter injections for each layout. This approach allows you to tailor the parameters injected into each layout according to its specific needs, enhancing the flexibility and maintainability of your application."
+#, fuzzy
+#| msgid "If your application has multiple layouts, you can create separate parameter injections for each layout. This approach allows you to tailor the parameters injected into each layout according to its specific needs, enhancing the flexibility and maintainability of your application."
+msgid "If your application has multiple layouts, you can create a separate parameter injection for each one.  You can then tailor each layout's parameters independently. This makes the application more flexible and easier to maintain."
 msgstr "Se a sua aplicação tem vários layouts, você pode criar injeções de parâmetros separadas para cada um. Assim, os parâmetros injetados em cada layout atendem às necessidades específicas dele, o que deixa a aplicação mais flexível e fácil de manter."
 
 #. type: Plain text

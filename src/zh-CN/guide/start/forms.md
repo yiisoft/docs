@@ -24,7 +24,8 @@ make composer require yiisoft/form-model
 
 ## Creating a form
 
-将从用户处请求的数据将由如下所示的 `Form` 类表示，并保存在文件 `/src/Web/Echo/Form.php` 中：
+Define a `Form` class to represent the data you request from the user.  Save
+the following class in `/src/Web/Echo/Form.php`.
 
 ```php
 <?php
@@ -174,7 +175,7 @@ for the rule/handler structure.
 
 ## Validating several fields together
 
-Property attributes are enough when each field can be validated
+Property attributes suffice when you can validate each field
 independently. When a rule depends on several fields, put a `Callback` rule
 on the form model class and attach an error to the field that should display
 it.
@@ -247,12 +248,13 @@ final class ReportFilterForm extends FormModel
 The class-level `Callback` receives the whole object as `$value`, but using
 `$this` is usually clearer in a form model method. Returning an empty
 `Result` means the cross-field rule passed. The third argument of
-`addError()` is the value path; `['dateFrom']` makes the error appear on the
-`dateFrom` field when rendering the form.
+`addError()` is the value path. The path `['dateFrom']` makes the error
+appear on the `dateFrom` field when rendering the form.
 
 ## Using the form 
 
-现在您有了一个表单，在“[打招呼](hello.md)”中的操作中使用它。
+Now that you have a form, use it in your action from [Saying
+Hello](hello.md).
 
 以下是 `/src/Web/Echo/Action.php` 中的最终结果：
 
@@ -364,10 +366,13 @@ $htmlForm = Html::form()
 ],
 ```
 
-模板将 CSRF 令牌值渲染为隐藏输入，以确保请求来自表单页面而非其他网站。它将与 POST 表单数据一起提交。省略它将导致 [HTTP 响应码
-422](https://tools.ietf.org/html/rfc4918#section-11.2)。
+The template renders the CSRF token value as a hidden input to ensure that
+the request originates from the form page and not from another website. The
+browser submits it with the POST form data. Omitting it would result in
+[HTTP response code 422](https://tools.ietf.org/html/rfc4918#section-11.2).
 
-您使用 `Field::text()` 输出“message”字段，它会负责填充值、转义、渲染字段标签和验证错误。
+You use `Field::text()` to render the "message" field. It fills in the
+value, escapes it, and renders the label and validation errors.
 
 现在，如果您提交空消息，将会收到验证错误：“要回显的消息必须至少包含 2 个字符。”
 
@@ -379,11 +384,15 @@ $htmlForm = Html::form()
 http://localhost:8080/say
 ```
 
-您将看到一个包含表单输入字段和标签的页面，标签指示要输入什么数据。此外，表单有一个标有“Say”的“提交”按钮。如果您不输入任何内容就点击“提交”按钮，将看到该字段是必填的。如果您输入单个字符，表单会在有问题的输入字段旁边显示错误消息。
+The form has an input field, a label that tells you what to enter, and a
+submit button labeled **Say**.  If you select **Say** with the field empty,
+the form tells you that the field is required.  If you enter a single
+character, the form displays an error message next to the field.
 
 ![表单验证错误](/images/guide/start/form-error.png)
 
-在您输入有效消息并点击“提交”按钮后，页面将回显您输入的数据。
+After you enter a valid message and select **Say**, the page displays your
+message.
 
 ![表单成功消息](/images/guide/start/form-success.png)
 
@@ -393,4 +402,5 @@ http://localhost:8080/say
 
 您还学习了如何从用户获取数据以及如何在浏览器中显示数据。这是开发应用程序时可能花费大量时间的任务，但 Yii 提供了强大的小部件来使这项任务变得容易。
 
-在下一节中，您将学习如何使用数据库，这在几乎每个应用程序中都是必需的。
+In the next section, you will learn how to work with databases. Nearly every
+application needs one.

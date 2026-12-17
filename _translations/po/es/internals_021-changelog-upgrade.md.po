@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 08:02+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,29 +17,29 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. type: Title #
-#: ../src/en/internals/021-changelog-upgrade.md
+#: ../src/internals/021-changelog-upgrade.md
 #, no-wrap
 msgid "021 — Changelog and upgrade"
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/021-changelog-upgrade.md
+#: ../src/internals/021-changelog-upgrade.md
 msgid "For all released packages, we've a detailed changelog and upgrade guide."
 msgstr ""
 
 #. type: Title ##
-#: ../src/en/internals/021-changelog-upgrade.md
+#: ../src/internals/021-changelog-upgrade.md
 #, no-wrap
 msgid "Changelog"
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/021-changelog-upgrade.md
-msgid "Changelog is written for each version released. The file name is `CHANGELOG.md`. The format is the following:"
+#: ../src/internals/021-changelog-upgrade.md
+msgid "Write a changelog entry for each release in `CHANGELOG.md`. Use the following format."
 msgstr ""
 
 #. type: Fenced code block (markdown)
-#: ../src/en/internals/021-changelog-upgrade.md
+#: ../src/internals/021-changelog-upgrade.md
 #, no-wrap
 msgid ""
 "# My package Change Log\n"
@@ -58,58 +58,58 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/021-changelog-upgrade.md
-msgid "There \"My package\" is the name of the package, `1.0.1` is the version released followed by release date.  For each version, there are a number of lines listing the changes.  \"Bug\" refers to a change type.  The following types are used:"
+#: ../src/internals/021-changelog-upgrade.md
+msgid "In this example, `My package` is the package name. The release date follows the version number `1.0.1`.  For each version, there are a number of lines listing the changes.  \"Bug\" refers to a change type.  Use the following change types."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/021-changelog-upgrade.md
+#: ../src/internals/021-changelog-upgrade.md
 msgid "New — New features."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/021-changelog-upgrade.md
+#: ../src/internals/021-changelog-upgrade.md
 msgid "Chg — General changes."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/021-changelog-upgrade.md
+#: ../src/internals/021-changelog-upgrade.md
 msgid "Enh — Existing feature enhancements."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/021-changelog-upgrade.md
+#: ../src/internals/021-changelog-upgrade.md
 msgid "Bug — Bug fixes."
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/021-changelog-upgrade.md
-msgid "In the changelog file lines should be ordered as New, Chg, Enh, Bug."
+#: ../src/internals/021-changelog-upgrade.md
+msgid "List changes in the changelog in this order — New, Chg, Enh, Bug."
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/021-changelog-upgrade.md
-msgid "\"#42\" above is the number of issue or pull requests corresponding to the change. \"author1\" is the GitHub nickname of the code author. \"author2\" is an additional author. An author's nickname MUST be prefixed with `@`."
+#: ../src/internals/021-changelog-upgrade.md
+msgid "\"#42\" above is the number of issue or pull requests corresponding to the change. \"author1\" is the GitHub nickname of the code author. \"author2\" is an additional author. You MUST prefix each author's nickname with `@`."
 msgstr ""
 
 #. type: Title ##
-#: ../src/en/internals/021-changelog-upgrade.md
+#: ../src/internals/021-changelog-upgrade.md
 #, no-wrap
 msgid "Upgrade"
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/021-changelog-upgrade.md
-msgid "Upgrade guide is created when there is a new major version that isn't compatible with the previous one.  It describes steps necessary to upgrade application code."
+#: ../src/internals/021-changelog-upgrade.md
+msgid "Create an upgrade guide for each new major version that breaks compatibility with the previous version.  It describes steps necessary to upgrade application code."
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/021-changelog-upgrade.md
+#: ../src/internals/021-changelog-upgrade.md
 msgid "The file name is `UPGRADE.md`. The format is the following:"
 msgstr ""
 
 #. type: Fenced code block (markdown)
-#: ../src/en/internals/021-changelog-upgrade.md
+#: ../src/internals/021-changelog-upgrade.md
 #, no-wrap
 msgid ""
 "# Upgrading Instructions for my package\n"

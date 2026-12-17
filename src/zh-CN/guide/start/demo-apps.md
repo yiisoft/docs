@@ -9,7 +9,10 @@
 
 **[Demo Diary](https://github.com/yiisoft/demo-diary) — 垂直切片架构**
 
-这是一个采用垂直切片架构模式构建的日记应用程序。在这种方式中，每个功能从头到尾完整实现，而不是按水平层拆分，从而更易于独立添加或修改功能。
+A diary application built using the vertical slices architecture pattern.
+Each vertical slice groups the code for a feature from end to end. This
+keeps the feature in one place instead of spreading it across horizontal
+layers and makes it easier to add or change features independently.
 
 **[Demo Summarizer](https://github.com/yiisoft/demo-summarizer) — Large language model (LLM) document summarizer**
 

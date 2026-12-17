@@ -5,10 +5,9 @@ process. An application (either Web application or console application) has
 a single entry script. End users make requests to entry scripts which
 instantiate application instances and forward the requests to them.
 
-Entry scripts for Web applications must be stored under Web-accessible
-directories so that they can be accessed by end users. They're often named
-as `index.php`, but can also use any other names, provided Web servers can
-locate them.
+Put web application entry scripts in web-accessible directories so users can
+reach them.  The usual file name is `index.php`, but you can choose another
+name if the web server can locate the script.
 
 Entry script for console application is `./yii`.
 
@@ -107,8 +106,8 @@ try {
 
 ## Alternative runtimes
 
-For alternative runtimes such as FrankenPHP, Rapira, RoadRunner, or Swoole,
-special entry scripts should be used. See:
+Use the appropriate entry script for alternative runtimes such as
+FrankenPHP, Rapira, RoadRunner, or Swoole.
 
 - [Using Yii with FrankenPHP](../tutorial/using-yii-with-frankenphp.md)
 - [Using Yii with Rapira](../tutorial/using-yii-with-rapira.md)

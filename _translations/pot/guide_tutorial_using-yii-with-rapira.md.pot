@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-07 20:23+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -58,7 +58,6 @@ msgstr ""
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
 #: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-#: ../src/guide/tutorial/using-yii-with-swoole.md
 #, no-wrap
 msgid "Starting a server"
 msgstr ""
@@ -100,8 +99,7 @@ msgid ""
 "The runner requires PHP 8.4–8.5. Install the Rapira binary following the "
 "[Rapira installation instructions](https://rapira.rs/docs/intro/"
 "installation), using a PHP version supported by the runner.  The Composer "
-"packages provide the Yii integration; the server binary must be installed "
-"separately."
+"packages provide the Yii integration. Install the server binary separately."
 msgstr ""
 
 #. type: Plain text
@@ -181,7 +179,7 @@ msgstr ""
 msgid ""
 "The runner creates the container, starts the application, converts incoming "
 "requests to PSR-7 requests, and emits responses. It detects the Rapira "
-"execution mode, so the same entry script can be used with all three modes."
+"execution mode, so you can use the same entry script in all three modes."
 msgstr ""
 
 #. type: Plain text
@@ -240,7 +238,7 @@ msgstr ""
 #: ../src/guide/tutorial/using-yii-with-rapira.md
 msgid ""
 "Set `mode` in the `[http.pool]` section of `rapira.toml` to choose how "
-"requests are processed:"
+"Rapira processes requests."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -252,7 +250,7 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/guide/tutorial/using-yii-with-rapira.md
 msgid ""
-"`worker` keeps the application in memory and receives requests through PHP's "
+"`worker` keeps the application in memory and receives requests through PHP "
 "SAPI superglobals."
 msgstr ""
 
@@ -284,7 +282,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-rapira.md
 msgid ""
-"The `max_requests` setting limits how long a worker lives; it does not "
+"The `max_requests` setting limits how long a worker lives. It does not "
 "replace resetting request-specific state."
 msgstr ""
 

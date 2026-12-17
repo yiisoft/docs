@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-02 22:29+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-06-02 22:29+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,37 +16,49 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Fenced code block (sh)
-#: ../src/cookbook/using-yii-in-third-party-apps.md ../src/guide/structure/designing-packages.md ../src/guide/structure/module.md ../src/guide/structure/package.md ../src/guide/tutorial/i18n.md
+#: ../src/cookbook/custom-migration-template.md
+#: ../src/cookbook/using-yii-in-third-party-apps.md
+#: ../src/guide/structure/designing-packages.md
+#: ../src/guide/structure/module.md ../src/guide/structure/package.md
+#: ../src/guide/tutorial/i18n.md
 #, no-wrap
 msgid "composer yii-config-rebuild\n"
 msgstr "composer yii-config-rebuild\n"
 
 #. type: Title ##
-#: ../src/guide/concept/configuration.md ../src/guide/structure/designing-packages.md ../src/guide/structure/module.md
+#: ../src/guide/concept/configuration.md
+#: ../src/guide/structure/designing-packages.md
+#: ../src/guide/structure/module.md
 #, no-wrap
 msgid "Routes"
 msgstr "Rotas"
 
 #. type: Title ##
-#: ../src/guide/concept/configuration.md ../src/guide/concept/events.md ../src/guide/structure/designing-packages.md ../src/internals/022-config-groups.md
+#: ../src/guide/concept/configuration.md ../src/guide/concept/events.md
+#: ../src/guide/structure/designing-packages.md
+#: ../src/internals/022-config-groups.md
 #, no-wrap
 msgid "Events"
 msgstr "Eventos"
 
 #. type: Title ##
-#: ../src/guide/concept/configuration.md ../src/guide/structure/designing-packages.md ../src/internals/022-config-groups.md
+#: ../src/guide/concept/configuration.md
+#: ../src/guide/structure/designing-packages.md
+#: ../src/internals/022-config-groups.md
 #, no-wrap
 msgid "Parameters"
 msgstr "Parâmetros"
 
 #. type: Title ##
-#: ../src/guide/databases/db-migrations.md ../src/guide/structure/designing-packages.md
+#: ../src/guide/databases/db-migrations.md
+#: ../src/guide/structure/designing-packages.md
 #, no-wrap
 msgid "Migrations"
 msgstr "Migrations"
 
 #. type: Title ##
-#: ../src/guide/intro/upgrade-from-v2.md ../src/guide/structure/designing-packages.md
+#: ../src/guide/intro/upgrade-from-v2.md
+#: ../src/guide/structure/designing-packages.md
 #, no-wrap
 msgid "Console commands"
 msgstr "Comandos de console"
@@ -119,7 +131,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/designing-packages.md
-msgid "Use stable dependency constraints for stable releases. Avoid using `yiisoft` as your vendor name because it is reserved for Yii packages."
+#, fuzzy
+#| msgid "Use stable dependency constraints for stable releases. Avoid using `yiisoft` as your vendor name because it is reserved for Yii packages."
+msgid "Use stable dependency constraints for stable releases. The Yii team reserves the vendor name `yiisoft` for Yii packages. Choose a different vendor name for your package."
 msgstr "Use restrições de dependência estáveis em releases estáveis. Evite usar `yiisoft` como nome de vendor, porque ele é reservado para os pacotes do Yii."
 
 #. type: Plain text
@@ -916,7 +930,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/designing-packages.md
-msgid "Themes replace view paths according to a path map. Document which application view paths your theme replaces and which asset URL must be published or exposed by the application."
+#, fuzzy
+#| msgid "Themes replace view paths according to a path map. Document which application view paths your theme replaces and which asset URL must be published or exposed by the application."
+msgid "Themes replace view paths according to a path map. Document which application view paths your theme replaces and which asset URL the application must publish or expose."
 msgstr "Os temas substituem caminhos de views de acordo com um mapa de caminhos. Documente quais caminhos de views da aplicação o seu tema substitui e qual URL de assets a aplicação precisa publicar ou expor."
 
 #. type: Plain text
@@ -1004,7 +1020,9 @@ msgstr "Coloque integrações opcionais em arquivos de configuração ou provide
 
 #. type: Bullet: '- '
 #: ../src/guide/structure/designing-packages.md
-msgid "Test the package inside a minimal Yii application so the config plugin, DI container, routes, console commands, migrations, translations, and assets are exercised together."
+#, fuzzy
+#| msgid "Test the package inside a minimal Yii application so the config plugin, DI container, routes, console commands, migrations, translations, and assets are exercised together."
+msgid "Test the package inside a minimal Yii application to exercise the config plugin, DI container, routes, console commands, migrations, translations, and assets together."
 msgstr "Teste o pacote dentro de uma aplicação Yii mínima, para que o plugin de configuração, o container de DI, as rotas, os comandos de console, as migrations, as traduções e os assets sejam exercitados juntos."
 
 #. type: Plain text
@@ -1030,5 +1048,7 @@ msgstr "Antes de criar a tag de um release, teste o pacote isoladamente e dentro
 
 #. type: Plain text
 #: ../src/guide/structure/designing-packages.md
-msgid "Use [semantic versioning](https://semver.org) for public releases. After the first release, do not edit migrations that users may already have applied; add new migrations instead."
+#, fuzzy
+#| msgid "Use [semantic versioning](https://semver.org) for public releases. After the first release, do not edit migrations that users may already have applied; add new migrations instead."
+msgid "Use [semantic versioning](https://semver.org) for public releases. After the first release, do not edit migrations that users may already have applied. Add new migrations instead."
 msgstr "Use [versionamento semântico](https://semver.org) nos releases públicos. Depois do primeiro release, não edite migrations que os usuários talvez já tenham aplicado; adicione novas migrations."

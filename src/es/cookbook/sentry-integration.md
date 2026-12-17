@@ -5,7 +5,7 @@
 [Sentry](https://sentry.io/) is a tool for monitoring and debugging application stability and performance.
 Sentry gives you access to the events that you send there from your application.
 
-Most often, Sentry is used for monitoring errors (exceptions).  You can
+Developers most often use Sentry to monitor errors (exceptions).  You can
 enrich errors with context to better understand the problem: - Request
 arguments - Tags for grouping exceptions - Environment state: environment
 variables, application state, and other global attributes
@@ -44,12 +44,13 @@ composer require php-http/httplug php-http/guzzle7-adapter --prefer-dist
 
 Next, configure the application.
 
-First, register at [Sentry](https://sentry.io) and create a project.
+Sign up for [Sentry](https://sentry.io) and create a project.
 
 Then, in the project settings on the “General Settings” tab, find the
 “Security Token” field and copy its value.
 
-Now put this token into the package configuration. By default, the config is located at `config/packages/yiisoft/yii-sentry/config/params.php`.
+Add this token to the package configuration. The default configuration file is
+`config/packages/yiisoft/yii-sentry/config/params.php`.
 Set the copied token as the value of the array element at `yiisoft/yii-sentry` => `options` => `dsn`. Example:
 
 ```diff
@@ -89,7 +90,7 @@ return [
 
 ### Web
 
-Sentry support for `web` is implemented as middleware.
+Sentry uses middleware to support `web`.
 
 That means you only need to add `SentryMiddleware` to the global middleware
 list in `config/web/application.php`:

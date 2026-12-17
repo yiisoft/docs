@@ -3,8 +3,9 @@
 Yii 通过 [yiisoft/mailer](https://github.com/yiisoft/mailer)
 包简化了电子邮件的编写与发送。该包提供了内容组织功能和基本的邮件发送接口。默认情况下，包内置了一个文件邮件发送器，它将邮件内容写入文件而非实际发送，在应用程序开发初期非常实用。
 
-要发送真实的电子邮件，可以使用 [Symfony Mailer](https://github.com/yiisoft/mailer-symfony)
-实现，以下示例均基于此实现。
+To send emails, you can use the [Symfony
+Mailer](https://github.com/yiisoft/mailer-symfony) implementation.  The
+following examples use this implementation.
 
 ## 配置邮件发送器
 
@@ -138,12 +139,14 @@ Mailed by Yii
 
 - `withCharset()` - 返回指定字符集的新实例。
 - `withFrom()` - 返回指定发件人邮箱地址的新实例。
-- `withTo()` - 返回指定收件人邮箱地址的新实例。
-- `withReplyTo()` - 返回指定回复地址的新实例。
+- `withTo()` - Returns a new instance with the specified email addresses for
+  one or more recipients.
+- `withReplyTo()` - Returns a new instance with the specified `Reply-To`
+  address.
 - `withCc()` - 返回指定抄送地址的新实例。
 - `withBcc()` - 返回指定密送地址的新实例。
 - `withSubject()` - 返回指定邮件主题的新实例。
-- `withDate()` - 返回指定发送日期的新实例。
+- `withDate()` - Returns a new instance with the specified send date.
 - `withPriority()` - 返回指定优先级的新实例。
 - `withReturnPath()` - 返回指定退信地址的新实例。
 - `withSender()` - 返回指定实际发件人邮箱地址的新实例。
@@ -163,12 +166,13 @@ Mailed by Yii
 
 - `getCharset()` - 返回消息的字符集。
 - `getFrom()` - 返回发件人邮箱地址。
-- `getTo()` - 返回收件人邮箱地址。
-- `getReplyTo()` - 返回回复地址。
+- `getTo()` - Returns the email addresses of the recipients of this message.
+- `getReplyTo()` - Returns the `Reply-To` address of this message.
 - `getCc()` - 返回抄送地址。
 - `getBcc()` - 返回密送地址。
 - `getSubject()` - 返回邮件主题。
-- `getDate()` - 返回消息发送日期，若未设置则返回 null。
+- `getDate()` - Returns the send date of the message, or `null` if you
+  haven't set it.
 - `getPriority()` - 返回消息优先级。
 - `getReturnPath()` - 返回退信地址。
 - `getSender()` - 返回实际发件人邮箱地址。
@@ -217,10 +221,12 @@ return new \Yiisoft\Mailer\Message(
         );
 ```
 
-在视图或布局模板中，可以通过 CID 引用嵌入的图片：
+In your view or layout template, reference the embedded image by its CID.
+For a logo that identifies the sender, use the sender's name as the
+alternative text.
 
 ```php
-<img src="<?= $logoCid; ?>">
+<img alt="Example Company" src="<?= $logoCid; ?>">
 ```
 
 ## 发送消息

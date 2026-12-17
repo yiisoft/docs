@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-02 22:29+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-09 11:15+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,6 +17,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. type: Fenced code block (sh)
+#: ../src/cookbook/custom-migration-template.md
 #: ../src/cookbook/using-yii-in-third-party-apps.md
 #: ../src/guide/structure/designing-packages.md
 #: ../src/guide/structure/module.md ../src/guide/structure/package.md
@@ -98,7 +99,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/i18n.md
-msgid "The examples use ICU message formatting for plural forms. Make sure the PHP `intl` extension is enabled. For simple placeholders only, use `Yiisoft\\Translator\\SimpleMessageFormatter` in the configuration below."
+msgid "The examples use ICU message formatting for plural forms. Enable the PHP `intl` extension. For simple placeholders only, use `Yiisoft\\Translator\\SimpleMessageFormatter` in the configuration below."
 msgstr ""
 
 #. type: Title ##
@@ -156,7 +157,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/i18n.md
-msgid "`locale` is the default translation locale. `fallbackLocale` is used when a translation is missing for the current locale. `defaultCategory` is the category used when a call to `translate()` does not specify one."
+msgid "`locale` sets the default translation locale. The translator can use `fallbackLocale` if the current locale lacks a translation. If you omit the category in a call to `translate()`, the translator uses `defaultCategory`."
 msgstr ""
 
 #. type: Title ##
@@ -470,7 +471,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/i18n.md
-msgid "Use the same approach when locale is stored in a session, a cookie, a user profile, or a route parameter."
+msgid "Use the same approach if you store the locale in a session, a cookie, a user profile, or a route parameter."
 msgstr ""
 
 #. type: Plain text
@@ -509,7 +510,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/i18n.md
-msgid "`yiisoft/view` looks for localized files in a locale subdirectory next to the original view file. For example, when `src/Web/HomePage/template.php` is rendered with locale `de-DE`, Yii checks:"
+msgid "`yiisoft/view` looks for localized files in a locale subdirectory next to the original view file. For example, when you render `src/Web/HomePage/template.php` with locale `de-DE`, Yii checks:"
 msgstr ""
 
 #. type: Bullet: '1. '
@@ -548,7 +549,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/i18n.md
-msgid "When the locale is set on `WebView` in middleware, the same locale is applied to views rendered by `WebViewRenderer`."
+msgid "When middleware sets the locale on `WebView`, `WebViewRenderer` uses the same locale for the views it renders."
 msgstr ""
 
 #. type: Title ##
@@ -722,7 +723,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/i18n.md
-msgid "The message files are stored as:"
+msgid "Store the message files in the following locations."
 msgstr ""
 
 #. type: Fenced code block

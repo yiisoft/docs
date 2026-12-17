@@ -2,7 +2,8 @@
 
 代码审查对项目的成功至关重要，与贡献代码同样重要。
 
-审查通过 GitHub pull request 处理。当请求准备好审查时，会添加“status: code review”标签。
+We review changes in GitHub pull requests. When a pull request is ready for
+review, it gets the "status: code review" label.
 
 [需要审查的 pull request
 完整列表](https://github.com/search?q=org%3Ayiisoft+label%3A"status%3Acode+review"&state=open&type=Issues)
@@ -14,7 +15,7 @@
 - pull request 整体上是否合理？
 - 使用 pull request 中的代码运行测试和/或应用程序。这些是否正常？
 - 阅读 pull request 中的所有代码行。
-- 能否做得更简单？
+- Is there a simpler way to do this?
 - 是否存在安全问题？
 - 是否存在性能问题？
 - 留下评论时，要有礼貌。

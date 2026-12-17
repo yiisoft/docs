@@ -13,11 +13,10 @@ responsabilidades entre las capas de dominio, aplicación e infraestructura.
 
 **[Demo Diary](https://github.com/yiisoft/demo-diary) — Arquitectura de porciones verticales**
 
-Una aplicación de diario creada con el patrón de arquitectura de porciones
-verticales (vertical slices). En este enfoque, cada funcionalidad se
-implementa de extremo a extremo en lugar de repartirse entre capas
-horizontales, lo que facilita añadir o modificar funcionalidades de forma
-independiente.
+A diary application built using the vertical slices architecture pattern.
+Each vertical slice groups the code for a feature from end to end. This
+keeps the feature in one place instead of spreading it across horizontal
+layers and makes it easier to add or change features independently.
 
 **[Demo Summarizer](https://github.com/yiisoft/demo-summarizer) — Resumidor de documentos con un modelo de lenguaje de gran tamaño (LLM)**
 

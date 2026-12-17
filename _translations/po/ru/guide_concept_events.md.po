@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-09-04 11:19+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "Events allow you to run custom code at certain execution points without changing the code that emits the event.  You attach a custom code called a listener to an event. When the event is dispatched, the listener is executed."
+msgid "Events allow you to run custom code at certain execution points without changing the code that emits the event.  You attach custom code called a listener to an event. When you dispatch the event, the dispatcher calls the listener."
 msgstr ""
 
 #. type: Plain text
@@ -36,7 +36,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "A cleaner flow is to dispatch a `UserSignedUp` event from `SignupService`. The welcome email sender and the avatar processor listen to this event. Additional signup-related work can be added by registering another listener."
+msgid "A cleaner flow is to dispatch a `UserSignedUp` event from `SignupService`. The welcome email sender and the avatar processor listen to this event. To handle more work during signup, register another listener."
 msgstr ""
 
 #. type: Plain text
@@ -210,12 +210,12 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "The listener may be a closure, a callable array, an invokable object, an invokable class name, or a DI alias.  For closure and callable array listeners, parameters after the first event parameter are resolved from the DI container.  Invokable class names are instantiated by the container."
+msgid "The listener may be a closure, a callable array, an invokable object, an invokable class name, or a DI alias."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "Dependencies are resolved when the event is dispatched."
+msgid "Yii resolves listener dependencies at dispatch time.  For closures and callable arrays, Yii passes the event as the first argument.  The injector resolves the remaining parameters using the DI container.  For invokable class names, the container provides an instance of the class."
 msgstr ""
 
 #. type: Title ##
@@ -263,7 +263,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "When several listeners are configured for the same event, they are called in the order they are listed in the config.  If an event implements `Psr\\EventDispatcher\\StoppableEventInterface`, the dispatcher checks `isPropagationStopped()` before calling the next listener. When it returns `true`, the dispatcher stops processing the event."
+msgid "If you configure several listeners for one event, the dispatcher calls them in configuration order.  If an event implements `Psr\\EventDispatcher\\StoppableEventInterface`, the dispatcher checks `isPropagationStopped()` before calling the next listener. When it returns `true`, the dispatcher stops processing the event."
 msgstr ""
 
 #. type: Plain text
@@ -279,7 +279,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/events.md
-msgid "Events don't have names or wildcard matching. Event class names, interfaces, and inheritance can be used when one listener should handle several related events:"
+msgid "Events don't have names or wildcard matching. To handle several related events with one listener, use event class names, interfaces, and inheritance."
 msgstr ""
 
 #. type: Fenced code block (php)

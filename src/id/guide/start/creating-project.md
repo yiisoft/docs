@@ -6,7 +6,7 @@ dev server with everything installed locally.
 
 > [!NOTE]
 > If you want to use another web server,
-> see ["Configuring web servers"](../../cookbook/configuring-webservers/general.md).
+> see [Configuring web servers](../../cookbook/configuring-webservers/general.md).
 
 We recommend starting with a project template that's a minimal working Yii
 project implementing some basic features.  It can serve as a good starting

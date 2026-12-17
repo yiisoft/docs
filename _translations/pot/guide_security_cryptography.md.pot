@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-09-04 08:34+0500\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,111 +17,109 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid "Cryptography"
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid "In this section, we'll review the following security aspects:"
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid "Generating random data"
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid "Encryption and Decryption"
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid "Confirming Data Integrity"
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid "To use these features, you need to install `yiisoft/security` package:"
 msgstr ""
 
 #. type: Fenced code block
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid "composer install yiisoft/security\n"
 msgstr ""
 
 #. type: Title ##
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid "Generating pseudorandom data"
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid ""
-"Pseudorandom data are useful in many situations. For example, when resetting "
-"a password via email, you need to generate a token, save it to the database, "
-"and send it via email to the end user, which in turn will allow them to "
-"prove ownership of that account. It's important that this token be unique "
-"and hard to guess, else there is a possibility that an attacker can predict "
-"the token's value and reset the user's password."
+"Pseudorandom data are useful in many situations. For example, to reset a "
+"password by email, generate a token, save it in the database, and email it "
+"to the user. The token lets the user prove ownership of the account.  Choose "
+"a unique token that's hard to guess. Otherwise, an attacker could predict "
+"its value and reset the user's password."
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid ""
 "`\\Yiisoft\\Security\\Random` makes generating pseudorandom data simple:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid "$key = \\Yiisoft\\Security\\Random::string(42);\n"
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid ""
 "The code above would give you a random string consisting of 42 characters."
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid "If you need bytes or integers, use PHP functions directly:"
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid "`random_bytes()` for bytes. Note that the output may not be ASCII."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid "`random_int()` for integers."
 msgstr ""
 
 #. type: Title ##
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid "Encryption and decryption"
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid ""
-"Yii provides convenient helper functions to encrypt/decrypt data using a "
-"secret key.  The data is passed through the encryption function so that only "
-"the person who has the secret key will be able to decrypt it.  For example, "
-"you need to store some information in your database, but you need to make "
-"sure only the user who has the secret key can view it (even if one "
-"compromises the application database):"
+"Yii provides convenient helper functions to encrypt and decrypt data using a "
+"secret key.  The encryption function protects the data so that only someone "
+"with the secret key can decrypt it.  For example, suppose you want to store "
+"information in a database.  Only the user with the secret key should be able "
+"to read it, even if someone compromises the database."
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid ""
 "$encryptedData = (new \\Yiisoft\\Security\\Crypt())->encryptByPassword($data, $password);\n"
@@ -131,12 +129,12 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid "Decrypting it:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid ""
 "// collect encrypted data from a database or another storage\n"
@@ -146,12 +144,12 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid "You could use a key instead of a password:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid ""
 "$encryptedData = (new \\Yiisoft\\Security\\Crypt())->encryptByKey($data, $key);\n"
@@ -161,7 +159,7 @@ msgid ""
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid ""
 "// collect encrypted data from a database or another storage\n"
@@ -171,28 +169,28 @@ msgid ""
 msgstr ""
 
 #. type: Title ##
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid "Confirming data integrity"
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid ""
-"There are situations in which you need to verify that your data hasn't been "
-"tampered with by a third party or even corrupted in some way. Yii provides a "
-"way to confirm data integrity by MAC signing."
+"You may need to check whether a third party has tampered with your data or "
+"whether corruption has occurred.  Yii provides MAC signing to verify data "
+"integrity."
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid ""
 "The `$key` should be present at both sending and receiving sides. On the "
 "sending side:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid ""
 "$signedMessage = (new \\Yiisoft\\Security\\Mac())->sign($message, $key);\n"
@@ -201,12 +199,12 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid "On the receiving side:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid ""
 "$signedMessage = receiveMessage($signedMessage);\n"
@@ -219,37 +217,36 @@ msgid ""
 msgstr ""
 
 #. type: Title ##
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid "Masking token length"
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid ""
-"Masking a token helps to mitigate a BREACH attack by randomizing how the "
-"token outputted on each request.  A random mask is applied to the token, "
-"making the string always unique."
+"Masking helps mitigate BREACH attacks. A random mask gives the token a "
+"unique representation on each request."
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid "To mask a token:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid "$maskedToken = \\Yiisoft\\Security\\TokenMask::apply($token);\n"
 msgstr ""
 
 #. type: Plain text
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 msgid "To get the original value from the masked one:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/security/cryptography.md
+#: ../src/guide/security/cryptography.md
 #, no-wrap
 msgid "$token = \\Yiisoft\\Security\\TokenMask::remove($maskedToken);\n"
 msgstr ""

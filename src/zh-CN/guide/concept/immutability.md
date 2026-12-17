@@ -1,7 +1,10 @@
 # 不可变性
 
-不可变性是指对象在创建后其状态不能被改变。您不能修改一个已有实例，而是创建一个包含所需更改的新实例。这种方式常用于值对象，如 Money、ID 和
-DTO。它有助于避免意外的副作用：方法不能静默修改共享状态，从而使代码更易于理解。
+An immutable object's state cannot change after creation.  Instead of
+modifying an instance, you create a new instance with the desired changes.
+This approach is common for value objects such as Money, IDs, and DTOs. It
+helps to avoid accidental side effects: methods cannot silently change
+shared state, which makes code easier to reason about.
 
 ## 可变对象的陷阱（我们要避免的）
 
@@ -96,19 +99,23 @@ $discounted = $price->withAmount(800);
 // $price is still 1000 USD, $discounted is 800 USD
 ```
 
-- 将类标记为 `final` 以防止子类修改状态；也可以谨慎地设计以支持扩展。
+- We mark the class `final` to prevent subclass mutations. Alternatively,
+  design for extension carefully.
 - 在构造函数和 `with*` 方法中进行验证，确保每个实例始终处于有效状态。
 
 > [!TIP]
-> 如果您定义的是简单的 DTO，可以使用现代 PHP 的 `readonly` 关键字并将属性设为 `public`。`readonly` 关键字
-> 可确保属性在对象创建后无法被修改。
+> For a simple DTO, you can use the `readonly` keyword in modern PHP and leave properties `public`.
+> With `readonly`, you cannot modify the properties after you create the object.
 
 ## 使用 clone（以及为何开销低）
 
-PHP 的 clone 对对象执行浅拷贝。对于只包含标量或其他不可变对象的不可变值对象，浅拷贝已经足够且速度很快。在现代 PHP
-中，克隆小型值对象在时间和内存方面的开销都很低。
+In PHP, `clone` makes a shallow copy of an object. A shallow copy is
+sufficient for immutable value objects that contain only scalars or other
+immutable objects. In modern PHP, cloning small value objects takes little
+time and memory.
 
-如果对象持有也需要复制的可变子对象，请实现 `__clone` 来对其进行深拷贝：
+If you also need to copy mutable objects inside your object, implement
+`__clone` to deep-clone them.
 
 ```php
 final class Order
@@ -140,6 +147,7 @@ final class Order
 ## 使用风格
 
 - 一次性构建值对象并传递使用。如需更改，使用返回新实例的 `with*` 方法。
-- 不可变对象内部优先使用标量或不可变字段；如果某个字段可能发生变化，请将其隔离，并在需要时在 `__clone` 中对其进行深拷贝。
+- Prefer scalar or immutable fields inside immutable objects. If a field can
+  mutate, isolate it and make a deep copy in `__clone` when needed.
 
 不可变性与 Yii 对可预测、无副作用代码的偏好高度契合，能使服务、缓存和配置更加健壮。

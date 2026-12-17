@@ -2,120 +2,113 @@
 
 ## action
 
-Action é um callable, uma classe ou um método de classe que trata uma rota
-correspondida e retorna uma resposta.  Leia mais em
-["Actions"](structure/action.md).
+Action is a callable, class, or class method that handles a matched route
+and returns a response.  Read more in [Actions](structure/action.md).
 
 ## alias
 
-Alias é uma string usada pelo Yii para se referir a uma classe ou a um
-diretório, como `@app/vendor`.  Leia mais em
-["Aliases"](concept/aliases.md).
+Alias is a string used by Yii to refer to the class or directory such as
+`@app/vendor`.  Read more in [Aliases](concept/aliases.md).
 
 ## aplicação
 
-A aplicação é um objeto que inicializa, trata uma requisição passando pelos
-middlewares configurados e encerra.  Leia mais em
-["Aplicação"](structure/application.md).
+Application is an object that starts up, handles a request through
+configured middleware, and shuts down.  Read more in
+[Application](structure/application.md).
 
 ## asset
 
-Asset é um arquivo de recurso. Normalmente contém código JavaScript ou CSS,
-mas pode ser qualquer conteúdo estático acessado via HTTP.  Leia mais em
-["Assets"](views/asset.md).
+Asset refers to a resource file. Typically, it contains JavaScript or CSS
+code but can be any static content accessed via HTTP.  Read more in
+[Assets](views/asset.md).
 
 ## asset bundle
 
-Asset bundle é uma classe PHP que declara um grupo de arquivos CSS,
-JavaScript, imagens ou fontes que devem ser publicados e registrados
-juntos.  Leia mais em ["Asset bundles"](views/asset.md#asset-bundles).
+An asset bundle is a PHP class that declares a group of CSS, JavaScript,
+image, or font files that you should publish and register together.  Read
+more in [Asset Bundles](views/asset.md#asset-bundles).
 
 ## autenticação
 
-Autenticação é o processo de determinar a identidade do usuário atual.  Leia
-mais em ["Autenticação"](security/authentication.md).
+Authentication is the process of determining the identity of the current
+user.  Read more in [Authentication](security/authentication.md).
 
 ## autorização
 
-Autorização é o processo de verificar se um usuário autenticado ou anônimo
-tem permissão para realizar uma ação.  Leia mais em
-["Autorização"](security/authorization.md).
+Authorization checks whether an authenticated or anonymous user has
+permission to perform an action.  Read more in
+[Authorization](security/authorization.md).
 
 ## autoloading
 
-Autoloading é o processo de carregar classes PHP automaticamente quando elas
-são usadas pela primeira vez.  Leia mais em ["Autoloading de
-classes"](concept/autoloading.md).
+Autoloading is the process of loading PHP classes automatically when they
+are first used.  Read more in [Class autoloading](concept/autoloading.md).
 
 # B
 
 ## bootstrap
 
-Bootstrap é o código de inicialização da aplicação que prepara serviços,
-configuração e estado de execução antes do tratamento da requisição.  Leia
-mais em ["Configuração"](concept/configuration.md).
+Bootstrap is application startup code that prepares services, configuration,
+and runtime state before request handling.  Read more in
+[Configuration](concept/configuration.md).
 
 # C
 
 ## configuração
 
-Configuração pode se referir tanto ao processo de definir propriedades de um
-objeto quanto a um arquivo de configuração que guarda definições para um
-objeto ou uma classe de objetos.  Leia mais em
-["Configuração"](concept/configuration.md).
+Configuration may refer either to the process of setting properties of an
+object or to a configuration file that stores settings for an object, or a
+class of objects.  Read more in [Configuration](concept/configuration.md).
 
 ## container
 
-Container é um objeto que cria serviços, resolve suas dependências e retorna
-instâncias configuradas.  Leia mais em ["Container de
-DI"](concept/di-container.md#container-de-di).
+Container is an object that creates services, resolves their dependencies,
+and returns configured instances.  Read more in [DI
+container](concept/di-container.md#di-container).
 
 ## controller
 
-Controller é uma classe que agrupa métodos de action de rotas relacionadas.
-Leia mais em ["Actions"](structure/action.md).
+Controller is a class that groups action methods for related routes.  Read
+more in [Actions](structure/action.md).
 
 ## cookie
 
-Cookie é um pequeno pedaço de dados guardado pelo navegador e enviado nas
-requisições seguintes ao mesmo site.  Leia mais em
-["Cookies"](runtime/cookies.md).
+Cookie is a small piece of data stored by a browser and sent with later
+requests to the same site.  Read more in [Cookies](runtime/cookies.md).
 
 ## CSRF
 
-CSRF significa cross-site request forgery (falsificação de requisição entre
-sites), um ataque em que outro site tenta fazer o navegador de um usuário
-enviar uma requisição indesejada para sua aplicação.  Leia mais em
-["Evitando CSRF"](security/best-practices.md#evitando-csrf).
+CSRF means cross-site request forgery, an attack where another site tries to
+make a user's browser submit an unwanted request to your application.  Read
+more in [Avoiding CSRF](security/best-practices.md#avoiding-csrf).
 
 # D
 
 ## DI
 
-Injeção de dependência é uma técnica de programação em que um objeto recebe
-suas dependências de fora.  Leia mais em ["Injeção de dependência e
-container"](concept/di-container.md).
+Dependency injection is a programming technique where an object receives its
+dependencies from the outside.  Read more in [Dependency injection and
+container](concept/di-container.md).
 
 # E
 
 ## entry script (script de entrada)
 
-O script de entrada é o primeiro script PHP executado em uma aplicação web
-ou de console.  Leia mais em ["Scripts de
-entrada"](structure/entry-script.md).
+Entry script is the first PHP script executed for a web or console
+application.  Read more in [Entry scripts](structure/entry-script.md).
 
 ## evento
 
-Evento é um objeto que representa algo que aconteceu e que pode ser passado
-para listeners.  Leia mais em ["Eventos"](concept/events.md).
+An event is an object that represents something that happened. You can pass
+it to listeners.  Read more in [Events](concept/events.md).
 
 # H
 
 ## handler
 
-Handler é o código callable escolhido pelo roteamento ou por um middleware
-para processar uma requisição e produzir uma resposta.  Leia mais em
-["Roteamento e geração de URLs"](runtime/routing.md).
+Handler is callable code selected by routing or middleware to process a
+request and produce a response.  Read more in [Routing and URL
+generation](runtime/routing.md).
 
 # I
 
@@ -130,37 +123,34 @@ software.
 
 ## layout
 
-Layout é um template de view que envolve o conteúdo específico de uma página
-com a estrutura compartilhada da página.  Leia mais em ["Trabalhando com
-layouts"](views/view.md#trabalhando-com-layouts).
+Layout is a view template that wraps page-specific content with shared page
+structure.  Read more in [Working with
+layouts](views/view.md#working-with-layouts).
 
 # M
 
 ## migration
 
-Migration é uma classe PHP versionada que aplica ou reverte uma mudança no
-schema ou nos dados do banco de dados.  Leia mais em
-["Migrations"](databases/db-migrations.md).
+Migration is a versioned PHP class that applies or reverts a database schema
+or data change.  Read more in [Migrations](databases/db-migrations.md).
 
 ## middleware
 
-Middleware é um processador na pilha de processamento da requisição. Dada
-uma requisição, ele pode produzir uma resposta ou fazer alguma ação e passar
-o processamento para o próximo middleware.  Leia mais em
-["Middleware"](structure/middleware.md).
+Middleware is a processor in the request processing stack. Given a request,
+it may either produce a response or do some action and pass processing to
+the next middleware.  Read more in [Middleware](structure/middleware.md).
 
 ## model
 
-Model é um objeto que representa dados da aplicação e normalmente contém
-regras de validação ou de negócio para esses dados.  Leia mais em
-["Trabalhando com formulários"](start/forms.md).
+Model is an object that represents application data and usually contains
+validation or business rules for that data.  Read more in [Working with
+forms](start/forms.md).
 
 ## módulo
 
-O módulo é um namespace que agrupa código com base em um caso de
-uso. Normalmente é usado dentro da aplicação principal e pode conter
-qualquer código-fonte, definir handlers de URL adicionais ou comandos de
-console.
+The module is a namespace that groups some code based on a use-case. It's
+typically used within the main application and can contain any source
+code. It can also define additional URL handlers or console commands.
 
 # N
 
@@ -181,9 +171,9 @@ pacotes.
 
 ## parâmetro
 
-Parâmetro é um valor de configuração que pode ser usado pelos arquivos de
-configuração da aplicação ou de pacotes.  Leia mais em
-["Parâmetros"](concept/configuration.md#parametros).
+A parameter is a configuration value that application or package config
+files can use.  Read more in
+[Parameters](concept/configuration.md#parameters).
 
 # Q
 
@@ -197,21 +187,21 @@ chegaram (primeiro a entrar, primeiro a sair).  O Yii tem o pacote
 
 ## requisição
 
-Requisição é um objeto PSR-7 que representa uma mensagem HTTP recebida,
-incluindo método, URI, headers, corpo, arquivos enviados e atributos.  Leia
-mais em ["Requisição"](runtime/request.md).
+Request is a PSR-7 object that represents an incoming HTTP message,
+including method, URI, headers, body, uploaded files, and attributes.  Read
+more in [Request](runtime/request.md).
 
 ## resposta
 
-Resposta é um objeto PSR-7 que representa uma mensagem HTTP enviada,
-incluindo código de status, headers e corpo.  Leia mais em
-["Resposta"](runtime/response.md).
+Response is a PSR-7 object that represents an outgoing HTTP message,
+including status code, headers, and body.  Read more in
+[Response](runtime/response.md).
 
 ## rota
 
-A rota descreve qual método de requisição e qual padrão de URL devem ser
-tratados por qual action ou middleware.  Leia mais em ["Roteamento e geração
-de URLs"](runtime/routing.md).
+A route specifies which action or middleware should handle a given request
+method and URL pattern.  Read more in [Routing and URL
+generation](runtime/routing.md).
 
 ## regra
 
@@ -224,29 +214,27 @@ conjunto de parâmetros para verificar se um conjunto de dados é válido.  O
 
 ## serviço
 
-Serviço é um objeto focado que realiza trabalho da aplicação ou fornece
-comportamento de infraestrutura e normalmente fica registrado no container
-de DI.  Leia mais em ["Componentes de
-serviço"](../cookbook/organizing-code/service.md).
+Service is a focused object that performs application work or provides
+infrastructure behavior and is usually stored in the DI container.  Read
+more in [Service components](../cookbook/organizing-code/service.md).
 
 ## service provider (provedor de serviços)
 
-Service provider é uma classe que registra definições de serviços
-relacionados para o container de DI.  Leia mais em ["Service
-providers"](concept/configuration.md#service-providers).
+Service provider is a class that registers related service definitions for
+the DI container.  Read more in [Service
+providers](concept/configuration.md#service-providers).
 
 ## sessão
 
-Sessão é um armazenamento no servidor associado a um navegador ao longo de
-várias requisições.  Leia mais em ["Sessões"](runtime/sessions.md).
+Session is server-side storage associated with a browser across multiple
+requests.  Read more in [Sessions](runtime/sessions.md).
 
 # T
 
 ## template
 
-Template é um arquivo usado por uma view ou por um template engine para
-produzir a saída de apresentação, como HTML.  Leia mais em
-["Views"](views/view.md).
+Template is a file used by a view or template engine to produce presentation
+output such as HTML.  Read more in [Views](views/view.md).
 
 # V
 
@@ -258,13 +246,12 @@ Composer](https://getcomposer.org/doc/).
 
 ## view
 
-A view é responsável por apresentar dados aos usuários finais, normalmente
-executando um template com os dados fornecidos.  Leia mais em
-["Views"](views/view.md).
+View is responsible for presenting data to end users, usually by executing a
+template with provided data.  Read more in [Views](views/view.md).
 
 # W
 
 ## widget
 
-Widget é um componente de view reutilizável que renderiza uma parte da
-interface do usuário.  Leia mais em ["Widgets"](views/widget.md).
+Widget is a reusable view component that renders a piece of user interface.
+Read more in [Widgets](views/widget.md).

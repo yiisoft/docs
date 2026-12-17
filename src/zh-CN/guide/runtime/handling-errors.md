@@ -23,8 +23,10 @@ Yii 提供了 [yiisoft/error-handler](https://github.com/yiisoft/error-handler)
 中间件，注册后可捕获中间件栈执行过程中出现的异常并将其传递给处理器。另一部分是错误处理器本身
 `Yiisoft\ErrorHandler\ErrorHandler`，用于捕获中间件栈之外的异常和致命错误。处理器还会将警告和通知转换为异常，并执行更多便捷操作。
 
-错误处理器在应用程序本身中注册，通常在 `ApplicationRunner` 中完成。默认情况下，处理器的配置来自容器。您可以在应用配置
-`config/web.php` 中按如下方式配置：
+The application registers the error handler, usually in
+`ApplicationRunner`. By default, the container provides the handler
+configuration. You can configure the handler in the application
+configuration file `config/web.php`.
 
 ```php
 use Psr\Log\LoggerInterface;
@@ -108,9 +110,10 @@ return [
 - `Yiisoft\ErrorHandler\Renderer\PlainTextRenderer` - 将错误渲染为纯文本。
 - `Yiisoft\ErrorHandler\Renderer\XmlRenderer` - 将错误渲染为 XML。
 
-渲染器根据是否启用调试模式生成详细程度不同的错误数据。
+Debug mode controls how much detail the renderer includes in the error
+response.
 
-调试模式关闭时，响应头渲染示例：
+With debug mode off, the header renderer returns a generic message.
 
 ```
 ...
@@ -118,7 +121,8 @@ X-Error-Message: An internal server error occurred.
 ...
 ```
 
-调试模式开启时，响应头渲染示例：
+With debug mode on, the headers include the error type, message, code, file,
+and line number.
 
 ```
 ...
@@ -130,13 +134,14 @@ X-Error-Line: 21
 ...
 ```
 
-调试模式关闭时，JSON 渲染输出示例：
+With debug mode off, the JSON renderer also returns a generic message.
 
 ```json
 {"message":"An internal server error occurred."}
 ```
 
-调试模式开启时，JSON 渲染输出示例：
+With debug mode on, the JSON response includes error details and a stack
+trace.
 
 ```json
 {

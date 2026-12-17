@@ -1,9 +1,9 @@
 # Componentes de serviço
 
-A aplicação pode ficar complicada, então faz sentido extrair partes focadas
-da lógica de negócio ou da infraestrutura para componentes de serviço. Eles
-normalmente são injetados em outros componentes ou em action handlers.  Isso
-geralmente é feito por autowiring:
+As your application grows, move focused pieces of business logic or
+infrastructure code into service components.  You can then inject these
+services into other components or action handlers, usually through
+autowiring.
 
 ```php
 public function actionIndex(CurrentRoute $route, MyService $myService): ResponseInterface
@@ -37,31 +37,27 @@ final readonly class MyService
 }
 ```
 
-Serviços executam uma tarefa ou retornam dados. Eles são criados uma vez,
-colocados em um container de DI e então podem ser usados várias vezes. Por
-isso, é uma boa ideia manter seus serviços sem estado: nem o próprio serviço
-nem qualquer uma de suas dependências devem guardar estado. Você pode
-garantir isso usando a palavra-chave `readonly` do PHP no nível da classe.
+Services either perform a task or return data. You can create a service
+once, put it in a DI container, and reuse it many times. For this reason,
+keep both the service and its dependencies stateless.  You can use the PHP
+`readonly` keyword at the class level to help with this.
 
 ## Dependências e configuração de serviços
 
-Serviços devem sempre declarar todas as suas dependências de outros serviços
-via `__construct()`. Isso permite usar o serviço logo depois de criado e
-também serve como indicador de que o serviço faz coisas demais, quando há
-dependências demais.
+Always declare all dependencies on other services in `__construct()`. This
+makes the service ready to use as soon as you create it. Too many
+dependencies can indicate that the service does too much.
 
-- Depois de criado, o serviço não deve ser reconfigurado em tempo de
-  execução.
-- A instância do container de DI geralmente **não deve** ser injetada como
-  dependência. Prefira interfaces concretas.
-- Em caso de inicialização complicada ou "pesada", tente adiá-la até que o
-  método do serviço seja chamado.
+- Once you create a service, avoid reconfiguring it at runtime.
+- You usually **shouldn't** inject the DI container as a dependency. Prefer
+  concrete interfaces.
+- If initialization is complex or expensive, try to defer it until the first
+  call to the service method.
 
-O mesmo vale para valores de configuração. Eles devem ser fornecidos como
-argumento do construtor. Valores relacionados podem ser agrupados em value
-objects. Por exemplo, uma conexão com banco de dados geralmente exige a
-string DSN, o nome de usuário e a senha.  Esses três podem ser combinados em
-uma classe Dsn:
+Pass configuration values as constructor arguments too. You can group
+related values into value objects.  For example, a database connection
+usually requires a DSN string, a username, and a password.  You can combine
+these three values in a `Dsn` class.
 
 ```php
 final readonly class Dsn
@@ -105,10 +101,9 @@ final readonly class PostPersister
 }
 ```
 
-Aqui há um serviço que salva posts em um armazenamento permanente, como um
-banco de dados. O objeto que permite a comunicação com um armazenamento
-concreto é sempre o mesmo, então é injetado pelo construtor, enquanto o post
-salvo pode variar, então é passado como argumento do método.
+This service saves posts to persistent storage such as a database. The
+storage object stays the same, so you inject it through the constructor. The
+post can change with each call, so you pass it as a method argument.
 
 ## Tudo é um serviço?
 

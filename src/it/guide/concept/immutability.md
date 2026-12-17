@@ -1,11 +1,10 @@
 # Immutability
 
-Immutability means an object's state cannot change after it has been
-created.  Instead of modifying an instance, you create a new instance with
-the desired changes.  This approach is common for value objects such as
-Money, IDs, and DTOs. It helps to avoid accidental side effects: methods
-cannot silently change shared state, which makes code easier to reason
-about.
+An immutable object's state cannot change after creation.  Instead of
+modifying an instance, you create a new instance with the desired changes.
+This approach is common for value objects such as Money, IDs, and DTOs. It
+helps to avoid accidental side effects: methods cannot silently change
+shared state, which makes code easier to reason about.
 
 ## Mutable pitfalls (what we avoid)
 
@@ -102,24 +101,24 @@ $discounted = $price->withAmount(800);
 // $price is still 1000 USD, $discounted is 800 USD
 ```
 
-- We mark the class `final` to prevent subclass mutations; alternatively,
+- We mark the class `final` to prevent subclass mutations. Alternatively,
   design for extension carefully.
 - Validate in the constructor and `with*` methods so every instance is
   always valid.
 
 > [!TIP]
-> If you define a simple DTO, you can use modern PHP `readonly` and leave properties `public`. The `readonly` keyword
-> would ensure that the properties cannot be modified after the object is created.
+> For a simple DTO, you can use the `readonly` keyword in modern PHP and leave properties `public`.
+> With `readonly`, you cannot modify the properties after you create the object.
 
 ## Using clone (and why it is inexpensive)
 
-PHP's clone performs a shallow copy of the object. For immutable value
-objects that contain only scalars or other immutable objects, shallow
-cloning is enough and fast. In modern PHP, cloning small value objects is
-inexpensive in both time and memory.
+In PHP, `clone` makes a shallow copy of an object. A shallow copy is
+sufficient for immutable value objects that contain only scalars or other
+immutable objects. In modern PHP, cloning small value objects takes little
+time and memory.
 
-If your object holds mutable sub-objects that must also be copied, implement
-`__clone` to deep-clone them:
+If you also need to copy mutable objects inside your object, implement
+`__clone` to deep-clone them.
 
 ```php
 final class Order
@@ -152,8 +151,8 @@ final class Order
 
 - Build a value object once and pass it around. If you need a change, use a
   `with*` method that returns a new instance.
-- Prefer scalar/immutable fields inside immutable objects; if a field can
-  mutate, isolate it and deep-clone in `__clone` when needed.
+- Prefer scalar or immutable fields inside immutable objects. If a field can
+  mutate, isolate it and make a deep copy in `__clone` when needed.
 
 Immutability aligns well with Yii's preference for predictable,
 side-effect-free code and makes services, caching, and configuration more

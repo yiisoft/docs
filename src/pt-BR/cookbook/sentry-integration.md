@@ -5,12 +5,10 @@
 O [Sentry](https://sentry.io/) é uma ferramenta para monitorar e depurar a estabilidade e o desempenho de aplicações.
 O Sentry dá acesso aos eventos que você envia para ele a partir da sua aplicação.
 
-Na maioria das vezes, o Sentry é usado para monitorar erros (exceções).
-Você pode enriquecer os erros com contexto para entender melhor o problema:
-- Argumentos da requisição
-- Tags para agrupar exceções
-- Estado do ambiente: variáveis de ambiente, estado da aplicação e outros
-atributos globais
+Developers most often use Sentry to monitor errors (exceptions).  You can
+enrich errors with context to better understand the problem: - Request
+arguments - Tags for grouping exceptions - Environment state: environment
+variables, application state, and other global attributes
 
 Você encontra a lista completa de funcionalidades no site oficial:
 https://sentry.io/welcome/
@@ -46,13 +44,14 @@ composer require php-http/httplug php-http/guzzle7-adapter --prefer-dist
 
 Em seguida, configure a aplicação.
 
-Primeiro, cadastre-se no [Sentry](https://sentry.io) e crie um projeto.
+Sign up for [Sentry](https://sentry.io) and create a project.
 
 Depois, nas configurações do projeto, na aba “General Settings”, encontre o
 campo “Security Token” e copie o valor dele.
 
-Agora coloque esse token na configuração do pacote. Por padrão, a configuração fica em `config/packages/yiisoft/yii-sentry/config/params.php`.
-Defina o token copiado como valor do elemento do array em `yiisoft/yii-sentry` => `options` => `dsn`. Exemplo:
+Add this token to the package configuration. The default configuration file is
+`config/packages/yiisoft/yii-sentry/config/params.php`.
+Set the copied token as the value of the array element at `yiisoft/yii-sentry` => `options` => `dsn`. Example:
 
 ```diff
 'yiisoft/yii-sentry' => [
@@ -90,7 +89,7 @@ return [
 
 ### Web
 
-O suporte do Sentry para `web` é implementado como middleware.
+Sentry uses middleware to support `web`.
 
 Isso significa que você só precisa adicionar o `SentryMiddleware` à lista
 global de middlewares em `config/web/application.php`:

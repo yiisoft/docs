@@ -14,7 +14,11 @@ composer install yiisoft/security
 
 ## 生成伪随机数据
 
-伪随机数据在许多情况下都很有用。例如，当通过电子邮件重置密码时，您需要生成一个令牌，将其保存到数据库，并通过电子邮件发送给最终用户，这反过来将允许他们证明对该帐户的所有权。重要的是，此令牌必须是唯一的且难以猜测，否则攻击者有可能预测令牌的值并重置用户的密码。
+Pseudorandom data are useful in many situations. For example, to reset a
+password by email, generate a token, save it in the database, and email it
+to the user. The token lets the user prove ownership of the account.  Choose
+a unique token that's hard to guess. Otherwise, an attacker could predict
+its value and reset the user's password.
 
 `\Yiisoft\Security\Random` makes generating pseudorandom data simple:
 
@@ -31,8 +35,11 @@ $key = \Yiisoft\Security\Random::string(42);
 
 ## 加密和解密
 
-Yii
-提供了方便的辅助函数，使用密钥加密/解密数据。数据通过加密函数传递，以便只有拥有密钥的人才能解密它。例如，您需要在数据库中存储一些信息，但您需要确保只有拥有密钥的用户才能查看它（即使有人破坏了应用程序数据库）：
+Yii provides convenient helper functions to encrypt and decrypt data using a
+secret key.  The encryption function protects the data so that only someone
+with the secret key can decrypt it.  For example, suppose you want to store
+information in a database.  Only the user with the secret key should be able
+to read it, even if someone compromises the database.
 
 ```php
 $encryptedData = (new \Yiisoft\Security\Crypt())->encryptByPassword($data, $password);
@@ -70,7 +77,9 @@ $data = (new \Yiisoft\Security\Crypt())->decryptByKey($encryptedData, $key);
 
 ## 确认数据完整性
 
-在某些情况下，您需要验证您的数据没有被第三方篡改，甚至以某种方式损坏。Yii 提供了一种通过 MAC 签名确认数据完整性的方法。
+You may need to check whether a third party has tampered with your data or
+whether corruption has occurred.  Yii provides MAC signing to verify data
+integrity.
 
 `$key` 应该在发送端和接收端都存在。在发送端：
 
@@ -94,7 +103,8 @@ try {
 
 ## 掩码令牌长度
 
-掩码令牌有助于通过随机化每个请求上令牌的输出方式来缓解 BREACH 攻击。对令牌应用随机掩码，使字符串始终唯一。
+Masking helps mitigate BREACH attacks. A random mask gives the token a
+unique representation on each request.
 
 要掩码令牌：
 

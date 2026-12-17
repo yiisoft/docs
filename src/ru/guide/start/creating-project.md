@@ -5,8 +5,8 @@
 встроенного dev‑сервера, если всё необходимое установлено локально.
 
 > [!NOTE]
-> Если вы хотите использовать другой веб‑сервер,
-> см. ["Настройка веб‑серверов"](../../cookbook/configuring-webservers/general.md).
+> If you want to use another web server,
+> see [Configuring web servers](../../cookbook/configuring-webservers/general.md).
 
 Рекомендуем начать с шаблона проекта: это минимальный рабочий проект Yii с
 базовой функциональностью. Он может стать хорошей отправной точкой для ваших

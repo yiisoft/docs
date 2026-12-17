@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-02 22:17+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-06-02 22:17+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -23,7 +23,9 @@ msgstr "Configurando uma aplicação para autoscaling"
 
 #. type: Plain text
 #: ../src/cookbook/deployment/autoscaling.md
-msgid "Autoscaling works when any application instance can handle any request and can be added or removed without special local state. In Yii applications this mostly means keeping runtime state outside the container or VM, making health checks cheap, and running migrations and workers separately from web replicas."
+#, fuzzy
+#| msgid "Autoscaling works when any application instance can handle any request and can be added or removed without special local state. In Yii applications this mostly means keeping runtime state outside the container or VM, making health checks cheap, and running migrations and workers separately from web replicas."
+msgid "For autoscaling to work, each instance must handle any request. You must also be able to add or remove instances without relying on local state. In Yii applications, keep runtime state outside the container or VM, keep health checks inexpensive, and run migrations and workers separately from web replicas."
 msgstr "O autoscaling funciona quando qualquer instância da aplicação consegue atender qualquer requisição e pode ser adicionada ou removida sem estado local especial. Em aplicações Yii, isso significa principalmente manter o estado de runtime fora do container ou da VM, deixar os health checks baratos e rodar migrations e workers separados das réplicas web."
 
 #. type: Title ##
@@ -34,7 +36,9 @@ msgstr "Mantenha as instâncias web sem estado"
 
 #. type: Plain text
 #: ../src/cookbook/deployment/autoscaling.md
-msgid "Do not store user-visible state on the local filesystem of a web instance. Local files disappear when an instance is replaced and are not visible to other replicas."
+#, fuzzy
+#| msgid "Do not store user-visible state on the local filesystem of a web instance. Local files disappear when an instance is replaced and are not visible to other replicas."
+msgid "Do not store user-visible state on the local filesystem of a web instance. Other replicas cannot see those files, and replacing the instance removes them."
 msgstr "Não guarde estado visível ao usuário no sistema de arquivos local de uma instância web. Arquivos locais somem quando uma instância é substituída e não ficam visíveis para as outras réplicas."
 
 #. type: Plain text
@@ -325,8 +329,8 @@ msgstr "Antes de habilitar o autoscaling, verifique que:"
 
 #. type: Bullet: '- '
 #: ../src/cookbook/deployment/autoscaling.md
-msgid "a request can be served correctly after the previous request went to another replica;"
-msgstr "uma requisição é atendida corretamente depois que a requisição anterior foi para outra réplica;"
+msgid "each replica can handle a request correctly even if another replica handled the previous request;"
+msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/cookbook/deployment/autoscaling.md
@@ -335,7 +339,9 @@ msgstr "login e mensagens flash funcionam sem sticky sessions;"
 
 #. type: Bullet: '- '
 #: ../src/cookbook/deployment/autoscaling.md
-msgid "uploaded files remain available after the handling instance is removed;"
+#, fuzzy
+#| msgid "uploaded files remain available after the handling instance is removed;"
+msgid "uploaded files remain available after you remove the instance that handled the upload;"
 msgstr "arquivos enviados continuam disponíveis depois que a instância que os recebeu é removida;"
 
 #. type: Bullet: '- '
@@ -345,8 +351,8 @@ msgstr "cache misses em uma instância não corrompem nem escondem dados em outr
 
 #. type: Bullet: '- '
 #: ../src/cookbook/deployment/autoscaling.md
-msgid "migrations are run by exactly one deployment step;"
-msgstr "as migrations são executadas por exatamente uma etapa do deploy;"
+msgid "exactly one deployment step runs migrations;"
+msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/cookbook/deployment/autoscaling.md

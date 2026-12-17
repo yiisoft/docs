@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-09 10:43+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-09 10:43+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -35,7 +35,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/using-htmx-for-partial-reloads.md
-msgid "This recipe uses `GridView` as an example because it has links and forms that naturally benefit from partial reloads.  The same pattern works for any widget or page fragment: render the fragment separately, add htmx attributes to the controls that should refresh it, and return only that fragment for htmx requests."
+#, fuzzy
+#| msgid "This recipe uses `GridView` as an example because it has links and forms that naturally benefit from partial reloads.  The same pattern works for any widget or page fragment: render the fragment separately, add htmx attributes to the controls that should refresh it, and return only that fragment for htmx requests."
+msgid "This recipe uses `GridView` as an example because it has links and forms that naturally benefit from partial reloads.  The same pattern works for any widget or page fragment. Render the fragment separately.  Add htmx attributes to the controls that should refresh it and return only that fragment for htmx requests."
 msgstr "Esta receita usa o `GridView` como exemplo porque ele tem links e formulários que se beneficiam naturalmente de recargas parciais.  O mesmo padrão funciona para qualquer widget ou fragmento de página: renderize o fragmento separadamente, adicione atributos do htmx aos controles que devem atualizá-lo e retorne apenas esse fragmento nas requisições do htmx."
 
 #. type: Title ##
@@ -779,7 +781,9 @@ msgstr "Experimente"
 
 #. type: Plain text
 #: ../src/cookbook/using-htmx-for-partial-reloads.md
-msgid "Open the list page and use sorting, filtering, or pagination. The browser URL should change, and only the grid HTML should be replaced."
+#, fuzzy
+#| msgid "Open the list page and use sorting, filtering, or pagination. The browser URL should change, and only the grid HTML should be replaced."
+msgid "Open the list page and use sorting, filtering, or pagination. The browser URL should change, and htmx should replace only the grid HTML."
 msgstr "Abra a página da lista e use a ordenação, os filtros ou a paginação. A URL do navegador deve mudar, e apenas o HTML do grid deve ser substituído."
 
 #. type: Plain text

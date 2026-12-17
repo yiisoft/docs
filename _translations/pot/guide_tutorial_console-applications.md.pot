@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-03-30 08:11+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,9 +17,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
+#: ../src/cookbook/organizing-code/domain.md
 #: ../src/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices.md
-#: ../src/guide/concept/autoloading.md ../src/guide/security/best-practices.md
-#: ../src/guide/structure/domain.md
+#: ../src/guide/concept/autoloading.md ../src/guide/concept/di-container.md
+#: ../src/guide/security/best-practices.md
 #: ../src/guide/tutorial/console-applications.md
 #: ../src/internals/004-namespaces.md ../src/internals/007-exceptions.md
 #: ../src/internals/008-interfaces.md
@@ -34,6 +35,7 @@ msgid "Getting started"
 msgstr ""
 
 #. type: Title #
+#: ../src/guide/intro/upgrade-from-v1.md
 #: ../src/guide/tutorial/console-applications.md
 #, no-wrap
 msgid "Console applications"
@@ -43,7 +45,7 @@ msgstr ""
 #: ../src/guide/tutorial/console-applications.md
 msgid ""
 "Console applications are mainly used to create utility, background "
-"processing and maintenance tasks."
+"processing, and maintenance tasks."
 msgstr ""
 
 #. type: Plain text
@@ -91,8 +93,8 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/tutorial/console-applications.md
 msgid ""
-"Commands are executed with `symfony/console`. To create your own console "
-"command, you need to define a command:"
+"Yii uses `symfony/console` to run commands. To create your own command, "
+"define it as follows."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -155,7 +157,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/console-applications.md
-msgid "After it's done, the command could be executed as"
+msgid "You can then run the command as follows."
 msgstr ""
 
 #. type: Fenced code block

@@ -1,16 +1,14 @@
 # Лучшие практики безопасности
 
-Ниже мы рассмотрим общие принципы безопасности и опишем, как избежать угроз
-при разработке приложений с использованием Yii. Большинство из этих
-принципов не являются уникальными только для Yii, но применимы к разработке
-веб-сайтов или программного обеспечения в целом, так что вы также найдете
-ссылки для дальнейшего чтения об общих идеях, лежащих в их основе.
+Below, we'll review common security principles and describe how to avoid
+threats when developing applications using Yii.  Most of these principles
+apply to web and software development in general. Follow the links for
+further reading.
 
 
 ## Основные принципы
 
-Независимо от того, какое приложение разрабатывается, существуют два
-основных принципа обеспечения безопасности:
+Two main security principles apply to every application.
 
 1. Фильтрация ввода.
 2. Экранирование вывода.
@@ -18,13 +16,11 @@
 
 ### Фильтрация ввода
 
-Фильтрация ввода означает, что входные данные никогда не должны считаться
-безопасными и вы всегда должны проверять, являются ли полученные данные
-допустимыми.
-Например, если мы знаем, что сортировка может быть осуществлена только по
-трём полям `title`, `created_at` и `status`, и поле может передаваться через
-ввод пользователем, лучше проверить значение там, где мы его получили.
-С точки зрения чистого PHP, это будет выглядеть следующим образом:
+Filter input means that you should never consider input safe, and you should
+always check if the value you've got is actually among allowed ones.  For
+example, suppose users can sort by `title`, `created_at`, or `status`.
+Check that the field name matches one of these three options as soon as you
+receive it.  In terms of basic PHP, that would look like the following:
 
 ```php
 $sortBy = $_GET['sort'];
@@ -74,14 +70,13 @@ $sql = "SELECT * FROM user WHERE username = '$username'";
 SELECT * FROM user WHERE username = ''; DROP TABLE user; --'
 ```
 
-Это валидный запрос, который сначала будет искать пользователей с пустым
-именем, а затем удалит таблицу user. Скорее всего будет сломано приложение и
-будут потеряны данные (вы ведь делаете регулярное резервное копирование?).
+This valid query searches for users with an empty username and then drops
+the `user` table.  That will likely break the website and cause data
+loss. Make sure you have regular backups.
 
-Убедитесь, что либо вы напрямую используете подготовленные PDO запросы, либо
-это делает выбранная вами библиотека.
-В случае подготовленных запросов невозможно манипулированть запросом, как
-было продемонстрировано выше.
+Make sure to either use PDO prepared statements directly or ensure that the
+library you prefer is doing it.  Prepared statements prevent the query
+manipulation in the preceding example.
 
 Если вы используете данные для указания имен столбцов или таблиц, лучше
 всего разрешить только предопределенный набор значений:
@@ -104,9 +99,11 @@ function actionList($orderBy = null)
 
 ## Как избежать XSS
 
-XSS или кросс-сайтинговый скриптинг становится возможен, когда неэкранированный выходной HTML попадает в браузер. 
-Например, если пользователь должен ввести своё имя, но вместо `Alexander` он вводит `<script>alert('Hello!');</script>` то все страницы, которые его выводят без экранирования, будут выполнять JavaScript `alert('Hello!');`, и в результате будет выводиться окно сообщения в браузере.
-В зависимости от сайта, вместо невинных скриптов с выводом всплывающего hello, злоумышленниками могут быть отправлены скрипты, похищающие личные данные пользователей сайта, либо выполняющие операции от их имени (например, банковские операции).
+Cross-site scripting (XSS) can occur if an application sends HTML to the browser without escaping user input.
+For example, a user might enter `<script>alert('Hello!');</script>` as a name in place of `Alexander`.
+On every page that displays the name without escaping it, the browser runs the JavaScript
+`alert('Hello!');` and displays an alert.
+Depending on the website, a malicious script could send messages in your name or even perform bank transactions.
 
 В Yii избежать XSS легко. Существует два варианта:
 
@@ -133,29 +130,25 @@ XSS или кросс-сайтинговый скриптинг становит
 
 ## Как избежать CSRF
 
-CSRF — это аббревиатура для межсайтинговой подмены запросов. Идея
-заключается в том, что многие приложения предполагают,
-что запросы, приходящие от браузера, отправляются самим пользователем. Это
-может быть неправдой.
+CSRF stands for cross-site request forgery. Many applications assume that
+users initiate every request their browsers send. That assumption can be
+false.
 
-Например, сайт `an.example.com` имеет URL `/logout`, который, используя простой GET, разлогинивает пользователя. 
-Пока это запрос выполняется самим пользователем — всё в порядке, но в один прекрасный день злоумышленники размещают
-код `<img src="http://an.example.com/logout">` на форуме с большой посещаемостью. Браузер не делает никаких отличий
-между запросом изображения и запросом страницы, так что когда пользователь откроет страницу с таким тегом `<img>`,
-браузер отправит GET-запрос на указанный адрес, и пользователь будет разлогинен с `an.example.com`.
+For example, a GET request to `/logout` on `an.example.com` logs the user out. This works as intended when
+the user requests it. Now suppose someone posts `<img src="http://an.example.com/logout">` on a forum the user visits.
+The browser uses GET to request both images and pages. When the user opens the page with the `<img>` tag,
+the browser requests that URL and logs the user out of `an.example.com`.
 
-Вот основная идея того, как работает CSRF-атака. 
-Можно сказать, что в разлогинивании пользователя нет ничего серьёзного. 
-Однако это был всего лишь пример.
-С помощью этого подхода можно сделать гораздо больше опасных вещей.
-Например, оплату или изменение данных.
-Представьте, что существует страница `http://an.example.com/purse/transfer?to=anotherUser&amount=2000`, обращение
-к которой с помощью GET-запроса, приводит к перечислению 2000 единиц валюты со счета авторизованного пользователя
-на личный счёт пользователя с логином `anotherUser`. 
-Учитывая, что браузер для загрузки контента отправляет GET-запросы, можно подумать, что разрешение на выполнение такой
-операции только POST-запросом на 100% обезопасит от проблем. 
-К сожалению, это не спасет вас, так как вместо тега `<img>`, злоумышленник может внедрить JavaScript код, который будет
-отправлять нужные POST-запросы на этот URL.
+That's the basic idea of how a CSRF attack works. One can say that logging out a user isn't a serious thing.
+However, this was just an example.
+There are many more things one could do using this approach.
+For example, triggering payments or changing data. Imagine that some website has a URL
+`http://an.example.com/purse/transfer?to=anotherUser&amount=2000`. A GET request to this URL transfers $2,000
+from an authorized user account to user `anotherUser`.
+You know that the browser will always send a GET request to load an image,
+so you can change the code to accept only POST requests on that URL.
+Unfortunately, this won't save you, because an attacker
+can put some JavaScript code instead of `<img>` tag, which allows sending POST requests to that URL as well.
 
 По этой причине Yii применяет дополнительные механизмы защиты от CSRF-атак.
 
@@ -171,9 +164,8 @@ Yii has CSRF protection via `Yiisoft\Csrf\CsrfTokenMiddleware` from the
 [`yiisoft/csrf`](https://github.com/yiisoft/csrf) package.  Make sure it's
 in your application middleware stack. For AJAX/SPA backends that use
 cookie-based authentication, the same package provides
-`Yiisoft\Csrf\CsrfHeaderMiddleware` — an alternative approach that relies on
-custom request headers and the CORS preflight mechanism instead of
-token-in-form.
+`Yiisoft\Csrf\CsrfHeaderMiddleware`. This alternative uses custom request
+headers and the CORS preflight mechanism in place of a token in the form.
 
 Дополнительная информация по теме:
 
@@ -183,8 +175,10 @@ token-in-form.
 
 ## Как избежать нежелательного доступа к файлам
 
-По умолчанию, webroot сервера указывает на каталог `public`, где лежит `index.php`. 
-В случае использования виртуального хостинга это может быть недостижимо, в конечном итоге весь код, конфиги и логи могут оказаться в webroot сервера.
+By default, the web server's document root should point to the `public`
+directory that contains `index.php`.  Some shared hosting providers prevent
+you from setting the document root. In that case, your code, configuration
+files, and logs may all end up in the document root.
 
 Если это так, то нужно запретить доступ ко всему, кроме директории `web`.
 Если на вашем хостинге такое невозможно, рассмотрите возможность смены
@@ -193,10 +187,9 @@ token-in-form.
 
 ## Как избежать вывода отладочной информации и инструментов в боевом окружении
 
-В режиме отладки, Yii отображает довольно подробные ошибки, которые полезны
-во время разработки. Однако подробные ошибки
-удобны и для нападающего, так как могут раскрыть структуру базы данных,
-параметров конфигурации и части вашего кода.
+In debug mode, Yii shows detailed error messages that help during
+development.  These messages can also reveal the database structure,
+configuration values, and parts of your code to an attacker.
 
 Вы никогда не должны оставлять Debug панель или Gii доступной для всех в
 боевом окружении. Это может быть использовано
@@ -217,10 +210,9 @@ token-in-form.
 
 ## Использование безопасного подключения через TLS
 
-Yii предоставляет функции, которые зависят от куки-файлов и/или сессий PHP.
-Они могут быть уязвимыми, если ваше соединение скомпрометировано. Риск
-снижается, если приложение использует безопасное соединение через TLS (часто
-называемое как
+Some Yii features rely on cookies, PHP sessions, or both. A compromised
+connection can put these features at risk.  You can reduce the risk by
+securing the connection with TLS (often called
 [SSL](https://en.wikipedia.org/wiki/Transport_Layer_Security)).
 
 Сегодня любой желающий может бесплатно получить SSL-сертификат и
@@ -229,21 +221,18 @@ Encrypt](https://letsencrypt.org/).
 
 ## Безопасная конфигурация сервера
 
-Цель этого раздела — выявить риски, которые необходимо учитывать при
-создании конфигурации сервера для обслуживания веб-сайта на основе Yii.
-Помимо перечисленных здесь пунктов есть и другие параметры, связанные с
-безопасностью, которые необходимо учитывать, поэтому не рассматривайте этот
-раздел как завершенный.
+Consider the following risks when you configure a server to host a Yii
+website.  This list isn't exhaustive. Your setup may require additional
+security settings.
 
 ### Как избежать атаки типа `Host`-header
 
-Если веб-сервер настроен на обслуживание одного и того же сайта независимо
-от значения заголовка `Host`, эта информация может быть ненадежной и [может
-быть подделана пользователем, отправляющим
-HTTP-запрос](https://www.acunetix.com/vulnerabilities/web/host-header-attack).
-
-В таких ситуациях вам следует исправить конфигурацию вашего веб-сервера,
-чтобы он обслуживал сайт только для указанных имен хостов.
+If your web server serves the same site for every `Host` header value, you
+cannot rely on that value.  The user sending the HTTP request [can supply a
+false
+value](https://www.acunetix.com/vulnerabilities/web/host-header-attack).  In
+such situations, you should fix your webserver configuration to serve the
+site only for specified host names.
 
 Дополнительные сведения о конфигурации сервера смотрите в документации
 вашего веб-сервера:
@@ -268,11 +257,9 @@ cURL error 60: SSL certificate problem: unable to get local issuer certificate
 stream_socket_enable_crypto(): SSL operation failed with code 1. OpenSSL Error messages: error:1416F086:SSL routines:tls_process_server_certificate:certificate verify failed
 ```
 
-Многие источники ошибочно предлагают отключить проверку одноранговых
-соединений SSL.
-Этого никогда не следует делать, поскольку это допускает атаки типа
-«man-in-the-middle».
-Вместо этого PHP должен быть правильно настроен:
+Many sources wrongly suggest disabling SSL peer verification.  That
+shouldn't be ever done since it enables man-in-the middle type of attacks.
+Configure PHP properly instead.
 
 1. Скачайте файл
    [https://curl.haxx.se/ca/cacert.pem](https://curl.haxx.se/ca/cacert.pem).

@@ -1,13 +1,13 @@
 # 019 — View code style
 
-The PHP code in the view files shouldn't be complicated.  The code must
-contain the logic responsible for formatting the data, but not the logic for
-requesting this data.
+Keep the PHP code in view files simple.  The code must contain the logic
+responsible for formatting the data, but not the logic for requesting this
+data.
 
 ## Heading
 
-View file heading is used to place phpdoc describing variables available and
-to import classes:
+At the top of the view file, describe the available variables in PHPDoc and
+import the classes you need.
 
 ```php
 <?php
@@ -22,8 +22,8 @@ use Yiisoft\Html\Html;
 
 ## Control structures
 
-Alternative syntax for control structures such as `foreach` and `if` is
-preferred:
+Prefer the alternative syntax for control structures such as `foreach` and
+`if`.
 
 ```php
 <?php foreach ($posts as $post): ?>   
@@ -34,7 +34,7 @@ preferred:
 
 ## Short echo
 
-Short echo is preferred:
+Prefer the short echo syntax.
 
 ```php
 <?= Html::encode($name) ?>
@@ -42,5 +42,5 @@ Short echo is preferred:
 
 ## Class methods
 
-All class methods used in view files must be public regardless if the view
-is rendered by the class itself.
+All class methods you use in view files must be public, even if the class
+itself renders the view.

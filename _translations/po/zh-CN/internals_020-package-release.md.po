@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-29 09:48+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -49,8 +49,8 @@ msgstr "接近 100% 的测试覆盖率，理想情况下 MSI 分数为 100%。"
 
 #. type: Bullet: '- '
 #: ../src/internals/020-package-release.md
-msgid "README is alright."
-msgstr "README 没问题。"
+msgid "The README is ready for release."
+msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/internals/020-package-release.md
@@ -64,13 +64,13 @@ msgstr "Psalm 分析至少通过 2 级。"
 
 #. type: Bullet: '- '
 #: ../src/internals/020-package-release.md
-msgid "phpdoc is alright."
-msgstr "phpdoc 没问题。"
+msgid "The PHPDoc is ready for release."
+msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/internals/020-package-release.md
-msgid "Public API is alright."
-msgstr "公共 API 没问题。"
+msgid "The public API is ready for release."
+msgstr ""
 
 #. type: Title ##
 #: ../src/internals/020-package-release.md
@@ -154,7 +154,9 @@ msgstr "选择版本类型（major、minor 或 patch）。"
 
 #. type: Bullet: '6. '
 #: ../src/internals/020-package-release.md
-msgid "On the question \"Push commits and tags, and release on GitHub?\" check a diff. If the diff is alright, answer \"yes.\""
+#, fuzzy
+#| msgid "On the question \"Push commits and tags, and release on GitHub?\" check a diff. If the diff is alright, answer \"yes.\""
+msgid "When asked \"Push commits and tags, and release on GitHub?\" review the diff. If it looks correct, answer `yes`."
 msgstr "在问题“Push commits and tags, and release on GitHub?”上检查差异。如果差异没问题，回答 \"yes\"。"
 
 #. type: Bullet: '7. '

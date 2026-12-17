@@ -27,8 +27,8 @@ make composer require yiisoft/form-model
 
 ## Creating a form
 
-Данные, которые будут запрошены у пользователя, будут представлены классом
-`Form`, как показано ниже, и сохранены в файле `/src/Web/Echo/Form.php`:
+Define a `Form` class to represent the data you request from the user.  Save
+the following class in `/src/Web/Echo/Form.php`.
 
 ```php
 <?php
@@ -180,7 +180,7 @@ for the rule/handler structure.
 
 ## Validating several fields together
 
-Property attributes are enough when each field can be validated
+Property attributes suffice when you can validate each field
 independently. When a rule depends on several fields, put a `Callback` rule
 on the form model class and attach an error to the field that should display
 it.
@@ -253,13 +253,13 @@ final class ReportFilterForm extends FormModel
 The class-level `Callback` receives the whole object as `$value`, but using
 `$this` is usually clearer in a form model method. Returning an empty
 `Result` means the cross-field rule passed. The third argument of
-`addError()` is the value path; `['dateFrom']` makes the error appear on the
-`dateFrom` field when rendering the form.
+`addError()` is the value path. The path `['dateFrom']` makes the error
+appear on the `dateFrom` field when rendering the form.
 
 ## Using the form 
 
-Теперь, когда у вас есть форма, используйте её в вашем обработчике из
-раздела "[Говорим «Привет»](hello.md)".
+Now that you have a form, use it in your action from [Saying
+Hello](hello.md).
 
 Вот что у вас получится в файле `/src/Web/Echo/Action.php`:
 
@@ -377,13 +377,13 @@ $htmlForm = Html::form()
 ],
 ```
 
-Шаблон отображает значение CSRF-токена как скрытое поле, чтобы убедиться,
-что запрос исходит со страницы формы, а не с другого веб-сайта. Он будет
-отправлен вместе с POST-данными формы. Его отсутствие приведёт к [HTTP-коду
-ответа 422](https://tools.ietf.org/html/rfc4918#section-11.2).
+The template renders the CSRF token value as a hidden input to ensure that
+the request originates from the form page and not from another website. The
+browser submits it with the POST form data. Omitting it would result in
+[HTTP response code 422](https://tools.ietf.org/html/rfc4918#section-11.2).
 
-`Field::text()` выводит поле \"message\" и автоматически заполняет значение,
-экранирует его, отображает метку и ошибки валидации.
+You use `Field::text()` to render the "message" field. It fills in the
+value, escapes it, and renders the label and validation errors.
 
 Теперь, если вы отправите пустое сообщение, вы получите ошибку валидации:
 "The message to be echoed must contain at least 2 characters."
@@ -396,15 +396,15 @@ $htmlForm = Html::form()
 http://localhost:8080/say
 ```
 
-Вы увидите страницу с полем ввода и меткой, указывающей, какие данные нужно
-ввести. Также есть кнопка отправки с надписью \"Say\". Если нажать её без
-ввода данных, появится сообщение о том, что поле обязательно для
-заполнения. Если ввести один символ, отобразится ошибка валидации.
+The form has an input field, a label that tells you what to enter, and a
+submit button labeled **Say**.  If you select **Say** with the field empty,
+the form tells you that the field is required.  If you enter a single
+character, the form displays an error message next to the field.
 
 ![Форма с ошибкой валидации](/images/guide/start/form-error.png)
 
-После того как вы введёте корректное сообщение и нажмёте кнопку отправки,
-страница отобразит введённые вами данные.
+After you enter a valid message and select **Say**, the page displays your
+message.
 
 ![Успешная отправка формы](/images/guide/start/form-success.png)
 
@@ -417,5 +417,5 @@ http://localhost:8080/say
 браузере. Обычно на это уходит много времени при разработке приложения, но
 виджеты Yii значительно упрощают работу.
 
-В следующем разделе вы узнаете, как работать с базами данных, которые
-необходимы почти в каждом приложении.
+In the next section, you will learn how to work with databases. Nearly every
+application needs one.

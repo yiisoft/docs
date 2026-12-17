@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-05 21:53+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-13 16:53+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,14 +16,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
-#: ../src/guide/intro/upgrade-from-v2.md ../src/guide/structure/action.md
+#: ../src/guide/structure/action.md
 #, no-wrap
 msgid "Actions"
 msgstr "动作"
 
 #. type: Plain text
 #: ../src/guide/structure/action.md
-msgid "In a web application, the request URL determines what's executed. Matching is made by a router configured with multiple routes. Each route can be attached to a middleware that, given request, produces a response. Since middleware overall could be chained and can pass actual handling to the next middleware, we call the middleware actually doing the job an action."
+#, fuzzy
+#| msgid "In a web application, the request URL determines what's executed. Matching is made by a router configured with multiple routes. Each route can be attached to a middleware that, given request, produces a response. Since middleware overall could be chained and can pass actual handling to the next middleware, we call the middleware actually doing the job an action."
+msgid "In a web application, the router matches the request URL to one of the configured routes.  You can attach middleware to each route to produce a response from the request.  Middleware can pass the request along a chain to the next middleware.  We call the middleware that actually handles the request an action."
 msgstr "在 Web 应用程序中，请求 URL 决定了要执行的内容。匹配由配置了多条路由的路由器完成。每条路由可以绑定一个中间件，该中间件接收请求并产生响应。由于中间件可以链式调用并将实际处理传递给下一个中间件，我们将真正执行任务的中间件称为动作。"
 
 #. type: Plain text
@@ -48,7 +50,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/action.md
-msgid "It's fine for simple handling since any more complicated one would require getting dependencies, so a good idea would be moving the handling to a class method. Callback middleware could be used for the purpose:"
+#, fuzzy
+#| msgid "It's fine for simple handling since any more complicated one would require getting dependencies, so a good idea would be moving the handling to a class method. Callback middleware could be used for the purpose:"
+msgid "A closure works well for simple requests. For more complex logic that requires dependencies, consider moving the handler to a class method. You can use callback middleware for this."
 msgstr "对于简单的处理，这种方式完全可以，但更复杂的处理通常需要获取依赖，因此将处理逻辑移至类方法是一个好主意。为此可以使用回调中间件："
 
 #. type: Fenced code block (php)
@@ -186,5 +190,5 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/action.md
-msgid "In the above example `PostRepository` is injected automatically via constructor. That means it is available in every action. Logger is injected into `index` action only."
-msgstr "在上面的示例中，`PostRepository` 通过构造函数自动注入，因此在每个动作中都可用。而 Logger 仅注入到 `index` 动作中。"
+msgid "In this example, Yii automatically injects `PostRepository` through the constructor, so every action can use it.  Yii injects the logger only into the `index` action."
+msgstr ""

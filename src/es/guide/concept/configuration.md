@@ -30,16 +30,15 @@ en la clave `config-plugin` de la sección `extra` de `composer.json`:
 }
 ```
 
-Cada vez que Composer actualiza los archivos de autocarga, por ejemplo
-durante `dump-autoload`, `install`, `require`, `update` o `remove`, el
-plugin examina los paquetes instalados en busca de configuraciones y escribe
-un plan de fusión en `config/.merge-plan.php`. El plan de fusión declara el
-orden en que se fusionan las configuraciones encontradas para obtener la
-configuración final que se pasa al [contenedor DI](di-container.md).
+After Composer updates autoload files, such as during `dump-autoload`,
+`install`, `require`, `update`, or `remove`, the plugin scans installed
+packages for configurations and writes a merge plan to
+`config/.merge-plan.php`.  The merge plan specifies the order in which Yii
+merges the configurations it finds.  The [DI container](di-container.md)
+receives the resulting configuration.
 
-En tiempo de ejecución, `Yiisoft\Config\Config` carga los grupos de
-configuración definidos según ese plan de fusión. Las configuraciones se
-leen en tres capas:
+At runtime, `Yiisoft\Config\Config` loads the defined config groups
+according to that merge plan.  It reads the configuration in three layers.
 
 1. Configuraciones de los paquetes de terceros (vendor), con los valores
    predeterminados.
@@ -128,7 +127,7 @@ por defecto es el directorio que contiene `composer.json`.
 - Un array carga y fusiona varios archivos en el orden indicado.
 - `?` marca un archivo opcional.
 - `*` marca una ruta con comodines.
-- `$group` hace referencia a otro grupo de configuración que se fusionará.
+- `$group` references another config group to merge.
 
 El grupo `params` es especial: por defecto, sus valores están disponibles
 como `$params` en los demás archivos de configuración.
@@ -188,10 +187,10 @@ dependencias](di-container.md). En la plantilla predeterminada, las
 definiciones directas del contenedor están en `config/common/di/*.php` y
 `config/web/di/*.php`.
 
-Las definiciones de `common/di/` se comparten entre los puntos de entrada
-web y de consola. El grupo `di-web` añade definiciones específicas de la web
-desde `web/di/`. Actualmente, el grupo `di-console` reutiliza las
-definiciones compartidas de `di` sin archivos adicionales.
+Web and console entry points share the definitions from `common/di/`. The
+`di-web` group adds web-specific definitions from `web/di/`. The
+`di-console` group currently reuses the shared `di` definitions without
+extra files.
 
 ```php
 <?php
@@ -216,9 +215,8 @@ return [
 El plugin de configuración pasa la variable especial `$params` a todos los
 archivos de configuración. La definición la usa para configurar servicios.
 
-La guía ["Inyección de dependencias y contenedor"](di-container.md) describe
-en detalle el formato de configuración y la idea de la inyección de
-dependencias.
+The guide on [Dependency injection and container](di-container.md) describes
+the configuration format and the idea of dependency injection in detail.
 
 Por comodidad, existe una convención de nombres para las claves de cadena
 personalizadas:
@@ -235,11 +233,10 @@ proveedores de servicios. Un proveedor de servicios es una clase que
 devuelve un conjunto reutilizable de definiciones y extensiones del
 contenedor.
 
-La plantilla predeterminada expone tres grupos de configuración para
-proveedores de servicios: `di-providers`, `di-providers-web` y
-`di-providers-console`. En la plantilla se inicializan como arrays vacíos en
-`config/configuration.php`, y más adelante puedes rellenarlos directamente o
-hacer que carguen sus valores desde archivos.
+The default template exposes three config groups for service providers:
+`di-providers`, `di-providers-web`, and `di-providers-console`. The template
+initializes them as empty arrays in `config/configuration.php`. You can
+later populate them inline or switch them to load values from files.
 
 Para los servicios de la aplicación con una definición sencilla, es
 preferible la configuración directa del contenedor: un nombre de clase, la
@@ -251,7 +248,7 @@ reutilizable:
 
 - Un paquete registra varios servicios, alias o extensiones relacionados.
 - El registro de un servicio necesita además definiciones auxiliares.
-- El mismo registro debe reutilizarse en varias aplicaciones.
+- You need to reuse the same registration in several applications.
 - El registro depende de clases opcionales o de decisiones específicas de
   cada entorno.
 
@@ -343,8 +340,7 @@ return [
 ];
 ``` 
 
-Más información en ["Enrutamiento y generación de
-URL"](../runtime/routing.md).
+Read more about it in [Routes](../runtime/routing.md).
 
 ### Eventos
 
@@ -386,14 +382,14 @@ return [
 ];
 ```
 
-Más información en ["Eventos"](events.md).
+Read more about it in [Events](events.md).
 
 
 ### Parámetros
 
-Los parámetros base se guardan en `config/common/params.php`. Después los
-amplían `config/web/params.php`, `config/console/params.php` y los archivos
-específicos de cada entorno dentro de `config/environments/`.
+`config/common/params.php` defines the base parameters. The files
+`config/web/params.php`, `config/console/params.php`, and
+environment-specific files under `config/environments/` extend them.
 
 > [!TIP]
 > No uses parámetros, constantes ni variables de entorno directamente en tu aplicación; en su lugar,
@@ -469,7 +465,7 @@ copiado, el archivo pasa a formar parte de la capa del paquete raíz, por lo
 que puede sobrescribir los valores predeterminados de los paquetes de
 terceros.
 
-El plan de fusión almacenado en `.merge-plan.php` define cómo se ensamblan
-los grupos de configuración. Si añades nuevos archivos o directorios de
-configuración y actualizas la configuración del paquete raíz, vuelve a
-generar el plan de fusión con `composer yii-config-rebuild`.
+The merge plan in `.merge-plan.php` defines how Yii assembles config
+groups. If you add new config files or directories and update the root
+package configuration, rebuild the merge plan with `composer
+yii-config-rebuild`.

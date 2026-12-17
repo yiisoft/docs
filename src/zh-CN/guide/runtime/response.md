@@ -17,7 +17,9 @@ Hello!
 Yii 在 Web 应用程序中使用 [PSR-7 `Response`](https://www.php-fig.org/psr/psr-7/)
 来表示响应。
 
-该对象应在控制器操作或其他中间件执行后构建并返回。通常，中间件会通过构造函数注入一个响应工厂。
+Controller actions or other middleware should construct and return the
+response object.  Usually, the middleware has a response factory injected
+into its constructor.
 
 ```php
 use Psr\Http\Message\ResponseFactoryInterface;
@@ -73,7 +75,7 @@ $response = $response->withHeader('Content-type', 'application/json');
 $response = $response->withAddedHeader('Set-Cookie', 'qwerty=219ffwef9w0f; Domain=somecompany.co.uk; Path=/; Expires=Wed, 30 Aug 2019 00:00:00 GMT');
 ```
 
-如果需要，也可以移除响应头：
+You can also remove headers if needed.
 
 ```php
 $response = $response->withoutHeader('Set-Cookie');
@@ -105,13 +107,13 @@ return $response
 
 请注意，重定向使用不同的状态码：
 
-| 代码 | 用法                         | 用途                                                                                                                                                                    |
+| Code | Usage                        | What is it for                                                                                                                                                          |
 |------|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 301  | `Status::MOVED_PERMANENTLY`  | URL 结构已永久更改。搜索引擎更新索引，浏览器缓存结果。                                                                                                                  |
-| 308  | `Status::PERMANENT_REDIRECT` | 类似 301，但保证 HTTP 方法不会改变。                                                                                                                                    |
-| 302  | `Status::FOUND`              | 临时更改，例如维护页面。原始 URL 应继续用于未来请求，搜索引擎通常不更新索引。                                                                                           |
-| 307  | `Status::TEMPORARY_REDIRECT` | 类似 302，但保证 HTTP 方法不会改变。                                                                                                                                    |
-| 303  | `Status::SEE_OTHER`          | 表单提交后防止用户刷新时重复提交。明确指定重定向使用 `GET`，即使原始请求是 `POST`。                                                                                     |
+| 301  | `Status::MOVED_PERMANENTLY`  | Permanently changed a URL structure. Search engines update their indexes, and browsers cache it.                                                                        |
+| 308  | `Status::PERMANENT_REDIRECT` | Like 301, but guarantees the HTTP method won't change.                                                                                                                  |
+| 302  | `Status::FOUND`              | Temporary changes like maintenance pages. Future requests should use the original URL. Search engines typically don't update their indexes.                           |
+| 307  | `Status::TEMPORARY_REDIRECT` | Like 302, but guarantees the HTTP method won't change.                                                                                                                  |
+| 303  | `Status::SEE_OTHER`          | After form submissions to prevent duplicate submissions if the user refreshes. Explicitly tells to use `GET` for the redirect, even if the original request was `POST`. |
 
 ### 返回 JSON 响应
 

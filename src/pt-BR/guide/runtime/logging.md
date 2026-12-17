@@ -14,8 +14,8 @@ Usar o sistema de logs do Yii envolve os seguintes passos:
   código;
 * Configurar [destinos de log](#destinos-de-log) na configuração da
   aplicação para filtrar e exportar as mensagens;
-* Examinar as mensagens filtradas exportadas pelos diferentes destinos (por
-  exemplo, o debugger do Yii).
+* Examine the filtered log messages that targets such as the Yii debugger
+  export.
 
 Esta seção foca nos dois primeiros passos.
 
@@ -64,13 +64,12 @@ Registrar uma mensagem de log é tão simples quanto chamar um dos métodos a
 seguir, que correspondem aos níveis de log:
 
 - `emergency` - O sistema está inutilizável.
-- `alert` - É preciso agir imediatamente.  Exemplo: site inteiro fora do ar,
-  banco de dados indisponível etc.  Isso deve disparar os alertas por SMS e
-  acordar você.
+- `alert` - Act immediately.  Example: Entire website down, database
+  unavailable, etc.  This should trigger the SMS alerts and wake you up.
 - `critical` - Condições críticas. Exemplo: componente da aplicação
   indisponível, exceção inesperada.
-- `error` - Erros em tempo de execução que não exigem ação imediata, mas
-  normalmente devem ser registrados e monitorados.
+- `error` - Runtime errors that don't require immediate action. You should
+  normally log and monitor them.
 - `warning` - Ocorrências excepcionais que não são erros. Exemplo: uso de
   APIs obsoletas, uso inadequado de uma API, coisas indesejáveis que não
   estão necessariamente erradas.
@@ -108,29 +107,28 @@ log](#destinos-de-log) filtrarem as mensagens pela categoria. Um esquema
 simples e eficaz é usar a constante mágica do PHP `__METHOD__` como nome da
 categoria. Essa também é a abordagem usada no código do core do Yii.
 
-A constante `__METHOD__` resulta no nome do método (prefixado com o nome
-completo da classe) onde ela aparece.  Por exemplo, ela é igual à string
-`'App\\Service\\MyService::serve'` se a linha de código acima for chamada
-dentro desse método.
+The `__METHOD__` constant evaluates as the name of the method (prefixed with
+the fully qualified class name) where the constant appears.  For example, if
+you run the preceding line inside the `serve` method of
+`App\Service\MyService`, the constant equals
+`'App\\Service\\MyService::serve'`.
 
 > [!IMPORTANT]
 > Os métodos de log descritos acima são, na verdade, atalhos para [[\Psr\Log\LoggerInterface::log()]].
 
-O pacote PSR-3 tem a classe `\Psr\Log\NullLogger`, que oferece o mesmo
-conjunto de métodos, mas não registra nada. Isso significa que você não
-precisa verificar se o logger está configurado com `if ($logger !== null)` e
-pode assumir que o logger sempre existe.
+The PSR-3 package provides `\Psr\Log\NullLogger`, which has the same methods
+but logs nothing.  With this logger, you can always assume a logger is
+present and omit the `if ($logger !== null)` check.
 
 
 ## Destinos de log
 
-Um destino de log é uma instância de uma classe que estende
-[[\Yiisoft\Log\Target]]. Ele filtra as mensagens de log pelo nível de
-severidade e pela categoria e depois as exporta para algum meio. Por
-exemplo, um [[\Yiisoft\Log\Target\File\FileTarget|destino em arquivo]]
-exporta as mensagens filtradas para um arquivo, enquanto um
-[[Yiisoft\Log\Target\Email\EmailTarget|destino por e-mail]] exporta as
-mensagens para os endereços de e-mail definidos.
+A log target is an instance of a class that extends the
+[[\Yiisoft\Log\Target]]. It filters the log messages by their severity
+levels and categories and then exports them to some medium. For example, a
+[[\Yiisoft\Log\Target\File\FileTarget|file target]] writes the filtered
+messages to a file.  An [[Yiisoft\Log\Target\Email\EmailTarget|email
+target]] sends them to the specified email addresses.
 
 Você pode registrar vários destinos de log em uma aplicação configurando-os
 no construtor de `\Yiisoft\Log\Logger`:
@@ -151,7 +149,7 @@ $logger = new \Yiisoft\Log\Logger([
 ]);
 ```
 
-No código acima, dois destinos de log são registrados:
+This example registers two log targets.
 
 * o primeiro seleciona as mensagens de erro e de warning e as grava no
   arquivo `/path/to/app.log`;
@@ -251,20 +249,19 @@ de `\Psr\Log\LogLevel`.
 
 Por padrão, o destino processa mensagens de *qualquer* nível de severidade.
 
-O método `setCategories()` do destino recebe um array com nomes ou padrões
-de categorias de mensagens.  O destino só processa as mensagens cuja
-categoria esteja no array ou case com um dos padrões dele.  Um padrão de
-categoria é um prefixo de nome de categoria com um asterisco `*` no
-final. Um nome de categoria casa com o padrão se começar com o mesmo
-prefixo. Por exemplo, `Yiisoft\Cache\Cache::set` e
-`Yiisoft\Cache\Cache::get` casam com o padrão `Yiisoft\Cache\*`.
+The target `setCategories()` method takes an array consisting of message
+category names or patterns.  The target processes a message only if its
+category matches a name or pattern in this array.  A category pattern is a
+category name prefix with an asterisk `*` at its end. A category name
+matches a category pattern if it starts with the same prefix of the
+pattern. For example, `Yiisoft\Cache\Cache::set` and
+`Yiisoft\Cache\Cache::get` both match the pattern `Yiisoft\Cache\*`.
 
 Por padrão, o destino processa mensagens de *qualquer* categoria.
 
-Além de permitir categorias com o método `setCategories()`, você também pode
-negar certas categorias com o método `setExcept()`.  Se a categoria de uma
-mensagem estiver nessa lista ou casar com um dos padrões dela, o destino NÃO
-vai processá-la.
+Besides allowing the categories by the `setCategories()` method, you may
+also deny certain categories by the `setExcept()` method.  The target skips
+a message if its category matches a name or pattern in this property.
  
 A configuração a seguir define que o destino só deve processar mensagens de
 erro e de warning das categorias cujos nomes casem com `Yiisoft\Cache\*` ou
@@ -320,14 +317,12 @@ $logger->info('Text message', ['category' => 'app']);
 // (APP) [info] Text message
 ```
 
-Além disso, se o formato padrão da mensagem servir para você, mas for
-preciso mudar o formato do timestamp ou adicionar dados à mensagem, você
-pode chamar os métodos
-[[\Yiisoft\Log\Target::setTimestampFormat()|setTimestampFormat()]] e
-[[\Yiisoft\Log\Target::setPrefix()|setPrefix()]]. Por exemplo, o código a
-seguir muda o formato do timestamp e configura um destino de log para
-prefixar cada mensagem com o ID do usuário atual (o endereço IP e o ID da
-sessão foram removidos por questões de privacidade).
+You can keep the default message format and still change the timestamp
+format or add custom data.  Use the
+[[\Yiisoft\Log\Target::setTimestampFormat()|setTimestampFormat()]] and
+[[\Yiisoft\Log\Target::setPrefix()|setPrefix()]] methods.  The following
+example changes the timestamp format and prefixes each message with the
+current user ID.  It omits the IP address and session ID for privacy.
 
 ```php
 $fileTarget = new \Yiisoft\Log\Target\File\FileTarget('/path/to/app.log');
@@ -355,11 +350,11 @@ O callable PHP passado para os métodos
 function (\Yiisoft\Log\Message $message, array $commonContext): string;
 ```
 
-Além dos prefixos, os destinos de log também acrescentam algumas informações de contexto comuns a cada mensagem de log.
-Você pode ajustar esse comportamento chamando o método [[\Yiisoft\Log\Target::setCommonContext()|setCommonContext()]]
-do destino, passando um array de dados no formato `key => value` com o que você quer incluir.
-Por exemplo, a configuração de destino a seguir define que apenas o
-valor da variável `$_SERVER` será acrescentado às mensagens de log.
+Besides message prefixes, log targets also append some common context information to each of the log messages.
+You may adjust this behavior by calling target [[\Yiisoft\Log\Target::setCommonContext()|setCommonContext()]]
+method, passing an array of data in the `key => value` format that you want to include.
+For example, the following configuration tells the log target to append only the value of the
+`$_SERVER` variable to log messages.
 
 ```php
 $fileTarget = new \Yiisoft\Log\Target\File\FileTarget('/path/to/app.log');
@@ -378,11 +373,12 @@ $logger = new \Yiisoft\Log\Logger($targets);
 $logger->setTraceLevel(3);
 ```
 
-Essa configuração define o nível de trace como 3, então cada mensagem de log
-recebe no máximo três níveis da pilha de chamadas do ponto em que a mensagem
-foi registrada. Você também pode definir uma lista de caminhos a excluir do
-trace chamando o método
-[[\Yiisoft\Log\Logger::setExcludedTracePaths()|setExcludedTracePaths()]].
+This configuration sets the trace level to 3. The logger appends up to three
+levels of the call stack to each message at the point where it logs the
+message. You can also set a list of paths to exclude from the trace by
+calling the
+[[\Yiisoft\Log\Logger::setExcludedTracePaths()|setExcludedTracePaths()]]
+method.
 
 ```php
 $logger = new \Yiisoft\Log\Logger($targets);
@@ -396,12 +392,11 @@ ou ao depurar uma aplicação.
 
 ### Envio (flush) e exportação de mensagens
 
-Como dito acima, as mensagens de log ficam em um array no
-[[\Yiisoft\Log\Logger|objeto logger]]. Para limitar o consumo de memória
-desse array, o logger envia as mensagens registradas para os [destinos de
-log](#destinos-de-log) sempre que o array acumula um certo número de
-mensagens. Você pode personalizar esse número chamando o método
-[[\Yiisoft\Log\Logger::setFlushInterval()]]:
+The [[\Yiisoft\Log\Logger|logger object]] keeps log messages in an array. To
+limit the memory consumption by this array, the logger will flush the
+recorded messages to the [log targets](#log-targets)  each time the array
+accumulates a certain number of log messages. You can customize this number
+by calling the [[\Yiisoft\Log\Logger::setFlushInterval()]] method:
 
 
 ```php
@@ -462,10 +457,10 @@ foreach ($logger->getTargets() as $target) {
 }
 ```
 
-Para verificar se o destino de log está ativado, chame o método
-`isEnabled()`.  Você também pode passar um callable para
-[[\Yiisoft\Log\Target::setEnabled()|setEnabled()]] para definir uma condição
-dinâmica que diz se o destino de log deve estar ativado ou não.
+To check whether the log target is enabled, call the `isEnabled()` method.
+You can also pass a callable to
+[[\Yiisoft\Log\Target::setEnabled()|setEnabled()]] to decide dynamically
+whether to enable the log target.
 
 
 ### Criando novos destinos

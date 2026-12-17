@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 08:02+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,111 +16,111 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/en/guide/concept/immutability.md ../src/en/internals/017-tags.md
-#: ../src/en/internals/018-widgets.md
+#: ../src/guide/concept/immutability.md ../src/internals/017-tags.md
+#: ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Immutability"
 msgstr ""
 
 #. type: Title ###
-#: ../src/en/internals/010-code-style.md ../src/en/internals/017-tags.md
-#: ../src/en/internals/018-widgets.md
+#: ../src/internals/010-code-style.md ../src/internals/017-tags.md
+#: ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Names"
 msgstr ""
 
 #. type: Title ##
-#: ../src/en/internals/010-code-style.md ../src/en/internals/017-tags.md
-#: ../src/en/internals/018-widgets.md
+#: ../src/internals/010-code-style.md ../src/internals/017-tags.md
+#: ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Methods"
 msgstr ""
 
 #. type: Title #
-#: ../src/en/internals/017-tags.md
+#: ../src/internals/017-tags.md
 #, no-wrap
 msgid "017 - Tags"
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/017-tags.md
-msgid "Unlike regular classes, tags are used in view templates, so syntax is important.  It should be both easy to write, easy to read and not too verbose because similar constructs are meant to be used over and over again."
+#: ../src/internals/017-tags.md
+msgid "Template authors use tags repeatedly in views. Keep tag syntax concise and easy to read and write."
 msgstr ""
 
 #. type: Title ##
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Class names"
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md
+#: ../src/internals/017-tags.md
 msgid "Tags aren't postfixed or prefixed unless it's an abstract base class."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md
+#: ../src/internals/017-tags.md
 msgid "If the tag represents a specification, use a name used in the specification."
 msgstr ""
 
 #. type: Title ##
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Inheritance"
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
-msgid "Inheritance is allowed with some restrictions:"
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
+msgid "You can use inheritance with the following restrictions."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 msgid "If a class isn't abstract, it should be final."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
-msgid "Hierarchy should be kept as linear as possible."
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
+msgid "Keep the hierarchy as linear as possible."
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/017-tags.md
+#: ../src/internals/017-tags.md
 msgid "Tags should:"
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 msgid "Have no state."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md
+#: ../src/internals/017-tags.md
 msgid "Be immutable. Every method that modifies a setting returns a clone with the setting changed."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md
+#: ../src/internals/017-tags.md
 msgid "Be free of side effects. Many calls of the same method with the same argument should give the same result."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 msgid "Unlike other classes, methods that return a clone of the object with some properties modified aren't prefixed."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 msgid "Keep method names as short as possible but don't hurt readability."
 msgstr ""
 
 #. type: Title ###
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Boolean flags"
 msgstr ""
 
 #. type: Plain text
-#: ../src/en/internals/017-tags.md ../src/en/internals/018-widgets.md
-msgid "The method that corresponds to the boolean attribute should be named after the attribute and accept a boolean flag argument."
+#: ../src/internals/017-tags.md ../src/internals/018-widgets.md
+msgid "Name the method after the boolean attribute and give it a boolean flag argument."
 msgstr ""

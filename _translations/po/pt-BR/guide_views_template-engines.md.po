@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-01-26 18:48+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-26 18:48+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,7 +16,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/guide/views/asset.md ../src/guide/views/script-style-meta.md ../src/guide/views/template-engines.md
+#: ../src/guide/views/asset.md ../src/guide/views/script-style-meta.md
+#: ../src/guide/views/template-engines.md
 #, no-wrap
 msgid "Best Practices"
 msgstr "Boas práticas"
@@ -29,13 +30,15 @@ msgstr "Template engines"
 
 #. type: Plain text
 #: ../src/guide/views/template-engines.md
-msgid "Yii3 supports multiple template engines through a flexible renderer system. By default, PHP is used as the template engine, but you can easily add support for other engines like Twig and [Blade](https://github.com/lee-to/yii-blade), or create your own custom renderers."
+#, fuzzy
+#| msgid "Yii3 supports multiple template engines through a flexible renderer system. By default, PHP is used as the template engine, but you can easily add support for other engines like Twig and [Blade](https://github.com/lee-to/yii-blade), or create your own custom renderers."
+msgid "Yii3 supports multiple template engines through a flexible renderer system. It uses PHP by default.  You can add support for other engines such as Twig and [Blade](https://github.com/lee-to/yii-blade)  or create your own renderers."
 msgstr "O Yii3 suporta várias template engines por meio de um sistema flexível de renderers. Por padrão, o PHP é usado como template engine, mas você pode adicionar suporte a outras engines como Twig e [Blade](https://github.com/lee-to/yii-blade), ou criar seus próprios renderers."
 
 #. type: Plain text
 #: ../src/guide/views/template-engines.md
-msgid "PHP templates were described in the \"[View](view.md)\" guide section."
-msgstr "Os templates PHP foram descritos na seção \"[View](view.md)\" do guia."
+msgid "The [View](view.md) section of the guide describes PHP templates."
+msgstr ""
 
 #. type: Title ##
 #: ../src/guide/views/template-engines.md
@@ -407,13 +410,19 @@ msgstr "Escolhendo a template engine certa"
 
 #. type: Plain text
 #: ../src/guide/views/template-engines.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Use PHP templates when:**\n"
+#| "- You need maximum flexibility and performance\n"
+#| "- Your team is comfortable with PHP\n"
+#| "- You want to leverage existing PHP knowledge\n"
+#| "- You need complex logic in templates (though this should be minimized)\n"
 msgid ""
 "**Use PHP templates when:**\n"
 "- You need maximum flexibility and performance\n"
 "- Your team is comfortable with PHP\n"
-"- You want to leverage existing PHP knowledge\n"
-"- You need complex logic in templates (though this should be minimized)\n"
+"- You want to use your existing PHP knowledge\n"
+"- You need complex logic in templates (though you should keep it to a minimum)\n"
 msgstr ""
 "**Use templates PHP quando:**\n"
 "- Você precisa do máximo de flexibilidade e desempenho\n"

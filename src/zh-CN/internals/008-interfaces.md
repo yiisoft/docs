@@ -1,6 +1,6 @@
 # 008 — 接口
 
-- 接口名称应以 `Interface` 作为后缀。
+- Interface names should end with `Interface`.
 
 ## 参考资料
 

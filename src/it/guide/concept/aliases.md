@@ -1,13 +1,13 @@
 # Aliases
 
-You can use aliases to represent file paths or URLs so that you don't have
-to hard-code absolute paths or URLs in your project. An alias must start
-with the `@` character to be differentiated from normal file paths and
-URLs. Alias defined without leading `@` will be prefixed with `@` character.
+Aliases let you avoid hard-coding absolute file paths or URLs in your
+project.  An alias must start with `@` to distinguish it from a regular file
+path or URL.  If you define an alias without a leading `@`, Yii adds the `@`
+for you.
 
 Default Yii application has some aliases pre-defined in
 `config/params.php`. For example, the alias `@public` represents the web
-root path; `@baseUrl` represents the base URL for the currently running Web
+root path. The alias `@baseUrl` represents the base URL of the current web
 application.
 
 ## Defining aliases
@@ -36,7 +36,7 @@ return [
 ```
 
 > [!NOTE]
-> The file path or URL being aliased may *not* necessarily refer to an existing file or resource.
+> An alias can refer to a file or resource that doesn't exist.
 
 Given a defined alias, you may derive a new alias by appending a slash `/`
 followed with one or more path segments.  For example, `@foo` is a root
@@ -99,8 +99,8 @@ public function actionIndex(Aliases $aliases)
 }
 ```
 
-The path/URL represented by a derived alias is determined by replacing the
-root alias part with its corresponding path/URL in the derived alias.
+To resolve a derived alias, replace its root alias with the corresponding
+path or URL.
 
 > [!NOTE]
 > The `get()` method doesn't check whether the resulting path/URL refers to an existing file or resource.
@@ -145,5 +145,5 @@ aliases to reference commonly used file paths and URLs:
 - `@runtime` - the runtime path of the currently running
   application. Defaults to `@root/runtime`.
 - `@layout` - the directory with layouts.
-- `@resources` - directory with views, asset sources and other resources.
+- `@resources` - directory with views, asset sources, and other resources.
 - `@views` - application view templates base directory.

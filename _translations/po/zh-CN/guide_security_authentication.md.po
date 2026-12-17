@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-12 19:52+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -23,8 +23,8 @@ msgstr "认证"
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
-msgid "Authentication is the process of verifying the identity of a user. It usually uses an identifier (for example, a username or an email address) and a secret token (such as a password or an access token) to judge if the user is the one whom he claims as. Authentication is the basis of the login feature."
-msgstr "认证是验证用户身份的过程。它通常使用标识符（例如用户名或电子邮件地址）和 secret 令牌（例如 password 或访问令牌）来判断用户是否是其声称的人。认证是登录功能的基础。"
+msgid "Authentication verifies a user's identity and forms the basis of login. Typically, the user provides an identifier such as a username or email address and a secret such as a password or access token."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
@@ -113,8 +113,8 @@ msgstr "[[yii\\web\\IdentityInterface::getId()|getId()]]：它返回此身份实
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
-msgid "In the following example, an identity class is implemented as a pure PHP object."
-msgstr "在以下示例中，身份类被实现为一个纯 PHP 对象。"
+msgid "The following example uses a plain PHP object to represent an identity."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/guide/security/authentication.md
@@ -154,12 +154,16 @@ msgstr "身份仓库类必须实现 `\\Yiisoft\\Auth\\IdentityRepositoryInterfac
 
 #. type: Bullet: '* '
 #: ../src/guide/security/authentication.md
-msgid "`findIdentity(string $id): ?IdentityInterface`: it looks for an instance of the identity class using the specified ID. This method is used when you need to keep the login status via session."
+#, fuzzy
+#| msgid "`findIdentity(string $id): ?IdentityInterface`: it looks for an instance of the identity class using the specified ID. This method is used when you need to keep the login status via session."
+msgid "`findIdentity(string $id): ?IdentityInterface`: it looks for an instance of the identity class using the specified ID. Use this method to maintain the login status across requests through a session."
 msgstr "`findIdentity(string $id): ?IdentityInterface`：它使用指定的 ID 查找身份类的实例。当您需要通过会话保持登录状态时使用此方法。"
 
 #. type: Bullet: '* '
 #: ../src/guide/security/authentication.md
-msgid "`findIdentityByToken(string $token, string $type): ?IdentityInterface`: it looks for an instance of the identity class using the specified access token. This method is used when you need to authenticate a user by a single secret token (for example, in a stateless REST API)."
+#, fuzzy
+#| msgid "`findIdentityByToken(string $token, string $type): ?IdentityInterface`: it looks for an instance of the identity class using the specified access token. This method is used when you need to authenticate a user by a single secret token (for example, in a stateless REST API)."
+msgid "`findIdentityByToken(string $token, string $type): ?IdentityInterface`: it looks for an instance of the identity class using the specified access token. Use this method when you need to authenticate a user by a single secret token (for example, in a stateless REST API)."
 msgstr "`findIdentityByToken(string $token, string $type): ?IdentityInterface`：它使用指定的访问令牌查找身份类的实例。当您需要通过单个 secret 令牌（例如，在无状态 REST API 中）对用户进行认证时使用此方法。"
 
 #. type: Plain text
@@ -222,7 +226,9 @@ msgstr "使用 `Yiisoft\\User\\CurrentUser`"
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
-msgid "You can use `Yiisoft\\User\\CurrentUser` service to get current user identity.  As any service, it could be auto-wired in either action handler constructor or method:"
+#, fuzzy
+#| msgid "You can use `Yiisoft\\User\\CurrentUser` service to get current user identity.  As any service, it could be auto-wired in either action handler constructor or method:"
+msgid "You can use `Yiisoft\\User\\CurrentUser` service to get current user identity.  Like other services, it supports autowiring in the action handler's constructor or method."
 msgstr "您可以使用 `Yiisoft\\User\\CurrentUser` 服务来获取当前用户身份。与任何服务一样，它可以在操作处理器的构造函数或方法中自动装配："
 
 #. type: Fenced code block (php)
@@ -250,7 +256,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
-msgid "`isGuest()` determines if user is logged in or not. `getIdentity()` returns an instance of identity."
+#, fuzzy
+#| msgid "`isGuest()` determines if user is logged in or not. `getIdentity()` returns an instance of identity."
+msgid "`isGuest()` tells you whether the user is a guest. `getIdentity()` returns the user's identity object."
 msgstr "`isGuest()` 判断用户是否已登录。`getIdentity()` 返回一个身份实例。"
 
 #. type: Plain text
@@ -270,7 +278,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
-msgid "The `login()` method sets the identity to the User service.  It stores identity into session so user authentication status is maintained."
+#, fuzzy
+#| msgid "The `login()` method sets the identity to the User service.  It stores identity into session so user authentication status is maintained."
+msgid "The `login()` method sets the identity to the User service.  It stores the identity in the session to maintain the user's authentication status."
 msgstr "`login()` 方法将身份设置到用户服务。它将身份存储到会话中，以便维护用户认证状态。"
 
 #. type: Plain text
@@ -294,7 +304,9 @@ msgstr "保护路由"
 
 #. type: Plain text
 #: ../src/guide/security/authentication.md
-msgid "The `Yiisoft\\Auth\\Middleware\\Authentication` middleware can be used to restrict access to a given route to authenticated users only."
+#, fuzzy
+#| msgid "The `Yiisoft\\Auth\\Middleware\\Authentication` middleware can be used to restrict access to a given route to authenticated users only."
+msgid "Use `Yiisoft\\Auth\\Middleware\\Authentication` to restrict access to a route to authenticated users."
 msgstr "`Yiisoft\\Auth\\Middleware\\Authentication` 中间件可用于将对给定路由的访问限制为仅限已认证用户。"
 
 #. type: Plain text
@@ -370,7 +382,9 @@ msgstr "用户服务在登录和注销过程中会触发一些事件。"
 
 #. type: Bullet: '* '
 #: ../src/guide/security/authentication.md
-msgid "`\\Yiisoft\\User\\Event\\BeforeLogin`: raised at the beginning of `login()`.  If the event handler calls `invalidate()` on an event object, the login process will be cancelled."
+#, fuzzy
+#| msgid "`\\Yiisoft\\User\\Event\\BeforeLogin`: raised at the beginning of `login()`.  If the event handler calls `invalidate()` on an event object, the login process will be cancelled."
+msgid "`\\Yiisoft\\User\\Event\\BeforeLogin`: raised at the beginning of `login()`.  The event handler can cancel login by calling `invalidate()` on the event object."
 msgstr "`\\Yiisoft\\User\\Event\\BeforeLogin`：在 `login()` 开始时触发。如果事件处理器在事件对象上调用 `invalidate()`，登录过程将被取消。"
 
 #. type: Bullet: '* '
@@ -380,7 +394,9 @@ msgstr "`\\Yiisoft\\User\\Event\\AfterLogin`：在成功登录后触发。"
 
 #. type: Bullet: '* '
 #: ../src/guide/security/authentication.md
-msgid "`\\Yiisoft\\User\\Event\\BeforeLogout`: raised at the beginning of `logout()`.  If the event handler calls `invalidate()` on an event object, the logout process will be cancelled."
+#, fuzzy
+#| msgid "`\\Yiisoft\\User\\Event\\BeforeLogout`: raised at the beginning of `logout()`.  If the event handler calls `invalidate()` on an event object, the logout process will be cancelled."
+msgid "`\\Yiisoft\\User\\Event\\BeforeLogout`: raised at the beginning of `logout()`.  The event handler can cancel logout by calling `invalidate()` on the event object."
 msgstr "`\\Yiisoft\\User\\Event\\BeforeLogout`：在 `logout()` 开始时触发。如果事件处理器在事件对象上调用 `invalidate()`，注销过程将被取消。"
 
 #. type: Bullet: '* '

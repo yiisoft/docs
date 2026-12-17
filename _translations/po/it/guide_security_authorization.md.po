@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 10:12+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -109,7 +109,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-msgid "Using RBAC involves two parts of work. The first part is to build up the RBAC authorization data, and the second part is to use the authorization data to perform access check in places where it's necessary. Since RBAC implements `\\Yiisoft\\Access\\AccessCheckerInterface`, using it's similar to using any other implementation of an access checker."
+msgid "First, build the RBAC authorization data. Then use it wherever you need to check access.  RBAC implements `\\Yiisoft\\Access\\AccessCheckerInterface`, so you can use it like any other access checker."
 msgstr ""
 
 #. type: Plain text
@@ -147,12 +147,7 @@ msgstr "Configurazione del router"
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-msgid "Yii RBAC requires storage to be provided."
-msgstr ""
-
-#. type: Plain text
-#: ../src/guide/security/authorization.md
-msgid "One of the following storages could be installed:"
+msgid "Yii RBAC requires storage. You can install one of the following storage implementations."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -392,7 +387,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-msgid "If your permission hierarchy doesn't change at all, and you have a fixed number of users, you can create a [console command](../tutorial/console-applications.md) that will initialize authorization data once via APIs offered by `\\Yiisoft\\Rbac\\ManagerInterface`:"
+msgid "If your permission hierarchy never changes and the number of users stays fixed, you can initialize authorization data once. Create a [console command](../tutorial/console-applications.md) that uses the APIs of `\\Yiisoft\\Rbac\\ManagerInterface` to do this."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -497,20 +492,14 @@ msgstr "APP_ENV=dev ./yii serve --port=80\n"
 #: ../src/guide/security/authorization.md
 #, no-wrap
 msgid ""
-"> If you don't want to hardcode what users have certain roles, don't put `->assign()` calls into the command. Instead,\n"
-"  create either UI or console command to manage assignments.\n"
+"> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls into the command.\n"
+"> Use a UI or a console command to manage assignments.\n"
 msgstr ""
 
 #. type: Title ####
 #: ../src/guide/security/authorization.md
 #, no-wrap
 msgid "Using migrations"
-msgstr ""
-
-#. type: Plain text
-#: ../src/guide/security/authorization.md
-#, no-wrap
-msgid "**TODO**: finish it when migrations are implemented.\n"
 msgstr ""
 
 #. type: Plain text
@@ -586,8 +575,8 @@ msgstr ""
 #: ../src/guide/security/authorization.md
 #, no-wrap
 msgid ""
-"> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls in migrations. Instead,\n"
-"  create either UI or console command to manage assignments.\n"
+"> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls in migrations.\n"
+"> Use a UI or a console command to manage assignments.\n"
 msgstr ""
 
 #. type: Plain text
@@ -729,7 +718,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-msgid "The check is done similarly to how it was done in the first section of this guide:"
+msgid "Check access as you did in the first section of this guide."
 msgstr ""
 
 #. type: Fenced code block (php)

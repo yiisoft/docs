@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-07 15:22+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-10-07 15:22+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -28,7 +28,9 @@ msgstr "Os scripts de entrada são o primeiro passo no processo de inicializaç�
 
 #. type: Plain text
 #: ../src/guide/structure/entry-script.md
-msgid "Entry scripts for Web applications must be stored under Web-accessible directories so that they can be accessed by end users. They're often named as `index.php`, but can also use any other names, provided Web servers can locate them."
+#, fuzzy
+#| msgid "Entry scripts for Web applications must be stored under Web-accessible directories so that they can be accessed by end users. They're often named as `index.php`, but can also use any other names, provided Web servers can locate them."
+msgid "Put web application entry scripts in web-accessible directories so users can reach them.  The usual file name is `index.php`, but you can choose another name if the web server can locate the script."
 msgstr "Os scripts de entrada de aplicações web devem ficar em pastas acessíveis pela web, para que os usuários finais possam acessá-los. Eles costumam se chamar `index.php`, mas podem ter qualquer outro nome, desde que os servidores web consigam localizá-los."
 
 #. type: Plain text
@@ -243,7 +245,9 @@ msgstr "Runtimes alternativos"
 
 #. type: Plain text
 #: ../src/guide/structure/entry-script.md
-msgid "For alternative runtimes such as FrankenPHP, Rapira, RoadRunner, or Swoole, special entry scripts should be used. See:"
+#, fuzzy
+#| msgid "For alternative runtimes such as FrankenPHP, Rapira, RoadRunner, or Swoole, special entry scripts should be used. See:"
+msgid "Use the appropriate entry script for alternative runtimes such as FrankenPHP, Rapira, RoadRunner, or Swoole."
 msgstr "Para runtimes alternativos como FrankenPHP, Rapira, RoadRunner ou Swoole, devem ser usados scripts de entrada especiais. Veja:"
 
 #. type: Bullet: '- '

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 20:04+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-06-05 20:33+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -176,7 +176,9 @@ msgstr "Um callable."
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "In case of a handler action, a class of type `HandlerClass` is instantiated and its `handlerMethod` is called:"
+#, fuzzy
+#| msgid "In case of a handler action, a class of type `HandlerClass` is instantiated and its `handlerMethod` is called:"
+msgid "For a handler action, Yii creates an instance of `HandlerClass` and calls its `handlerMethod`."
 msgstr "No caso de uma action de handler, uma classe do tipo `HandlerClass` é instanciada e o seu método `handlerMethod` é chamado:"
 
 #. type: Fenced code block (php)
@@ -207,8 +209,8 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "The callable is called as is:"
-msgstr "O callable é chamado como está:"
+msgid "Yii invokes the callable directly."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/guide/runtime/routing.md
@@ -244,7 +246,9 @@ msgstr "Argumentos de rota nas actions"
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "Named route parameters are stored in `CurrentRoute`.  To pass a route parameter to an action method parameter, use the `RouteArgument` attribute:"
+#, fuzzy
+#| msgid "Named route parameters are stored in `CurrentRoute`.  To pass a route parameter to an action method parameter, use the `RouteArgument` attribute:"
+msgid "`CurrentRoute` stores named route parameters.  To pass a route parameter to an action method parameter, use the `RouteArgument` attribute:"
 msgstr "Os parâmetros nomeados da rota ficam guardados em `CurrentRoute`.  Para passar um parâmetro de rota para um parâmetro do método da action, use o atributo `RouteArgument`:"
 
 #. type: Fenced code block (php)
@@ -583,7 +587,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "This response is generated from the configured routes before the route action runs.  If an API endpoint needs CORS headers, attach CORS middleware to a route group:"
+#, fuzzy
+#| msgid "This response is generated from the configured routes before the route action runs.  If an API endpoint needs CORS headers, attach CORS middleware to a route group:"
+msgid "The router generates this response from the configured routes before the route action runs.  If an API endpoint needs CORS headers, attach CORS middleware to a route group:"
 msgstr "Essa resposta é gerada a partir das rotas configuradas, antes de a action da rota ser executada.  Se um endpoint de API precisar de headers CORS, adicione um middleware de CORS a um grupo de rotas:"
 
 #. type: Fenced code block (php)
@@ -744,7 +750,9 @@ msgstr "Depois usamos o método `generate()` para obter a URL.  Ele aceita o nom
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "Route arguments are used to fill placeholders in the route pattern.  Arguments that aren't used in the pattern are added to the query string when the query parameters array doesn't already contain the same name:"
+#, fuzzy
+#| msgid "Route arguments are used to fill placeholders in the route pattern.  Arguments that aren't used in the pattern are added to the query string when the query parameters array doesn't already contain the same name:"
+msgid "The URL generator fills placeholders in the route pattern with route arguments.  It adds any remaining arguments to the query string unless the query parameters array already contains a parameter with the same name."
 msgstr "Os argumentos de rota preenchem os placeholders do padrão da rota.  Os argumentos que não aparecem no padrão são adicionados à query string, desde que o array de parâmetros de query ainda não tenha o mesmo nome:"
 
 #. type: Fenced code block (php)
@@ -1063,15 +1071,20 @@ msgstr "Parâmetros nomeados"
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "A pattern can include one or more named parameters which are specified in the pattern in the format of `{ParamName:RegExp}`, where `ParamName` specifies the parameter name and `RegExp` is an optional regular expression used to match parameter values.  If `RegExp` isn't specified, it means the parameter value should be a string without any slash."
+#, fuzzy
+#| msgid "A pattern can include one or more named parameters which are specified in the pattern in the format of `{ParamName:RegExp}`, where `ParamName` specifies the parameter name and `RegExp` is an optional regular expression used to match parameter values.  If `RegExp` isn't specified, it means the parameter value should be a string without any slash."
+msgid "A pattern can include one or more named parameters in the form `{ParamName:RegExp}`.  Here, `ParamName` is the parameter name and `RegExp` is an optional regular expression that matches parameter values.  If you omit `RegExp`, the value should be a string without a slash."
 msgstr "Um padrão pode ter um ou mais parâmetros nomeados, escritos no formato `{ParamName:RegExp}`, onde `ParamName` é o nome do parâmetro e `RegExp` é uma expressão regular opcional usada para casar o valor.  Se `RegExp` não for informada, o valor do parâmetro deve ser uma string sem barras."
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "> [!NOTE]\n"
+#| "> You can only use regular expressions inside parameters. The rest of the pattern is considered plain text.\n"
 msgid ""
 "> [!NOTE]\n"
-"> You can only use regular expressions inside parameters. The rest of the pattern is considered plain text.\n"
+"> You can only use regular expressions inside parameters. The router treats the rest of the pattern as plain text.\n"
 msgstr ""
 "> [!NOTE]\n"
 "> Você só pode usar expressões regulares dentro dos parâmetros. O resto do padrão é tratado como texto puro.\n"
@@ -1083,7 +1096,9 @@ msgstr "Você não pode usar grupos de captura. Por exemplo, `{lang:(en|de)}` n�
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "On a route match router fills `CurrentRoute` arguments with values matching the corresponding parts of the URL.  When you use the rule to create a URL, it will take the values of the provided parameters and insert them at the places where the parameters are declared."
+#, fuzzy
+#| msgid "On a route match router fills `CurrentRoute` arguments with values matching the corresponding parts of the URL.  When you use the rule to create a URL, it will take the values of the provided parameters and insert them at the places where the parameters are declared."
+msgid "On a route match router fills `CurrentRoute` arguments with values matching the corresponding parts of the URL.  When you use the rule to create a URL, it inserts each parameter value where the corresponding parameter appears in the pattern."
 msgstr "Quando uma rota casa, o router preenche os argumentos de `CurrentRoute` com os valores das partes correspondentes da URL.  Quando você usa a regra para criar uma URL, ela pega os valores dos parâmetros informados e os insere nas posições onde os parâmetros foram declarados."
 
 #. type: Plain text

@@ -1,19 +1,18 @@
 # Eventos
 
-Los eventos te permiten ejecutar código personalizado en determinados puntos
-de la ejecución sin cambiar el código que emite el evento. A un evento se le
-asocia un código personalizado llamado listener. Cuando se despacha el
-evento, se ejecuta el listener.
+Events allow you to run custom code at certain execution points without
+changing the code that emits the event.  You attach custom code called a
+listener to an event. When you dispatch the event, the dispatcher calls the
+listener.
 
 Por ejemplo, cuando un usuario se registra, tienes que enviarle un correo de
 bienvenida. Puedes hacerlo en `SignupService`. Más adelante, cuando también
 necesites redimensionar la imagen del avatar del usuario, el servicio tendrá
 que saber eso también.
 
-Un flujo más limpio consiste en despachar un evento `UserSignedUp` desde
-`SignupService`. El remitente del correo de bienvenida y el procesador de
-avatares escuchan este evento. Para añadir más tareas relacionadas con el
-registro, basta con registrar otro listener.
+A cleaner flow is to dispatch a `UserSignedUp` event from
+`SignupService`. The welcome email sender and the avatar processor listen to
+this event. To handle more work during signup, register another listener.
 
 Yii usa [yiisoft/yii-event](https://github.com/yiisoft/yii-event) para
 configurar los eventos de la aplicación. Se basa en el paquete
@@ -87,13 +86,13 @@ return [
 ];
 ```
 
-El listener puede ser una closure, un array callable, un objeto invocable,
-el nombre de una clase invocable o un alias del contenedor DI. En los
-listeners que son closures o arrays callables, los parámetros que siguen al
-primer parámetro (el evento) se resuelven desde el contenedor DI. El
-contenedor instancia las clases invocables indicadas por su nombre.
+The listener may be a closure, a callable array, an invokable object, an
+invokable class name, or a DI alias.
 
-Las dependencias se resuelven cuando se despacha el evento.
+Yii resolves listener dependencies at dispatch time.  For closures and
+callable arrays, Yii passes the event as the first argument.  The injector
+resolves the remaining parameters using the DI container.  For invokable
+class names, the container provides an instance of the class.
 
 ## Despachar eventos
 
@@ -123,11 +122,11 @@ con el evento y los llama uno a uno.
 
 ## Orden de los listeners de eventos
 
-Cuando hay varios listeners configurados para el mismo evento, se llaman en
-el orden en que aparecen en la configuración. Si un evento implementa
-`Psr\EventDispatcher\StoppableEventInterface`, el despachador comprueba
-`isPropagationStopped()` antes de llamar al siguiente listener. Cuando
-devuelve `true`, el despachador deja de procesar el evento.
+If you configure several listeners for one event, the dispatcher calls them
+in configuration order.  If an event implements
+`Psr\EventDispatcher\StoppableEventInterface`, the dispatcher checks
+`isPropagationStopped()` before calling the next listener. When it returns
+`true`, the dispatcher stops processing the event.
 
 Mantén los listeners independientes siempre que puedas. El orden es útil
 para necesidades técnicas, pero la lógica de negocio suele ser más fácil de
@@ -135,9 +134,9 @@ mantener cuando cada listener puede ejecutarse por sí solo.
 
 ## Jerarquía de eventos
 
-Los eventos no tienen nombres ni coincidencia con comodines. Cuando un
-listener debe gestionar varios eventos relacionados, puedes usar los nombres
-de las clases de eventos, las interfaces y la herencia:
+Events don't have names or wildcard matching. To handle several related
+events with one listener, use event class names, interfaces, and
+inheritance.
 
 ```php
 interface DocumentEvent

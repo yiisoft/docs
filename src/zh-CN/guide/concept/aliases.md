@@ -1,10 +1,14 @@
 # 别名
 
-您可以使用别名来表示文件路径或 URL，这样您就不必在项目中硬编码绝对路径或 URL。别名必须以 `@` 字符开头，以便与普通文件路径和 URL
-区分开来。定义时没有前导 `@` 的别名将自动添加 `@` 字符前缀。
+Aliases let you avoid hard-coding absolute file paths or URLs in your
+project.  An alias must start with `@` to distinguish it from a regular file
+path or URL.  If you define an alias without a leading `@`, Yii adds the `@`
+for you.
 
-默认的 Yii 应用程序在 `config/params.php` 中预定义了一些别名。例如，别名 `@public` 表示 Web
-根路径；`@baseUrl` 表示当前运行的 Web 应用程序的基础 URL。
+Default Yii application has some aliases pre-defined in
+`config/params.php`. For example, the alias `@public` represents the web
+root path. The alias `@baseUrl` represents the base URL of the current web
+application.
 
 ## Defining aliases
 
@@ -32,7 +36,7 @@ return [
 ```
 
 > [!NOTE]
-> 被别名化的文件路径或 URL *不一定*指向现有的文件或资源。
+> An alias can refer to a file or resource that doesn't exist.
 
 给定一个已定义的别名，您可以通过附加斜杠 `/` 后跟一个或多个路径段来派生新别名。例如，`@foo` 是根别名，而
 `@foo/bar/file.php` 是派生别名。
@@ -92,7 +96,8 @@ public function actionIndex(Aliases $aliases)
 }
 ```
 
-派生别名所代表的 path/URL 是通过将派生别名中的根别名部分替换为其对应的 path/URL 来确定的。
+To resolve a derived alias, replace its root alias with the corresponding
+path or URL.
 
 > [!NOTE]
 > `get()` 方法不检查结果 path/URL 是否指向现有的文件或资源。
@@ -130,5 +135,5 @@ public function actionIndex(Aliases $aliases)
 - `@public` - 应用程序的公共可访问目录，包含 `index.php`。
 - `@runtime` - 当前运行应用程序的运行时路径。默认为 `@root/runtime`。
 - `@layout` - 布局目录。
-- `@resources` - 包含视图、资源源文件和其他资源的目录。
+- `@resources` - directory with views, asset sources, and other resources.
 - `@views` - 应用程序视图模板基础目录。

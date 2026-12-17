@@ -6,7 +6,7 @@ resposta PSR-7 das páginas web.  Para endpoints de API, o fluxo comum é:
 * Ler o corpo da requisição quando o cliente envia JSON.
 * Mapear os dados da requisição para um objeto de entrada tipado.
 * Validar o objeto de entrada.
-* Retornar uma resposta cujos dados são formatados como JSON.
+* Return a response with the data in JSON format.
 
 Este guia assume que você usa o [template de aplicação
 API](https://github.com/yiisoft/app-api).  Ele já inclui a leitura do corpo
@@ -293,9 +293,8 @@ curl -X POST http://localhost:8080/posts \
     -d '{"title":"First post","content":"Text"}'
 ```
 
-Erros de validação são retornados como JSON com status HTTP `422
-Unprocessable Entity`.  Uma criação bem-sucedida normalmente retorna `201
-Created`.
+The application returns validation errors as JSON with HTTP status `422
+Unprocessable Entity`.  Successful creation usually returns `201 Created`.
 
 ## Aplicações existentes
 
@@ -312,9 +311,8 @@ Se você usa Docker:
 make composer require yiisoft/input-http yiisoft/request-body-parser yiisoft/data-response
 ```
 
-Em `config/web/di/application.php`, adicione o `RequestBodyParser` antes do
-`Router`, para que as requisições JSON sejam lidas antes de as actions
-rodarem:
+In `config/web/di/application.php`, add `RequestBodyParser` before `Router`
+so the parser processes JSON requests before actions run.
 
 ```php
 use Yiisoft\Request\Body\RequestBodyParser;

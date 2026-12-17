@@ -27,8 +27,8 @@ make composer require yiisoft/form-model
 
 ## Criando um formulário
 
-Os dados que serão pedidos ao usuário ficam representados por uma classe
-`Form`, como mostrado abaixo, salva no arquivo `/src/Web/Echo/Form.php`:
+Define a `Form` class to represent the data you request from the user.  Save
+the following class in `/src/Web/Echo/Form.php`.
 
 ```php
 <?php
@@ -184,10 +184,10 @@ para a estrutura de regra/handler.
 
 ## Validando vários campos juntos
 
-Atributos nas propriedades bastam quando cada campo pode ser validado de
-forma independente. Quando uma regra depende de vários campos, coloque uma
-regra `Callback` na classe do form model e associe o erro ao campo que deve
-exibi-lo.
+Property attributes suffice when you can validate each field
+independently. When a rule depends on several fields, put a `Callback` rule
+on the form model class and attach an error to the field that should display
+it.
 
 Por exemplo, um filtro de relatório pode exigir que a data inicial seja
 anterior ou igual à data final:
@@ -254,16 +254,16 @@ final class ReportFilterForm extends FormModel
 }
 ```
 
-O `Callback` no nível da classe recebe o objeto inteiro como `$value`, mas
-usar `$this` costuma ser mais claro em um método do form model. Retornar um
-`Result` vazio significa que a regra entre campos passou. O terceiro
-argumento de `addError()` é o caminho do valor; `['dateFrom']` faz o erro
-aparecer no campo `dateFrom` quando o formulário é renderizado.
+The class-level `Callback` receives the whole object as `$value`, but using
+`$this` is usually clearer in a form model method. Returning an empty
+`Result` means the cross-field rule passed. The third argument of
+`addError()` is the value path. The path `['dateFrom']` makes the error
+appear on the `dateFrom` field when rendering the form.
 
 ## Usando o formulário
 
-Agora que você tem um formulário, use-o na sua action do "[Dizendo
-olá](hello.md)".
+Now that you have a form, use it in your action from [Saying
+Hello](hello.md).
 
 Este é o resultado final em `/src/Web/Echo/Action.php`:
 
@@ -382,15 +382,13 @@ view injections listadas em `config/common/params.php`:
 ],
 ```
 
-O template renderiza o valor do token CSRF como um input oculto para
-garantir que a requisição vem da página do formulário e não de outro
-site. Ele é enviado junto com os dados POST do formulário. Sem ele, o
-resultado seria o [código de resposta HTTP
-422](https://tools.ietf.org/html/rfc4918#section-11.2).
+The template renders the CSRF token value as a hidden input to ensure that
+the request originates from the form page and not from another website. The
+browser submits it with the POST form data. Omitting it would result in
+[HTTP response code 422](https://tools.ietf.org/html/rfc4918#section-11.2).
 
-Você usa `Field::text()` para exibir o campo "message", então ele cuida de
-preencher o valor, escapá-lo e renderizar o label do campo e os erros de
-validação.
+You use `Field::text()` to render the "message" field. It fills in the
+value, escapes it, and renders the label and validation errors.
 
 Agora, se você enviar uma mensagem vazia, vai receber um erro de validação:
 "The message to be echoed must contain at least 2 characters."
@@ -403,16 +401,15 @@ Para ver como funciona, acesse a seguinte URL no navegador:
 http://localhost:8080/say
 ```
 
-Você vai ver uma página com um campo de formulário e um label indicando qual
-dado informar.  O formulário também tem um botão "submit" com o texto
-"Say". Se você clicar no botão "submit" sem digitar nada, vai ver que o
-campo é obrigatório. Se digitar um único caractere, o formulário mostra uma
-mensagem de erro ao lado do campo com problema.
+The form has an input field, a label that tells you what to enter, and a
+submit button labeled **Say**.  If you select **Say** with the field empty,
+the form tells you that the field is required.  If you enter a single
+character, the form displays an error message next to the field.
 
 ![Formulário com erro de validação](/images/guide/start/form-error.png)
 
-Depois de digitar uma mensagem válida e clicar no botão "submit", a página
-mostra de volta os dados que você digitou.
+After you enter a valid message and select **Say**, the page displays your
+message.
 
 ![Formulário com mensagem de sucesso](/images/guide/start/form-success.png)
 
@@ -425,5 +422,5 @@ Você também aprendeu a receber dados dos usuários e a exibi-los de volta no
 navegador.  Essa é uma tarefa que pode tomar muito tempo no desenvolvimento
 de uma aplicação, mas o Yii oferece widgets poderosos que a tornam fácil.
 
-Na próxima seção, você vai aprender a trabalhar com bancos de dados, que são
-necessários em quase toda aplicação.
+In the next section, you will learn how to work with databases. Nearly every
+application needs one.

@@ -6,11 +6,11 @@
 - 公共 API 不太可能更改。已经过了一段时间，没有报告可能需要 API 更改的问题。
 - 所有依赖项都是稳定的。
 - 接近 100% 的测试覆盖率，理想情况下 MSI 分数为 100%。
-- README 没问题。
+- The README is ready for release.
 - 除特殊情况外，所有内容都有类型提示。
 - Psalm 分析至少通过 2 级。
-- phpdoc 没问题。
-- 公共 API 没问题。
+- The PHPDoc is ready for release.
+- The public API is ready for release.
 
 ## Release branch policy
 
@@ -48,7 +48,8 @@ release branch policy instead of `master`.
 
 5. Select the version type (major, minor or patch).
 
-6. 在问题“Push commits and tags, and release on GitHub?”上检查差异。如果差异没问题，回答 "yes"。
+6. When asked "Push commits and tags, and release on GitHub?" review the
+   diff. If it looks correct, answer `yes`.
 
 7. 对于主要和次要版本，在 [Yii Framework News](https://www.yiiframework.com/news)
    上添加带有发布说明的记录。

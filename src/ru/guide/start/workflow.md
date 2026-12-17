@@ -1,8 +1,8 @@
 # Application Workflow
 
-После установки Yii у вас будет работающее приложение Yii. В этом разделе
-описывается встроенная функциональность приложения, организация кода, а
-также общий процесс обработки запросов.
+After installing Yii, you have a working Yii application.  This section
+introduces the application's built-in functionality, code structure, and
+request handling.
 
 Обратите внимание, что в отличие от самого фреймворка, после установки
 шаблона проекта он полностью принадлежит вам. Вы можете свободно добавлять
@@ -22,10 +22,10 @@
 выполненные запросы к базе данных и многое другое.
 -->
 
-In addition to the web application, you can access a console script via
-`./yii` or, in case of Docker, `make yii`.  Use this script to run
-background and maintenance tasks for the application, which the [Console
-Application Section](../tutorial/console-applications.md) describes.
+The project also includes a console script. Run it with `./yii` or, in case
+of Docker, `make yii`.  Use this script to run background and maintenance
+tasks for the application, which the [Console Application
+Section](../tutorial/console-applications.md) describes.
 
 ## Experimental debugger
 
@@ -89,19 +89,19 @@ Makefile                Конфигурация для команды make.
 yii                     Точка входа консольного приложения.
 ```
 
-В целом файлы приложения можно разделить на две группы: находящиеся в
-`app/public` и расположенные в других каталогах. К первым можно получить
-прямой доступ по HTTP (например, через браузер), тогда как вторые не следует
-делать доступными извне.
+In general, the files in the application fall into two groups: those under
+`app/public` and those under other directories. A browser can access files
+in `app/public` directly over HTTP.  Keep files in other directories
+private.
 
-Каждое приложение имеет входной скрипт `public/index.php` — единственный
-PHP-скрипт приложения, доступный через веб. Входной скрипт с помощью
-[application runner](https://github.com/yiisoft/yii-runner) создает
-экземпляр входящего запроса с использованием одного из пакетов PSR-7 и
-передает его экземпляру
-[приложения](../structure/application.md). Приложение последовательно
-выполняет набор middleware для обработки запроса, после чего передает
-результат эмиттеру, который отправляет ответ в браузер.
+Each application has an entry script `public/index.php`, the only
+web-accessible PHP script in the application.  The entry script uses an
+[application runner](https://github.com/yiisoft/yii-runner) and a PSR-7
+package to create an object that represents the incoming request. It passes
+this object to an [application](../structure/application.md)  instance. The
+application executes a set of middleware sequentially to process the
+request.  It then passes the result to the emitter, which sends the response
+to the browser.
 
 В зависимости от используемых middleware поведение приложения может
 различаться. По умолчанию маршрутизатор использует запрошенный URL и

@@ -1,10 +1,9 @@
 # Vistas
 
-View is responsible for presenting data to end users. You give it a template
-with some placeholders and presentation logic and some data. The view is
-passing data to the template executing template logic. The end result is
-ready to be passed to end user, be it a browser, a file to download, an
-email to send or something else.
+A view presents data to users. You provide the data and a template with
+placeholders and presentation logic.  The view passes the data to the
+template and runs its logic. You can send the result to a browser, offer it
+as a file to download, use it in an email, or present it in another form.
 
 ```mermaid
 flowchart LR
@@ -17,8 +16,8 @@ flowchart LR
 In Yii3 views are typically PHP files that contain presentation logic and
 HTML markup. The view system provides a flexible way to organize your
 presentation layer and supports features like layouts and partial
-views. Instead of using plain PHP templates, you can leverage one of the
-template engines such as [Twig](template-engines.md)  or
+views. Instead of using plain PHP templates, you can use a template engine
+such as [Twig](template-engines.md)  or
 [Blade](https://github.com/lee-to/yii-blade).
 
 ## Installation
@@ -38,14 +37,13 @@ features:
 composer require yiisoft/yii-view-renderer
 ```
 
-These packages are included by default in the `yiisoft/app` application
-template.
+The `yiisoft/app` application template includes these packages by default.
 
 ## Basic Concepts
 
 A view template file contains presentation logic.  In the `yiisoft/app`
-template, view files are typically stored alongside their controllers (e.g.,
-`src/Web/Echo/Action.php`). Here's a simple view file example,
+template, view files are typically stored alongside their controllers (for
+example, `src/Web/Echo/Action.php`). Here's a simple view file example,
 `src/Web/Echo/template.php`:
 
 ```php
@@ -57,8 +55,9 @@ use Yiisoft\Html\Html;
 <p>The message is: <?= Html::encode($message) ?></p>
 ```
 
-Here `$message` is a view data that is passed when you render a template
-with the help of `WebViewRenderer`. For example, `src/Web/Echo/Action.php`:
+Here, `$message` is part of the data you pass to the template when you
+render it with `WebViewRenderer`.  For example, consider
+`src/Web/Echo/Action.php`.
 
 ```php
 <?php
@@ -89,16 +88,16 @@ final readonly class Action
 }
 ```
 
-First argument of the `render()` method is a path to the template file. In
-the `yiisoft/app`, template files are typically stored alongside their
-actions. The result is ready to be rendered to the browser so we return it
-immediately.
+The first argument of `render()` is the path to the template file. In
+`yiisoft/app`, template files typically reside alongside their actions. We
+return the result immediately because it is ready to send to the browser.
 
 ## Working with layouts
 
 Most web applications use a common layout for all pages. In the
-`yiisoft/app` template, layouts are stored in `src/Web/Shared/Layout/Main/`
-directory. You can set a default layout in `config/common/params.php`:
+`yiisoft/app` template, you can find layouts in
+`src/Web/Shared/Layout/Main/`. You can set a default layout in
+`config/common/params.php`.
 
 ```php
 return [
@@ -176,8 +175,9 @@ $this->beginPage()
 In the template above `$applicationParams` is an array of parameters from
 `config/common/application.php`.
 
-`$aliases` refers to [aliases component](../concept/aliases.md) that is used
-to get the base URL of the application at the server for URLs.
+`$aliases` refers to the [aliases component](../concept/aliases.md). The
+template uses it to get the application's base URL on the server when
+building URLs.
 
 `$this` is an instance of the view that we use to get page title and output
 assets. Both standard and custom.
@@ -187,11 +187,10 @@ automatically copied to `public/assets` on first use. It is not very useful for 
 the number of assets grows.
 
 > [!IMPORTANT]
-> No output in plain PHP templates is encoded you should not forget to use `Html::encode()` to prevent
-XSS security vulnerabilities.
+> Plain PHP templates don't encode output automatically. Use `Html::encode()` to prevent XSS vulnerabilities.
 
-More about what's available in layout could be read in
-[yiisoft/view](https://github.com/yiisoft/view) documentation.
+See the [yiisoft/view](https://github.com/yiisoft/view) documentation for
+more about what you can use in a layout.
 
 ### Rendering without layout
 

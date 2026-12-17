@@ -1,11 +1,10 @@
 # Inmutabilidad
 
-La inmutabilidad significa que el estado de un objeto no puede cambiar
-después de crearlo. En lugar de modificar una instancia, creas una nueva
-instancia con los cambios deseados. Este enfoque es habitual en los objetos
-de valor, como Money, los identificadores y los DTO. Ayuda a evitar efectos
-secundarios accidentales: los métodos no pueden cambiar en silencio un
-estado compartido, lo que hace que el código sea más fácil de entender.
+An immutable object's state cannot change after creation.  Instead of
+modifying an instance, you create a new instance with the desired changes.
+This approach is common for value objects such as Money, IDs, and DTOs. It
+helps to avoid accidental side effects: methods cannot silently change
+shared state, which makes code easier to reason about.
 
 ## Problemas de la mutabilidad (lo que evitamos)
 
@@ -102,24 +101,24 @@ $discounted = $price->withAmount(800);
 // $price sigue siendo 1000 USD y $discounted es 800 USD
 ```
 
-- Marcamos la clase como `final` para evitar mutaciones en subclases; otra
-  opción es diseñarla con cuidado para que se pueda extender.
+- We mark the class `final` to prevent subclass mutations. Alternatively,
+  design for extension carefully.
 - Valida en el constructor y en los métodos `with*` para que todas las
   instancias sean siempre válidas.
 
 > [!TIP]
-> Si defines un DTO sencillo, puedes usar `readonly` del PHP moderno y dejar las propiedades como `public`. La palabra clave `readonly`
-> garantiza que las propiedades no se puedan modificar después de crear el objeto.
+> For a simple DTO, you can use the `readonly` keyword in modern PHP and leave properties `public`.
+> With `readonly`, you cannot modify the properties after you create the object.
 
 ## Usar clone (y por qué es barato)
 
-El clone de PHP hace una copia superficial del objeto. En los objetos de
-valor inmutables que solo contienen escalares u otros objetos inmutables, la
-clonación superficial es suficiente y rápida. En el PHP moderno, clonar
-objetos de valor pequeños es barato tanto en tiempo como en memoria.
+In PHP, `clone` makes a shallow copy of an object. A shallow copy is
+sufficient for immutable value objects that contain only scalars or other
+immutable objects. In modern PHP, cloning small value objects takes little
+time and memory.
 
-Si tu objeto contiene subobjetos mutables que también hay que copiar,
-implementa `__clone` para clonarlos en profundidad:
+If you also need to copy mutable objects inside your object, implement
+`__clone` to deep-clone them.
 
 ```php
 final class Order
@@ -153,9 +152,8 @@ final class Order
 - Construye un objeto de valor una vez y pásalo de un lado a otro. Si
   necesitas un cambio, usa un método `with*` que devuelva una nueva
   instancia.
-- Usa preferentemente campos escalares o inmutables dentro de los objetos
-  inmutables; si un campo puede mutar, aíslalo y clónalo en profundidad en
-  `__clone` cuando haga falta.
+- Prefer scalar or immutable fields inside immutable objects. If a field can
+  mutate, isolate it and make a deep copy in `__clone` when needed.
 
 La inmutabilidad encaja bien con la preferencia de Yii por un código
 predecible y sin efectos secundarios, y hace que los servicios, la caché y

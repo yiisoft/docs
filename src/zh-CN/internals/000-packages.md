@@ -9,19 +9,19 @@ Yii3 团队将框架划分为几个符合以下约定的包。
 
 ## Yii 特定包（框架和扩展）
     
-- 命名为 `yiisoft/yii-something` 或更具体的：`yii-type-something`，例如：
+- named `yiisoft/yii-something` or a more specific name such as
+  `yii-type-something`. Examples include
     - 模块：`yii-module-users`，`yii-module-pages`
     - 主题：`yii-theme-adminlte`，`yii-theme-hyde`
     - 小部件：`yii-widget-datepicker`
-    - ...
-- 标题为“Yii Framework ...”
+- have titles that start with "Yii Framework"
 - 可以有任何依赖项和 Yii 特定代码
 
 ## 通用包（库）
   
 - 您可以独立于 Yii 框架使用这些
 - 命名为 `yiisoft/something`，不带 yii 前缀
-- 标题为“Yii ...”
+- have titles that start with "Yii"
 - 不得依赖任何 Yii 特定包
 - 应尽可能少的依赖项
 
@@ -31,7 +31,8 @@ Yii3 团队将框架划分为几个符合以下约定的包。
 
 - 包可以有包含 Yii 特定默认值的 `config` 目录。
 - 包可以在 `composer.json` 的“extra”部分中有“config-plugin”。
-- 包不得在 `composer.json` 的 `require` 部分中有仅在 `config` 中使用的依赖项。
+- Do not list dependencies you use only in `config` in the `require` section
+  of `composer.json`.
 - 您应该使用 `vendor/package-name` 命名空间参数：
 
 ```php
@@ -55,7 +56,8 @@ return [
 
 每个包的版本号不依赖于任何其他包的版本或框架名称/版本，仅依赖于其自己的公共契约。整个框架的名称为 "Yii3"。
 
-只要兼容，一起使用不同主版本的包是可以的。
+You can use packages with different major versions together as long as
+they're compatible.
 
 ## PHP 版本支持
 

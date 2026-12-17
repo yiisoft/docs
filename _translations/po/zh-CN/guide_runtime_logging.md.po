@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-15 10:10+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-08 08:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -48,7 +48,9 @@ msgstr "在应用配置中配置 [日志目标](#log-targets)，以过滤和导�
 
 #. type: Bullet: '* '
 #: ../src/guide/runtime/logging.md
-msgid "Examine the filtered logged messages exported by different targets (e.g. the Yii debugger)."
+#, fuzzy
+#| msgid "Examine the filtered logged messages exported by different targets (e.g. the Yii debugger)."
+msgid "Examine the filtered log messages that targets such as the Yii debugger export."
 msgstr "检查由不同目标导出的已过滤日志消息（例如 Yii 调试器）。"
 
 #. type: Plain text
@@ -119,7 +121,9 @@ msgstr "`emergency` — 系统不可用。"
 
 #. type: Bullet: '- '
 #: ../src/guide/runtime/logging.md
-msgid "`alert` - Action must be taken immediately.  Example: Entire website down, database unavailable, etc.  This should trigger the SMS alerts and wake you up."
+#, fuzzy
+#| msgid "`alert` - Action must be taken immediately.  Example: Entire website down, database unavailable, etc.  This should trigger the SMS alerts and wake you up."
+msgid "`alert` - Act immediately.  Example: Entire website down, database unavailable, etc.  This should trigger the SMS alerts and wake you up."
 msgstr "`alert` — 必须立即采取行动。示例：整个网站宕机、数据库不可用等。这类事件应触发短信告警并将您唤醒。"
 
 #. type: Bullet: '- '
@@ -129,7 +133,9 @@ msgstr "`critical` — 严重状态。示例：应用程序组件不可用、意
 
 #. type: Bullet: '- '
 #: ../src/guide/runtime/logging.md
-msgid "`error` - Runtime errors that don't require immediate action but should typically be logged and monitored."
+#, fuzzy
+#| msgid "`error` - Runtime errors that don't require immediate action but should typically be logged and monitored."
+msgid "`error` - Runtime errors that don't require immediate action. You should normally log and monitor them."
 msgstr "`error` — 不需要立即处理但通常应记录和监控的运行时错误。"
 
 #. type: Bullet: '- '
@@ -185,7 +191,9 @@ msgstr "在为消息选择分类时，可以采用层级命名方案，这将便
 
 #. type: Plain text
 #: ../src/guide/runtime/logging.md
-msgid "The `__METHOD__` constant evaluates as the name of the method (prefixed with the fully qualified class name) where the constant appears.  For example, it's equal to the string `'App\\\\Service\\\\MyService::serve'` if the above line of code is called within this method."
+#, fuzzy
+#| msgid "The `__METHOD__` constant evaluates as the name of the method (prefixed with the fully qualified class name) where the constant appears.  For example, it's equal to the string `'App\\\\Service\\\\MyService::serve'` if the above line of code is called within this method."
+msgid "The `__METHOD__` constant evaluates as the name of the method (prefixed with the fully qualified class name) where the constant appears.  For example, if you run the preceding line inside the `serve` method of `App\\Service\\MyService`, the constant equals `'App\\\\Service\\\\MyService::serve'`."
 msgstr "`__METHOD__` 常量的值为其所在方法的名称（前缀为完整类名）。例如，如果上述代码在该方法中调用，其值等于字符串 `'App\\\\Service\\\\MyService::serve'`。"
 
 #. type: Plain text
@@ -200,7 +208,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/logging.md
-msgid "Note that PSR-3 package provides `\\Psr\\Log\\NullLogger` class that provides the same set of methods but doesn't log anything. That means that you don't have to check if logger is configured with `if ($logger !== null)` and, instead, can assume that logger is always present."
+#, fuzzy
+#| msgid "Note that PSR-3 package provides `\\Psr\\Log\\NullLogger` class that provides the same set of methods but doesn't log anything. That means that you don't have to check if logger is configured with `if ($logger !== null)` and, instead, can assume that logger is always present."
+msgid "The PSR-3 package provides `\\Psr\\Log\\NullLogger`, which has the same methods but logs nothing.  With this logger, you can always assume a logger is present and omit the `if ($logger !== null)` check."
 msgstr "请注意，PSR-3 包提供了 `\\Psr\\Log\\NullLogger` 类，该类提供相同的方法集但不记录任何内容。这意味着您无需通过 `if ($logger !== null)` 检查日志记录器是否已配置，而可以始终假定日志记录器存在。"
 
 #. type: Title ##
@@ -211,7 +221,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/logging.md
-msgid "A log target is an instance of a class that extends the [[\\Yiisoft\\Log\\Target]]. It filters the log messages by their severity levels and categories and then exports them to some medium. For example, a [[\\Yiisoft\\Log\\Target\\File\\FileTarget|file target]]exports the filtered log messages to a file, while a [[Yiisoft\\Log\\Target\\Email\\EmailTarget|email target]] exports the log messages to specified email addresses."
+#, fuzzy
+#| msgid "A log target is an instance of a class that extends the [[\\Yiisoft\\Log\\Target]]. It filters the log messages by their severity levels and categories and then exports them to some medium. For example, a [[\\Yiisoft\\Log\\Target\\File\\FileTarget|file target]]exports the filtered log messages to a file, while a [[Yiisoft\\Log\\Target\\Email\\EmailTarget|email target]] exports the log messages to specified email addresses."
+msgid "A log target is an instance of a class that extends the [[\\Yiisoft\\Log\\Target]]. It filters the log messages by their severity levels and categories and then exports them to some medium. For example, a [[\\Yiisoft\\Log\\Target\\File\\FileTarget|file target]] writes the filtered messages to a file.  An [[Yiisoft\\Log\\Target\\Email\\EmailTarget|email target]] sends them to the specified email addresses."
 msgstr "日志目标是继承自 [[\\Yiisoft\\Log\\Target]] 的类的实例。它按严重级别和分类过滤日志消息，然后将其导出到某种介质。例如，[[\\Yiisoft\\Log\\Target\\File\\FileTarget|文件目标]]将过滤后的日志消息导出到文件，而 [[Yiisoft\\Log\\Target\\Email\\EmailTarget|邮件目标]]则将日志消息发送到指定的电子邮件地址。"
 
 #. type: Plain text
@@ -240,8 +252,8 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/logging.md
-msgid "In the above code, two log targets are registered:"
-msgstr "在上述代码中，注册了两个日志目标："
+msgid "This example registers two log targets."
+msgstr ""
 
 #. type: Bullet: '* '
 #: ../src/guide/runtime/logging.md
@@ -401,7 +413,9 @@ msgstr "默认情况下，目标将处理*任意*严重级别的消息。"
 
 #. type: Plain text
 #: ../src/guide/runtime/logging.md
-msgid "The target `setCategories()` method takes an array consisting of message category names or patterns.  A target will only process messages whose category can be found or match one of the patterns in this array.  A category pattern is a category name prefix with an asterisk `*` at its end. A category name matches a category pattern if it starts with the same prefix of the pattern. For example, `Yiisoft\\Cache\\Cache::set` and `Yiisoft\\Cache\\Cache::get` both match the pattern `Yiisoft\\Cache\\*`."
+#, fuzzy
+#| msgid "The target `setCategories()` method takes an array consisting of message category names or patterns.  A target will only process messages whose category can be found or match one of the patterns in this array.  A category pattern is a category name prefix with an asterisk `*` at its end. A category name matches a category pattern if it starts with the same prefix of the pattern. For example, `Yiisoft\\Cache\\Cache::set` and `Yiisoft\\Cache\\Cache::get` both match the pattern `Yiisoft\\Cache\\*`."
+msgid "The target `setCategories()` method takes an array consisting of message category names or patterns.  The target processes a message only if its category matches a name or pattern in this array.  A category pattern is a category name prefix with an asterisk `*` at its end. A category name matches a category pattern if it starts with the same prefix of the pattern. For example, `Yiisoft\\Cache\\Cache::set` and `Yiisoft\\Cache\\Cache::get` both match the pattern `Yiisoft\\Cache\\*`."
 msgstr "目标的 `setCategories()` 方法接受一个由消息分类名称或模式组成的数组。目标只处理分类能在该数组中找到或匹配其中某个模式的消息。分类模式是以星号 `*` 结尾的分类名称前缀。如果分类名称以模式的相同前缀开头，则该名称与该模式匹配。例如，`Yiisoft\\Cache\\Cache::set` 和 `Yiisoft\\Cache\\Cache::get` 都匹配模式 `Yiisoft\\Cache\\*`。"
 
 #. type: Plain text
@@ -411,7 +425,9 @@ msgstr "默认情况下，目标将处理*任意*分类的消息。"
 
 #. type: Plain text
 #: ../src/guide/runtime/logging.md
-msgid "Besides allowing the categories by the `setCategories()` method, you may also deny certain categories by the `setExcept()` method.  If the category of a message is found or matches one of the patterns in this property, the target will NOT process it."
+#, fuzzy
+#| msgid "Besides allowing the categories by the `setCategories()` method, you may also deny certain categories by the `setExcept()` method.  If the category of a message is found or matches one of the patterns in this property, the target will NOT process it."
+msgid "Besides allowing the categories by the `setCategories()` method, you may also deny certain categories by the `setExcept()` method.  The target skips a message if its category matches a name or pattern in this property."
 msgstr "除了通过 `setCategories()` 方法允许某些分类外，您还可以通过 `setExcept()` 方法排除某些分类。如果消息的分类在该属性中被找到或匹配其中某个模式，目标将不处理该消息。"
 
 #. type: Plain text
@@ -490,7 +506,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/logging.md
-msgid "In addition, if you're comfortable with the default message format but need to change the timestamp format or add custom data to the message, you can call the [[\\Yiisoft\\Log\\Target::setTimestampFormat()|setTimestampFormat()]] and [[\\Yiisoft\\Log\\Target::setPrefix()|setPrefix()]] methods. For example, the following code changes the timestamp format and configures a log target to prefix each log message with the current user ID (IP address and Session ID are removed for privacy reasons)."
+#, fuzzy
+#| msgid "In addition, if you're comfortable with the default message format but need to change the timestamp format or add custom data to the message, you can call the [[\\Yiisoft\\Log\\Target::setTimestampFormat()|setTimestampFormat()]] and [[\\Yiisoft\\Log\\Target::setPrefix()|setPrefix()]] methods. For example, the following code changes the timestamp format and configures a log target to prefix each log message with the current user ID (IP address and Session ID are removed for privacy reasons)."
+msgid "You can keep the default message format and still change the timestamp format or add custom data.  Use the [[\\Yiisoft\\Log\\Target::setTimestampFormat()|setTimestampFormat()]] and [[\\Yiisoft\\Log\\Target::setPrefix()|setPrefix()]] methods.  The following example changes the timestamp format and prefixes each message with the current user ID.  It omits the IP address and session ID for privacy."
 msgstr "此外，如果您对默认消息格式满意，但需要更改时间戳格式或向消息添加自定义数据，可以调用 [[\\Yiisoft\\Log\\Target::setTimestampFormat()|setTimestampFormat()]] 和 [[\\Yiisoft\\Log\\Target::setPrefix()|setPrefix()]] 方法。例如，以下代码更改了时间戳格式，并配置日志目标为每条日志消息添加当前用户 ID 前缀（出于隐私原因，IP 地址和 Session ID 已移除）。"
 
 #. type: Fenced code block (php)
@@ -527,13 +545,19 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/logging.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "Besides message prefixes, log targets also append some common context information to each of the log messages.\n"
+#| "You may adjust this behavior by calling target [[\\Yiisoft\\Log\\Target::setCommonContext()|setCommonContext()]]\n"
+#| "method, passing an array of data in the `key => value` format that you want to include.\n"
+#| "For example, the following log target configuration specifies that only the\n"
+#| "value of the `$_SERVER` variable will be appended to the log messages.\n"
 msgid ""
 "Besides message prefixes, log targets also append some common context information to each of the log messages.\n"
 "You may adjust this behavior by calling target [[\\Yiisoft\\Log\\Target::setCommonContext()|setCommonContext()]]\n"
 "method, passing an array of data in the `key => value` format that you want to include.\n"
-"For example, the following log target configuration specifies that only the\n"
-"value of the `$_SERVER` variable will be appended to the log messages.\n"
+"For example, the following configuration tells the log target to append only the value of the\n"
+"`$_SERVER` variable to log messages.\n"
 msgstr ""
 "除消息前缀外，日志目标还会向每条日志消息追加一些公共上下文信息。\n"
 "您可以通过调用目标的 [[\\Yiisoft\\Log\\Target::setCommonContext()|setCommonContext()]]\n"
@@ -569,7 +593,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/logging.md
-msgid "This application configuration sets the trace level to be 3, so each log message will be appended with at most three levels of the call stack at which the log message is recorded. You can also set a list of paths to exclude from the trace by calling the [[\\Yiisoft\\Log\\Logger::setExcludedTracePaths()|setExcludedTracePaths()]] method."
+#, fuzzy
+#| msgid "This application configuration sets the trace level to be 3, so each log message will be appended with at most three levels of the call stack at which the log message is recorded. You can also set a list of paths to exclude from the trace by calling the [[\\Yiisoft\\Log\\Logger::setExcludedTracePaths()|setExcludedTracePaths()]] method."
+msgid "This configuration sets the trace level to 3. The logger appends up to three levels of the call stack to each message at the point where it logs the message. You can also set a list of paths to exclude from the trace by calling the [[\\Yiisoft\\Log\\Logger::setExcludedTracePaths()|setExcludedTracePaths()]] method."
 msgstr "此应用配置将追踪级别设置为 3，因此每条日志消息最多会附加记录该消息时的三层调用栈。您还可以通过调用 [[\\Yiisoft\\Log\\Logger::setExcludedTracePaths()|setExcludedTracePaths()]] 方法设置要从追踪中排除的路径列表。"
 
 #. type: Fenced code block (php)
@@ -601,7 +627,9 @@ msgstr "消息刷新与导出 <span id=\"flushing-exporting\"></span>"
 
 #. type: Plain text
 #: ../src/guide/runtime/logging.md
-msgid "As aforementioned, log messages are maintained in an array by [[\\Yiisoft\\Log\\Logger|logger object]]. To limit the memory consumption by this array, the logger will flush the recorded messages to the [log targets](#log-targets)  each time the array accumulates a certain number of log messages. You can customize this number by calling the [[\\Yiisoft\\Log\\Logger::setFlushInterval()]] method:"
+#, fuzzy
+#| msgid "As aforementioned, log messages are maintained in an array by [[\\Yiisoft\\Log\\Logger|logger object]]. To limit the memory consumption by this array, the logger will flush the recorded messages to the [log targets](#log-targets)  each time the array accumulates a certain number of log messages. You can customize this number by calling the [[\\Yiisoft\\Log\\Logger::setFlushInterval()]] method:"
+msgid "The [[\\Yiisoft\\Log\\Logger|logger object]] keeps log messages in an array. To limit the memory consumption by this array, the logger will flush the recorded messages to the [log targets](#log-targets)  each time the array accumulates a certain number of log messages. You can customize this number by calling the [[\\Yiisoft\\Log\\Logger::setFlushInterval()]] method:"
 msgstr "如前所述，日志消息由 [[\\Yiisoft\\Log\\Logger|日志对象]] 维护在一个数组中。为限制该数组的内存占用，每当数组累积到一定数量的日志消息时，日志记录器会将已记录的消息刷新到[日志目标](#log-targets)。您可以通过调用 [[\\Yiisoft\\Log\\Logger::setFlushInterval()]] 方法自定义此数量："
 
 #. type: Fenced code block (php)
@@ -701,7 +729,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/logging.md
-msgid "To check whether the log target is enabled, call the `isEnabled()` method.  You also may pass callable to [[\\Yiisoft\\Log\\Target::setEnabled()|setEnabled()]] to define a dynamic condition for whether the log target should be enabled or not."
+#, fuzzy
+#| msgid "To check whether the log target is enabled, call the `isEnabled()` method.  You also may pass callable to [[\\Yiisoft\\Log\\Target::setEnabled()|setEnabled()]] to define a dynamic condition for whether the log target should be enabled or not."
+msgid "To check whether the log target is enabled, call the `isEnabled()` method.  You can also pass a callable to [[\\Yiisoft\\Log\\Target::setEnabled()|setEnabled()]] to decide dynamically whether to enable the log target."
 msgstr "要检查日志目标是否已启用，可调用 `isEnabled()` 方法。您还可以向 [[\\Yiisoft\\Log\\Target::setEnabled()|setEnabled()]] 传入可调用对象，以动态定义日志目标的启用条件。"
 
 #. type: Title ###

@@ -1,9 +1,11 @@
 # 模板引擎
 
-Yii3 通过灵活的渲染器系统支持多种模板引擎。默认情况下，PHP 用作模板引擎，但您可以轻松添加对其他引擎（如 Twig 和
-[Blade](https://github.com/lee-to/yii-blade)）的支持，或创建自己的自定义渲染器。
+Yii3 supports multiple template engines through a flexible renderer
+system. It uses PHP by default.  You can add support for other engines such
+as Twig and [Blade](https://github.com/lee-to/yii-blade)  or create your own
+renderers.
 
-PHP 模板在“[视图](view.md)”指南部分中有描述。
+The [View](view.md) section of the guide describes PHP templates.
 
 ## Twig 模板引擎
 
@@ -173,11 +175,11 @@ This is a Markdown template with **bold** and *italic* text.
 
 ## 选择合适的模板引擎
 
-**在以下情况下使用 PHP 模板：**
-- 您需要最大的灵活性和性能
-- 您的团队熟悉 PHP
-- 您希望利用现有的 PHP 知识
-- 您需要在模板中使用复杂逻辑（尽管应尽量减少）
+**Use PHP templates when:**
+- You need maximum flexibility and performance
+- Your team is comfortable with PHP
+- You want to use your existing PHP knowledge
+- You need complex logic in templates (though you should keep it to a minimum)
 
 **在以下情况下使用 Twig 模板：**
 - 您希望逻辑与表示之间有更严格的分离

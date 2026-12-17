@@ -10,7 +10,8 @@ Yii
  
 * 在代码的各个位置记录 [日志消息](#log-messages)；
 * 在应用配置中配置 [日志目标](#log-targets)，以过滤和导出日志消息；
-* 检查由不同目标导出的已过滤日志消息（例如 Yii 调试器）。
+* Examine the filtered log messages that targets such as the Yii debugger
+  export.
 
 本节重点介绍前两个步骤。
 
@@ -55,9 +56,11 @@ class MyService
 记录日志消息非常简单，只需调用以下对应不同日志级别的方法之一：
 
 - `emergency` — 系统不可用。
-- `alert` — 必须立即采取行动。示例：整个网站宕机、数据库不可用等。这类事件应触发短信告警并将您唤醒。
+- `alert` - Act immediately.  Example: Entire website down, database
+  unavailable, etc.  This should trigger the SMS alerts and wake you up.
 - `critical` — 严重状态。示例：应用程序组件不可用、意外异常。
-- `error` — 不需要立即处理但通常应记录和监控的运行时错误。
+- `error` - Runtime errors that don't require immediate action. You should
+  normally log and monitor them.
 - `warning` — 非错误的异常情况。示例：使用已废弃的 API、不当使用 API、不理想但不一定错误的情况。
 - `notice` — 正常但值得关注的事件。
 - `info` — 值得关注的事件。示例：用户登录、SQL 日志。
@@ -87,21 +90,28 @@ final readonly class MyService
 在为消息选择分类时，可以采用层级命名方案，这将便于 [日志目标](#log-targets) 按分类过滤消息。一种简单而有效的命名方案是使用 PHP
 魔术常量 `__METHOD__` 作为分类名称，Yii 框架核心代码也采用了这种方式。
 
-`__METHOD__` 常量的值为其所在方法的名称（前缀为完整类名）。例如，如果上述代码在该方法中调用，其值等于字符串
-`'App\\Service\\MyService::serve'`。
+The `__METHOD__` constant evaluates as the name of the method (prefixed with
+the fully qualified class name) where the constant appears.  For example, if
+you run the preceding line inside the `serve` method of
+`App\Service\MyService`, the constant equals
+`'App\\Service\\MyService::serve'`.
 
 > [!IMPORTANT]
 > 上述日志方法实际上是 [[\Psr\Log\LoggerInterface::log()]] 的快捷方式。
 
-请注意，PSR-3 包提供了 `\Psr\Log\NullLogger` 类，该类提供相同的方法集但不记录任何内容。这意味着您无需通过 `if
-($logger !== null)` 检查日志记录器是否已配置，而可以始终假定日志记录器存在。
+The PSR-3 package provides `\Psr\Log\NullLogger`, which has the same methods
+but logs nothing.  With this logger, you can always assume a logger is
+present and omit the `if ($logger !== null)` check.
 
 
 ## Log targets
 
-日志目标是继承自 [[\Yiisoft\Log\Target]]
-的类的实例。它按严重级别和分类过滤日志消息，然后将其导出到某种介质。例如，[[\Yiisoft\Log\Target\File\FileTarget|文件目标]]将过滤后的日志消息导出到文件，而
-[[Yiisoft\Log\Target\Email\EmailTarget|邮件目标]]则将日志消息发送到指定的电子邮件地址。
+A log target is an instance of a class that extends the
+[[\Yiisoft\Log\Target]]. It filters the log messages by their severity
+levels and categories and then exports them to some medium. For example, a
+[[\Yiisoft\Log\Target\File\FileTarget|file target]] writes the filtered
+messages to a file.  An [[Yiisoft\Log\Target\Email\EmailTarget|email
+target]] sends them to the specified email addresses.
 
 您可以通过 `\Yiisoft\Log\Logger` 构造函数配置多个日志目标并在应用中注册它们：
 
@@ -121,7 +131,7 @@ $logger = new \Yiisoft\Log\Logger([
 ]);
 ```
 
-在上述代码中，注册了两个日志目标：
+This example registers two log targets.
 
 * 第一个目标选择 error 和 warning 消息并将其写入 `/path/to/app.log` 文件；
 * 第二个目标选择分类名称以 `Yiisoft\Cache\` 开头的 emergency、alert 和 critical 消息，
@@ -209,15 +219,19 @@ return [
 
 默认情况下，目标将处理*任意*严重级别的消息。
 
-目标的 `setCategories()`
-方法接受一个由消息分类名称或模式组成的数组。目标只处理分类能在该数组中找到或匹配其中某个模式的消息。分类模式是以星号 `*`
-结尾的分类名称前缀。如果分类名称以模式的相同前缀开头，则该名称与该模式匹配。例如，`Yiisoft\Cache\Cache::set` 和
-`Yiisoft\Cache\Cache::get` 都匹配模式 `Yiisoft\Cache\*`。
+The target `setCategories()` method takes an array consisting of message
+category names or patterns.  The target processes a message only if its
+category matches a name or pattern in this array.  A category pattern is a
+category name prefix with an asterisk `*` at its end. A category name
+matches a category pattern if it starts with the same prefix of the
+pattern. For example, `Yiisoft\Cache\Cache::set` and
+`Yiisoft\Cache\Cache::get` both match the pattern `Yiisoft\Cache\*`.
 
 默认情况下，目标将处理*任意*分类的消息。
 
-除了通过 `setCategories()` 方法允许某些分类外，您还可以通过 `setExcept()`
-方法排除某些分类。如果消息的分类在该属性中被找到或匹配其中某个模式，目标将不处理该消息。
+Besides allowing the categories by the `setCategories()` method, you may
+also deny certain categories by the `setExcept()` method.  The target skips
+a message if its category matches a name or pattern in this property.
  
 以下目标配置指定该目标只处理分类名称匹配 `Yiisoft\Cache\*` 或 `App\Exceptions\HttpException:*`
 但不匹配 `App\Exceptions\HttpException:404` 的 error 和 warning 消息。
@@ -268,10 +282,12 @@ $logger->info('Text message', ['category' => 'app']);
 // (APP) [info] Text message
 ```
 
-此外，如果您对默认消息格式满意，但需要更改时间戳格式或向消息添加自定义数据，可以调用
-[[\Yiisoft\Log\Target::setTimestampFormat()|setTimestampFormat()]] 和
-[[\Yiisoft\Log\Target::setPrefix()|setPrefix()]]
-方法。例如，以下代码更改了时间戳格式，并配置日志目标为每条日志消息添加当前用户 ID 前缀（出于隐私原因，IP 地址和 Session ID 已移除）。
+You can keep the default message format and still change the timestamp
+format or add custom data.  Use the
+[[\Yiisoft\Log\Target::setTimestampFormat()|setTimestampFormat()]] and
+[[\Yiisoft\Log\Target::setPrefix()|setPrefix()]] methods.  The following
+example changes the timestamp format and prefixes each message with the
+current user ID.  It omits the IP address and session ID for privacy.
 
 ```php
 $fileTarget = new \Yiisoft\Log\Target\File\FileTarget('/path/to/app.log');
@@ -298,10 +314,11 @@ $logger->info('Text', ['category' => 'user']);
 function (\Yiisoft\Log\Message $message, array $commonContext): string;
 ```
 
-除消息前缀外，日志目标还会向每条日志消息追加一些公共上下文信息。
-您可以通过调用目标的 [[\Yiisoft\Log\Target::setCommonContext()|setCommonContext()]]
-方法来调整此行为，传入希望包含的 `key => value` 格式的数据数组。
-例如，以下日志目标配置指定只将 `$_SERVER` 变量的值追加到日志消息中。
+Besides message prefixes, log targets also append some common context information to each of the log messages.
+You may adjust this behavior by calling target [[\Yiisoft\Log\Target::setCommonContext()|setCommonContext()]]
+method, passing an array of data in the `key => value` format that you want to include.
+For example, the following configuration tells the log target to append only the value of the
+`$_SERVER` variable to log messages.
 
 ```php
 $fileTarget = new \Yiisoft\Log\Target\File\FileTarget('/path/to/app.log');
@@ -319,9 +336,12 @@ $logger = new \Yiisoft\Log\Logger($targets);
 $logger->setTraceLevel(3);
 ```
 
-此应用配置将追踪级别设置为 3，因此每条日志消息最多会附加记录该消息时的三层调用栈。您还可以通过调用
+This configuration sets the trace level to 3. The logger appends up to three
+levels of the call stack to each message at the point where it logs the
+message. You can also set a list of paths to exclude from the trace by
+calling the
 [[\Yiisoft\Log\Logger::setExcludedTracePaths()|setExcludedTracePaths()]]
-方法设置要从追踪中排除的路径列表。
+method.
 
 ```php
 $logger = new \Yiisoft\Log\Logger($targets);
@@ -335,9 +355,11 @@ $logger->setExcludedTracePaths(['/path/to/file', '/path/to/folder']);
 
 ### Message flushing and exporting
 
-如前所述，日志消息由 [[\Yiisoft\Log\Logger|日志对象]]
-维护在一个数组中。为限制该数组的内存占用，每当数组累积到一定数量的日志消息时，日志记录器会将已记录的消息刷新到[日志目标](#log-targets)。您可以通过调用
-[[\Yiisoft\Log\Logger::setFlushInterval()]] 方法自定义此数量：
+The [[\Yiisoft\Log\Logger|logger object]] keeps log messages in an array. To
+limit the memory consumption by this array, the logger will flush the
+recorded messages to the [log targets](#log-targets)  each time the array
+accumulates a certain number of log messages. You can customize this number
+by calling the [[\Yiisoft\Log\Logger::setFlushInterval()]] method:
 
 
 ```php
@@ -392,8 +414,10 @@ foreach ($logger->getTargets() as $target) {
 }
 ```
 
-要检查日志目标是否已启用，可调用 `isEnabled()` 方法。您还可以向
-[[\Yiisoft\Log\Target::setEnabled()|setEnabled()]] 传入可调用对象，以动态定义日志目标的启用条件。
+To check whether the log target is enabled, call the `isEnabled()` method.
+You can also pass a callable to
+[[\Yiisoft\Log\Target::setEnabled()|setEnabled()]] to decide dynamically
+whether to enable the log target.
 
 
 ### Creating new targets

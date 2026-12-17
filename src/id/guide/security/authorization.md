@@ -61,11 +61,9 @@ schemes.
 Yii implements a General Hierarchical RBAC, following the [NIST RBAC
 model](https://csrc.nist.gov/CSRC/media/Publications/conference-paper/2000/07/26/the-nist-model-for-role-based-access-control-towards-a-unified-/documents/sandhu-ferraiolo-kuhn-00.pdf).
 
-Using RBAC involves two parts of work. The first part is to build up the
-RBAC authorization data, and the second part is to use the authorization
-data to perform access check in places where it's necessary. Since RBAC
-implements `\Yiisoft\Access\AccessCheckerInterface`, using it's similar to
-using any other implementation of an access checker.
+First, build the RBAC authorization data. Then use it wherever you need to
+check access.  RBAC implements `\Yiisoft\Access\AccessCheckerInterface`, so
+you can use it like any other access checker.
 
 To ease description next, there are some basic RBAC concepts first.
 
@@ -91,9 +89,8 @@ permission, it isn't `true` vice versa.
 
 ### Configuring RBAC
 
-Yii RBAC requires storage to be provided.
-
-One of the following storages could be installed:
+Yii RBAC requires storage. You can install one of the following storage
+implementations.
 
 - [PHP storage](https://github.com/yiisoft/rbac-php) - PHP file storage;
 - [DB storage](https://github.com/yiisoft/rbac-db) - database storage based
@@ -238,11 +235,10 @@ different.
 
 ### Using console command
 
-If your permission hierarchy doesn't change at all, and you have a fixed
-number of users, you can create a [console
-command](../tutorial/console-applications.md) that will initialize
-authorization data once via APIs offered by
-`\Yiisoft\Rbac\ManagerInterface`:
+If your permission hierarchy never changes and the number of users stays
+fixed, you can initialize authorization data once. Create a [console
+command](../tutorial/console-applications.md) that uses the APIs of
+`\Yiisoft\Rbac\ManagerInterface` to do this.
 
 ```php
 <?php
@@ -327,12 +323,10 @@ You can execute the command above from the console the following way:
 ./yii rbac:init
 ```
 
-> If you don't want to hardcode what users have certain roles, don't put `->assign()` calls into the command. Instead,
-  create either UI or console command to manage assignments.
+> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls into the command.
+> Use a UI or a console command to manage assignments.
 
 #### Using migrations
-
-**TODO**: finish it when migrations are implemented.
 
 You can use [migrations](../databases/db-migrations.md)  to initialize and
 change hierarchy via APIs offered by `\Yiisoft\Rbac\ManagerInterface`.
@@ -396,8 +390,8 @@ final class M260112125812InitRbac implements RevertibleMigrationInterface
 }
 ```
 
-> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls in migrations. Instead,
-  create either UI or console command to manage assignments.
+> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls in migrations.
+> Use a UI or a console command to manage assignments.
 
 You could apply migration by using `./yii migrate:up`.
 
@@ -502,8 +496,7 @@ Now you've got the following hierarchy:
 
 ### Access check
 
-The check is done similarly to how it was done in the first section of this
-guide:
+Check access as you did in the first section of this guide.
 
 ```php
 namespace App\Blog\Post;

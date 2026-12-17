@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-03-30 08:11+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-09-04 11:19+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,9 +16,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
+#: ../src/cookbook/organizing-code/domain.md
 #: ../src/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices.md
-#: ../src/guide/concept/autoloading.md ../src/guide/security/best-practices.md
-#: ../src/guide/structure/domain.md
+#: ../src/guide/concept/autoloading.md ../src/guide/concept/di-container.md
+#: ../src/guide/security/best-practices.md
 #: ../src/guide/tutorial/console-applications.md
 #: ../src/internals/004-namespaces.md ../src/internals/007-exceptions.md
 #: ../src/internals/008-interfaces.md
@@ -33,6 +34,7 @@ msgid "Getting started"
 msgstr "入门"
 
 #. type: Title #
+#: ../src/guide/intro/upgrade-from-v1.md
 #: ../src/guide/tutorial/console-applications.md
 #, no-wrap
 msgid "Console applications"
@@ -40,7 +42,9 @@ msgstr "控制台应用程序"
 
 #. type: Plain text
 #: ../src/guide/tutorial/console-applications.md
-msgid "Console applications are mainly used to create utility, background processing and maintenance tasks."
+#, fuzzy
+#| msgid "Console applications are mainly used to create utility, background processing and maintenance tasks."
+msgid "Console applications are mainly used to create utility, background processing, and maintenance tasks."
 msgstr "控制台应用程序主要用于创建实用工具、后台处理和维护任务。"
 
 #. type: Plain text
@@ -81,8 +85,8 @@ msgstr "开箱即用只有 `serve` 命令可用。它启动 PHP 内置 Web 服�
 
 #. type: Plain text
 #: ../src/guide/tutorial/console-applications.md
-msgid "Commands are executed with `symfony/console`. To create your own console command, you need to define a command:"
-msgstr "命令使用 `symfony/console` 执行。要创建自己的控制台命令，您需要定义一个命令："
+msgid "Yii uses `symfony/console` to run commands. To create your own command, define it as follows."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/guide/tutorial/console-applications.md
@@ -144,8 +148,10 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/console-applications.md
-msgid "After it's done, the command could be executed as"
-msgstr "完成后，命令可以通过以下方式执行："
+#, fuzzy
+#| msgid "You can also create an instance manually as follows:"
+msgid "You can then run the command as follows."
+msgstr "您也可以按如下方式手动创建实例："
 
 #. type: Fenced code block
 #: ../src/guide/tutorial/console-applications.md

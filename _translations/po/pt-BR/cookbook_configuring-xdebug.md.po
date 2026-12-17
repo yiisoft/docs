@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-07 14:37+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-07 14:37+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -128,8 +128,8 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/configuring-xdebug.md
-msgid "Rebuild the development image if Xdebug was added after the image had already been built:"
-msgstr "Reconstrua a imagem de desenvolvimento se o Xdebug foi adicionado depois que a imagem já tinha sido construída:"
+msgid "If you added Xdebug after building the development image, rebuild the image."
+msgstr ""
 
 #. type: Fenced code block (shell)
 #: ../src/cookbook/configuring-xdebug.md
@@ -196,7 +196,9 @@ msgstr "Mapeamento de caminhos: mapeie a raiz do projeto no host para `/app` no 
 
 #. type: Plain text
 #: ../src/cookbook/configuring-xdebug.md
-msgid "Use the project root for the mapping. Mapping only `public/` leaves files under `src/`, `config/`, and `vendor/` unmapped. The path in the container must match the path used by PHP. In the default template, the project is mounted into `/app`."
+#, fuzzy
+#| msgid "Use the project root for the mapping. Mapping only `public/` leaves files under `src/`, `config/`, and `vendor/` unmapped. The path in the container must match the path used by PHP. In the default template, the project is mounted into `/app`."
+msgid "Use the project root for the mapping. Mapping only `public/` leaves files under `src/`, `config/`, and `vendor/` unmapped. The path in the container must match the path PHP uses. The default template mounts the project into `/app`."
 msgstr "Use a raiz do projeto no mapeamento. Mapear só `public/` deixa sem mapeamento os arquivos em `src/`, `config/` e `vendor/`. O caminho no container precisa ser igual ao caminho usado pelo PHP. No template padrão, o projeto é montado em `/app`."
 
 #. type: Plain text
@@ -406,7 +408,9 @@ msgid "The `--xdebug` option passes `XDEBUG_MODE=debug XDEBUG_TRIGGER=yes` to th
 msgstr "A opção `--xdebug` passa `XDEBUG_MODE=debug XDEBUG_TRIGGER=yes` para o servidor embutido do PHP. Se você usa outro servidor web, habilite a depuração com a extensão do navegador e recarregue a página."
 
 #. type: Plain text
-#: ../src/cookbook/configuring-xdebug.md
+#: ../src/cookbook/configuring-xdebug.md ../src/guide/testing/end-to-end.md
+#: ../src/guide/testing/environment-setup.md
+#: ../src/guide/testing/quality-tools.md
 msgid "With Docker:"
 msgstr "Com Docker:"
 
@@ -536,7 +540,10 @@ msgid "Use `make test` for regular test runs. Use the explicit `docker compose` 
 msgstr "Use `make test` para execuções normais dos testes. Use o comando `docker compose` explícito quando precisar passar variáveis de ambiente só de depuração para uma execução."
 
 #. type: Title ##
-#: ../src/cookbook/configuring-xdebug.md ../src/cookbook/deployment/docker-swarm-caddy.md ../src/cookbook/deployment/docker-swarm-traefik.md ../src/guide/views/asset.md
+#: ../src/cookbook/configuring-xdebug.md
+#: ../src/cookbook/deployment/docker-swarm-caddy.md
+#: ../src/cookbook/deployment/docker-swarm-traefik.md
+#: ../src/guide/views/asset.md
 #, no-wrap
 msgid "Troubleshooting"
 msgstr "Solução de problemas"

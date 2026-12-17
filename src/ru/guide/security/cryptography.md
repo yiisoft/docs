@@ -15,14 +15,11 @@ composer install yiisoft/security
 
 ## Генерация псевдослучайных данных
 
-Псевдослучайные данные используются во многих ситуациях.
-Например, при изменении пароля по email, вам необходимо сгенерировать токен,
-сохранить его в базу данных и отправить
-по email пользователю, чтобы он с помощью него подтвердил владение
-аккаунтом.
-Важно, чтобы этот токен был уникальным и его было трудно угадать, иначе есть
-вероятность, что атакующий может
-предсказать значение токена и сбросить пароль пользователя.
+Pseudorandom data are useful in many situations. For example, to reset a
+password by email, generate a token, save it in the database, and email it
+to the user. The token lets the user prove ownership of the account.  Choose
+a unique token that's hard to guess. Otherwise, an attacker could predict
+its value and reset the user's password.
 
 Класс `\Yiisoft\Security\Random` делает генерацию псевдослучайных данных
 простой:
@@ -41,14 +38,11 @@ $key = \Yiisoft\Security\Random::string(42);
 
 ## Шифрование и расшифровка
 
-Yii предоставляет удобные вспомогательные функции для шифрования/расшифровки
-данных с помощью секретного ключа.
-Данные проходят через функцию шифрования таким образом, что только тот, кто
-знает секретный ключ, может расшифровать их.
-Например, вам нужно сохранить некоторую информацию в вашей базе данных, но
-вы должны быть уверены, что только пользователь, который знает секретный
-ключ, сможет расшифровать их (даже если кто-нибудь скомпрометирует базу
-данных приложения):
+Yii provides convenient helper functions to encrypt and decrypt data using a
+secret key.  The encryption function protects the data so that only someone
+with the secret key can decrypt it.  For example, suppose you want to store
+information in a database.  Only the user with the secret key should be able
+to read it, even if someone compromises the database.
 
 ```php
 $encryptedData = (new \Yiisoft\Security\Crypt())->encryptByPassword($data, $password);
@@ -86,9 +80,9 @@ $data = (new \Yiisoft\Security\Crypt())->decryptByKey($encryptedData, $key);
 
 ## Проверка целостности данных
 
-Бывают ситуации, когда вам необходимо убедиться, что ваши данные не были
-подделаны третьей стороной или испорчены каким-то образом.
-Yii предоставляет способ проверить целостность данных по MAC подписи.
+You may need to check whether a third party has tampered with your data or
+whether corruption has occurred.  Yii provides MAC signing to verify data
+integrity.
 
 Ключ `$key` должен присутствовать как на отправляющей, так и на принимающей
 стороне. На отправляющей стороне:
@@ -113,9 +107,8 @@ try {
 
 ## Маскировка длины токена
 
-Маскировка токена помогает смягчить атаку BREACH за счет рандомизации
-способа вывода токена при каждом запросе. К токену применяется случайная
-маска, делающая строку всегда уникальной.
+Masking helps mitigate BREACH attacks. A random mask gives the token a
+unique representation on each request.
 
 Для маскировки токена:
 

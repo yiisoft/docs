@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 08:23+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 08:23+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -23,13 +23,15 @@ msgstr "Cache"
 
 #. type: Plain text
 #: ../src/guide/caching/overview.md
-msgid "Caching is an inexpensive and effective way to improve the performance of an application.  By storing relatively static data in cache and serving it from cache when requested, the application saves the time that it otherwise would require to generate the data from scratch every time."
+#, fuzzy
+#| msgid "Caching is an inexpensive and effective way to improve the performance of an application.  By storing relatively static data in cache and serving it from cache when requested, the application saves the time that it otherwise would require to generate the data from scratch every time."
+msgid "Caching is an inexpensive and effective way to improve the performance of an application.  Store relatively static data in the cache and serve it from there on request.  This saves the time it would take to generate the data from scratch for each request."
 msgstr "O cache é uma forma barata e eficaz de melhorar o desempenho de uma aplicação.  Ao armazenar dados relativamente estáticos no cache e servi-los a partir dele quando solicitados, a aplicação economiza o tempo que, de outra forma, precisaria para gerar os dados do zero a cada vez."
 
 #. type: Plain text
 #: ../src/guide/caching/overview.md
-msgid "Caching can occur at different levels and places in an application. On the server-side, at the lower level, cache may be used to store basic data, such as a list of most recent article information fetched from the database; and at the higher level, cache may be used to store fragments or whole of Web pages, such as the rendering result of the most recent articles. On the client-side, you may use HTTP caching to keep most recently visited page content in the browser cache."
-msgstr "O cache pode ocorrer em diferentes níveis e lugares de uma aplicação. No lado do servidor, no nível mais baixo, o cache pode ser usado para armazenar dados básicos, como uma lista com as informações dos artigos mais recentes obtida do banco de dados; e, no nível mais alto, o cache pode ser usado para armazenar fragmentos ou páginas web inteiras, como o resultado da renderização dos artigos mais recentes. No lado do cliente, você pode usar o cache HTTP para manter o conteúdo das páginas visitadas mais recentemente no cache do navegador."
+msgid "On the server, you can cache data at different levels. For example, cache a list of recent articles from the database, or cache the rendered list as a page fragment or a complete web page.  On the client, use HTTP caching to keep recently visited pages in the browser cache."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/caching/overview.md

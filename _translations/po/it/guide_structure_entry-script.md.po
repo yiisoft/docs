@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-07 15:22+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-09-04 11:19+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -29,7 +29,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/entry-script.md
-msgid "Entry scripts for Web applications must be stored under Web-accessible directories so that they can be accessed by end users. They're often named as `index.php`, but can also use any other names, provided Web servers can locate them."
+msgid "Put web application entry scripts in web-accessible directories so users can reach them.  The usual file name is `index.php`, but you can choose another name if the web server can locate the script."
 msgstr ""
 
 #. type: Plain text
@@ -181,7 +181,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/entry-script.md
-msgid "For alternative runtimes such as FrankenPHP, Rapira, RoadRunner, or Swoole, special entry scripts should be used. See:"
+msgid "Use the appropriate entry script for alternative runtimes such as FrankenPHP, Rapira, RoadRunner, or Swoole."
 msgstr ""
 
 #. type: Bullet: '- '

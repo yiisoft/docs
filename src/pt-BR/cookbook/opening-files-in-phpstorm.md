@@ -20,8 +20,8 @@ xdg-mime query default x-scheme-handler/jetbrains
 O comando deve imprimir um arquivo desktop do Toolbox ou do daemon da
 JetBrains, por exemplo `jetbrainsd.desktop`.
 
-O PhpStorm deve estar rodando com o projeto aberto quando você clicar nos
-links do stack trace.
+PhpStorm should be running with the project open when you select stack trace
+links.
 
 ## Configure os links do stack trace
 
@@ -47,8 +47,8 @@ Substitua `my-app` pelo valor de `project` da URL do Toolbox. Se a URL do
 Toolbox usar `origin`, mantenha `origin` no template do link e use o valor
 dele.
 
-Depois disso, abra uma página de erro em modo debug e clique em um link de
-arquivo no stack trace.
+After that, open a debug error page and select a file link in the stack
+trace.
 
 ## Mapeie os caminhos do Docker para os caminhos do host
 
@@ -66,16 +66,16 @@ APP_HOST_PATH=/home/user/projects/my-app
 APP_IDE_PROJECT=my-app
 ```
 
-O `docker/dev/override.env` é para configurações específicas de cada
-desenvolvedor e não deve ser commitado. Veja [Arquivos env de
-override](../guide/tutorial/docker.md#arquivos-env-de-override) para mais
-detalhes.
+Use `docker/dev/override.env` for developer-specific settings. Do not commit
+this file. See [Override env
+files](../guide/tutorial/docker.md#override-env-files) for details.
 
 Nos parâmetros da aplicação, exponha esses valores de ambiente como
 `$params['app']['hostPath']` e `$params['app']['ideProject']`.
 
-Com o template de aplicação padrão, `/app/src/Web/HomePage/Action.php` será
-linkado como `/home/user/projects/my-app/src/Web/HomePage/Action.php`.
+With the default application template, a link for
+`/app/src/Web/HomePage/Action.php` points to
+`/home/user/projects/my-app/src/Web/HomePage/Action.php`.
 
 ## Configure o `HtmlRenderer` manualmente
 

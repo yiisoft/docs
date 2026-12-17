@@ -1,9 +1,9 @@
 # Deploying Yii applications to Docker Swarm and Caddy
 
 This guide walks you through deploying a Yii application to [Docker
-Swarm](https://docs.docker.com/engine/swarm/)  starting from a blank server,
-using [Caddy](https://caddyserver.com/) as a reverse proxy and deploying
-from a container registry ([Forgejo](https://forgejo.org/) or
+Swarm](https://docs.docker.com/engine/swarm/)  starting from a blank
+server. You'll use [Caddy](https://caddyserver.com/) as a reverse proxy and
+deploy from a container registry ([Forgejo](https://forgejo.org/) or
 [Gitea](https://about.gitea.com/)).
 
 ```mermaid
@@ -96,8 +96,8 @@ deploy:
 ```
 
 > [!IMPORTANT]
-> Make sure your domain DNS records are configured and pointing to your server before deploying services with
-> Caddy labels, as Let's Encrypt requires domain validation.
+> Before you deploy services with Caddy labels, configure your domain's DNS records to point to your server.
+> Let's Encrypt requires domain validation.
 
 ## Setting up a container registry
 

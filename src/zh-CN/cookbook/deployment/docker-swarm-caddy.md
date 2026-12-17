@@ -1,9 +1,10 @@
 # 将 Yii 应用部署到 Docker Swarm 和 Caddy
 
-本指南将引导你从空白服务器开始，使用 [Caddy](https://caddyserver.com/)
-作为反向代理，从容器注册表（[Forgejo](https://forgejo.org/) 或
-[Gitea](https://about.gitea.com/)）部署 Yii 应用程序到 [Docker
-Swarm](https://docs.docker.com/engine/swarm/)。
+This guide walks you through deploying a Yii application to [Docker
+Swarm](https://docs.docker.com/engine/swarm/)  starting from a blank
+server. You'll use [Caddy](https://caddyserver.com/) as a reverse proxy and
+deploy from a container registry ([Forgejo](https://forgejo.org/) or
+[Gitea](https://about.gitea.com/)).
 
 ```mermaid
 graph LR
@@ -91,8 +92,8 @@ deploy:
 ```
 
 > [!IMPORTANT]
-> Make sure your domain DNS records are configured and pointing to your server before deploying services with
-> Caddy labels, as Let's Encrypt requires domain validation.
+> Before you deploy services with Caddy labels, configure your domain's DNS records to point to your server.
+> Let's Encrypt requires domain validation.
 
 ## 设置容器注册表
 

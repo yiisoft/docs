@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 20:04+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-09-04 11:19+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -152,7 +152,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "In case of a handler action, a class of type `HandlerClass` is instantiated and its `handlerMethod` is called:"
+msgid "For a handler action, Yii creates an instance of `HandlerClass` and calls its `handlerMethod`."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -173,7 +173,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "The callable is called as is:"
+msgid "Yii invokes the callable directly."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -205,7 +205,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "Named route parameters are stored in `CurrentRoute`.  To pass a route parameter to an action method parameter, use the `RouteArgument` attribute:"
+msgid "`CurrentRoute` stores named route parameters.  To pass a route parameter to an action method parameter, use the `RouteArgument` attribute:"
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -484,7 +484,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "This response is generated from the configured routes before the route action runs.  If an API endpoint needs CORS headers, attach CORS middleware to a route group:"
+msgid "The router generates this response from the configured routes before the route action runs.  If an API endpoint needs CORS headers, attach CORS middleware to a route group:"
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -589,7 +589,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "Route arguments are used to fill placeholders in the route pattern.  Arguments that aren't used in the pattern are added to the query string when the query parameters array doesn't already contain the same name:"
+msgid "The URL generator fills placeholders in the route pattern with route arguments.  It adds any remaining arguments to the query string unless the query parameters array already contains a parameter with the same name."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -825,7 +825,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "A pattern can include one or more named parameters which are specified in the pattern in the format of `{ParamName:RegExp}`, where `ParamName` specifies the parameter name and `RegExp` is an optional regular expression used to match parameter values.  If `RegExp` isn't specified, it means the parameter value should be a string without any slash."
+msgid "A pattern can include one or more named parameters in the form `{ParamName:RegExp}`.  Here, `ParamName` is the parameter name and `RegExp` is an optional regular expression that matches parameter values.  If you omit `RegExp`, the value should be a string without a slash."
 msgstr ""
 
 #. type: Plain text
@@ -833,7 +833,7 @@ msgstr ""
 #, no-wrap
 msgid ""
 "> [!NOTE]\n"
-"> You can only use regular expressions inside parameters. The rest of the pattern is considered plain text.\n"
+"> You can only use regular expressions inside parameters. The router treats the rest of the pattern as plain text.\n"
 msgstr ""
 
 #. type: Plain text
@@ -843,7 +843,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/routing.md
-msgid "On a route match router fills `CurrentRoute` arguments with values matching the corresponding parts of the URL.  When you use the rule to create a URL, it will take the values of the provided parameters and insert them at the places where the parameters are declared."
+msgid "On a route match router fills `CurrentRoute` arguments with values matching the corresponding parts of the URL.  When you use the rule to create a URL, it inserts each parameter value where the corresponding parameter appears in the pattern."
 msgstr ""
 
 #. type: Plain text

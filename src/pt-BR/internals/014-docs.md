@@ -102,8 +102,8 @@ Para traduzir o rótulo do bloco, cada tradução do guia deve ter um arquivo
 
 ## PHPDoc
 
-Não se deve adicionar PHPDoc se ele não acrescentar nada ao que
-descreve. Este é um mau exemplo:
+Do not add PHPDoc that merely repeats what it describes. Here is a bad
+example.
 
 ```php
 use Psr\Log\LoggerInterface;
@@ -207,7 +207,8 @@ final class Example
 
 ## Checklist do readme
 
-O readme de cada pacote deve ficar em `README.md` e conter o seguinte:
+Put the readme for each package in `README.md` and include the following
+items.
 
 - [ ] Logo.
 - [ ] Descrição curta do pacote. O que ele faz?
@@ -215,7 +216,7 @@ O readme de cada pacote deve ficar em `README.md` e conter o seguinte:
 - [ ] Captura de tela (se aplicável).
 - [ ] Requisitos.
 - [ ] Instalação. Normalmente `composer require`.
-- [ ] Primeiros passos. Um ou dois exemplos de uso comuns.
+- [ ] Getting started. Show one or two common usage examples.
 - [ ] Configuração.
 - [ ] Contribuindo. Deve conter um link para as diretrizes.
 - [ ] Executando os testes.

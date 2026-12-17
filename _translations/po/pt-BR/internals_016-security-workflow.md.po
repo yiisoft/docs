@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-09 18:47+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-09 18:47+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -28,10 +28,11 @@ msgstr "Problemas de segurança normalmente são enviados pelo [formulário de s
 
 #. type: Plain text
 #: ../src/internals/016-security-workflow.md
-#, no-wrap
-msgid ""
-"If an issue is reported directly to a public page such as a repository issue or a forum topic, get the message\n"
-"and delete the issue. Say thanks to the reporter and point to the security form for next time.  \n"
+#, fuzzy
+#| msgid ""
+#| "If an issue is reported directly to a public page such as a repository issue or a forum topic, get the message\n"
+#| "and delete the issue. Say thanks to the reporter and point to the security form for next time.  \n"
+msgid "If someone reports a security issue publicly, for example in a repository issue or a forum topic, save the message and delete the issue. Thank the reporter and ask them to use the security form next time."
 msgstr ""
 "Se um problema for relatado diretamente em uma página pública, como uma issue do repositório ou um tópico do fórum, copie a mensagem\n"
 "e apague a issue. Agradeça a quem relatou e indique o formulário de segurança para a próxima vez.  \n"

@@ -30,12 +30,12 @@ groups](https://github.com/yiisoft/config#config-groups)  in the
 After Composer updates autoload files, such as during `dump-autoload`,
 `install`, `require`, `update`, or `remove`, the plugin scans installed
 packages for configurations and writes a merge plan to
-`config/.merge-plan.php`.  The merge plan declares the order of merging
-found configurations into the final configuration to be passed to [DI
-container](di-container.md).
+`config/.merge-plan.php`.  The merge plan specifies the order in which Yii
+merges the configurations it finds.  The [DI container](di-container.md)
+receives the resulting configuration.
 
 At runtime, `Yiisoft\Config\Config` loads the defined config groups
-according to that merge plan.  Configs are read in three layers:
+according to that merge plan.  It reads the configuration in three layers.
 
 1. Vendor package configs with default values.
 2. Root package configs from the application `config/` directory.
@@ -122,7 +122,7 @@ the `source-directory` option, which defaults to the directory containing
 - An array loads and merges multiple files in the given order.
 - `?` marks an optional file.
 - `*` marks a wildcard path.
-- `$group` references another config group to be merged.
+- `$group` references another config group to merge.
 
 The `params` group is special: its values are available as `$params` in
 other config files by default.
@@ -179,8 +179,8 @@ The application consists of services registered in a [dependency
 container](di-container.md). In the default template, direct container
 definitions live in `config/common/di/*.php` and `config/web/di/*.php`.
 
-Definitions from `common/di/` are shared by web and console entry
-points. The `di-web` group adds web-specific definitions from `web/di/`. The
+Web and console entry points share the definitions from `common/di/`. The
+`di-web` group adds web-specific definitions from `web/di/`. The
 `di-console` group currently reuses the shared `di` definitions without
 extra files.
 
@@ -207,7 +207,8 @@ return [
 Config plugin passes the special `$params` variable to all config files. The
 definition uses it to configure services.
 
-["依赖注入和容器"](di-container.md) 指南详细描述了配置格式和依赖注入的思想。
+The guide on [Dependency injection and container](di-container.md) describes
+the configuration format and the idea of dependency injection in detail.
 
 为方便起见，自定义字符串键有一个命名约定：
 
@@ -221,10 +222,9 @@ providers. A service provider is a class that returns a reusable set of
 container definitions and extensions.
 
 The default template exposes three config groups for service providers:
-`di-providers`, `di-providers-web`, and `di-providers-console`. In the
-template they are initialized as empty arrays in `config/configuration.php`,
-and you can later populate them inline or switch them to load values from
-files.
+`di-providers`, `di-providers-web`, and `di-providers-console`. The template
+initializes them as empty arrays in `config/configuration.php`. You can
+later populate them inline or switch them to load values from files.
 
 Prefer direct container configuration for application services with a simple
 definition: a class name, an interface implementation, constructor arguments
@@ -234,7 +234,7 @@ Use a service provider when the registration itself is a reusable unit:
 
 - A package registers several related services, aliases, or extensions.
 - A service registration also needs supporting definitions.
-- The same registration should be reused in several applications.
+- You need to reuse the same registration in several applications.
 - Registration depends on optional classes or environment-specific
   decisions.
 
@@ -324,7 +324,7 @@ return [
 ];
 ``` 
 
-在 ["路由"](../runtime/routing.md) 中阅读更多相关内容。
+Read more about it in [Routes](../runtime/routing.md).
 
 ### 事件
 
@@ -365,14 +365,14 @@ return [
 ];
 ```
 
-在 ["事件"](events.md) 中阅读更多相关内容。
+Read more about it in [Events](events.md).
 
 
 ### 参数
 
-Base parameters are stored in `config/common/params.php`. They are then
-extended by `config/web/params.php`, `config/console/params.php`, and
-environment-specific files under `config/environments/`.
+`config/common/params.php` defines the base parameters. The files
+`config/web/params.php`, `config/console/params.php`, and
+environment-specific files under `config/environments/` extend them.
 
 > [!TIP]
 > Don't use parameters, constants, or environment variables directly in your application, configure
@@ -441,7 +441,7 @@ If you want to customize a package config file in your application, use the
 usually under `config/packages/`. Once copied, the file becomes part of the
 root package layer, so it can override vendor defaults.
 
-The merge plan stored in `.merge-plan.php` defines how config groups are
-assembled. If you add new config files or directories and update the root
+The merge plan in `.merge-plan.php` defines how Yii assembles config
+groups. If you add new config files or directories and update the root
 package configuration, rebuild the merge plan with `composer
 yii-config-rebuild`.

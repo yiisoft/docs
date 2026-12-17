@@ -35,10 +35,10 @@ itself, `Yiisoft\ErrorHandler\ErrorHandler`, that's catching exceptions
 occurring outside the middleware stack and fatal errors. The handler also
 converts warnings and notices to exceptions and does more handy things.
 
-Error handler is registered in the application itself. Usually it happens in
-`ApplicationRunner`. By default, the handler configuration comes from the
-container. You may configure it in the application configuration,
-`config/web.php` like the following:
+The application registers the error handler, usually in
+`ApplicationRunner`. By default, the container provides the handler
+configuration. You can configure the handler in the application
+configuration file `config/web.php`.
 
 ```php
 use Psr\Log\LoggerInterface;
@@ -127,10 +127,10 @@ following renderers are available out of the box:
   plain text.
 - `Yiisoft\ErrorHandler\Renderer\XmlRenderer` - Renders error into XML.
 
-The renderer produces detailed error data depending on whether debug mode is
-enabled or disabled.
+Debug mode controls how much detail the renderer includes in the error
+response.
 
-An Example of header rendering with a debugging mode turned off:
+With debug mode off, the header renderer returns a generic message.
 
 ```
 ...
@@ -138,7 +138,8 @@ X-Error-Message: An internal server error occurred.
 ...
 ```
 
-An Example of header rendering with a debugging mode turned on:
+With debug mode on, the headers include the error type, message, code, file,
+and line number.
 
 ```
 ...
@@ -150,13 +151,14 @@ X-Error-Line: 21
 ...
 ```
 
-Example of JSON rendering output with a debugging mode turned off:
+With debug mode off, the JSON renderer also returns a generic message.
 
 ```json
 {"message":"An internal server error occurred."}
 ```
 
-An Example of JSON rendering output with debugging mode turned on:
+With debug mode on, the JSON response includes error details and a stack
+trace.
 
 ```json
 {

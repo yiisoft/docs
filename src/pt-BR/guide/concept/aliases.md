@@ -1,13 +1,14 @@
 # Aliases
 
-Você pode usar aliases para representar caminhos de arquivos ou URLs,
-evitando escrever caminhos absolutos ou URLs fixos no seu projeto. Um alias
-deve começar com o caractere `@` para se diferenciar de caminhos de arquivos
-e URLs normais. Um alias definido sem o `@` inicial receberá o prefixo `@`.
+Aliases let you avoid hard-coding absolute file paths or URLs in your
+project.  An alias must start with `@` to distinguish it from a regular file
+path or URL.  If you define an alias without a leading `@`, Yii adds the `@`
+for you.
 
-A aplicação Yii padrão tem alguns aliases predefinidos em
-`config/params.php`. Por exemplo, o alias `@public` representa o caminho da
-raiz web; `@baseUrl` representa a URL base da aplicação web em execução.
+Default Yii application has some aliases pre-defined in
+`config/params.php`. For example, the alias `@public` represents the web
+root path. The alias `@baseUrl` represents the base URL of the current web
+application.
 
 ## Definindo aliases
 
@@ -35,7 +36,7 @@ return [
 ```
 
 > [!NOTE]
-> O caminho de arquivo ou URL representado pelo alias *não* precisa necessariamente se referir a um arquivo ou recurso existente.
+> An alias can refer to a file or resource that doesn't exist.
 
 A partir de um alias definido, você pode derivar um novo alias acrescentando
 uma barra `/` seguida de um ou mais segmentos de caminho.  Por exemplo,
@@ -98,8 +99,8 @@ public function actionIndex(Aliases $aliases)
 }
 ```
 
-O caminho/URL representado por um alias derivado é determinado substituindo
-a parte do alias raiz pelo caminho/URL correspondente.
+To resolve a derived alias, replace its root alias with the corresponding
+path or URL.
 
 > [!NOTE]
 > O método `get()` não verifica se o caminho/URL resultante se refere a um arquivo ou recurso existente.
@@ -144,5 +145,5 @@ aliases para referenciar caminhos de arquivos e URLs de uso comum:
 - `@runtime` - o caminho de runtime da aplicação em execução. O padrão é
   `@root/runtime`.
 - `@layout` - a pasta com os layouts.
-- `@resources` - pasta com views, fontes de assets e outros recursos.
+- `@resources` - directory with views, asset sources, and other resources.
 - `@views` - pasta base dos templates de view da aplicação.

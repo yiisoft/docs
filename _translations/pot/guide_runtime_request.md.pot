@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-02 21:36+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -45,9 +45,9 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/runtime/request.md
 msgid ""
-"The method is `POST`, URI is `/contact`.  Extra headers are specifying host, "
-"preferred language and encoding.  The body could be anything.  In this case, "
-"it's a JSON payload."
+"The method is `POST`, URI is `/contact`.  Extra headers specify the host, "
+"preferred language, and encoding.  The body could be anything.  In this "
+"case, it's a JSON payload."
 msgstr ""
 
 #. type: Plain text
@@ -76,7 +76,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/request.md
-msgid "The method could be obtained from a request object:"
+msgid "You can get the method from the request object."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -386,8 +386,8 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/runtime/request.md
 msgid ""
-"Uploaded files that user submitted from a form with `enctype` attribute "
-"equals to `multipart/form-data` are handled via special request method:"
+"When a user uploads files through a form with the `enctype` attribute set to "
+"`multipart/form-data`, use the following request method to access the files."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -564,8 +564,8 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/guide/runtime/request.md
 msgid ""
-"Check PHP limits such as `upload_max_filesize`, `post_max_size`, and "
-"`max_file_uploads` when expected files are rejected before the action runs."
+"If an upload fails before the action runs, check PHP limits such as "
+"`upload_max_filesize`, `post_max_size`, and `max_file_uploads`."
 msgstr ""
 
 #. type: Bullet: '- '

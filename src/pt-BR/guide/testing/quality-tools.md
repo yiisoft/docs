@@ -86,9 +86,8 @@ Execute-o no Docker:
 make rector
 ```
 
-Revise as mudanças do Rector antes de fazer o commit. A refatoração
-automatizada pode alterar o comportamento quando regras personalizadas ou
-caminhos amplos estão configurados.
+Review Rector changes before committing them. Automated refactoring can
+change behavior if you configure custom rules or broad paths.
 
 ## Verificações de pull request
 

@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-30 09:18+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -50,8 +50,8 @@ msgstr ""
 #. type: Bullet: '3. '
 #: ../src/cookbook/deployment/rolling-update-migrations.md
 msgid ""
-"Remove obsolete database structures only after every old application "
-"instance is gone."
+"Remove obsolete database structures only after you retire all instances of "
+"the old application version."
 msgstr ""
 
 #. type: Plain text
@@ -71,8 +71,8 @@ msgstr ""
 #. type: Plain text
 #: ../src/cookbook/deployment/rolling-update-migrations.md
 msgid ""
-"During a rolling update, requests may be served by different versions of the "
-"application:"
+"During a rolling update, different versions of the application may serve "
+"requests."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -99,9 +99,9 @@ msgstr ""
 #: ../src/cookbook/deployment/rolling-update-migrations.md
 msgid ""
 "If a migration drops or renames a column before all old instances stop using "
-"it, old code fails. If code that requires a new column is deployed before "
-"the column exists, new code fails. The migration plan must keep every "
-"intermediate state valid."
+"it, the old code fails.  If you deploy code that requires a new column "
+"before the column exists, the new code fails.  The migration plan must keep "
+"every intermediate state valid."
 msgstr ""
 
 #. type: Title ##
@@ -195,7 +195,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/deployment/rolling-update-migrations.md
-msgid "If the column must eventually be required:"
+msgid "If you plan to make the column mandatory, follow these steps."
 msgstr ""
 
 #. type: Bullet: '1. '
@@ -257,7 +257,9 @@ msgstr ""
 
 #. type: Bullet: '4. '
 #: ../src/cookbook/deployment/rolling-update-migrations.md
-msgid "Wait until all old code is gone."
+msgid ""
+"Wait until no application instance, worker, or scheduled command can run the "
+"old code."
 msgstr ""
 
 #. type: Bullet: '5. '
@@ -340,8 +342,8 @@ msgstr ""
 #. type: Bullet: '2. '
 #: ../src/cookbook/deployment/rolling-update-migrations.md
 msgid ""
-"Confirm that old application instances, workers, and scheduled commands are "
-"stopped."
+"Confirm that all processes running the old code have stopped and no worker "
+"or scheduled command can restart it."
 msgstr ""
 
 #. type: Bullet: '3. '
@@ -471,7 +473,7 @@ msgstr ""
 #: ../src/cookbook/deployment/rolling-update-migrations.md
 msgid ""
 "For very large backfills, use a console command or background job after the "
-"schema migration. The schema migration should prepare the database; the "
+"schema migration. The schema migration should prepare the database. The "
 "background process should move the data gradually."
 msgstr ""
 
@@ -533,12 +535,12 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/cookbook/deployment/rolling-update-migrations.md
-msgid "the new code works before and after all instances are updated;"
+msgid "the new code works before and after you update all instances;"
 msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/cookbook/deployment/rolling-update-migrations.md
-msgid "old workers and scheduled commands are covered;"
+msgid "the plan accounts for old workers and scheduled commands;"
 msgstr ""
 
 #. type: Bullet: '- '

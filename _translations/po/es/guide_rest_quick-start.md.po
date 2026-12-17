@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 18:22+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-29 09:35+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -44,7 +44,7 @@ msgstr ""
 
 #. type: Bullet: '* '
 #: ../src/guide/rest/quick-start.md
-msgid "Return a response whose data is formatted as JSON."
+msgid "Return a response with the data in JSON format."
 msgstr ""
 
 #. type: Plain text
@@ -411,7 +411,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/rest/quick-start.md
-msgid "Validation errors are returned as JSON with HTTP status `422 Unprocessable Entity`.  Successful creation usually returns `201 Created`."
+msgid "The application returns validation errors as JSON with HTTP status `422 Unprocessable Entity`.  Successful creation usually returns `201 Created`."
 msgstr ""
 
 #. type: Title ##
@@ -444,7 +444,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/rest/quick-start.md
-msgid "In `config/web/di/application.php`, add `RequestBodyParser` before `Router` so JSON requests are parsed before actions run:"
+msgid "In `config/web/di/application.php`, add `RequestBodyParser` before `Router` so the parser processes JSON requests before actions run."
 msgstr ""
 
 #. type: Fenced code block (php)

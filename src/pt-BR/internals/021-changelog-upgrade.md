@@ -5,8 +5,8 @@ upgrade.
 
 ## Changelog
 
-O changelog é escrito para cada versão lançada. O nome do arquivo é
-`CHANGELOG.md`. O formato é o seguinte:
+Write a changelog entry for each release in `CHANGELOG.md`. Use the
+following format.
 
 ```markdown
 # My package Change Log
@@ -24,27 +24,27 @@ O changelog é escrito para cada versão lançada. O nome do arquivo é
 - Initial release.
 ```
 
-Ali, "My package" é o nome do pacote, `1.0.1` é a versão lançada, seguida da
-data de release.  Para cada versão, há algumas linhas listando as mudanças.
-"Bug" indica o tipo da mudança.  São usados os seguintes tipos:
+In this example, `My package` is the package name. The release date follows
+the version number `1.0.1`.  For each version, there are a number of lines
+listing the changes.  "Bug" refers to a change type.  Use the following
+change types.
 
 - New — Novas funcionalidades.
 - Chg — Mudanças gerais.
 - Enh — Melhorias em funcionalidades existentes.
 - Bug — Correções de bugs.
 
-No arquivo de changelog, as linhas devem ser ordenadas como New, Chg, Enh,
-Bug.
+List changes in the changelog in this order — New, Chg, Enh, Bug.
 
-"#42" acima é o número da issue ou do pull request correspondente à
-mudança. "author1" é o nickname no GitHub do autor do código. "author2" é um
-autor adicional. O nickname de um autor DEVE ter o prefixo `@`.
+"#42" above is the number of issue or pull requests corresponding to the
+change. "author1" is the GitHub nickname of the code author. "author2" is an
+additional author. You MUST prefix each author's nickname with `@`.
 
 ## Upgrade
 
-O guia de upgrade é criado quando há uma nova versão major que não é
-compatível com a anterior.  Ele descreve os passos necessários para fazer o
-upgrade do código da aplicação.
+Create an upgrade guide for each new major version that breaks compatibility
+with the previous version.  It describes steps necessary to upgrade
+application code.
 
 O nome do arquivo é `UPGRADE.md`. O formato é o seguinte:
 

@@ -5,13 +5,13 @@
 
 ## 安装
 
-资源管理功能由 `yiisoft/assets` 包提供：
+The `yiisoft/assets` package provides asset management.
 
 ```bash
 composer require yiisoft/assets
 ```
 
-该包默认包含在 `yiisoft/app` 应用程序模板中。
+The `yiisoft/app` application template includes this package by default.
 
 ## 基本概念
 
@@ -63,9 +63,9 @@ final class MainAsset extends AssetBundle
 ### 资源包属性
 
 **Path Configuration:**
-- `$basePath` (`string|null`) - Physical path where web-accessible asset files are located.
+- `$basePath` (`string|null`) - Physical path to the web-accessible asset files.
 - `$baseUrl` (`string|null`) - Web-accessible URL path for assets.
-- `$sourcePath` (`string|null`) - Source directory for assets that need to be published.
+- `$sourcePath` (`string|null`) - Source directory for assets you need to publish.
 - `$cdn` (`bool`) - Whether the bundle uses CDN files exclusively.
 
 **资源文件：**
@@ -238,7 +238,8 @@ $this->addJsVars($assetManager->getJsVars());
 
 ### 源路径发布
 
-当资源位于不可通过 Web 访问的目录（如 vendor 包）时，需要发布它们：
+Publish assets that reside outside web-accessible directories, for example,
+in vendor packages.
 
 ```php
 <?php
@@ -344,9 +345,9 @@ For CDN-hosted assets, set `$cdn` to `true`. The asset manager will skip
 local publishing and local file checks for this bundle.
 
 If every asset file is an absolute URL, leave `$basePath`, `$baseUrl`, and
-`$sourcePath` unset. If all files are served from the same CDN base URL, set
-`$baseUrl` to that URL and use relative paths in `$css` and
-`$js`. `$basePath` and `$sourcePath` aren't needed for CDN-only bundles.
+`$sourcePath` unset.  If you serve all files from the same CDN base URL, set
+`$baseUrl` to that URL and use relative paths in `$css` and `$js`. You don't
+need `$basePath` or `$sourcePath` for CDN-only bundles.
 
 ```php
 <?php
@@ -634,19 +635,19 @@ final class MobileAsset extends AssetBundle
 
 ### 常见问题
 
-**资源未找到：**
-- 检查资源文件是否存在于指定路径中
-- 验证 `$basePath` 和 `$baseUrl` 是否配置正确
-- 如果使用 `$sourcePath`，确保资源已发布
+**Asset not found:**
+- Check that the asset file exists in the specified path
+- Check the values of `$basePath` and `$baseUrl`
+- Ensure assets are published if using `$sourcePath`
 
 **依赖未加载：**
 - 验证依赖包是否已正确注册
 - 检查是否存在循环依赖
 - 确保依赖包已正确配置
 
-**资源未出现在 HTML 中：**
-- 确保在布局中调用了 `$this->addCssFiles()` 和 `$this->addJsFiles()`
-- 验证布局中是否调用了 `$this->head()`、`$this->beginBody()` 和 `$this->endBody()`
+**Assets not appearing in HTML:**
+- Make sure you're calling `$this->addCssFiles()` and `$this->addJsFiles()` in your layout
+- Verify that your layout calls `$this->head()`, `$this->beginBody()`, and `$this->endBody()`
 
 **权限问题：**
 - 检查 Web 服务器是否具有资源目录的写入权限

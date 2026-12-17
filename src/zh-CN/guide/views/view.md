@@ -1,6 +1,9 @@
 # 视图
 
-视图负责向最终用户呈现数据。您为其提供一个包含一些占位符、表示逻辑和数据的模板。视图将数据传递给模板，执行模板逻辑。最终结果准备好传递给最终用户，无论是浏览器、要下载的文件、要发送的电子邮件还是其他内容。
+A view presents data to users. You provide the data and a template with
+placeholders and presentation logic.  The view passes the data to the
+template and runs its logic. You can send the result to a browser, offer it
+as a file to download, use it in an email, or present it in another form.
 
 ```mermaid
 flowchart LR
@@ -10,9 +13,12 @@ flowchart LR
   C --> D[Browser]
 ```
 
-在 Yii3 中，视图通常是包含表示逻辑和 HTML 标记的 PHP
-文件。视图系统提供了一种灵活的方式来组织您的表示层，并支持布局和局部视图等功能。除了使用纯 PHP 模板，您还可以利用模板引擎，例如
-[Twig](template-engines.md) 或 [Blade](https://github.com/lee-to/yii-blade)。
+In Yii3 views are typically PHP files that contain presentation logic and
+HTML markup. The view system provides a flexible way to organize your
+presentation layer and supports features like layouts and partial
+views. Instead of using plain PHP templates, you can use a template engine
+such as [Twig](template-engines.md)  or
+[Blade](https://github.com/lee-to/yii-blade).
 
 ## 安装
 
@@ -29,12 +35,14 @@ composer require yiisoft/view
 composer require yiisoft/yii-view-renderer
 ```
 
-这些包默认包含在 `yiisoft/app` 应用程序模板中。
+The `yiisoft/app` application template includes these packages by default.
 
 ## 基本概念
 
-视图模板文件包含表示逻辑。在 `yiisoft/app`
-模板中，视图文件通常与它们的控制器存储在一起（例如，`src/Web/Echo/Action.php`）。这是一个简单的视图文件示例，`src/Web/Echo/template.php`：
+A view template file contains presentation logic.  In the `yiisoft/app`
+template, view files are typically stored alongside their controllers (for
+example, `src/Web/Echo/Action.php`). Here's a simple view file example,
+`src/Web/Echo/template.php`:
 
 ```php
 <?php
@@ -45,8 +53,9 @@ use Yiisoft\Html\Html;
 <p>The message is: <?= Html::encode($message) ?></p>
 ```
 
-这里 `$message` 是通过 `WebViewRenderer`
-渲染模板时传递的视图数据。例如，`src/Web/Echo/Action.php`：
+Here, `$message` is part of the data you pass to the template when you
+render it with `WebViewRenderer`.  For example, consider
+`src/Web/Echo/Action.php`.
 
 ```php
 <?php
@@ -77,13 +86,16 @@ final readonly class Action
 }
 ```
 
-`render()` 方法的第一个参数是模板文件的路径。在 `yiisoft/app`
-中，模板文件通常与其操作一起存储。结果已准备好渲染到浏览器，因此我们立即返回它。
+The first argument of `render()` is the path to the template file. In
+`yiisoft/app`, template files typically reside alongside their actions. We
+return the result immediately because it is ready to send to the browser.
 
 ## 使用布局
 
-大多数 Web 应用程序为所有页面使用通用布局。在 `yiisoft/app` 模板中，布局存储在
-`src/Web/Shared/Layout/Main/` 目录中。您可以在 `config/common/params.php` 中设置默认布局：
+Most web applications use a common layout for all pages. In the
+`yiisoft/app` template, you can find layouts in
+`src/Web/Shared/Layout/Main/`. You can set a default layout in
+`config/common/params.php`.
 
 ```php
 return [
@@ -159,7 +171,9 @@ $this->beginPage()
 
 在上面的模板中，`$applicationParams` 是来自 `config/common/application.php` 的参数数组。
 
-`$aliases` 指的是[别名组件](../concept/aliases.md)，用于获取服务器上应用程序的基础 URL。
+`$aliases` refers to the [aliases component](../concept/aliases.md). The
+template uses it to get the application's base URL on the server when
+building URLs.
 
 `$this` 是视图的实例，我们用它来获取页面标题和输出资源，包括标准的和自定义的。
 
@@ -168,10 +182,10 @@ $this->beginPage()
 资源数量的增加，它会变得很方便。
 
 > [!IMPORTANT]
-> 纯 PHP 模板中的输出不会被编码，您不应忘记使用 `Html::encode()` 来防止
-XSS 安全漏洞。
+> Plain PHP templates don't encode output automatically. Use `Html::encode()` to prevent XSS vulnerabilities.
 
-更多关于布局中可用内容的信息可以在 [yiisoft/view](https://github.com/yiisoft/view) 文档中阅读。
+See the [yiisoft/view](https://github.com/yiisoft/view) documentation for
+more about what you can use in a layout.
 
 ### 不使用布局渲染
 

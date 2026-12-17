@@ -53,31 +53,30 @@ O Yii fornece os seguintes drivers:
   mesmo código, sem verificações extras.
 - `ArrayCache` — faz cache apenas durante a requisição atual, guardando os
   valores em um array.
-- [APCu](https://github.com/yiisoft/cache-apcu) - usa a extensão
-  [APC](https://www.php.net/manual/en/book.apcu.php) do PHP.  Você pode
-  considerar esta a opção mais rápida ao lidar com cache em uma aplicação
-  centralizada e robusta (por exemplo, um servidor, sem load balancers
-  dedicados etc.).
+- [APCu](https://github.com/yiisoft/cache-apcu) - uses a PHP
+  [APC](https://www.php.net/manual/en/book.apcu.php) extension.  APCu can be
+  the fastest option for a centralized thick application, for example, one
+  with a single server and no dedicated load balancers.
 - [Banco de dados](https://github.com/yiisoft/cache-db) — usa uma tabela do
   banco de dados para guardar os dados em cache.
 - [Arquivo](https://github.com/yiisoft/cache-file) — usa arquivos comuns
   para guardar os dados em cache. É especialmente adequado para guardar
   grandes blocos de dados, como o conteúdo de páginas.
-- [Memcached](https://github.com/yiisoft/cache-memcached) — usa a extensão
-  [memcached](https://secure.php.net/manual/en/book.memcached.php)  do
-  PHP. Você pode considerar esta a opção mais rápida ao lidar com cache em
-  uma aplicação distribuída
-  (por exemplo, com vários servidores, load balancers etc.)
-- [Wincache](https://github.com/yiisoft/cache-wincache) — usa a extensão [WinCache](https://iis.net/downloads/microsoft/wincache-extension)
-  ([veja também](https://secure.php.net/manual/en/book.wincache.php)) do PHP.
+- [Memcached](https://github.com/yiisoft/cache-memcached) — uses a PHP
+  [memcached](https://secure.php.net/manual/en/book.memcached.php)
+  extension. Memcached can be the fastest option for a distributed
+  application, for example, one with several servers and load balancers.
+- [Wincache](https://github.com/yiisoft/cache-wincache) — uses PHP
+  [WinCache](https://iis.net/downloads/microsoft/wincache-extension)  ([see
+  also](https://secure.php.net/manual/en/book.wincache.php)) extension.
 
 [Você encontra mais drivers no
 packagist.org](https://packagist.org/providers/psr/simple-cache-implementation).
 
 > [!TIP]
-> Você pode usar armazenamentos de cache diferentes na mesma aplicação. Uma estratégia comum é:
-> - Usar armazenamento de cache em memória para dados pequenos, mas usados constantemente (por exemplo, estatísticas)
-> - Usar armazenamento de cache em arquivo ou em banco de dados para dados grandes e usados com menos frequência (por exemplo, conteúdo de páginas)
+> You can combine storage types in the same application.
+> For example, keep small, frequently used data such as statistics in memory.
+> Store larger, less frequently used data such as page content in files or a database.
 
 Os drivers de cache normalmente são configurados em um [container de injeção
 de dependência](../concept/di-container.md), para que possam ser
@@ -177,9 +176,9 @@ Veja um resumo das dependências de cache disponíveis:
   resultado do callback PHP especificado é diferente.
 - `\Yiisoft\Cache\Dependency\FileDependency`: invalida o cache quando a data
   da última modificação do arquivo é diferente.
-- `\Yiisoft\Cache\Dependency\TagDependency`: associa um item em cache a uma
-  ou várias tags. Você pode invalidar os itens em cache com as tags
-  especificadas chamando `TagDependency::invalidate()`.
+- `\Yiisoft\Cache\Dependency\TagDependency`: associates a cached data item
+  with one or many tags. You may invalidate the cached data items with one
+  or more of the specified tags by calling `TagDependency::invalidate()`.
 
 Você pode combinar várias dependências usando
 `\Yiisoft\Cache\Dependency\AnyDependency` ou

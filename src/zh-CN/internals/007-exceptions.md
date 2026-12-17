@@ -1,10 +1,11 @@
 # 007 — 异常
 
 - 抛出异常而不是返回错误代码。
-- 异常类名必须以 `Exception` 作为后缀。
+- Each exception class name must end with `Exception`.
 - 使用语法正确的错误消息，包括结束标点符号，即大多数异常必须以句号结尾。
-- `\InvalidArgumentException` 必须直接使用。不应该有从它继承的异常。
-- `\InvalidArgumentException` 绝不能被捕获。
+- You must use `\InvalidArgumentException` directly. You should avoid
+  subclassing it.
+- Never catch `\InvalidArgumentException`.
 
 ## 参考资料
 

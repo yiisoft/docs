@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-07 15:22+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-10-07 15:22+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -23,13 +23,14 @@ msgstr "Usando o Yii com event loop"
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-with-event-loop.md
-#, no-wrap
-msgid ""
-"A normal PHP web request execution cycle consists of setting up an environment, getting a request, processing it to form a response\n"
-"and sending the result. After the response is sent, execution is terminated and its context is lost. So, for the further \n"
-" request, the whole sequence is repeated. Such an approach has a big advantage in ease of development since a developer doesn't\n"
-"have to take much care about memory leaks or properly clean up context. On the other side, initializing everything for\n"
-"every request takes time and overall consumes up to 50% of processing resources.\n"
+#, fuzzy
+#| msgid ""
+#| "A normal PHP web request execution cycle consists of setting up an environment, getting a request, processing it to form a response\n"
+#| "and sending the result. After the response is sent, execution is terminated and its context is lost. So, for the further \n"
+#| " request, the whole sequence is repeated. Such an approach has a big advantage in ease of development since a developer doesn't\n"
+#| "have to take much care about memory leaks or properly clean up context. On the other side, initializing everything for\n"
+#| "every request takes time and overall consumes up to 50% of processing resources.\n"
+msgid "For a typical web request, PHP sets up the environment, receives the request, processes it, and sends the response.  Execution then ends and PHP discards the request context. PHP repeats this sequence for each request.  This simplifies development because you rarely need to worry about memory leaks or cleaning up the context.  However, initializing everything for each request takes time and consumes up to 50% of processing resources."
 msgstr ""
 "O ciclo normal de execução de uma requisição web em PHP consiste em preparar o ambiente, receber a requisição, processá-la para gerar uma resposta\n"
 "e enviar o resultado. Depois que a resposta é enviada, a execução termina e o contexto se perde. Então, na requisição\n"
@@ -44,7 +45,9 @@ msgstr "Existe outra forma de rodar uma aplicação: o event loop. A ideia é in
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-with-event-loop.md
-msgid "There are multiple tools that could be used to achieve it. Notably, [FrankenPHP](https://frankenphp.dev/), [Rapira](https://rapira.rs/), [RoadRunner](https://roadrunner.dev/) and [Swoole](https://www.swoole.com/)."
+#, fuzzy
+#| msgid "There are multiple tools that could be used to achieve it. Notably, [FrankenPHP](https://frankenphp.dev/), [Rapira](https://rapira.rs/), [RoadRunner](https://roadrunner.dev/) and [Swoole](https://www.swoole.com/)."
+msgid "You can use tools such as [FrankenPHP](https://frankenphp.dev/), [Rapira](https://rapira.rs/), [RoadRunner](https://roadrunner.dev/), and [Swoole](https://www.swoole.com/)."
 msgstr "Há várias ferramentas que permitem fazer isso. As principais são [FrankenPHP](https://frankenphp.dev/), [Rapira](https://rapira.rs/), [RoadRunner](https://roadrunner.dev/) e [Swoole](https://www.swoole.com/)."
 
 #. type: Title ##
@@ -92,8 +95,8 @@ msgstr "O processamento é bloqueante"
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-with-event-loop.md
-msgid "Worker process requests one by one that's current processing is blocking processing next request. That means that long-running processes, same as in general PHP applications, should be put into a background via using a queue."
-msgstr "O worker processa as requisições uma a uma, ou seja, o processamento atual bloqueia o processamento da próxima requisição. Isso significa que processos demorados, assim como em aplicações PHP comuns, devem ir para segundo plano usando uma fila."
+msgid "A worker processes one request at a time. A long-running task blocks the next request.  As in other PHP applications, use a queue to run such tasks in the background."
+msgstr ""
 
 #. type: Title ###
 #: ../src/guide/tutorial/using-with-event-loop.md
@@ -103,13 +106,13 @@ msgstr "Serviços e estado"
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-with-event-loop.md
-msgid "Since the context in the event loop is shared between all request-responses processed by a single worker, all changes in the state of a service made by the previous request may affect the current request. Moreover, it can be a security problem if data from one user is available to another user."
-msgstr "Como o contexto no event loop é compartilhado entre todas as requisições e respostas processadas por um mesmo worker, qualquer mudança no estado de um serviço feita pela requisição anterior pode afetar a requisição atual. Além disso, isso pode ser um problema de segurança se os dados de um usuário ficarem disponíveis para outro."
+msgid "All requests that a single worker processes share the same event loop context.  Changes to service state during one request can affect the next request.  This can expose one user's data to another user."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-with-event-loop.md
-msgid "There are two ways of dealing with it. First, you can avoid having state by making services stateless. PHP's `readonly` keyword may be handy for it. Second, you can reset the services' state at the end of the request processing.  In this case, a state resetter will help you:"
-msgstr "Há duas formas de lidar com isso. A primeira é evitar estado, tornando os serviços stateless. A palavra-chave `readonly` do PHP pode ajudar nisso. A segunda é redefinir o estado dos serviços ao fim do processamento da requisição.  Nesse caso, um state resetter vai ajudar você:"
+msgid "You can prevent this by keeping services stateless. The `readonly` keyword in PHP can help with this.  If your services need to keep state, use a state resetter to clear it at the end of each request."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/guide/tutorial/using-with-event-loop.md

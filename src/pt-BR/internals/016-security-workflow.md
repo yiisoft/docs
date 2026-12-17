@@ -3,8 +3,9 @@
 Problemas de segurança normalmente são enviados pelo [formulário de
 segurança](https://www.yiiframework.com/security).
 
-Se um problema for relatado diretamente em uma página pública, como uma issue do repositório ou um tópico do fórum, copie a mensagem
-e apague a issue. Agradeça a quem relatou e indique o formulário de segurança para a próxima vez.  
+If someone reports a security issue publicly, for example in a repository
+issue or a forum topic, save the message and delete the issue. Thank the
+reporter and ask them to use the security form next time.
 
 ```mermaid
 flowchart TD

@@ -1,22 +1,23 @@
 # Domínio
 
-O domínio, ou modelo de domínio, é o que torna o projeto único. Com os requisitos e a terminologia do problema a ser resolvido
-em mente (o contexto do problema), você constrói uma abstração composta por entidades, seus relacionamentos e a lógica que
-opera essas entidades. Para focar na parte complexa do problema, o domínio, idealmente, fica separado da
- parte de infraestrutura do sistema (como salvar dados no banco de dados, como montar a resposta HTTP etc.).
+The domain model makes a project unique. It describes entities, their
+relationships, and the logic that operates on them. Build the model around
+the requirements and terminology of the problem you need to solve.  To focus
+on the complex parts of the problem, keep the domain model separate from
+infrastructure concerns such as saving data to a database or building an
+HTTP response.
 
 > [!NOTE]
-> Esse isolamento é adequado para sistemas complexos. Se o domínio do seu projeto é basicamente criar/ler/atualizar/excluir
-> um conjunto de registros sem muita lógica complexa, não faz sentido aplicar uma solução complexa a um problema simples.
-> Os conceitos individuais de design de domínio abaixo podem ser aplicados separadamente, então vale conferi-los mesmo que o seu
-> projeto não seja tão complicado. 
+> This separation suits complex systems. If your application mainly creates, reads, updates, and deletes records
+> with little business logic, a complex solution adds little value. You can still apply the following domain
+> design concepts individually.
 
 ## Bounded context
 
-É quase impossível construir um modelo que resolva vários problemas sem que
-ele mesmo fique complicado demais. Por isso, é uma boa prática dividir o
-domínio em vários casos de uso e ter um modelo separado para cada um.  Esses
-modelos separados são chamados de "bounded contexts".
+It's nearly impossible to build a model that solves multiple problems that
+aren't too complicated by itself. Therefore, it's a good practice to divide
+the domain into several use-cases and have a separate model for each
+use-case.  We call these separate models "bounded contexts."
 
 ## Blocos de construção
 
@@ -32,25 +33,24 @@ ID, eles são considerados a mesma coisa.
 
 ### Value object
 
-Um value object descreve um objeto por suas características. Por exemplo, um
-preço composto por valor e moeda. Ao comparar esses objetos, você verifica
-os valores de fato. Se eles coincidem, os objetos são considerados iguais.
+A value object describes something by its characteristics. For example, a
+price consists of a value and a currency.  To compare two value objects,
+compare their values. If the values match, the objects are equal.
 
 ### Agregado
 
-Agregado é um conjunto de objetos de domínio, como entidades e value
-objects, e dados adicionais que podem ser tratados como uma única
-unidade. Ele geralmente representa um objeto composto do modelo de domínio,
-como um pedido de loja ou o dossiê de uma pessoa no RH.
+An aggregate groups domain objects, such as entities and value objects, with
+additional data into a single unit.  It usually represents a compound object
+in the domain model, such as a shop order or an employee's HR file.
 
-Um dos componentes de um agregado é chamado de raiz. A raiz identifica o
-agregado como um todo e deve ser usada para acessá-lo.
+One component, the root, identifies the aggregate as a whole. Use the root
+to access the aggregate.
 
 ### Evento de domínio
 
-Um agregado, ao ser processado, pode disparar eventos. Por exemplo, quando
-um pedido é confirmado, o evento `OrderConfirmed` é disparado para que
-outras partes do sistema possam reagir a ele.
+An aggregate may raise events during processing. For example, when you
+confirm an order, the order aggregate can raise an `OrderConfirmed` event so
+that other parts of the system can react.
 
 ### Data transfer object
 
@@ -60,23 +60,22 @@ serviços.
 
 ### Serviço
 
-Serviço é uma classe que contém uma operação independente dentro do contexto
-do seu modelo de domínio. Veja "[componentes de serviço](service.md)".
+Service is a class that contains a standalone operation within the context
+of your domain model. See [service components](service.md).
 
 ### Repositório
 
-A tarefa do repositório é abstrair como os objetos de domínio são
-obtidos. Ele geralmente é dividido em duas partes: uma interface, que fica
-na camada de domínio, e uma implementação, que fica na camada de
-infraestrutura. Dessa forma, o domínio não se importa com como os dados são
-obtidos e salvos e pode se concentrar na lógica de negócio complicada.
+A repository hides how the application retrieves domain objects. It usually
+has two parts, an interface in the domain layer and an implementation in the
+infrastructure layer. This lets the domain layer focus on complex business
+logic without managing how the application retrieves and saves data.
 
-O repositório geralmente é implementado como um serviço.
+You usually implement a repository as a service.
 
 ### Instanciando os blocos de construção
 
-Entidades, value objects, agregados e eventos de domínio não são serviços e
-não devem ser instanciados pelo container de DI.  Use `new` para criá-los.
+Entities, value objects, aggregates, and domain events aren't services.
+Create them with `new`. Avoid using the DI container to instantiate them.
 
 ## Referências
 

@@ -13,10 +13,10 @@
 
 **[Демо дневника](https://github.com/yiisoft/demo-diary) — Архитектура вертикальных срезов (Vertical slices architecture)**
 
-Приложение дневника, созданное с использованием архитектуры вертикальных
-срезов. При таком подходе каждая функциональность реализуется комплексно, а
-не разбивается на горизонтальные слои, что упрощает независимое добавление
-или изменение.
+A diary application built using the vertical slices architecture pattern.
+Each vertical slice groups the code for a feature from end to end. This
+keeps the feature in one place instead of spreading it across horizontal
+layers and makes it easier to add or change features independently.
 
 **[Demo Summarizer](https://github.com/yiisoft/demo-summarizer) — Large language model (LLM) document summarizer**
 

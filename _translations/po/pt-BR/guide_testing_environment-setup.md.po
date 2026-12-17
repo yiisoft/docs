@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-08 08:49+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-08 08:49+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,7 +16,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Plain text
-#: ../src/cookbook/configuring-xdebug.md ../src/guide/testing/end-to-end.md ../src/guide/testing/environment-setup.md ../src/guide/testing/quality-tools.md
+#: ../src/cookbook/configuring-xdebug.md ../src/guide/testing/end-to-end.md
+#: ../src/guide/testing/environment-setup.md
+#: ../src/guide/testing/quality-tools.md
 msgid "With Docker:"
 msgstr "Com Docker:"
 
@@ -414,7 +416,9 @@ msgstr "Cobertura"
 
 #. type: Plain text
 #: ../src/guide/testing/environment-setup.md
-msgid "Run coverage locally when Xdebug or another coverage driver is enabled:"
+#, fuzzy
+#| msgid "Run coverage locally when Xdebug or another coverage driver is enabled:"
+msgid "To run coverage locally, first enable Xdebug or another coverage driver."
 msgstr "Execute a cobertura localmente quando o Xdebug ou outro driver de cobertura estiver habilitado:"
 
 #. type: Fenced code block (shell)

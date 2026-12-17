@@ -1,9 +1,8 @@
 # Ajuste de desempenho
 
-Muitos fatores afetam o desempenho da sua aplicação. Alguns são do ambiente,
-outros estão ligados ao seu código, e outros ao próprio Yii. Nesta seção,
-listamos a maioria desses fatores e explicamos como você pode melhorar o
-desempenho da aplicação ajustando cada um deles.
+Your environment, your code, and Yii itself all affect application
+performance.  This section covers the main factors and explains how to
+adjust them to improve performance.
 
 
 ## Otimizando o ambiente PHP
@@ -39,45 +38,41 @@ podem melhorar o desempenho da aplicação:
   método](https://www.exakat.io/move-that-foreach-inside-the-method/)
 - [Uso de memória de arrays, classes e classes
   anônimas](https://www.exakat.io/array-classes-and-anonymous-memory-usage/)
-- Use nomes de funções totalmente qualificados, com barra invertida no
-  início, para otimizar o desempenho do opcache.  Ao chamar [certas funções
-  globais](https://github.com/php/php-src/blob/944b6b6bbd6f05ad905f5f4ad07445792bee4027/Zend/zend_compile.c#L4291-L4353)
-  de dentro de um namespace, o PHP primeiro procura no namespace atual antes
-  de recorrer ao namespace global.  Adicionar a barra invertida no início
-  (por exemplo, `\count()` em vez de `count()`) diz ao PHP para usar
-  diretamente a função global, evitando a busca no namespace e melhorando a
-  eficiência do opcache. O melhor é aplicar essa otimização automaticamente
-  com ferramentas como o
-  [PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer), usando a
-  regra `native_function_invocation`.
+- Use fully qualified function names with leading backslashes to optimize
+  opcache performance.  When calling [certain global
+  functions](https://github.com/php/php-src/blob/944b6b6bbd6f05ad905f5f4ad07445792bee4027/Zend/zend_compile.c#L4291-L4353)
+  from within a namespace, PHP first searches in the current namespace
+  before falling back to the global namespace.  A leading backslash tells
+  PHP to use the global function directly. For example, use `\count()`
+  instead of `count()` to avoid the namespace lookup and improve opcache
+  efficiency.  This optimization is best implemented automatically using
+  tools like [PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer)
+  with the `native_function_invocation` rule.
 
-As otimizações acima só trazem um ganho de desempenho significativo se o
-código em questão for executado com frequência. Normalmente é o caso de
-loops grandes ou de processamento em lote.
+These optimizations make a significant difference only when the code runs
+frequently, as in large loops or batch processing.
 
 ## Usando técnicas de cache
 
-Você pode usar várias técnicas de cache para melhorar bastante o desempenho
-da aplicação. Por exemplo, se a sua aplicação permite que os usuários
-digitem texto em Markdown, considere guardar em cache o conteúdo Markdown já
-processado, para não processar o mesmo texto repetidamente a cada
-requisição. Consulte a seção de [Cache](../caching/overview.md) para
-conhecer o suporte a cache oferecido pelo Yii.
+You can use various caching techniques to significantly improve the
+performance of your application. For example, if users enter Markdown,
+consider caching the parsed result. This avoids parsing the same text on
+every request.  See the [Caching](../caching/overview.md) section to learn
+about the caching support provided by Yii.
 
 
 ## Otimizando o armazenamento de sessões
 
-Por padrão, os dados de sessão são guardados em arquivos. A implementação trava o arquivo desde a abertura da sessão até o momento em que ela é
-fechada, seja por `$session->close()` ou no fim da requisição.
-Enquanto o arquivo de sessão está travado, todas as outras requisições que tentam usar a mesma sessão ficam bloqueadas, esperando a
-requisição inicial liberar o arquivo de sessão. Isso serve para desenvolvimento e, provavelmente, para projetos pequenos. Mas quando se trata
-de lidar com muitas requisições concorrentes, é melhor usar um armazenamento mais sofisticado, como o Redis.
+By default, PHP stores session data in files. It locks the session file when it opens the session and releases
+the lock when you call `$session->close()` or the request ends. Other requests that need the same session must
+wait for the first request to release the lock. File storage works well for development and may suit small projects.
+For large numbers of concurrent requests, consider a storage system such as Redis.
 
-Isso pode ser feito [configurando o PHP via
+You can do this by [configuring PHP via
 php.ini](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-redis-server-as-a-session-handler-for-php-on-ubuntu-14-04)
-ou [implementando a
+or [implementing
 SessionHandlerInterface](https://www.sitepoint.com/saving-php-sessions-in-redis/)
-e configurando o serviço de sessão assim:
+and configuring session service as follows:
 
 ```php
 \Yiisoft\Session\SessionInterface::class => [
@@ -95,12 +90,10 @@ totalmente o problema. Quando o banco de dados tem uma quantidade enorme de
 dados e os dados em cache ficam inválidos, buscar os dados mais recentes
 pode ficar caro demais sem um bom projeto de banco de dados e de consultas.
 
-Uma técnica geral para melhorar o desempenho das consultas é criar índices
-nas colunas das tabelas usadas em filtros. Por exemplo, se você precisa
-buscar o registro de um usuário pelo `username`, crie um índice em
-`username`. Note que, embora a indexação possa deixar as consultas SELECT
-muito mais rápidas, ela deixa as consultas INSERT, UPDATE e DELETE mais
-lentas.
+To improve query performance, create indexes on the table columns you filter
+by.  For example, if you look up user records by `username`, create an index
+on `username`. An index can make SELECT queries much faster, but it slows
+down INSERT, UPDATE, and DELETE queries.
 
 Para consultas complexas, é recomendável criar views no banco de dados para
 economizar o tempo de análise e preparação da consulta.
@@ -112,8 +105,8 @@ esgotar a memória alocada para o PHP.
 
 ## Otimizando o autoloader do Composer
 
-Como o autoloader do Composer é usado para incluir a maioria dos arquivos de
-classes de terceiros, considere otimizá-lo executando o seguinte comando:
+The Composer autoloader loads most third-party class files. Consider
+optimizing it with the following command.
 
 ```
 composer dumpautoload -o
@@ -134,26 +127,23 @@ que terminem.
 
 Há dois métodos para processar dados offline: pull e push.
 
-No método pull, sempre que uma requisição envolve alguma operação complexa,
-você cria uma tarefa e a salva num armazenamento persistente, como um banco
-de dados. Depois, usa um processo separado (como um cron job) para buscar as
-tarefas e processá-las.  Esse método é simples de implementar, mas tem
-algumas desvantagens. Por exemplo, o processo de tarefas precisa consultar
-periodicamente o armazenamento de tarefas. Se a frequência for baixa demais,
-as tarefas podem ser processadas com muito atraso; se for alta demais, gera
-muito overhead.
+In the pull method, whenever a request involves some complex operation, you
+create a task and save it in a persistent storage, such as a database. You
+then use a separate process (such as a cron job) to pull the tasks and
+process them.  This method is straightforward to implement, but the process
+must poll the task storage periodically.  Polling too infrequently can delay
+processing significantly. Polling too often adds substantial overhead.
 
-No método push, você usa uma fila de mensagens (por exemplo, RabbitMQ,
-ActiveMQ, Amazon SQS etc.) para gerenciar as tarefas.  Sempre que uma nova
-tarefa entra na fila, ela inicia ou notifica o processo responsável, que
-dispara o processamento da tarefa.
+The push method uses a message queue such as RabbitMQ, ActiveMQ, or Amazon
+SQS to manage tasks.  Adding a task to the queue starts the process that
+handles tasks or notifies it that work is available.
 
 ## Usando preload
 
-A partir do PHP 7.4.0, o PHP pode ser configurado para pré-carregar scripts
-no opcache quando o engine inicia.  Saiba mais na
-[documentação](https://www.php.net/manual/en/opcache.preloading.php)  e na
-[RFC](https://wiki.php.net/rfc/preload) correspondente.
+Since PHP 7.4.0, you can configure PHP to preload scripts into the opcache
+when the engine starts.  You can read more in the
+[documentation](https://www.php.net/manual/en/opcache.preloading.php)  and
+the corresponding [RFC](https://wiki.php.net/rfc/preload).
 
 Note que o equilíbrio ideal entre desempenho e memória pode variar conforme
 a aplicação. "Pré-carregar tudo" pode ser a estratégia mais fácil, mas não
@@ -168,24 +158,24 @@ todo o class map do Composer.
 O benchmark do template de aplicação inclui a configuração das classes para
 as dependências injetadas no script de bootstrap.
 
-Nas duas variantes, foi usado o
-[ApacheBench](https://httpd.apache.org/docs/2.4/programs/ab.html)  com os
-seguintes parâmetros de execução:
+For both variants, we ran
+[ApacheBench](https://httpd.apache.org/docs/2.4/programs/ab.html)  with the
+following parameters.
 
 ```shell
 ab -n 1000 -c 10 -t 10
 ```
 
-Além disso, o modo debug estava desativado. Também foi usado um autoloader
-otimizado do [Composer](https://getcomposer.org), sem as dependências de
-desenvolvimento:
+We also turned off debug mode, used an optimized
+[Composer](https://getcomposer.org) autoloader, and omitted development
+dependencies.
 
 ```shell
 composer install --optimize-autoloader --no-dev
 ```
 
-Com o preload ativado, foi usado todo o class map do Composer (825
-arquivos):
+For the preloading variant, we preloaded the entire Composer class map (825
+files).
 
 ```php
 $files = require 'vendor/composer/autoload_classmap.php';
@@ -197,15 +187,15 @@ foreach (array_unique($files) as $file) {
 
 #### Resultados dos testes
 
-| Benchmark          | Arquivos pré-carregados | Memória do Opcache usada | Memória usada por requisição | Tempo por requisição | Requisições por segundo |
-|--------------------|-------------------------|--------------------------|------------------------------|----------------------|-------------------------|
-| Sem preload        | 0                       | 12.32 mb                 | 1.71 mb                      | 27.63 ms             | 36.55 rq/s              |
-| Com preload        | 825                     | 17.86 mb                 | 1.82 mb                      | 26.21 ms             | 38.42 rq/s              |
+| Benchmark          | Preloaded files | Opcache memory used | Per request memory used | Time per request | Requests per second |
+|--------------------|-----------------|---------------------|-------------------------|------------------|---------------------|
+| Without preloading | 0               | 12.32 MB            | 1.71 MB                 | 27.63 ms         | 36.55 rq/s          |
+| With preloading    | 825             | 17.86 MB            | 1.82 MB                 | 26.21 ms         | 38.42 rq/s          |
 
-Como você pode ver, os resultados não são muito diferentes, já que este é
-apenas um template de aplicação limpo, com poucas classes. Mais discussões
-sobre preload, incluindo benchmarks, estão na [issue do
-Composer](https://github.com/composer/composer/issues/7777).
+As you can see, the test results aren't much different, since this is just a
+clean application template that contains a few classes. See the [Composer
+issue](https://github.com/composer/composer/issues/7777)  for more
+discussion of preloading, including benchmarks.
 
 ## Profiling de desempenho
 

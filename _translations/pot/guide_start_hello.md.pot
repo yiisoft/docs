@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-23 18:03+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,8 +40,8 @@ msgstr ""
 #: ../src/guide/start/hello.md
 msgid ""
 "This section describes how to create a new \"Hello\" page in your "
-"application.  It's a simple page that will echo back whatever you pass to it "
-"or, if nothing passed, will just say \"Hello!\"."
+"application.  The page displays whatever you pass to it. If you pass "
+"nothing, it displays `Hello!`."
 msgstr ""
 
 #. type: Plain text
@@ -128,19 +128,17 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/start/hello.md
 msgid ""
-"In your example, the `__invoke` method receives the `$message` parameter "
-"that with the help of `RouteArgument` attribute gets the message from URL. "
-"The value defaults to `\"Hello!\"`. If the request is made to `/say/"
-"Goodbye`, the action assigns the value \"Goodbye\" to the `$message` "
-"variable."
+"In this example, the `RouteArgument` attribute supplies the message from the "
+"URL to the `$message` parameter of `__invoke`. The default value is `\"Hello!"
+"\"`. When you request `/say/Goodbye`, the action assigns \"Goodbye\" to "
+"`$message`."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/hello.md
 msgid ""
 "The application passes the response through the [middleware stack](../"
-"structure/middleware.md) to the emitter that outputs the response to the end "
-"user."
+"structure/middleware.md) to the emitter that sends the response to the user."
 msgstr ""
 
 #. type: Title ##
@@ -207,14 +205,14 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/hello.md
-msgid "This URL displays a page with \"The message is: Hello World\"."
+msgid "This URL displays a page with `The message is: Hello World`."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/hello.md
 msgid ""
-"If you omit the `message` parameter in the URL, the page displays \"The "
-"message is: Hello!\"."
+"If you omit the `message` parameter in the URL, the page displays `The "
+"message is: Hello!`."
 msgstr ""
 
 #. type: Title ##
@@ -253,11 +251,10 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/start/hello.md
 msgid ""
-"In the above code, the `message` parameter uses HTML encoding before you "
-"print it. You need that because the parameter comes from an end user and is "
-"vulnerable to [cross-site scripting (XSS) attacks](https://en.wikipedia.org/"
-"wiki/Cross-site_scripting) by embedding malicious JavaScript in the "
-"parameter."
+"The template HTML-encodes the `message` parameter before printing it. A user "
+"could embed malicious JavaScript in this parameter. Encoding it helps "
+"prevent [cross-site scripting (XSS) attacks](https://en.wikipedia.org/wiki/"
+"Cross-site_scripting)."
 msgstr ""
 
 #. type: Plain text
@@ -326,8 +323,8 @@ msgid ""
 "In this section, you've touched the handler and template parts of the "
 "typical web application.  You created a handler as part of a class to handle "
 "a specific request. You also created a view to compose the response's "
-"content. In this simple example, no data source was involved as the only "
-"data used was the `message` parameter."
+"content. This example didn't need a separate data source because it used "
+"only the `message` parameter."
 msgstr ""
 
 #. type: Plain text

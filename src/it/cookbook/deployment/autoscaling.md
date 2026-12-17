@@ -1,16 +1,16 @@
 # Configuring an application for autoscaling
 
-Autoscaling works when any application instance can handle any request and
-can be added or removed without special local state. In Yii applications
-this mostly means keeping runtime state outside the container or VM, making
-health checks cheap, and running migrations and workers separately from web
-replicas.
+For autoscaling to work, each instance must handle any request. You must
+also be able to add or remove instances without relying on local state. In
+Yii applications, keep runtime state outside the container or VM, keep
+health checks inexpensive, and run migrations and workers separately from
+web replicas.
 
 ## Keep web instances stateless
 
 Do not store user-visible state on the local filesystem of a web
-instance. Local files disappear when an instance is replaced and are not
-visible to other replicas.
+instance. Other replicas cannot see those files, and replacing the instance
+removes them.
 
 Move these resources to shared services:
 
@@ -155,13 +155,14 @@ configuration values, except for platform-provided instance metadata.
 
 Before enabling autoscaling, verify that:
 
-- a request can be served correctly after the previous request went to
-  another replica;
+- each replica can handle a request correctly even if another replica
+  handled the previous request;
 - login and flash messages work without sticky sessions;
-- uploaded files remain available after the handling instance is removed;
+- uploaded files remain available after you remove the instance that handled
+  the upload;
 - cache misses on one instance do not corrupt or hide data on another
   instance;
-- migrations are run by exactly one deployment step;
+- exactly one deployment step runs migrations;
 - background workers and scheduled commands are not multiplied accidentally;
 - health checks are fast and do not overload the database;
 - logs and metrics identify the application version and instance;

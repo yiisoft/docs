@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-29 19:04+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -19,6 +19,7 @@ msgstr ""
 #. type: Title ##
 #: ../src/cookbook/sentry-integration.md ../src/guide/concept/configuration.md
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #: ../src/guide/views/view-injections.md
 #, no-wrap
@@ -68,12 +69,12 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "After Composer updates autoload files, such as during `dump-autoload`, `install`, `require`, `update`, or `remove`, the plugin scans installed packages for configurations and writes a merge plan to `config/.merge-plan.php`.  The merge plan declares the order of merging found configurations into the final configuration to be passed to [DI container](di-container.md)."
+msgid "After Composer updates autoload files, such as during `dump-autoload`, `install`, `require`, `update`, or `remove`, the plugin scans installed packages for configurations and writes a merge plan to `config/.merge-plan.php`.  The merge plan specifies the order in which Yii merges the configurations it finds.  The [DI container](di-container.md) receives the resulting configuration."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "At runtime, `Yiisoft\\Config\\Config` loads the defined config groups according to that merge plan.  Configs are read in three layers:"
+msgid "At runtime, `Yiisoft\\Config\\Config` loads the defined config groups according to that merge plan.  It reads the configuration in three layers."
 msgstr ""
 
 #. type: Bullet: '1. '
@@ -205,7 +206,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/concept/configuration.md
-msgid "`$group` references another config group to be merged."
+msgid "`$group` references another config group to merge."
 msgstr ""
 
 #. type: Plain text
@@ -301,7 +302,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "Definitions from `common/di/` are shared by web and console entry points. The `di-web` group adds web-specific definitions from `web/di/`. The `di-console` group currently reuses the shared `di` definitions without extra files."
+msgid "Web and console entry points share the definitions from `common/di/`. The `di-web` group adds web-specific definitions from `web/di/`. The `di-console` group currently reuses the shared `di` definitions without extra files."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -334,7 +335,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "The guide on [\"Dependency injection and container\"](di-container.md) describes the configuration format and the idea of dependency injection in detail."
+msgid "The guide on [Dependency injection and container](di-container.md) describes the configuration format and the idea of dependency injection in detail."
 msgstr ""
 
 #. type: Plain text
@@ -365,7 +366,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "The default template exposes three config groups for service providers: `di-providers`, `di-providers-web`, and `di-providers-console`. In the template they are initialized as empty arrays in `config/configuration.php`, and you can later populate them inline or switch them to load values from files."
+msgid "The default template exposes three config groups for service providers: `di-providers`, `di-providers-web`, and `di-providers-console`. The template initializes them as empty arrays in `config/configuration.php`. You can later populate them inline or switch them to load values from files."
 msgstr ""
 
 #. type: Plain text
@@ -390,7 +391,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/concept/configuration.md
-msgid "The same registration should be reused in several applications."
+msgid "You need to reuse the same registration in several applications."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -479,6 +480,7 @@ msgstr ""
 #. type: Title ##
 #: ../src/guide/concept/configuration.md
 #: ../src/guide/structure/designing-packages.md
+#: ../src/guide/structure/module.md
 #, no-wrap
 msgid "Routes"
 msgstr ""
@@ -527,8 +529,10 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "Read more about it in [\"Routes\"](../runtime/routing.md)."
-msgstr ""
+#, fuzzy
+#| msgid "[Routing and URL generation](runtime/routing.md)"
+msgid "Read more about it in [Routes](../runtime/routing.md)."
+msgstr "[Routing e generazione di URL](runtime/routing.md)"
 
 #. type: Title ##
 #: ../src/guide/concept/configuration.md ../src/guide/concept/events.md
@@ -582,7 +586,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "Read more about it in [\"Events\"](events.md)."
+msgid "Read more about it in [Events](events.md)."
 msgstr ""
 
 #. type: Title ##
@@ -595,7 +599,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "Base parameters are stored in `config/common/params.php`. They are then extended by `config/web/params.php`, `config/console/params.php`, and environment-specific files under `config/environments/`."
+msgid "`config/common/params.php` defines the base parameters. The files `config/web/params.php`, `config/console/params.php`, and environment-specific files under `config/environments/` extend them."
 msgstr ""
 
 #. type: Plain text
@@ -699,5 +703,5 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/configuration.md
-msgid "The merge plan stored in `.merge-plan.php` defines how config groups are assembled. If you add new config files or directories and update the root package configuration, rebuild the merge plan with `composer yii-config-rebuild`."
+msgid "The merge plan in `.merge-plan.php` defines how Yii assembles config groups. If you add new config files or directories and update the root package configuration, rebuild the merge plan with `composer yii-config-rebuild`."
 msgstr ""

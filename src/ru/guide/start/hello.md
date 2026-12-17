@@ -1,8 +1,8 @@
 # Говорим «Привет»
 
-В этом разделе описывается, как создать в приложении новую страницу
-«Hello». Это простая страница: она выводит то, что вы ей передадите, а если
-ничего не передано — просто говорит «Hello!».
+This section describes how to create a new "Hello" page in your
+application.  The page displays whatever you pass to it. If you pass
+nothing, it displays `Hello!`.
 
 Чтобы этого добиться, вы определите маршрут и создадите
 [обработчик](../structure/action.md), который выполнит задачу и сформирует
@@ -55,14 +55,14 @@ final readonly class Action
 }
 ```
 
-В этом примере метод `__invoke` принимает параметр `$message`, который с
-помощью атрибута `RouteArgument` получает значение из URL. По умолчанию
-используется `"Hello!"`. Если запрос сделан к `/say/Goodbye`, обработчик
-присвоит переменной `$message` значение «Goodbye».
+In this example, the `RouteArgument` attribute supplies the message from the
+URL to the `$message` parameter of `__invoke`. The default value is
+`"Hello!"`. When you request `/say/Goodbye`, the action assigns "Goodbye" to
+`$message`.
 
-Приложение пропускает ответ через [стек
-middleware](../structure/middleware.md), после чего эмиттер отправляет его
-конечному пользователю.
+The application passes the response through the [middleware
+stack](../structure/middleware.md) to the emitter that sends the response to
+the user.
 
 ## Настройка роутера
 
@@ -105,10 +105,10 @@ return [
 После того как вы создадите обработчик и представление, откройте в браузере
 `http://localhost/say/Hello+World`.
 
-По этому адресу откроется страница с текстом “The message is: Hello World”.
+This URL displays a page with `The message is: Hello World`.
 
-Если не указывать параметр `message` в URL, страница покажет “The message
-is: Hello!”.
+If you omit the `message` parameter in the URL, the page displays `The
+message is: Hello!`.
 
 ## Создание шаблона представления
 
@@ -129,11 +129,10 @@ use Yiisoft\Html\Html;
 <p>The message is: <?= Html::encode($message) ?></p>
 ```
 
-В примере выше параметр `message` перед выводом проходит
-HTML-экранирование. Это нужно, потому что значение приходит от пользователя,
-и без экранирования его можно использовать для [XSS-атак (cross-site
-scripting)](https://en.wikipedia.org/wiki/Cross-site_scripting), внедрив в
-параметр вредоносный JavaScript.
+The template HTML-encodes the `message` parameter before printing it. A user
+could embed malicious JavaScript in this parameter. Encoding it helps
+prevent [cross-site scripting (XSS)
+attacks](https://en.wikipedia.org/wiki/Cross-site_scripting).
 
 Разумеется, в представление `say` можно добавить больше содержимого. Оно
 может состоять из HTML-тегов, обычного текста и даже PHP-кода. Фактически,
@@ -179,11 +178,11 @@ final readonly class Action
 
 ## Краткое содержание
 
-В этом разделе вы познакомились с обработчиками и шаблонами — типичными
-частями веб‑приложения. Вы создали обработчик (класс), который отвечает за
-конкретный запрос, и представление, которое формирует содержимое ответа. В
-этом простом примере источник данных не нужен: используются только значения
-параметра `message`.
+In this section, you've touched the handler and template parts of the
+typical web application.  You created a handler as part of a class to handle
+a specific request. You also created a view to compose the response's
+content. This example didn't need a separate data source because it used
+only the `message` parameter.
 
 Вы также познакомились с маршрутизацией в Yii — она служит мостом между
 пользовательскими запросами и обработчиками.

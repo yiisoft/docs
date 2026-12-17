@@ -59,8 +59,7 @@ services:
       - "host.docker.internal:host-gateway"
 ```
 
-Rebuild the development image if Xdebug was added after the image had
-already been built:
+If you added Xdebug after building the development image, rebuild the image.
 
 ```shell
 make build
@@ -84,8 +83,8 @@ When PHP runs in Docker, configure a server in **Settings** > **PHP** > **Server
 
 Use the project root for the mapping. Mapping only `public/` leaves files
 under `src/`, `config/`, and `vendor/` unmapped. The path in the container
-must match the path used by PHP. In the default template, the project is
-mounted into `/app`.
+must match the path PHP uses. The default template mounts the project into
+`/app`.
 
 For local PHP, PhpStorm usually uses the same filesystem paths as PHP, so
 path mappings are usually unnecessary.

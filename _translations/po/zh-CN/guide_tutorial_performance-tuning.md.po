@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-08 08:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -23,8 +23,8 @@ msgstr "性能调优"
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "There are many factors affecting the performance of your application. Some are environmental, some are related to your code, while some others are related to Yii itself. In this section, we will count most of these factors and explain how you can improve your application performance by adjusting these factors."
-msgstr "影响应用程序性能的因素有很多，有些与运行环境有关，有些与您的代码有关，还有一些与 Yii 框架本身有关。本节将列举这些主要因素，并说明如何通过调整它们来提升应用程序性能。"
+msgid "Your environment, your code, and Yii itself all affect application performance.  This section covers the main factors and explains how to adjust them to improve performance."
+msgstr ""
 
 #. type: Title ##
 #: ../src/guide/tutorial/performance-tuning.md
@@ -96,12 +96,16 @@ msgstr "[数组、类与匿名类的内存占用](https://www.exakat.io/array-cl
 
 #. type: Bullet: '- '
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "Use fully qualified function names with leading backslashes to optimize opcache performance.  When calling [certain global functions](https://github.com/php/php-src/blob/944b6b6bbd6f05ad905f5f4ad07445792bee4027/Zend/zend_compile.c#L4291-L4353)  from within a namespace, PHP first searches in the current namespace before falling back to the global namespace.  Adding a leading backslash (e.g., `\\count()` instead of `count()`) tells PHP to directly use the global function, avoiding the namespace lookup and improving opcache efficiency. This optimization is best implemented automatically using tools like [PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) with the `native_function_invocation` rule."
+#, fuzzy
+#| msgid "Use fully qualified function names with leading backslashes to optimize opcache performance.  When calling [certain global functions](https://github.com/php/php-src/blob/944b6b6bbd6f05ad905f5f4ad07445792bee4027/Zend/zend_compile.c#L4291-L4353)  from within a namespace, PHP first searches in the current namespace before falling back to the global namespace.  Adding a leading backslash (e.g., `\\count()` instead of `count()`) tells PHP to directly use the global function, avoiding the namespace lookup and improving opcache efficiency. This optimization is best implemented automatically using tools like [PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) with the `native_function_invocation` rule."
+msgid "Use fully qualified function names with leading backslashes to optimize opcache performance.  When calling [certain global functions](https://github.com/php/php-src/blob/944b6b6bbd6f05ad905f5f4ad07445792bee4027/Zend/zend_compile.c#L4291-L4353)  from within a namespace, PHP first searches in the current namespace before falling back to the global namespace.  A leading backslash tells PHP to use the global function directly. For example, use `\\count()` instead of `count()` to avoid the namespace lookup and improve opcache efficiency.  This optimization is best implemented automatically using tools like [PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) with the `native_function_invocation` rule."
 msgstr "使用带前导反斜杠的完全限定函数名以优化 opcache 性能。在命名空间内调用 [某些全局函数](https://github.com/php/php-src/blob/944b6b6bbd6f05ad905f5f4ad07445792bee4027/Zend/zend_compile.c#L4291-L4353) 时，PHP 会先在当前命名空间中查找，再回退到全局命名空间。添加前导反斜杠（例如用 `\\count()` 代替 `count()`）可告知 PHP 直接使用全局函数，避免命名空间查找，提升 opcache 效率。建议通过 [PHP-CS-Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) 的 `native_function_invocation` 规则自动完成此优化。"
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "The above optimizations would give you a significant performance boost only if the code in question is executed frequently. That is usually the case for big loops or batch processing."
+#, fuzzy
+#| msgid "The above optimizations would give you a significant performance boost only if the code in question is executed frequently. That is usually the case for big loops or batch processing."
+msgid "These optimizations make a significant difference only when the code runs frequently, as in large loops or batch processing."
 msgstr "上述代码层面的优化只有在相关代码被频繁执行时才能带来显著提升，通常适用于大型循环或批量处理场景。"
 
 #. type: Title ##
@@ -112,7 +116,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "You can use various caching techniques to significantly improve the performance of your application. For example, if your application allows users to enter text in Markdown format, you may consider caching the parsed Markdown content to avoid parsing the same Markdown text repeatedly in every request. Please refer to the [Caching](../caching/overview.md) section to learn about the caching support provided by Yii."
+#, fuzzy
+#| msgid "You can use various caching techniques to significantly improve the performance of your application. For example, if your application allows users to enter text in Markdown format, you may consider caching the parsed Markdown content to avoid parsing the same Markdown text repeatedly in every request. Please refer to the [Caching](../caching/overview.md) section to learn about the caching support provided by Yii."
+msgid "You can use various caching techniques to significantly improve the performance of your application. For example, if users enter Markdown, consider caching the parsed result. This avoids parsing the same text on every request.  See the [Caching](../caching/overview.md) section to learn about the caching support provided by Yii."
 msgstr "您可以使用多种缓存技术来显著提升应用程序性能。例如，如果应用程序允许用户输入 Markdown 格式文本，可以考虑缓存解析后的 Markdown 内容，避免每次请求都重复解析相同的 Markdown 文本。请参阅[缓存](../caching/overview.md)章节了解 Yii 提供的缓存支持。"
 
 #. type: Title ##
@@ -124,13 +130,18 @@ msgstr "自定义会话存储"
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "By default, session data is stored in files. The implementation is locking a file from opening a session to the point it's\n"
+#| "closed either by `$session->close()` or at the end of request.\n"
+#| "While the session file is locked, all other requests that are trying to use the same session are blocked. That's waiting for the\n"
+#| "initial request to release a session file. This is fine for development and probably small projects. But when it comes \n"
+#| "to handling massive concurrent requests, it's better to use more sophisticated storage, such as Redis.\n"
 msgid ""
-"By default, session data is stored in files. The implementation is locking a file from opening a session to the point it's\n"
-"closed either by `$session->close()` or at the end of request.\n"
-"While the session file is locked, all other requests that are trying to use the same session are blocked. That's waiting for the\n"
-"initial request to release a session file. This is fine for development and probably small projects. But when it comes \n"
-"to handling massive concurrent requests, it's better to use more sophisticated storage, such as Redis.\n"
+"By default, PHP stores session data in files. It locks the session file when it opens the session and releases\n"
+"the lock when you call `$session->close()` or the request ends. Other requests that need the same session must\n"
+"wait for the first request to release the lock. File storage works well for development and may suit small projects.\n"
+"For large numbers of concurrent requests, consider a storage system such as Redis.\n"
 msgstr ""
 "默认情况下，会话数据存储在文件中。该实现会在会话打开时锁定文件，直到\n"
 "通过 `$session->close()` 或请求结束时关闭会话为止。\n"
@@ -140,7 +151,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "It could be done either by [configuring PHP via php.ini](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-redis-server-as-a-session-handler-for-php-on-ubuntu-14-04)  or [implementing SessionHandlerInterface](https://www.sitepoint.com/saving-php-sessions-in-redis/) and configuring session service as follows:"
+#, fuzzy
+#| msgid "It could be done either by [configuring PHP via php.ini](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-redis-server-as-a-session-handler-for-php-on-ubuntu-14-04)  or [implementing SessionHandlerInterface](https://www.sitepoint.com/saving-php-sessions-in-redis/) and configuring session service as follows:"
+msgid "You can do this by [configuring PHP via php.ini](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-redis-server-as-a-session-handler-for-php-on-ubuntu-14-04)  or [implementing SessionHandlerInterface](https://www.sitepoint.com/saving-php-sessions-in-redis/) and configuring session service as follows:"
 msgstr "可以通过 [在 php.ini 中配置 PHP](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-redis-server-as-a-session-handler-for-php-on-ubuntu-14-04)，或 [实现 SessionHandlerInterface](https://www.sitepoint.com/saving-php-sessions-in-redis/) 并按如下方式配置会话服务来实现："
 
 #. type: Fenced code block (php)
@@ -167,7 +180,9 @@ msgstr "执行数据库查询和从数据库获取数据通常是 Web 应用程�
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "A general technique to improve the performance of DB queries is to create indices for table columns that need to be filtered by. For example, if you need to look for a user record by `username`, you should create an index on `username`. Note that while indexing can make SELECT queries much faster, it will slow down INSERT, UPDATE and DELETE queries."
+#, fuzzy
+#| msgid "A general technique to improve the performance of DB queries is to create indices for table columns that need to be filtered by. For example, if you need to look for a user record by `username`, you should create an index on `username`. Note that while indexing can make SELECT queries much faster, it will slow down INSERT, UPDATE and DELETE queries."
+msgid "To improve query performance, create indexes on the table columns you filter by.  For example, if you look up user records by `username`, create an index on `username`. An index can make SELECT queries much faster, but it slows down INSERT, UPDATE, and DELETE queries."
 msgstr "提升数据库查询性能的通用方法是为需要过滤的表列创建索引。例如，如果需要通过 `username` 查找用户记录，应在 `username` 列上创建索引。请注意，索引虽然能大幅提升 SELECT 查询速度，但会降低 INSERT、UPDATE 和 DELETE 操作的速度。"
 
 #. type: Plain text
@@ -188,7 +203,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "Because Composer autoloader is used to include most third-party class files, you should consider optimizing it by executing the following command:"
+#, fuzzy
+#| msgid "Because Composer autoloader is used to include most third-party class files, you should consider optimizing it by executing the following command:"
+msgid "The Composer autoloader loads most third-party class files. Consider optimizing it with the following command."
 msgstr "由于 Composer 自动加载器用于加载大多数第三方类文件，建议通过执行以下命令对其进行优化："
 
 #. type: Fenced code block
@@ -221,12 +238,16 @@ msgstr "离线处理数据有两种方式：拉取（pull）和推送（push）�
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "In the pull method, whenever a request involves some complex operation, you create a task and save it in a persistent storage, such as a database. You then use a separate process (such as a cron job) to pull the tasks and process them.  This method is straightforward to implement, but it has some drawbacks. For example, the task process needs to periodically pull from the task storage. If the pull frequency is too low, the tasks may be processed with great delay, but if the frequency is too high, it will introduce high overhead."
+#, fuzzy
+#| msgid "In the pull method, whenever a request involves some complex operation, you create a task and save it in a persistent storage, such as a database. You then use a separate process (such as a cron job) to pull the tasks and process them.  This method is straightforward to implement, but it has some drawbacks. For example, the task process needs to periodically pull from the task storage. If the pull frequency is too low, the tasks may be processed with great delay, but if the frequency is too high, it will introduce high overhead."
+msgid "In the pull method, whenever a request involves some complex operation, you create a task and save it in a persistent storage, such as a database. You then use a separate process (such as a cron job) to pull the tasks and process them.  This method is straightforward to implement, but the process must poll the task storage periodically.  Polling too infrequently can delay processing significantly. Polling too often adds substantial overhead."
 msgstr "在拉取模式中，每当请求涉及复杂操作时，您创建一个任务并将其保存到持久化存储（如数据库）中，然后使用独立进程（如定时任务）来拉取并处理这些任务。这种方式实现简单，但有一些缺点：例如，任务进程需要周期性地从任务存储中拉取数据，拉取频率过低会导致任务处理延迟较大，而频率过高则会引入较大开销。"
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "In the push method, you would use a message queue (e.g., RabbitMQ, ActiveMQ, Amazon SQS, etc.) to manage the tasks.  Whenever a new task is put in the queue, it will initiate or notify the task handling process to trigger the task processing."
+#, fuzzy
+#| msgid "In the push method, you would use a message queue (e.g., RabbitMQ, ActiveMQ, Amazon SQS, etc.) to manage the tasks.  Whenever a new task is put in the queue, it will initiate or notify the task handling process to trigger the task processing."
+msgid "The push method uses a message queue such as RabbitMQ, ActiveMQ, or Amazon SQS to manage tasks.  Adding a task to the queue starts the process that handles tasks or notifies it that work is available."
 msgstr "在推送模式中，您使用消息队列（例如 RabbitMQ、ActiveMQ、Amazon SQS 等）来管理任务。每当有新任务加入队列时，它会启动或通知任务处理进程以触发任务执行。"
 
 #. type: Title ##
@@ -237,7 +258,9 @@ msgstr "使用预加载"
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "As of PHP 7.4.0, PHP can be configured to preload scripts into the opcache when the engine starts.  You can read more in the [documentation](https://www.php.net/manual/en/opcache.preloading.php)  and the corresponding [RFC](https://wiki.php.net/rfc/preload)."
+#, fuzzy
+#| msgid "As of PHP 7.4.0, PHP can be configured to preload scripts into the opcache when the engine starts.  You can read more in the [documentation](https://www.php.net/manual/en/opcache.preloading.php)  and the corresponding [RFC](https://wiki.php.net/rfc/preload)."
+msgid "Since PHP 7.4.0, you can configure PHP to preload scripts into the opcache when the engine starts.  You can read more in the [documentation](https://www.php.net/manual/en/opcache.preloading.php)  and the corresponding [RFC](https://wiki.php.net/rfc/preload)."
 msgstr "自 PHP 7.4.0 起，可以配置 PHP 在引擎启动时将脚本预加载到 opcache 中。详情请参阅 [官方文档](https://www.php.net/manual/en/opcache.preloading.php) 和对应的 [RFC](https://wiki.php.net/rfc/preload)。"
 
 #. type: Plain text
@@ -263,7 +286,9 @@ msgstr "该应用程序模板基准测试包含在引导脚本中配置依赖注
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "For both variants, [ApacheBench](https://httpd.apache.org/docs/2.4/programs/ab.html)  was used with the following run parameters:"
+#, fuzzy
+#| msgid "For both variants, [ApacheBench](https://httpd.apache.org/docs/2.4/programs/ab.html)  was used with the following run parameters:"
+msgid "For both variants, we ran [ApacheBench](https://httpd.apache.org/docs/2.4/programs/ab.html)  with the following parameters."
 msgstr "两种情况均使用 [ApacheBench](https://httpd.apache.org/docs/2.4/programs/ab.html) 进行测试，运行参数如下："
 
 #. type: Fenced code block (shell)
@@ -274,7 +299,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "Also, the debug mode was disabled. And an optimized autoloader of the [Composer](https://getcomposer.org) was used, and development dependencies weren't used:"
+#, fuzzy
+#| msgid "Also, the debug mode was disabled. And an optimized autoloader of the [Composer](https://getcomposer.org) was used, and development dependencies weren't used:"
+msgid "We also turned off debug mode, used an optimized [Composer](https://getcomposer.org) autoloader, and omitted development dependencies."
 msgstr "同时，调试模式已禁用，使用了 [Composer](https://getcomposer.org) 的优化自动加载器，且未安装开发依赖："
 
 #. type: Fenced code block (shell)
@@ -285,7 +312,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "With preloading enabled, the entire composer class map (825 files) was used:"
+#, fuzzy
+#| msgid "With preloading enabled, the entire composer class map (825 files) was used:"
+msgid "For the preloading variant, we preloaded the entire Composer class map (825 files)."
 msgstr "启用预加载时，使用了完整的 Composer 类映射（825 个文件）："
 
 #. type: Fenced code block (php)
@@ -307,12 +336,17 @@ msgstr "测试结果"
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| Benchmark          | Preloaded files | Opcache memory used | Per request memory used | Time per request | Requests per second |\n"
+#| "|--------------------|-----------------|---------------------|-------------------------|------------------|---------------------|\n"
+#| "| Without preloading | 0               | 12.32 mb            | 1.71 mb                 | 27.63 ms         | 36.55 rq/s          |\n"
+#| "| With preloading    | 825             | 17.86 mb            | 1.82 mb                 | 26.21 ms         | 38.42 rq/s          |\n"
 msgid ""
 "| Benchmark          | Preloaded files | Opcache memory used | Per request memory used | Time per request | Requests per second |\n"
 "|--------------------|-----------------|---------------------|-------------------------|------------------|---------------------|\n"
-"| Without preloading | 0               | 12.32 mb            | 1.71 mb                 | 27.63 ms         | 36.55 rq/s          |\n"
-"| With preloading    | 825             | 17.86 mb            | 1.82 mb                 | 26.21 ms         | 38.42 rq/s          |\n"
+"| Without preloading | 0               | 12.32 MB            | 1.71 MB                 | 27.63 ms         | 36.55 rq/s          |\n"
+"| With preloading    | 825             | 17.86 MB            | 1.82 MB                 | 26.21 ms         | 38.42 rq/s          |\n"
 msgstr ""
 "| 基准测试           | 预加载文件数    | Opcache 内存用量    | 每请求内存用量          | 每请求耗时       | 每秒请求数          |\n"
 "|--------------------|-----------------|---------------------|-------------------------|------------------|---------------------|\n"
@@ -321,7 +355,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/performance-tuning.md
-msgid "As you can see, the test results aren't much different, since this is just a clean application template that contains a few classes. More discussion of preloading, including benchmarks, can be found in the [composer's issue](https://github.com/composer/composer/issues/7777)."
+#, fuzzy
+#| msgid "As you can see, the test results aren't much different, since this is just a clean application template that contains a few classes. More discussion of preloading, including benchmarks, can be found in the [composer's issue](https://github.com/composer/composer/issues/7777)."
+msgid "As you can see, the test results aren't much different, since this is just a clean application template that contains a few classes. See the [Composer issue](https://github.com/composer/composer/issues/7777)  for more discussion of preloading, including benchmarks."
 msgstr "如您所见，测试结果差异不大，因为这只是一个仅包含少量类的干净应用程序模板。关于预加载的更多讨论（包括基准测试）可参阅 [Composer 的相关 issue](https://github.com/composer/composer/issues/7777)。"
 
 #. type: Title ##

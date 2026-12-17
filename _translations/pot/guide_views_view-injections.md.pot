@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 13:00+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,6 +18,8 @@ msgstr ""
 
 #. type: Title ##
 #: ../src/cookbook/sentry-integration.md ../src/guide/concept/configuration.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #: ../src/guide/views/view-injections.md
 #, no-wrap
@@ -33,17 +35,15 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/views/view-injections.md
 msgid ""
-"The view injections are designed to provide a standardized way to pass "
-"parameters to the common layer of views in an application. It allows "
-"developers to manage the data that will be available across various views, "
-"ensuring flexibility and reusability of code."
+"View injections provide a standard way to pass parameters to the common view "
+"layer of an application.  You can manage which data different views share, "
+"making your code more flexible and reusable."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/view-injections.md
 msgid ""
-"The view injections could be used if you require `yiisoft/yii-view-renderer` "
-"package:"
+"To use view injections, require the `yiisoft/yii-view-renderer` package."
 msgstr ""
 
 #. type: Fenced code block (sh)
@@ -136,10 +136,10 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/views/view-injections.md
 msgid ""
-"If your application has multiple layouts, you can create separate parameter "
-"injections for each layout. This approach allows you to tailor the "
-"parameters injected into each layout according to its specific needs, "
-"enhancing the flexibility and maintainability of your application."
+"If your application has multiple layouts, you can create a separate "
+"parameter injection for each one.  You can then tailor each layout's "
+"parameters independently. This makes the application more flexible and "
+"easier to maintain."
 msgstr ""
 
 #. type: Plain text

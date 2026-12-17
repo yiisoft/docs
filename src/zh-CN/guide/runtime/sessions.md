@@ -121,7 +121,11 @@ public function actionProfile(\Yiisoft\Session\SessionInterface $session)
 
 ## 闪存消息
 
-如果您需要某些数据在会话中保留直到被读取（例如在下一页显示消息），那么“闪存”消息正是您所需要的。闪存消息是一种特殊类型的数据，仅在当前请求和下一个请求中可用，之后将被自动删除。
+In case you need some data to remain in session until read, such as in case
+of displaying a message on the next page, "flash" messages are what you
+need.  A flash message is a special type of data that's available only in
+the current request and the next request.  The session then deletes it
+automatically.
 
 `FlashInterface` 的用法如下：
 

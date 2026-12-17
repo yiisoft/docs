@@ -1,12 +1,11 @@
 # Template engines
 
-O Yii3 suporta várias template engines por meio de um sistema flexível de
-renderers. Por padrão, o PHP é usado como template engine, mas você pode
-adicionar suporte a outras engines como Twig e
-[Blade](https://github.com/lee-to/yii-blade), ou criar seus próprios
+Yii3 supports multiple template engines through a flexible renderer
+system. It uses PHP by default.  You can add support for other engines such
+as Twig and [Blade](https://github.com/lee-to/yii-blade)  or create your own
 renderers.
 
-Os templates PHP foram descritos na seção "[View](view.md)" do guia.
+The [View](view.md) section of the guide describes PHP templates.
 
 ## Template engine Twig
 
@@ -180,11 +179,11 @@ This is a Markdown template with **bold** and *italic* text.
 
 ## Escolhendo a template engine certa
 
-**Use templates PHP quando:**
-- Você precisa do máximo de flexibilidade e desempenho
-- Seu time está à vontade com PHP
-- Você quer aproveitar o conhecimento de PHP que já tem
-- Você precisa de lógica complexa nos templates (embora isso deva ser minimizado)
+**Use PHP templates when:**
+- You need maximum flexibility and performance
+- Your team is comfortable with PHP
+- You want to use your existing PHP knowledge
+- You need complex logic in templates (though you should keep it to a minimum)
 
 **Use templates Twig quando:**
 - Você quer uma separação mais rígida entre lógica e apresentação

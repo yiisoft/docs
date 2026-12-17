@@ -5,8 +5,8 @@ Neste guia mostramos os comandos tanto para o
 servidor de desenvolvimento embutido, com tudo instalado localmente.
 
 > [!NOTE]
-> Se você quiser usar outro servidor web,
-> veja ["Configurando servidores web"](../../cookbook/configuring-webservers/general.md).
+> If you want to use another web server,
+> see [Configuring web servers](../../cookbook/configuring-webservers/general.md).
 
 Recomendamos começar com um template de projeto, que é um projeto Yii mínimo
 e funcional com alguns recursos básicos.  Ele serve como um bom ponto de

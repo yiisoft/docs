@@ -1,8 +1,8 @@
 # Fluxo da aplicação
 
-Depois de instalar o Yii, você tem uma aplicação Yii funcionando.  Esta
-seção apresenta as funcionalidades que vêm com a aplicação, como o código
-está organizado e como a aplicação trata as requisições de forma geral.
+After installing Yii, you have a working Yii application.  This section
+introduces the application's built-in functionality, code structure, and
+request handling.
 
 Diferente do próprio framework, depois que você instala um template de
 projeto, ele é todo seu.  Você pode adicionar ou remover código e mudar o
@@ -20,10 +20,10 @@ This is useful [debugger tool](https://github.com/yiisoft/yii-debug) provided by
 debugging information, such as log messages, response statuses, the database queries run, and so on.
 -->
 
-Além da aplicação web, você pode acessar um script de console via `./yii`
-ou, no caso do Docker, `make yii`.  Use esse script para rodar tarefas em
-segundo plano e de manutenção da aplicação, descritas na [seção de
-aplicações de console](../tutorial/console-applications.md).
+The project also includes a console script. Run it with `./yii` or, in case
+of Docker, `make yii`.  Use this script to run background and maintenance
+tasks for the application, which the [Console Application
+Section](../tutorial/console-applications.md) describes.
 
 ## Debugger experimental
 
@@ -88,19 +88,19 @@ Makefile                Configuração do comando make.
 yii                     Ponto de entrada da aplicação de console.
 ```
 
-De forma geral, os arquivos da aplicação se dividem em dois grupos: os que
-ficam em `app/public` e os que ficam nos outros diretórios. Os primeiros
-podem ser acessados diretamente via HTTP (ou seja, no navegador), enquanto
-os demais não devem ser expostos.
+In general, the files in the application fall into two groups: those under
+`app/public` and those under other directories. A browser can access files
+in `app/public` directly over HTTP.  Keep files in other directories
+private.
 
-Toda aplicação tem um script de entrada `public/index.php`, o único script
-PHP acessível pela web na aplicação.  O script de entrada usa um
-[application runner](https://github.com/yiisoft/yii-runner) para criar uma
-instância da requisição recebida com a ajuda de um dos pacotes PSR-7 e a
-passa para uma instância da [aplicação](../structure/application.md). A
-aplicação executa um conjunto de middlewares em sequência para processar a
-requisição.  Depois, passa o resultado para o emitter, que envia a resposta
-ao navegador.
+Each application has an entry script `public/index.php`, the only
+web-accessible PHP script in the application.  The entry script uses an
+[application runner](https://github.com/yiisoft/yii-runner) and a PSR-7
+package to create an object that represents the incoming request. It passes
+this object to an [application](../structure/application.md)  instance. The
+application executes a set of middleware sequentially to process the
+request.  It then passes the result to the emitter, which sends the response
+to the browser.
 
 Dependendo dos middlewares que você usa, a aplicação pode se comportar de
 forma diferente. Por padrão, um router usa a URL requisitada e a

@@ -1,6 +1,6 @@
 # Using packages
 
-Reusable code is distributed as [Composer
+Developers distribute reusable code as [Composer
 packages](https://getcomposer.org/doc/05-repositories.md#package).  A
 package can be an infrastructure library, a Yii integration, a reusable
 feature, or a module representing an application context.
@@ -29,7 +29,7 @@ Composer updates two files:
 Commit both files so other environments install the same dependency
 versions.
 
-Installed packages are stored in the application `vendor/` directory.
+Composer stores installed packages in the application's `vendor/` directory.
 
 > [!WARNING]
 > Never edit files in `vendor/` directly. Change application configuration, extend classes, decorate services, or

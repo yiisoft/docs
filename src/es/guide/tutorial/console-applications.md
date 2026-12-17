@@ -1,7 +1,7 @@
 # Aplicaciones de consola
 
 Console applications are mainly used to create utility, background
-processing and maintenance tasks.
+processing, and maintenance tasks.
 
 ## Primeros pasos
 
@@ -28,8 +28,8 @@ documentation](https://github.com/yiisoft/yii-console).
 Out of the box only `serve` command is available. It's starting PHP built-in
 web server to serve the application locally.
 
-Commands are executed with `symfony/console`. To create your own console
-command, you need to define a command:
+Yii uses `symfony/console` to run commands. To create your own command,
+define it as follows.
 
 ```php
 <?php
@@ -80,7 +80,7 @@ return [
 ];
 ```
 
-After it's done, the command could be executed as
+You can then run the command as follows.
 
 ```
 ./yii demo:hello Alice

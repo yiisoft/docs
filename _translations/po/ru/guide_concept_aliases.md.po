@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-08 14:30+0300\n"
 "Last-Translator: Sergei Predvoditelev <sergei@predvoditelev.ru>\n"
 "Language-Team: Russian\n"
@@ -26,12 +26,16 @@ msgstr "Псевдонимы (алиасы)"
 
 #. type: Plain text
 #: ../src/guide/concept/aliases.md
-msgid "You can use aliases to represent file paths or URLs so that you don't have to hard-code absolute paths or URLs in your project. An alias must start with the `@` character to be differentiated from normal file paths and URLs. Alias defined without leading `@` will be prefixed with `@` character."
+#, fuzzy
+#| msgid "You can use aliases to represent file paths or URLs so that you don't have to hard-code absolute paths or URLs in your project. An alias must start with the `@` character to be differentiated from normal file paths and URLs. Alias defined without leading `@` will be prefixed with `@` character."
+msgid "Aliases let you avoid hard-coding absolute file paths or URLs in your project.  An alias must start with `@` to distinguish it from a regular file path or URL.  If you define an alias without a leading `@`, Yii adds the `@` for you."
 msgstr "Вы можете использовать псевдонимы для представления путей к файлам или URL-адресов, чтобы вам не приходилось жестко указывать абсолютные пути или URL-адреса в вашем проекте. Каждый псевдоним должен начинаться с символа `@`, чтобы отличаться от обычных файловых путей или URL. Алиас, определенный без предшествующего `@` будет префиксироваться с помощью символа `@`."
 
 #. type: Plain text
 #: ../src/guide/concept/aliases.md
-msgid "Default Yii application has some aliases pre-defined in `config/params.php`. For example, the alias `@public` represents the web root path; `@baseUrl` represents the base URL for the currently running Web application."
+#, fuzzy
+#| msgid "Default Yii application has some aliases pre-defined in `config/params.php`. For example, the alias `@public` represents the web root path; `@baseUrl` represents the base URL for the currently running Web application."
+msgid "Default Yii application has some aliases pre-defined in `config/params.php`. For example, the alias `@public` represents the web root path. The alias `@baseUrl` represents the base URL of the current web application."
 msgstr "По умолчанию Yii-приложение имеет несколько алисов, предопределенных в `config/params.php`. Например, алиас `@public` представляет корневой путь для web; `@baseUrl` представляет базовый URL для запущенного в текущий момент Web-приложения."
 
 #. type: Title ##
@@ -92,10 +96,8 @@ msgstr ""
 #, no-wrap
 msgid ""
 "> [!NOTE]\n"
-"> The file path or URL being aliased may *not* necessarily refer to an existing file or resource.\n"
+"> An alias can refer to a file or resource that doesn't exist.\n"
 msgstr ""
-"> Примечание: Псевдонимизированный файловый путь или URL *не обязательно* может ссылаться на существующий файл или \n"
-"> ресурс.\n"
 
 #. type: Plain text
 #: ../src/guide/concept/aliases.md
@@ -222,7 +224,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/aliases.md
-msgid "The path/URL represented by a derived alias is determined by replacing the root alias part with its corresponding path/URL in the derived alias."
+#, fuzzy
+#| msgid "The path/URL represented by a derived alias is determined by replacing the root alias part with its corresponding path/URL in the derived alias."
+msgid "To resolve a derived alias, replace its root alias with the corresponding path or URL."
 msgstr ""
 "Путь/URL, представленный производным псевдонимом, определяется путем замены части корневого псевдонима на \n"
 "соответствующий путь/URL в производном псевдониме."
@@ -341,7 +345,9 @@ msgstr "`@layout` - директория с макетами."
 
 #. type: Bullet: '- '
 #: ../src/guide/concept/aliases.md
-msgid "`@resources` - directory with views, asset sources and other resources."
+#, fuzzy
+#| msgid "`@resources` - directory with views, asset sources and other resources."
+msgid "`@resources` - directory with views, asset sources, and other resources."
 msgstr "`@resources` - директория с представлениями, исходниками ресурсов (asset) и другими ресурсами."
 
 #. type: Bullet: '- '

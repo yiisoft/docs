@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-09-25 14:35+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -54,10 +54,11 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v1.md
 msgid ""
-"Yii3 is not an incremental upgrade from Yii 1.1. Yii 2.0 was a full rewrite, "
-"and Yii3 changes the architecture again: Composer packages, namespaces, PHP "
-"8, PSR interfaces, dependency injection, explicit routes, middleware, and "
-"separate packages for features that were built into the framework in Yii 1.1."
+"Yii3 is not an incremental upgrade from Yii 1.1. Yii2 was a full rewrite, "
+"and Yii3 changes the architecture again.  Yii3 uses Composer packages, "
+"namespaces, PHP 8, PSR interfaces, dependency injection, explicit routes, "
+"and middleware.  Features that Yii 1.1 built into the framework now come in "
+"separate packages."
 msgstr ""
 
 #. type: Plain text
@@ -73,7 +74,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v1.md
 msgid ""
-"For additional background, read the Yii 2.0 guide section [Upgrading from "
+"For additional background, read the Yii2 guide section [Upgrading from "
 "Version 1.1](https://www.yiiframework.com/doc/guide/2.0/en/intro-upgrade-"
 "from-v1). It explains the first major break from Yii 1.1: Composer, "
 "namespaces, object configuration, view changes, controller return values, "
@@ -103,8 +104,8 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/guide/intro/upgrade-from-v1.md
 msgid ""
-"Move Yii 1.1 concepts to Yii 2.0 first when the team needs a smaller "
-"conceptual step."
+"Move Yii 1.1 concepts to Yii2 first when the team needs a smaller conceptual "
+"step."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -118,7 +119,7 @@ msgid ""
 "For most long-lived applications, the third option is the least risky. "
 "Create a Yii3 application, connect it to the same database, and build "
 "vertical slices: route, action, input validation, persistence, view, assets, "
-"and tests.  Each slice should be idiomatic Yii3, even when it is based on "
+"and tests.  Follow Yii3 conventions in each slice, even when you reproduce "
 "behavior from the Yii 1.1 application."
 msgstr ""
 
@@ -165,8 +166,8 @@ msgstr ""
 #: ../src/guide/intro/upgrade-from-v1.md
 msgid ""
 "Move reusable behavior out of large controllers and Active Record classes "
-"into Yii 1.1 application components or plain services. Yii3 services are "
-"configured and injected differently, but the responsibility boundary is "
+"into Yii 1.1 application components or plain services. You configure and "
+"inject services differently in Yii3, but the responsibility boundary is "
 "similar."
 msgstr ""
 
@@ -227,16 +228,16 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/guide/intro/upgrade-from-v1.md
 msgid ""
-"[Composer](https://getcomposer.org/). Yii3 applications and packages are "
-"installed through Composer and loaded with PSR-4 autoloading."
+"[Composer](https://getcomposer.org/). Composer installs Yii3 applications "
+"and packages and loads classes through PSR-4 autoloading."
 msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/intro/upgrade-from-v1.md
 msgid ""
 "[Namespaces](https://www.php.net/manual/en/language.namespaces.php). Yii3 "
-"classes are namespaced instead of using Yii 1.1-style class prefixes and "
-"path aliases for class loading."
+"uses namespaces for class loading in place of Yii 1.1-style class prefixes "
+"and path aliases."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -449,8 +450,8 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v1.md
 msgid ""
-"In Yii3, configuration is split by purpose and services are wired through "
-"the container:"
+"In Yii3, organize configuration by purpose and use the container to wire "
+"services together."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -687,7 +688,7 @@ msgstr ""
 #: ../src/guide/intro/upgrade-from-v1.md
 msgid ""
 "Yii3 uses PSR-7 request and response objects and injectable services. "
-"Request input is available from `ServerRequestInterface`; redirects, "
+"Request input is available from `ServerRequestInterface`. Redirects, "
 "sessions, cookies, and responses are explicit dependencies."
 msgstr ""
 
@@ -707,8 +708,8 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v1.md
 msgid ""
-"Yii 1.1 views use `$this` as the controller or widget context. Layouts and "
-"partials are rendered through controller methods:"
+"Yii 1.1 views use `$this` as the controller or widget context. Controller "
+"methods render layouts and partials."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -813,8 +814,8 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v1.md
 msgid ""
-"See [Assets](../views/asset.md) and [Scripts, styles and metatags](../views/"
-"script-style-meta.md)."
+"See [Assets](../views/asset.md) and [Scripts, styles, and meta tags](../"
+"views/script-style-meta.md)."
 msgstr ""
 
 #. type: Title ##
@@ -833,7 +834,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v1.md
-msgid "Yii3 works better when these responsibilities are split:"
+msgid "Yii3 works better when you separate these responsibilities."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -1227,7 +1228,7 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/guide/intro/upgrade-from-v1.md
 msgid ""
-"replace jQuery UI and Bootstrap widgets with current frontend packages or "
+"replace jQuery UI and Bootstrap widgets with current front-end packages or "
 "Yii3 widget packages where available."
 msgstr ""
 
@@ -1301,11 +1302,11 @@ msgstr ""
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v1.md
 msgid ""
-"Yii 1.1 message files under `protected/messages` can usually be kept "
-"conceptually, but configuration changes. Yii3 uses translator packages and "
-"explicit message sources. Move message files into the structure expected by "
-"the selected translator message package and inject translation services "
-"where needed."
+"You can usually keep the approach you used for Yii 1.1 message files under "
+"`protected/messages`, but the configuration changes. Yii3 uses translator "
+"packages and explicit message sources. Move message files into the structure "
+"your chosen translator message package expects and inject translation "
+"services where needed."
 msgstr ""
 
 #. type: Plain text

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-05 22:01+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-05 22:01+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -94,7 +94,9 @@ msgstr "O error handler tem duas partes. Uma é o middleware `Yiisoft\\ErrorHand
 
 #. type: Plain text
 #: ../src/guide/runtime/handling-errors.md
-msgid "Error handler is registered in the application itself. Usually it happens in `ApplicationRunner`. By default, the handler configuration comes from the container. You may configure it in the application configuration, `config/web.php` like the following:"
+#, fuzzy
+#| msgid "Error handler is registered in the application itself. Usually it happens in `ApplicationRunner`. By default, the handler configuration comes from the container. You may configure it in the application configuration, `config/web.php` like the following:"
+msgid "The application registers the error handler, usually in `ApplicationRunner`. By default, the container provides the handler configuration. You can configure the handler in the application configuration file `config/web.php`."
 msgstr "O error handler é registrado na própria aplicação. Normalmente isso acontece no `ApplicationRunner`. Por padrão, a configuração do handler vem do container. Você pode configurá-lo na configuração da aplicação, `config/web.php`, assim:"
 
 #. type: Fenced code block (php)
@@ -272,13 +274,13 @@ msgstr "`Yiisoft\\ErrorHandler\\Renderer\\XmlRenderer` - Renderiza o erro em XML
 
 #. type: Plain text
 #: ../src/guide/runtime/handling-errors.md
-msgid "The renderer produces detailed error data depending on whether debug mode is enabled or disabled."
-msgstr "O renderer gera dados de erro mais ou menos detalhados conforme o modo debug esteja ativado ou não."
+msgid "Debug mode controls how much detail the renderer includes in the error response."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/handling-errors.md
-msgid "An Example of header rendering with a debugging mode turned off:"
-msgstr "Exemplo de renderização em headers com o modo debug desativado:"
+msgid "With debug mode off, the header renderer returns a generic message."
+msgstr ""
 
 #. type: Fenced code block
 #: ../src/guide/runtime/handling-errors.md
@@ -294,8 +296,8 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/handling-errors.md
-msgid "An Example of header rendering with a debugging mode turned on:"
-msgstr "Exemplo de renderização em headers com o modo debug ativado:"
+msgid "With debug mode on, the headers include the error type, message, code, file, and line number."
+msgstr ""
 
 #. type: Fenced code block
 #: ../src/guide/runtime/handling-errors.md
@@ -319,8 +321,8 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/handling-errors.md
-msgid "Example of JSON rendering output with a debugging mode turned off:"
-msgstr "Exemplo de saída JSON com o modo debug desativado:"
+msgid "With debug mode off, the JSON renderer also returns a generic message."
+msgstr ""
 
 #. type: Fenced code block (json)
 #: ../src/guide/runtime/handling-errors.md
@@ -330,8 +332,8 @@ msgstr "{\"message\":\"An internal server error occurred.\"}\n"
 
 #. type: Plain text
 #: ../src/guide/runtime/handling-errors.md
-msgid "An Example of JSON rendering output with debugging mode turned on:"
-msgstr "Exemplo de saída JSON com o modo debug ativado:"
+msgid "With debug mode on, the JSON response includes error details and a stack trace."
+msgstr ""
 
 #. type: Fenced code block (json)
 #: ../src/guide/runtime/handling-errors.md

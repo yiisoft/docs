@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 12:37+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-09-25 14:35+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -57,8 +57,8 @@ msgstr "Como usar com o Yii"
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
-#, no-wrap
-msgid "1. Create a Message and Handler."
+#, fuzzy, no-wrap
+msgid "1. Create a Message and Handler"
 msgstr "1. Crie uma Message e um Handler."
 
 #. type: Fenced code block (php)
@@ -123,13 +123,16 @@ msgstr ""
 
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
-#, no-wrap
-msgid "2. Implement the ServiceProviderInterface."
+#, fuzzy, no-wrap
+#| msgid "2. Implement the ServiceProviderInterface."
+msgid "2. Implement the ServiceProviderInterface"
 msgstr "2. Implemente a ServiceProviderInterface."
 
 #. type: Plain text
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
-msgid "This instance of the ServiceProviderInterface is used to configure certain Symfony Messenger commands."
+#, fuzzy
+#| msgid "This instance of the ServiceProviderInterface is used to configure certain Symfony Messenger commands."
+msgid "Use this instance of `ServiceProviderInterface` to configure certain Symfony Messenger commands."
 msgstr "Essa instância da ServiceProviderInterface é usada para configurar alguns comandos do Symfony Messenger."
 
 #. type: Fenced code block (php)
@@ -217,8 +220,9 @@ msgstr ""
 
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
-#, no-wrap
-msgid "3. Configure the Symfony Messenger."
+#, fuzzy, no-wrap
+#| msgid "3. Configure the Symfony Messenger."
+msgid "3. Configure the Symfony Messenger"
 msgstr "3. Configure o Symfony Messenger."
 
 #. type: Plain text
@@ -809,8 +813,8 @@ msgstr ""
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
-#, no-wrap
-msgid "4. Integrate the Symfony Messenger commands into the Yii console."
+#, fuzzy, no-wrap
+msgid "4. Integrate the Symfony Messenger commands into the Yii console"
 msgstr "4. Integre os comandos do Symfony Messenger ao console do Yii."
 
 #. type: Plain text
@@ -868,8 +872,9 @@ msgstr ""
 
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
-#, no-wrap
-msgid "5. Dispatch a message."
+#, fuzzy, no-wrap
+#| msgid "5. Dispatch a message."
+msgid "5. Dispatch a message"
 msgstr "5. Despache uma mensagem."
 
 #. type: Plain text
@@ -918,8 +923,9 @@ msgstr ""
 
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
-#, no-wrap
-msgid "6. Consume messages."
+#, fuzzy, no-wrap
+#| msgid "6. Consume messages."
+msgid "6. Consume messages"
 msgstr "6. Consuma as mensagens."
 
 #. type: Fenced code block (bash)

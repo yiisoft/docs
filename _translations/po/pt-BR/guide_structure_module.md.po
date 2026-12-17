@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-02 22:29+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-06-02 22:29+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,13 +16,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Fenced code block (sh)
-#: ../src/cookbook/using-yii-in-third-party-apps.md ../src/guide/structure/designing-packages.md ../src/guide/structure/module.md ../src/guide/structure/package.md ../src/guide/tutorial/i18n.md
+#: ../src/cookbook/custom-migration-template.md
+#: ../src/cookbook/using-yii-in-third-party-apps.md
+#: ../src/guide/structure/designing-packages.md
+#: ../src/guide/structure/module.md ../src/guide/structure/package.md
+#: ../src/guide/tutorial/i18n.md
 #, no-wrap
 msgid "composer yii-config-rebuild\n"
 msgstr "composer yii-config-rebuild\n"
 
 #. type: Title ##
-#: ../src/guide/concept/configuration.md ../src/guide/structure/designing-packages.md ../src/guide/structure/module.md
+#: ../src/guide/concept/configuration.md
+#: ../src/guide/structure/designing-packages.md
+#: ../src/guide/structure/module.md
 #, no-wrap
 msgid "Routes"
 msgstr "Rotas"
@@ -55,8 +61,8 @@ msgstr "código que começa na aplicação e depois é extraído para um pacote.
 
 #. type: Plain text
 #: ../src/guide/structure/module.md
-msgid "Use a module when a group of actions, domain services, repositories, event handlers, views, assets, commands, and related configuration changes together and has a name that makes sense to the business."
-msgstr "Use um módulo quando um grupo de actions, serviços de domínio, repositórios, handlers de eventos, views, assets, comandos e a configuração relacionada mudam juntos e têm um nome que faz sentido para o negócio."
+msgid "Use a module for code and configuration that change together and have a common name that makes sense to the business.  A module can group actions, domain services, repositories, event handlers, views, assets, commands, and their configuration."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/module.md
@@ -105,7 +111,9 @@ msgstr "Mantenha o código do módulo agrupado primeiro por contexto e depois po
 
 #. type: Plain text
 #: ../src/guide/structure/module.md
-msgid "Treat module classes as a public API only when another module is expected to use them. Good public API classes are usually:"
+#, fuzzy
+#| msgid "Treat module classes as a public API only when another module is expected to use them. Good public API classes are usually:"
+msgid "Treat module classes as a public API only when you expect another module to use them. Good public API classes are usually:"
 msgstr "Trate as classes de um módulo como API pública apenas quando se espera que outro módulo as use. Boas classes de API pública normalmente são:"
 
 #. type: Bullet: '- '
@@ -146,7 +154,9 @@ msgstr "Coloque a interface onde o contrato pertence:"
 
 #. type: Bullet: '- '
 #: ../src/guide/structure/module.md
-msgid "If the interface describes a capability provided by a module, place it in that module. For example, `App\\Blog\\Post\\PostRepositoryInterface` belongs to the blog module because it describes how blog posts are read."
+#, fuzzy
+#| msgid "If the interface describes a capability provided by a module, place it in that module. For example, `App\\Blog\\Post\\PostRepositoryInterface` belongs to the blog module because it describes how blog posts are read."
+msgid "If the interface describes a capability provided by a module, place it in that module. For example, `App\\Blog\\Post\\PostRepositoryInterface` belongs to the blog module because it describes how to read blog posts."
 msgstr "Se a interface descreve uma capacidade fornecida por um módulo, coloque-a nesse módulo. Por exemplo, `App\\Blog\\Post\\PostRepositoryInterface` pertence ao módulo de blog porque descreve como os posts do blog são lidos."
 
 #. type: Bullet: '- '
@@ -453,7 +463,9 @@ msgstr "a configuração de um módulo da aplicação fica na aplicação raiz, 
 
 #. type: Bullet: '- '
 #: ../src/guide/structure/module.md
-msgid "package module configuration lives in the package and is declared in `extra.config-plugin`."
+#, fuzzy
+#| msgid "package module configuration lives in the package and is declared in `extra.config-plugin`."
+msgid "the package stores its own module configuration and declares it in `extra.config-plugin`."
 msgstr "a configuração de um módulo em pacote fica no pacote e é declarada em `extra.config-plugin`."
 
 #. type: Plain text
@@ -554,8 +566,8 @@ msgstr "Use um serviço de aplicação ou uma classe de caso de uso quando a orq
 
 #. type: Bullet: '- '
 #: ../src/guide/structure/module.md
-msgid "Use a package when the module must be reused by more than one application."
-msgstr "Use um pacote quando o módulo precisa ser reutilizado por mais de uma aplicação."
+msgid "Use a package when several applications need to reuse the module."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/module.md

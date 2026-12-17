@@ -1,11 +1,13 @@
 # 小部件
 
-小部件是可重用的独立组件，封装了复杂的 HTML 生成逻辑。它们提供了一种简洁的方式来创建可配置的 UI 元素，可在不同的视图和应用程序中使用。Yii3
-通过 `yiisoft/widget` 包提供了灵活的小部件系统。
+Widgets are reusable, self-contained components that encapsulate complex
+HTML generation logic.  They let you create configurable UI elements that
+you can reuse across views and applications. Yii3 provides a flexible widget
+system through the `yiisoft/widget` package.
 
 ## 安装
 
-小部件功能由 `yiisoft/widget` 包提供：
+The `yiisoft/widget` package provides widget functionality.
 
 ```bash
 composer require yiisoft/widget
@@ -17,7 +19,7 @@ composer require yiisoft/widget
 composer require yiisoft/yii-widgets
 ```
 
-这些包默认包含在 `yiisoft/app` 应用程序模板中。
+The `yiisoft/app` application template includes these packages by default.
 
 ## 基本概念
 
@@ -31,7 +33,8 @@ composer require yiisoft/yii-widgets
 
 ### 小部件配置
 
-小部件可以通过属性和方法进行配置，使其在不同上下文中具有高度可定制性和可重用性。
+You can configure widgets through properties and methods to customize them
+and reuse them in different contexts.
 
 ## 创建自定义小部件
 

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-08 08:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Fenced code block (sh)
+#: ../src/cookbook/custom-migration-template.md
 #: ../src/cookbook/using-yii-in-third-party-apps.md
 #: ../src/guide/structure/designing-packages.md
 #: ../src/guide/structure/module.md ../src/guide/structure/package.md
@@ -35,7 +36,7 @@ msgstr "使用块"
 #: ../src/guide/structure/package.md
 #, fuzzy
 #| msgid "Reusable code could be released as [a Composer package](https://getcomposer.org/doc/05-repositories.md#package).  It could be an infrastructure library, a module representing one of the application contexts or, basically, any reusable code."
-msgid "Reusable code is distributed as [Composer packages](https://getcomposer.org/doc/05-repositories.md#package).  A package can be an infrastructure library, a Yii integration, a reusable feature, or a module representing an application context."
+msgid "Developers distribute reusable code as [Composer packages](https://getcomposer.org/doc/05-repositories.md#package).  A package can be an infrastructure library, a Yii integration, a reusable feature, or a module representing an application context."
 msgstr "可复用的代码可以作为 [Composer 包](https://getcomposer.org/doc/05-repositories.md#package)发布。它可以是一个基础设施库、代表某个应用上下文的模块，或者基本上任何可复用的代码。"
 
 #. type: Plain text
@@ -95,7 +96,7 @@ msgstr ""
 #: ../src/guide/structure/package.md
 #, fuzzy
 #| msgid "To install form package, issue the following command in your application directory:"
-msgid "Installed packages are stored in the application `vendor/` directory."
+msgid "Composer stores installed packages in the application's `vendor/` directory."
 msgstr "要安装表单包，请在应用程序目录中执行以下命令："
 
 #. type: Plain text

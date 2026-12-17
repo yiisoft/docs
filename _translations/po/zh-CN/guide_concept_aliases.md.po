@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-08 08:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -23,12 +23,16 @@ msgstr "别名"
 
 #. type: Plain text
 #: ../src/guide/concept/aliases.md
-msgid "You can use aliases to represent file paths or URLs so that you don't have to hard-code absolute paths or URLs in your project. An alias must start with the `@` character to be differentiated from normal file paths and URLs. Alias defined without leading `@` will be prefixed with `@` character."
+#, fuzzy
+#| msgid "You can use aliases to represent file paths or URLs so that you don't have to hard-code absolute paths or URLs in your project. An alias must start with the `@` character to be differentiated from normal file paths and URLs. Alias defined without leading `@` will be prefixed with `@` character."
+msgid "Aliases let you avoid hard-coding absolute file paths or URLs in your project.  An alias must start with `@` to distinguish it from a regular file path or URL.  If you define an alias without a leading `@`, Yii adds the `@` for you."
 msgstr "您可以使用别名来表示文件路径或 URL，这样您就不必在项目中硬编码绝对路径或 URL。别名必须以 `@` 字符开头，以便与普通文件路径和 URL 区分开来。定义时没有前导 `@` 的别名将自动添加 `@` 字符前缀。"
 
 #. type: Plain text
 #: ../src/guide/concept/aliases.md
-msgid "Default Yii application has some aliases pre-defined in `config/params.php`. For example, the alias `@public` represents the web root path; `@baseUrl` represents the base URL for the currently running Web application."
+#, fuzzy
+#| msgid "Default Yii application has some aliases pre-defined in `config/params.php`. For example, the alias `@public` represents the web root path; `@baseUrl` represents the base URL for the currently running Web application."
+msgid "Default Yii application has some aliases pre-defined in `config/params.php`. For example, the alias `@public` represents the web root path. The alias `@baseUrl` represents the base URL of the current web application."
 msgstr "默认的 Yii 应用程序在 `config/params.php` 中预定义了一些别名。例如，别名 `@public` 表示 Web 根路径；`@baseUrl` 表示当前运行的 Web 应用程序的基础 URL。"
 
 #. type: Title ##
@@ -72,10 +76,8 @@ msgstr ""
 #, no-wrap
 msgid ""
 "> [!NOTE]\n"
-"> The file path or URL being aliased may *not* necessarily refer to an existing file or resource.\n"
+"> An alias can refer to a file or resource that doesn't exist.\n"
 msgstr ""
-"> [!NOTE]\n"
-"> 被别名化的文件路径或 URL *不一定*指向现有的文件或资源。\n"
 
 #. type: Plain text
 #: ../src/guide/concept/aliases.md
@@ -170,7 +172,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/aliases.md
-msgid "The path/URL represented by a derived alias is determined by replacing the root alias part with its corresponding path/URL in the derived alias."
+#, fuzzy
+#| msgid "The path/URL represented by a derived alias is determined by replacing the root alias part with its corresponding path/URL in the derived alias."
+msgid "To resolve a derived alias, replace its root alias with the corresponding path or URL."
 msgstr "派生别名所代表的 path/URL 是通过将派生别名中的根别名部分替换为其对应的 path/URL 来确定的。"
 
 #. type: Plain text
@@ -272,7 +276,9 @@ msgstr "`@layout` - 布局目录。"
 
 #. type: Bullet: '- '
 #: ../src/guide/concept/aliases.md
-msgid "`@resources` - directory with views, asset sources and other resources."
+#, fuzzy
+#| msgid "`@resources` - directory with views, asset sources and other resources."
+msgid "`@resources` - directory with views, asset sources, and other resources."
 msgstr "`@resources` - 包含视图、资源源文件和其他资源的目录。"
 
 #. type: Bullet: '- '

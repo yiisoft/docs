@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-20 21:38+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -110,7 +110,9 @@ msgstr "Yii 实现了通用分层 RBAC，遵循 [NIST RBAC 模型](https://csrc.
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-msgid "Using RBAC involves two parts of work. The first part is to build up the RBAC authorization data, and the second part is to use the authorization data to perform access check in places where it's necessary. Since RBAC implements `\\Yiisoft\\Access\\AccessCheckerInterface`, using it's similar to using any other implementation of an access checker."
+#, fuzzy
+#| msgid "Using RBAC involves two parts of work. The first part is to build up the RBAC authorization data, and the second part is to use the authorization data to perform access check in places where it's necessary. Since RBAC implements `\\Yiisoft\\Access\\AccessCheckerInterface`, using it's similar to using any other implementation of an access checker."
+msgid "First, build the RBAC authorization data. Then use it wherever you need to check access.  RBAC implements `\\Yiisoft\\Access\\AccessCheckerInterface`, so you can use it like any other access checker."
 msgstr "使用 RBAC 涉及两部分工作。第一部分是构建 RBAC 授权数据，第二部分是在必要的地方使用授权数据执行访问检查。由于 RBAC 实现了 `\\Yiisoft\\Access\\AccessCheckerInterface`，使用它类似于使用任何其他访问检查器的实现。"
 
 #. type: Plain text
@@ -149,13 +151,8 @@ msgstr "配置路由"
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-msgid "Yii RBAC requires storage to be provided."
-msgstr "Yii RBAC 需要提供存储。"
-
-#. type: Plain text
-#: ../src/guide/security/authorization.md
-msgid "One of the following storages could be installed:"
-msgstr "可以安装以下存储之一："
+msgid "Yii RBAC requires storage. You can install one of the following storage implementations."
+msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/security/authorization.md
@@ -389,7 +386,9 @@ msgstr "使用控制台命令"
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-msgid "If your permission hierarchy doesn't change at all, and you have a fixed number of users, you can create a [console command](../tutorial/console-applications.md) that will initialize authorization data once via APIs offered by `\\Yiisoft\\Rbac\\ManagerInterface`:"
+#, fuzzy
+#| msgid "If your permission hierarchy doesn't change at all, and you have a fixed number of users, you can create a [console command](../tutorial/console-applications.md) that will initialize authorization data once via APIs offered by `\\Yiisoft\\Rbac\\ManagerInterface`:"
+msgid "If your permission hierarchy never changes and the number of users stays fixed, you can initialize authorization data once. Create a [console command](../tutorial/console-applications.md) that uses the APIs of `\\Yiisoft\\Rbac\\ManagerInterface` to do this."
 msgstr "如果您的权限层次结构根本不会改变，并且您有固定数量的用户，则可以创建一个[控制台命令](../tutorial/console-applications.md)，通过 `\\Yiisoft\\Rbac\\ManagerInterface` 提供的 API 一次性初始化授权数据："
 
 #. type: Fenced code block (php)
@@ -491,10 +490,13 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "> If you don't want to hardcode what users have certain roles, don't put `->assign()` calls into the command. Instead,\n"
+#| "  create either UI or console command to manage assignments.\n"
 msgid ""
-"> If you don't want to hardcode what users have certain roles, don't put `->assign()` calls into the command. Instead,\n"
-"  create either UI or console command to manage assignments.\n"
+"> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls into the command.\n"
+"> Use a UI or a console command to manage assignments.\n"
 msgstr ""
 "> 如果您不想硬编码哪些用户具有某些角色，请不要在命令中放入 `->assign()` 调用。相反，\n"
 "  创建 UI 或控制台命令来管理分配。\n"
@@ -504,12 +506,6 @@ msgstr ""
 #, no-wrap
 msgid "Using migrations"
 msgstr "使用迁移"
-
-#. type: Plain text
-#: ../src/guide/security/authorization.md
-#, no-wrap
-msgid "**TODO**: finish it when migrations are implemented.\n"
-msgstr "**TODO**：在实现迁移时完成它。\n"
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
@@ -584,10 +580,13 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls in migrations. Instead,\n"
+#| "  create either UI or console command to manage assignments.\n"
 msgid ""
-"> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls in migrations. Instead,\n"
-"  create either UI or console command to manage assignments.\n"
+"> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls in migrations.\n"
+"> Use a UI or a console command to manage assignments.\n"
 msgstr ""
 "> 如果您不想硬编码哪些用户具有某些角色，请不要在迁移中放入 `->assign()` 调用。相反，\n"
 "  创建 UI 或控制台命令来管理分配。\n"
@@ -734,7 +733,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-msgid "The check is done similarly to how it was done in the first section of this guide:"
+#, fuzzy
+#| msgid "The check is done similarly to how it was done in the first section of this guide:"
+msgid "Check access as you did in the first section of this guide."
 msgstr "检查的方式与本指南第一部分中的方式类似："
 
 #. type: Fenced code block (php)

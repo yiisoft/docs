@@ -13,10 +13,10 @@ e infraestrutura.
 
 **[Demo Diary](https://github.com/yiisoft/demo-diary) — Arquitetura de vertical slices**
 
-Uma aplicação de diário construída com o padrão de arquitetura de vertical
-slices.  Nessa abordagem, cada funcionalidade é implementada de ponta a
-ponta em vez de ser dividida em camadas horizontais, o que facilita
-adicionar ou modificar funcionalidades de forma independente.
+A diary application built using the vertical slices architecture pattern.
+Each vertical slice groups the code for a feature from end to end. This
+keeps the feature in one place instead of spreading it across horizontal
+layers and makes it easier to add or change features independently.
 
 **[Demo Summarizer](https://github.com/yiisoft/demo-summarizer) — Resumidor de documentos com modelo de linguagem (LLM)**
 

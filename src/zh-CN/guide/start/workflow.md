@@ -1,6 +1,8 @@
 # Application Workflow
 
-安装 Yii 后，你就有了一个可工作的 Yii 应用程序。本节介绍应用程序的内置功能、代码的组织方式以及应用程序如何处理请求。
+After installing Yii, you have a working Yii application.  This section
+introduces the application's built-in functionality, code structure, and
+request handling.
 
 请注意，与框架本身不同，安装项目模板后，它就完全属于你了。你可以自由地添加或删除代码，并根据需要进行整体更改。
 
@@ -14,10 +16,10 @@
 调试信息，例如日志消息、响应状态、运行的数据库查询等。
 -->
 
-In addition to the web application, you can access a console script via
-`./yii` or, in case of Docker, `make yii`.  Use this script to run
-background and maintenance tasks for the application, which the [Console
-Application Section](../tutorial/console-applications.md) describes.
+The project also includes a console script. Run it with `./yii` or, in case
+of Docker, `make yii`.  Use this script to run background and maintenance
+tasks for the application, which the [Console Application
+Section](../tutorial/console-applications.md) describes.
 
 ## Experimental debugger
 
@@ -80,12 +82,19 @@ Makefile                make 命令的配置。
 yii                     控制台应用程序入口点。
 ```
 
-一般来说，应用程序中的文件分为两组：`app/public` 下的文件和其他目录下的文件。你可以通过
-HTTP（即在浏览器中）直接访问前者，而不应该暴露后者。
+In general, the files in the application fall into two groups: those under
+`app/public` and those under other directories. A browser can access files
+in `app/public` directly over HTTP.  Keep files in other directories
+private.
 
-每个应用程序都有一个入口脚本 `public/index.php`，这是应用程序中唯一可通过 Web 访问的 PHP
-脚本。入口脚本使用[应用程序运行器](https://github.com/yiisoft/yii-runner)在 PSR-7
-包之一的帮助下创建传入请求的实例，并将其传递给[应用程序](../structure/application.md)实例。应用程序按顺序执行一组中间件来处理请求。然后将结果传递给发射器，发射器将响应发送到浏览器。
+Each application has an entry script `public/index.php`, the only
+web-accessible PHP script in the application.  The entry script uses an
+[application runner](https://github.com/yiisoft/yii-runner) and a PSR-7
+package to create an object that represents the incoming request. It passes
+this object to an [application](../structure/application.md)  instance. The
+application executes a set of middleware sequentially to process the
+request.  It then passes the result to the emitter, which sends the response
+to the browser.
 
 根据你使用的中间件，应用程序的行为可能会有所不同。默认情况下，路由器使用请求的 URL 和配置来选择处理器并执行它以生成响应。
 

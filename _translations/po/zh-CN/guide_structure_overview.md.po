@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 08:02+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,98 +16,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/en/guide/structure/overview.md ../src/en/guide/views/script-style-meta.md
+#: ../src/guide/structure/overview.md ../src/guide/views/script-style-meta.md
 #, no-wrap
 msgid "Overview"
 msgstr "概述"
 
 #. type: Plain text
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Yii applications code is typically grouped into modules by context. In each module there could be grouping by type."
 msgstr "Yii 应用程序代码通常按上下文分组到模块中。在每个模块中，可以按类型进行进一步分组。"
 
 #. type: Plain text
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "For example, if the application is an online store, the context could be:"
 msgstr "例如，如果应用程序是一个在线商店，上下文可以是："
 
 #. type: Bullet: '- '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Customer"
 msgstr "客户"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Profile"
 msgstr "个人资料"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Products list"
 msgstr "产品列表"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Checkout"
 msgstr "结账"
 
 #. type: Bullet: '- '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Logistics"
 msgstr "物流"
 
 #. type: Bullet: '- '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Delivery"
 msgstr "配送"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Addresses"
 msgstr "地址"
 
 #. type: Bullet: '- '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Helpdesk"
 msgstr "帮助台"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Support"
 msgstr "支持"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Claims"
 msgstr "索赔"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Returns"
 msgstr "退货"
 
 #. type: Bullet: '- '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Accounting"
 msgstr "财务"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Transactions"
 msgstr "交易"
 
 #. type: Bullet: '  - '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Taxes"
 msgstr "税务"
 
 #. type: Plain text
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "For a \"Customer\" context, residing under `App\\Customer` namespace, structure would be:"
 msgstr "对于位于 `App\\Customer` 命名空间下的“Customer”上下文，结构将是："
 
 #. type: Fenced code block
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 #, no-wrap
 msgid ""
 "App/\n"
@@ -145,31 +145,37 @@ msgstr ""
 "      CheckoutController.php\n"
 
 #. type: Plain text
-#: ../src/en/guide/structure/overview.md
-msgid "A context may include sub-contexts. If a class is shared by multiple contexts, it's moved to the ancestor of both contexts."
+#: ../src/guide/structure/overview.md
+#, fuzzy
+#| msgid "A context may include sub-contexts. If a class is shared by multiple contexts, it's moved to the ancestor of both contexts."
+msgid "A context may include sub-contexts. If several contexts share a class, move it to their common ancestor."
 msgstr "一个上下文可以包含子上下文。如果一个类被多个上下文共享，它将被移动到两个上下文的共同祖先中。"
 
 #. type: Plain text
-#: ../src/en/guide/structure/overview.md
-msgid "A context may have [an entry point known as \"action\" or \"controller\"](action.md). Its job is to take [a request instance](../runtime/request.md), pass it to [domain layer](../../cookbook/organizing-code/domain.md) in a suitable format, and create [a response](../runtime/response.md) based on domain layer return."
+#: ../src/guide/structure/overview.md
+#, fuzzy
+#| msgid "A context may have [an entry point known as \"action\" or \"controller\"](action.md). Its job is to take [a request instance](../runtime/request.md), pass it to [domain layer](../../cookbook/organizing-code/domain.md) in a suitable format, and create [a response](../runtime/response.md) based on domain layer return."
+msgid "A context may have [an entry point called an action or a controller](action.md). Its job is to take [a request instance](../runtime/request.md), pass it to [domain layer](../../cookbook/organizing-code/domain.md) in a suitable format, and create [a response](../runtime/response.md) based on domain layer return."
 msgstr "一个上下文可以有 [一个称为“动作”或“控制器”的入口点](action.md)。它的工作是获取[请求实例](../runtime/request.md)，以适当的格式将其传递给 [领域层](../../cookbook/organizing-code/domain.md)，并根据领域层的返回创建 [响应](../runtime/response.md)。"
 
 #. type: Plain text
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "Besides, Yii applications also have the following:"
 msgstr "此外，Yii 应用程序还具有以下内容："
 
 #. type: Bullet: '* '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "[entry scripts](entry-script.md): they're PHP scripts that are directly accessible by end users.  They're responsible for starting a request handling cycle. Typically, a single entry script is handling the whole application."
 msgstr "[入口脚本](entry-script.md)：它们是最终用户可以直接访问的 PHP 脚本。它们负责启动请求处理周期。通常，单个入口脚本处理整个应用程序。"
 
 #. type: Bullet: '* '
-#: ../src/en/guide/structure/overview.md
+#: ../src/guide/structure/overview.md
 msgid "[services](../../cookbook/organizing-code/service.md): they're typically stateless objects registered within dependency container and provide various action methods."
 msgstr "[服务](../../cookbook/organizing-code/service.md)：它们通常是在依赖容器中注册的无状态对象，并提供各种操作方法。"
 
 #. type: Bullet: '* '
-#: ../src/en/guide/structure/overview.md
-msgid "[middleware](middleware.md): they represent a code that needs to be invoked before and after the actual handling of each request by action handlers."
+#: ../src/guide/structure/overview.md
+#, fuzzy
+#| msgid "[middleware](middleware.md): they represent a code that needs to be invoked before and after the actual handling of each request by action handlers."
+msgid "[middleware](middleware.md) runs code before and after action handlers process each request."
 msgstr "[中间件](middleware.md)：它们表示需要在操作处理器实际处理每个请求之前和之后调用的代码。"

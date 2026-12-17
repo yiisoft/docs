@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-09 18:47+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-08 08:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -28,10 +28,11 @@ msgstr "安全问题通常通过 [安全表单](https://www.yiiframework.com/sec
 
 #. type: Plain text
 #: ../src/internals/016-security-workflow.md
-#, no-wrap
-msgid ""
-"If an issue is reported directly to a public page such as a repository issue or a forum topic, get the message\n"
-"and delete the issue. Say thanks to the reporter and point to the security form for next time.  \n"
+#, fuzzy
+#| msgid ""
+#| "If an issue is reported directly to a public page such as a repository issue or a forum topic, get the message\n"
+#| "and delete the issue. Say thanks to the reporter and point to the security form for next time.  \n"
+msgid "If someone reports a security issue publicly, for example in a repository issue or a forum topic, save the message and delete the issue. Thank the reporter and ask them to use the security form next time."
 msgstr ""
 "如果问题直接报告到公共页面（如仓库 issue 或论坛主题），请获取消息\n"
 "并删除该 issue。感谢报告者，并指出下次使用安全表单。\n"

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-05 22:01+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 13:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
+#: ../src/cookbook/configuring-xdebug.md
 #: ../src/cookbook/deployment/docker-swarm-caddy.md
 #: ../src/cookbook/deployment/docker-swarm-traefik.md
 #: ../src/guide/views/asset.md
@@ -26,7 +27,10 @@ msgstr "故障排除"
 #. type: Title ##
 #: ../src/cookbook/making-http-requests.md
 #: ../src/cookbook/sentry-integration.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
 #: ../src/guide/views/view.md ../src/guide/views/widget.md
@@ -35,7 +39,7 @@ msgid "Installation"
 msgstr "安装"
 
 #. type: Title #
-#: ../src/guide/views/asset.md
+#: ../src/guide/structure/designing-packages.md ../src/guide/views/asset.md
 #, no-wrap
 msgid "Assets"
 msgstr "资源"
@@ -47,8 +51,8 @@ msgstr "资源管理对现代 Web 应用程序至关重要。资源包括 CSS �
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-msgid "The asset management functionality is provided by the `yiisoft/assets` package:"
-msgstr "资源管理功能由 `yiisoft/assets` 包提供："
+msgid "The `yiisoft/assets` package provides asset management."
+msgstr ""
 
 #. type: Fenced code block (bash)
 #: ../src/guide/views/asset.md
@@ -58,8 +62,8 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-msgid "This package is included by default in the `yiisoft/app` application template."
-msgstr "该包默认包含在 `yiisoft/app` 应用程序模板中。"
+msgid "The `yiisoft/app` application template includes this package by default."
+msgstr ""
 
 #. type: Title ##
 #: ../src/guide/views/asset.md ../src/guide/views/view.md
@@ -157,9 +161,9 @@ msgstr "资源包属性"
 #| "- `$sourcePath` - Source directory for assets that need to be published\n"
 msgid ""
 "**Path Configuration:**\n"
-"- `$basePath` (`string|null`) - Physical path where web-accessible asset files are located.\n"
+"- `$basePath` (`string|null`) - Physical path to the web-accessible asset files.\n"
 "- `$baseUrl` (`string|null`) - Web-accessible URL path for assets.\n"
-"- `$sourcePath` (`string|null`) - Source directory for assets that need to be published.\n"
+"- `$sourcePath` (`string|null`) - Source directory for assets you need to publish.\n"
 "- `$cdn` (`bool`) - Whether the bundle uses CDN files exclusively.\n"
 msgstr ""
 "**路径配置：**\n"
@@ -411,7 +415,9 @@ msgstr "源路径发布"
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-msgid "When assets are located in non-web-accessible directories (like vendor packages), they need to be published:"
+#, fuzzy
+#| msgid "When assets are located in non-web-accessible directories (like vendor packages), they need to be published:"
+msgid "Publish assets that reside outside web-accessible directories, for example, in vendor packages."
 msgstr "当资源位于不可通过 Web 访问的目录（如 vendor 包）时，需要发布它们："
 
 #. type: Fenced code block (php)
@@ -556,7 +562,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-msgid "If every asset file is an absolute URL, leave `$basePath`, `$baseUrl`, and `$sourcePath` unset. If all files are served from the same CDN base URL, set `$baseUrl` to that URL and use relative paths in `$css` and `$js`. `$basePath` and `$sourcePath` aren't needed for CDN-only bundles."
+msgid "If every asset file is an absolute URL, leave `$basePath`, `$baseUrl`, and `$sourcePath` unset.  If you serve all files from the same CDN base URL, set `$baseUrl` to that URL and use relative paths in `$css` and `$js`. You don't need `$basePath` or `$sourcePath` for CDN-only bundles."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -977,11 +983,16 @@ msgstr "常见问题"
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Asset not found:**\n"
+#| "- Check that the asset file exists in the specified path\n"
+#| "- Verify `$basePath` and `$baseUrl` are configured correctly\n"
+#| "- Ensure assets are published if using `$sourcePath`\n"
 msgid ""
 "**Asset not found:**\n"
 "- Check that the asset file exists in the specified path\n"
-"- Verify `$basePath` and `$baseUrl` are configured correctly\n"
+"- Check the values of `$basePath` and `$baseUrl`\n"
 "- Ensure assets are published if using `$sourcePath`\n"
 msgstr ""
 "**资源未找到：**\n"
@@ -1005,11 +1016,15 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Assets not appearing in HTML:**\n"
+#| "- Make sure you're calling `$this->addCssFiles()` and `$this->addJsFiles()` in your layout\n"
+#| "- Verify that `$this->head()`, `$this->beginBody()`, and `$this->endBody()` are called in the layout\n"
 msgid ""
 "**Assets not appearing in HTML:**\n"
 "- Make sure you're calling `$this->addCssFiles()` and `$this->addJsFiles()` in your layout\n"
-"- Verify that `$this->head()`, `$this->beginBody()`, and `$this->endBody()` are called in the layout\n"
+"- Verify that your layout calls `$this->head()`, `$this->beginBody()`, and `$this->endBody()`\n"
 msgstr ""
 "**资源未出现在 HTML 中：**\n"
 "- 确保在布局中调用了 `$this->addCssFiles()` 和 `$this->addJsFiles()`\n"

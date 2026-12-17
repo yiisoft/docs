@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-05 22:18+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-05 22:18+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -49,7 +49,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/working-on-windows.md
-msgid "Keep the project under the WSL filesystem, for example `/home/user/projects/my-app`. Avoid working from a mounted Windows path such as `/mnt/c/Users/user/projects/my-app`; it is much slower for Composer, tests, and tools that read many small files."
+msgid "Keep the project under the WSL filesystem, for example `/home/user/projects/my-app`. Avoid working from a mounted Windows path such as `/mnt/c/Users/user/projects/my-app`. This is much slower for Composer, tests, and tools that read many small files."
 msgstr ""
 
 #. type: Plain text
@@ -156,5 +156,5 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/working-on-windows.md
-msgid "Use PowerShell or CMD when the command is known to be platform-neutral."
+msgid "Use PowerShell or CMD when you know the command works across platforms."
 msgstr ""

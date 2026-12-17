@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-07 14:37+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-02 23:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -26,6 +26,7 @@ msgid "Troubleshooting"
 msgstr ""
 
 #. type: Title ##
+#: ../src/cookbook/deployment/angie-docker-proxy.md
 #: ../src/cookbook/deployment/docker-swarm-caddy.md
 #: ../src/cookbook/deployment/docker-swarm-traefik.md
 #: ../src/cookbook/preface.md
@@ -698,7 +699,6 @@ msgstr ""
 #. type: Title ##
 #: ../src/cookbook/deployment/docker-swarm-caddy.md
 #: ../src/cookbook/deployment/docker-swarm-traefik.md
-#: ../src/cookbook/disabling-csrf-protection.md
 #, fuzzy, no-wrap
 msgid "Security considerations"
 msgstr "Интеграция с Sentry"
@@ -879,6 +879,7 @@ msgstr ""
 #. type: Title ##
 #: ../src/cookbook/deployment/docker-swarm-caddy.md
 #: ../src/cookbook/deployment/docker-swarm-traefik.md
+#: ../src/guide/start/forms.md ../src/guide/start/hello.md
 #, no-wrap
 msgid "Summary"
 msgstr "Краткое содержание"
@@ -897,7 +898,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/deployment/docker-swarm-traefik.md
-msgid "This guide walks you through deploying a Yii application to [Docker Swarm](https://docs.docker.com/engine/swarm/)  starting from a blank server, using [Traefik](https://traefik.io/traefik) as a reverse proxy and deploying from a container registry ([Forgejo](https://forgejo.org/) or [Gitea](https://about.gitea.com/))."
+msgid "This guide walks you through deploying a Yii application to [Docker Swarm](https://docs.docker.com/engine/swarm/)  starting from a blank server. You'll use [Traefik](https://traefik.io/traefik) as a reverse proxy and deploy from a container registry ([Forgejo](https://forgejo.org/) or [Gitea](https://about.gitea.com/))."
 msgstr ""
 
 #. type: Fenced code block (mermaid)

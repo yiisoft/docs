@@ -1,15 +1,14 @@
 # Aliases
 
-Anda dapat menggunakan alias untuk merepresentasikan path file atau URL
-sehingga Anda tidak perlu menulis path absolut atau URL secara hard-code di
-proyek Anda. Sebuah alias harus diawali karakter `@` agar dapat dibedakan
-dari path file dan URL biasa. Alias yang
-didefinisikan tanpa `@` di awal akan diprefiks otomatis dengan karakter `@`.
+Aliases let you avoid hard-coding absolute file paths or URLs in your
+project.  An alias must start with `@` to distinguish it from a regular file
+path or URL.  If you define an alias without a leading `@`, Yii adds the `@`
+for you.
 
-Aplikasi Yii bawaan memiliki beberapa alias yang sudah didefinisikan di
-`config/params.php`. Misalnya, alias `@public` merepresentasikan
-path web root; `@baseUrl` merepresentasikan URL dasar untuk aplikasi Web
-yang sedang berjalan.
+Default Yii application has some aliases pre-defined in
+`config/params.php`. For example, the alias `@public` represents the web
+root path. The alias `@baseUrl` represents the base URL of the current web
+application.
 
 ## Defining aliases
 
@@ -37,7 +36,7 @@ return [
 ```
 
 > [!NOTE]
-> Path file atau URL yang dialias tidak harus selalu merujuk pada file atau sumber daya yang benar-benar ada.
+> An alias can refer to a file or resource that doesn't exist.
 
 Dengan alias yang telah didefinisikan, Anda dapat menurunkan alias baru
 dengan menambahkan garis miring `/` diikuti satu atau beberapa segmen path.
@@ -101,9 +100,8 @@ public function actionIndex(Aliases $aliases)
 }
 ```
 
-Path/URL yang direpresentasikan oleh alias turunan ditentukan dengan
-mengganti bagian alias akar dengan path/URL yang sesuai
-pada alias turunan tersebut.
+To resolve a derived alias, replace its root alias with the corresponding
+path or URL.
 
 > [!NOTE]
 > Metode `get()` tidak memeriksa apakah path/URL hasilnya merujuk pada file atau sumber daya yang ada.
@@ -147,6 +145,5 @@ alias untuk mereferensikan path file dan URL yang umum digunakan:
 - `@runtime` - path runtime aplikasi yang sedang berjalan. Bawaannya
   `@root/runtime`.
 - `@layout` - direktori berkas layout.
-- `@resources` - direktori yang berisi view, sumber aset, dan sumber daya
-  lainnya.
+- `@resources` - directory with views, asset sources, and other resources.
 - `@views` - direktori dasar template view aplikasi.

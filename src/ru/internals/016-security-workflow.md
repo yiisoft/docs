@@ -3,8 +3,9 @@
 Security issues are typically sent via [a security
 form](https://www.yiiframework.com/security).
 
-If an issue is reported directly to a public page such as a repository issue or a forum topic, get the message
-and delete the issue. Say thanks to the reporter and point to the security form for next time.  
+If someone reports a security issue publicly, for example in a repository
+issue or a forum topic, save the message and delete the issue. Thank the
+reporter and ask them to use the security form next time.
 
 ```mermaid
 flowchart TD

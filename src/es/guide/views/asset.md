@@ -8,15 +8,13 @@ deployment of these resources.
 
 ## Installation
 
-The asset management functionality is provided by the `yiisoft/assets`
-package:
+The `yiisoft/assets` package provides asset management.
 
 ```bash
 composer require yiisoft/assets
 ```
 
-This package is included by default in the `yiisoft/app` application
-template.
+The `yiisoft/app` application template includes this package by default.
 
 ## Basic Concepts
 
@@ -73,9 +71,9 @@ final class MainAsset extends AssetBundle
 ### Asset Bundle Properties
 
 **Path Configuration:**
-- `$basePath` (`string|null`) - Physical path where web-accessible asset files are located.
+- `$basePath` (`string|null`) - Physical path to the web-accessible asset files.
 - `$baseUrl` (`string|null`) - Web-accessible URL path for assets.
-- `$sourcePath` (`string|null`) - Source directory for assets that need to be published.
+- `$sourcePath` (`string|null`) - Source directory for assets you need to publish.
 - `$cdn` (`bool`) - Whether the bundle uses CDN files exclusively.
 
 **Asset Files:**
@@ -249,8 +247,8 @@ $this->addJsVars($assetManager->getJsVars());
 
 ### Source Path Publishing
 
-When assets are located in non-web-accessible directories (like vendor
-packages), they need to be published:
+Publish assets that reside outside web-accessible directories, for example,
+in vendor packages.
 
 ```php
 <?php
@@ -356,9 +354,9 @@ For CDN-hosted assets, set `$cdn` to `true`. The asset manager will skip
 local publishing and local file checks for this bundle.
 
 If every asset file is an absolute URL, leave `$basePath`, `$baseUrl`, and
-`$sourcePath` unset. If all files are served from the same CDN base URL, set
-`$baseUrl` to that URL and use relative paths in `$css` and
-`$js`. `$basePath` and `$sourcePath` aren't needed for CDN-only bundles.
+`$sourcePath` unset.  If you serve all files from the same CDN base URL, set
+`$baseUrl` to that URL and use relative paths in `$css` and `$js`. You don't
+need `$basePath` or `$sourcePath` for CDN-only bundles.
 
 ```php
 <?php
@@ -649,7 +647,7 @@ final class MobileAsset extends AssetBundle
 
 **Asset not found:**
 - Check that the asset file exists in the specified path
-- Verify `$basePath` and `$baseUrl` are configured correctly
+- Check the values of `$basePath` and `$baseUrl`
 - Ensure assets are published if using `$sourcePath`
 
 **Dependencies not loading:**
@@ -659,7 +657,7 @@ final class MobileAsset extends AssetBundle
 
 **Assets not appearing in HTML:**
 - Make sure you're calling `$this->addCssFiles()` and `$this->addJsFiles()` in your layout
-- Verify that `$this->head()`, `$this->beginBody()`, and `$this->endBody()` are called in the layout
+- Verify that your layout calls `$this->head()`, `$this->beginBody()`, and `$this->endBody()`
 
 **Permission issues:**
 - Check that the web server has write permissions to the assets directory

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-06-05 20:33+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,7 +16,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Fenced code block
-#: ../src/guide/databases/db-migrations.md ../src/guide/security/authorization.md
+#: ../src/guide/databases/db-migrations.md
+#: ../src/guide/security/authorization.md
 #, no-wrap
 msgid "./yii migrate:up\n"
 msgstr "./yii migrate:up\n"
@@ -142,7 +143,9 @@ msgstr "O Yii implementa um RBAC hierárquico geral, seguindo o [modelo RBAC do 
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-msgid "Using RBAC involves two parts of work. The first part is to build up the RBAC authorization data, and the second part is to use the authorization data to perform access check in places where it's necessary. Since RBAC implements `\\Yiisoft\\Access\\AccessCheckerInterface`, using it's similar to using any other implementation of an access checker."
+#, fuzzy
+#| msgid "Using RBAC involves two parts of work. The first part is to build up the RBAC authorization data, and the second part is to use the authorization data to perform access check in places where it's necessary. Since RBAC implements `\\Yiisoft\\Access\\AccessCheckerInterface`, using it's similar to using any other implementation of an access checker."
+msgid "First, build the RBAC authorization data. Then use it wherever you need to check access.  RBAC implements `\\Yiisoft\\Access\\AccessCheckerInterface`, so you can use it like any other access checker."
 msgstr "Usar RBAC envolve duas partes de trabalho. A primeira é montar os dados de autorização do RBAC, e a segunda é usar esses dados para fazer a verificação de acesso onde for necessário. Como o RBAC implementa `\\Yiisoft\\Access\\AccessCheckerInterface`, usá-lo é parecido com usar qualquer outra implementação de verificador de acesso."
 
 #. type: Plain text
@@ -179,13 +182,8 @@ msgstr "Configurando o RBAC"
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-msgid "Yii RBAC requires storage to be provided."
-msgstr "O RBAC do Yii exige que um armazenamento seja fornecido."
-
-#. type: Plain text
-#: ../src/guide/security/authorization.md
-msgid "One of the following storages could be installed:"
-msgstr "Um dos seguintes armazenamentos pode ser instalado:"
+msgid "Yii RBAC requires storage. You can install one of the following storage implementations."
+msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/security/authorization.md
@@ -466,7 +464,9 @@ msgstr "Usando um comando de console"
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-msgid "If your permission hierarchy doesn't change at all, and you have a fixed number of users, you can create a [console command](../tutorial/console-applications.md) that will initialize authorization data once via APIs offered by `\\Yiisoft\\Rbac\\ManagerInterface`:"
+#, fuzzy
+#| msgid "If your permission hierarchy doesn't change at all, and you have a fixed number of users, you can create a [console command](../tutorial/console-applications.md) that will initialize authorization data once via APIs offered by `\\Yiisoft\\Rbac\\ManagerInterface`:"
+msgid "If your permission hierarchy never changes and the number of users stays fixed, you can initialize authorization data once. Create a [console command](../tutorial/console-applications.md) that uses the APIs of `\\Yiisoft\\Rbac\\ManagerInterface` to do this."
 msgstr "Se a sua hierarquia de permissões não muda nunca e você tem um número fixo de usuários, pode criar um [comando de console](../tutorial/console-applications.md) que inicializa os dados de autorização uma única vez, usando as APIs oferecidas por `\\Yiisoft\\Rbac\\ManagerInterface`:"
 
 #. type: Fenced code block (php)
@@ -637,10 +637,13 @@ msgstr "./yii rbac:init\n"
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "> If you don't want to hardcode what users have certain roles, don't put `->assign()` calls into the command. Instead,\n"
+#| "  create either UI or console command to manage assignments.\n"
 msgid ""
-"> If you don't want to hardcode what users have certain roles, don't put `->assign()` calls into the command. Instead,\n"
-"  create either UI or console command to manage assignments.\n"
+"> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls into the command.\n"
+"> Use a UI or a console command to manage assignments.\n"
 msgstr ""
 "> Se você não quer deixar fixo no código quais usuários têm determinados papéis, não coloque chamadas `->assign()` no comando. Em vez disso,\n"
 "  crie uma interface de usuário ou um comando de console para gerenciar as atribuições.\n"
@@ -650,12 +653,6 @@ msgstr ""
 #, no-wrap
 msgid "Using migrations"
 msgstr "Usando migrations"
-
-#. type: Plain text
-#: ../src/guide/security/authorization.md
-#, no-wrap
-msgid "**TODO**: finish it when migrations are implemented.\n"
-msgstr "**TODO**: terminar quando as migrations forem implementadas.\n"
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
@@ -781,10 +778,13 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls in migrations. Instead,\n"
+#| "  create either UI or console command to manage assignments.\n"
 msgid ""
-"> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls in migrations. Instead,\n"
-"  create either UI or console command to manage assignments.\n"
+"> If you don't want to hardcode which users have certain roles, don't put `->assign()` calls in migrations.\n"
+"> Use a UI or a console command to manage assignments.\n"
 msgstr ""
 "> Se você não quer deixar fixo no código quais usuários têm determinados papéis, não coloque chamadas `->assign()` nas migrations. Em vez disso,\n"
 "  crie uma interface de usuário ou um comando de console para gerenciar as atribuições.\n"
@@ -983,7 +983,9 @@ msgstr "Verificação de acesso"
 
 #. type: Plain text
 #: ../src/guide/security/authorization.md
-msgid "The check is done similarly to how it was done in the first section of this guide:"
+#, fuzzy
+#| msgid "The check is done similarly to how it was done in the first section of this guide:"
+msgid "Check access as you did in the first section of this guide."
 msgstr "A verificação é feita de forma semelhante à da primeira seção deste guia:"
 
 #. type: Fenced code block (php)

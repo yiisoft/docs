@@ -85,7 +85,7 @@ make rector
 ```
 
 Review Rector changes before committing them. Automated refactoring can
-change behavior when custom rules or broad paths are configured.
+change behavior if you configure custom rules or broad paths.
 
 ## Pull request checks
 

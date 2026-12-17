@@ -1,10 +1,11 @@
 # 003 — 路线图
 
-我们希望 Yii 3：
+We want Yii3 to:
 
 - 不限制开发者选择架构。允许从“经典”MVC 到 DDD 的任何架构。
-- 基于 SOLID、GRASP 等最佳实践，并将它们教给社区。
-- 保留 Yii 2 中最好的东西。
+- Follow best practices such as SOLID and GRASP and teach them to the
+  community.
+- Keep the most good things from Yii2.
 - 对全球 PHP 社区和基础设施更加开放。
 
 ## PSR 合规性
@@ -81,7 +82,7 @@ PSR 合规性有助于可定制性、使用通用 PHP 库的能力以及实现�
 
 ## 更严格的类型
 
-- [x] 确保在所有地方都使用类型提示。
+- [x] Use type hints everywhere.
 - [x] 确保类型尽可能明确。尽可能避免变化的类型。
 
 ## 单一应用程序模板
@@ -116,7 +117,7 @@ PSR 合规性有助于可定制性、使用通用 PHP 库的能力以及实现�
 ## 控制台
 
 - [x] 分离 web 和控制台应用程序
-- [x] 可能消除基础应用程序（仍然需要）
+- [x] Consider removing the base application (still needed)
 - [x] 为控制台创建接口（使用 Symfony 的）
 - [x] 实现可能是流行的之一（使用 Symfony 的）
 - [x] 确保应用程序可以通过配置添加命令
@@ -125,11 +126,12 @@ PSR 合规性有助于可定制性、使用通用 PHP 库的能力以及实现�
 
 - [ ] 遵循最佳实践。
 - [ ] 不要使用“MVC”术语。
-- [ ] 从 Yii 2 升级。
+- [ ] Upgrading from Yii2.
 
 ## RBAC
 
-RBAC 实现为 [独立于框架的包](https://github.com/yiisoft/rbac)。
+Yii provides RBAC as [a framework-independent
+package](https://github.com/yiisoft/rbac).
 
 - [x] 完成重构。
 - [x] 确保它遵循最佳实践。
@@ -137,7 +139,8 @@ RBAC 实现为 [独立于框架的包](https://github.com/yiisoft/rbac)。
 
 ## 视图
 
-视图实现为 [独立于框架的包](https://github.com/yiisoft/view)。
+Yii provides View as [a framework-independent
+package](https://github.com/yiisoft/view).
 
 - [x] 完成重构（[查看 issue](https://github.com/yiisoft/view/issues)）。
 - [x] 移植小部件。

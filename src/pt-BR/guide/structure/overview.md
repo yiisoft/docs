@@ -43,15 +43,14 @@ App/
       CheckoutController.php
 ```
 
-Um contexto pode incluir subcontextos. Se uma classe é compartilhada por
-vários contextos, ela é movida para o ancestral comum desses contextos.
+A context may include sub-contexts. If several contexts share a class, move
+it to their common ancestor.
 
-Um contexto pode ter [um ponto de entrada conhecido como "action" ou
-"controller"](action.md). A função dele é receber [uma instância de
-requisição](../runtime/request.md), passá-la para a [camada de
-domínio](../../cookbook/organizing-code/domain.md) em um formato adequado e
-criar [uma resposta](../runtime/response.md) com base no retorno da camada
-de domínio.
+A context may have [an entry point called an action or a
+controller](action.md). Its job is to take [a request
+instance](../runtime/request.md), pass it to [domain
+layer](../../cookbook/organizing-code/domain.md) in a suitable format, and
+create [a response](../runtime/response.md) based on domain layer return.
 
 Além disso, aplicações Yii também têm o seguinte:
 
@@ -62,6 +61,5 @@ Além disso, aplicações Yii também têm o seguinte:
 * [serviços](../../cookbook/organizing-code/service.md): normalmente são
   objetos sem estado registrados no container de dependências que fornecem
   diversos métodos de ação.
-* [middleware](middleware.md): representam código que precisa ser executado
-  antes e depois do tratamento efetivo de cada requisição pelos handlers de
-  action.
+* [middleware](middleware.md) runs code before and after action handlers
+  process each request.

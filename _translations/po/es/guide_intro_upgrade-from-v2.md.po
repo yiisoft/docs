@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-09-25 14:35+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-11-19 09:00+0000\n"
 "Last-Translator: Pedro Flores\n"
 "Language-Team: none\n"
@@ -240,9 +240,12 @@ msgstr "Actualizar desde la versión 2.0"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "> If you haven't used Yii 2.0, you can skip this section and get directly to \"[getting started](../start/prerequisites.md)\"\n"
+#| "> section.\n"
 msgid ""
-"> If you haven't used Yii 2.0, you can skip this section and get directly to \"[getting started](../start/prerequisites.md)\"\n"
+"> If you haven't used Yii2, you can skip this section and get directly to \"[getting started](../start/prerequisites.md)\"\n"
 "> section.\n"
 msgstr ""
 "> Si no has usado Yii 2.0, puedes saltarte esta sección e ir directamente a la sección\n"
@@ -250,7 +253,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Yii3 keeps many Yii ideas, but it is not a drop-in replacement for Yii 2.0. It uses PHP 8 features, PSR interfaces, dependency injection, explicit package composition, and a different application template. Use your Yii 2.0 experience to design a new Yii3 application deliberately instead of trying to reproduce the old application structure."
+#, fuzzy
+#| msgid "Yii3 keeps many Yii ideas, but it is not a drop-in replacement for Yii 2.0. It uses PHP 8 features, PSR interfaces, dependency injection, explicit package composition, and a different application template. Use your Yii 2.0 experience to design a new Yii3 application deliberately instead of trying to reproduce the old application structure."
+msgid "Yii3 keeps many Yii ideas, but it is not a drop-in replacement for Yii2. It uses PHP 8 features, PSR interfaces, dependency injection, explicit package composition, and a different application template. Use your Yii2 experience to design a new Yii3 application deliberately instead of trying to reproduce the old application structure."
 msgstr "Yii3 conserva muchas ideas de Yii, pero no es un sustituto directo de Yii 2.0. Usa funcionalidades de PHP 8, interfaces PSR, inyección de dependencias, composición explícita de paquetes y una plantilla de aplicación diferente. Aprovecha tu experiencia con Yii 2.0 para diseñar de forma deliberada una nueva aplicación Yii3, en lugar de intentar reproducir la estructura de la aplicación antigua."
 
 #. type: Plain text
@@ -285,12 +290,16 @@ msgstr "[Guía de Yii3](../index.md)"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Before starting, [check maintenance policy and end-of-life dates for Yii 2.0](https://www.yiiframework.com/release-cycle).  Keeping a mature Yii 2.0 application on Yii 2.0 can be a valid choice. A Yii3 project is most useful when you want the new package ecosystem, stricter typing, PSR middleware, and a more explicit architecture."
+#, fuzzy
+#| msgid "Before starting, [check maintenance policy and end-of-life dates for Yii 2.0](https://www.yiiframework.com/release-cycle).  Keeping a mature Yii 2.0 application on Yii 2.0 can be a valid choice. A Yii3 project is most useful when you want the new package ecosystem, stricter typing, PSR middleware, and a more explicit architecture."
+msgid "Before starting, [check maintenance policy and end-of-life dates for Yii2](https://www.yiiframework.com/release-cycle).  Maintaining a mature Yii2 application can be a valid choice. A Yii3 project is most useful when you want the new package ecosystem, stricter typing, PSR middleware, and a more explicit architecture."
 msgstr "Antes de empezar, [consulta la política de mantenimiento y las fechas de fin de vida de Yii 2.0](https://www.yiiframework.com/release-cycle). Mantener en Yii 2.0 una aplicación Yii 2.0 madura puede ser una opción válida. Un proyecto Yii3 resulta más útil cuando quieres el nuevo ecosistema de paquetes, un tipado más estricto, middleware PSR y una arquitectura más explícita."
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Think of the work as building a Yii3 application that is informed by the old one. The old project tells you which routes, forms, database tables, business rules, and user workflows matter. The Yii3 project should decide again where these responsibilities belong."
+#, fuzzy
+#| msgid "Think of the work as building a Yii3 application that is informed by the old one. The old project tells you which routes, forms, database tables, business rules, and user workflows matter. The Yii3 project should decide again where these responsibilities belong."
+msgid "Use the old application to guide the design of your new Yii3 application. The old project tells you which routes, forms, database tables, business rules, and user workflows matter. The Yii3 project should decide again where these responsibilities belong."
 msgstr "Plantéate el trabajo como la construcción de una aplicación Yii3 que se apoya en lo aprendido con la antigua. El proyecto antiguo te dice qué rutas, formularios, tablas de la base de datos, reglas de negocio y flujos de trabajo de los usuarios importan. El proyecto Yii3 debe decidir de nuevo dónde van esas responsabilidades."
 
 #. type: Plain text
@@ -320,23 +329,30 @@ msgstr "Construye un flujo de solicitud cada vez: ruta, acción, modelo de entra
 
 #. type: Bullet: '5. '
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Keep the Yii 2.0 application running until each flow is verified in Yii3."
+#, fuzzy
+#| msgid "Keep the Yii 2.0 application running until each flow is verified in Yii3."
+msgid "Keep the Yii2 application running until you verify each flow in Yii3."
 msgstr "Mantén la aplicación Yii 2.0 en funcionamiento hasta haber verificado cada flujo en Yii3."
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Avoid moving the whole directory tree first. Yii3's defaults are intentionally different, and a mechanical copy tends to preserve Yii 2.0 service-locator assumptions. Prefer small, reviewed decisions over carrying old structure forward because it is familiar."
+#, fuzzy
+#| msgid "Avoid moving the whole directory tree first. Yii3's defaults are intentionally different, and a mechanical copy tends to preserve Yii 2.0 service-locator assumptions. Prefer small, reviewed decisions over carrying old structure forward because it is familiar."
+msgid "Avoid moving the whole directory tree first. Yii3's defaults are intentionally different, and a mechanical copy tends to preserve Yii2 service-locator assumptions. Prefer small, reviewed decisions over carrying old structure forward because it is familiar."
 msgstr "Evita trasladar primero todo el árbol de directorios. Los valores predeterminados de Yii3 son distintos a propósito, y una copia mecánica tiende a conservar las suposiciones de Yii 2.0 basadas en el localizador de servicios. Es preferible tomar decisiones pequeñas y revisadas que arrastrar la estructura antigua solo porque resulta familiar."
 
 #. type: Title ##
 #: ../src/guide/intro/upgrade-from-v2.md
-#, no-wrap
-msgid "Prepare the Yii 2.0 application"
+#, fuzzy, no-wrap
+#| msgid "Prepare the Yii 2.0 application"
+msgid "Prepare the Yii2 application"
 msgstr "Preparar la aplicación Yii 2.0"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Useful preparation can happen before the Yii3 application is ready. These refactorings improve the Yii 2.0 project itself and make the later rewrite less dependent on hidden framework state:"
+#, fuzzy
+#| msgid "Useful preparation can happen before the Yii3 application is ready. These refactorings improve the Yii 2.0 project itself and make the later rewrite less dependent on hidden framework state:"
+msgid "Useful preparation can happen before the Yii3 application is ready. These refactorings improve the Yii2 project itself and make the later rewrite less dependent on hidden framework state:"
 msgstr "Parte de la preparación útil puede hacerse antes de que la aplicación Yii3 esté lista. Estas refactorizaciones mejoran el propio proyecto Yii 2.0 y hacen que la reescritura posterior dependa menos del estado oculto del framework:"
 
 #. type: Bullet: '- '
@@ -356,7 +372,9 @@ msgstr "Separa las reglas de negocio de la infraestructura del framework. El có
 
 #. type: Bullet: '- '
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Move reusable behavior into Yii 2.0 components or services instead of keeping it inside large controllers and Active Record classes. Yii3 services are configured and injected differently, but the responsibility boundary is similar."
+#, fuzzy
+#| msgid "Move reusable behavior into Yii 2.0 components or services instead of keeping it inside large controllers and Active Record classes. Yii3 services are configured and injected differently, but the responsibility boundary is similar."
+msgid "Move reusable behavior into Yii2 components or services instead of keeping it inside large controllers and Active Record classes. You configure and inject services differently in Yii3, but the responsibility boundary is similar."
 msgstr "Traslada el comportamiento reutilizable a componentes o servicios de Yii 2.0 en lugar de mantenerlo dentro de controladores grandes y clases Active Record. Los servicios de Yii3 se configuran e inyectan de otra manera, pero el reparto de responsabilidades es similar."
 
 #. type: Bullet: '- '
@@ -406,7 +424,9 @@ msgstr "Merece la pena conocer algunas decisiones de la plantilla de aplicación
 
 #. type: Bullet: '- '
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "[Application structure](../structure/overview.md). Yii3's default structure is different from Yii 2.0. The structure is flexible, but start with the Yii3 template and change it only when the application needs it."
+#, fuzzy
+#| msgid "[Application structure](../structure/overview.md). Yii3's default structure is different from Yii 2.0. The structure is flexible, but start with the Yii3 template and change it only when the application needs it."
+msgid "[Application structure](../structure/overview.md). Yii3's default structure is different from Yii2. The structure is flexible, but start with the Yii3 template and change it only when the application needs it."
 msgstr "[Estructura de la aplicación](../structure/overview.md). La estructura predeterminada de Yii3 es distinta de la de Yii 2.0. La estructura es flexible, pero empieza con la plantilla de Yii3 y cámbiala solo cuando la aplicación lo necesite."
 
 #. type: Title ##
@@ -417,7 +437,9 @@ msgstr "Requisitos de PHP"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Yii3 application templates require PHP 8.2 or above. As a result, application code can use language features that were not common in Yii 2.0 applications:"
+#, fuzzy
+#| msgid "Yii3 application templates require PHP 8.2 or above. As a result, application code can use language features that were not common in Yii 2.0 applications:"
+msgid "Yii3 application templates require PHP 8.2 or above. As a result, application code can use language features that were not common in Yii2 applications:"
 msgstr "Las plantillas de aplicación de Yii3 requieren PHP 8.2 o superior. Por ello, el código de la aplicación puede usar funcionalidades del lenguaje que no eran habituales en las aplicaciones Yii 2.0:"
 
 #. type: Bullet: '- '
@@ -482,12 +504,16 @@ msgstr "[Atributos](https://www.php.net/manual/en/language.attributes.php)"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Run static analysis and tests on Yii 2.0 before reusing code in Yii3. Code with explicit types, small services, and few implicit `Yii::$app` dependencies is easier to understand and easier to place in the new application."
+#, fuzzy
+#| msgid "Run static analysis and tests on Yii 2.0 before reusing code in Yii3. Code with explicit types, small services, and few implicit `Yii::$app` dependencies is easier to understand and easier to place in the new application."
+msgid "Run static analysis and tests on Yii2 before reusing code in Yii3. Code with explicit types, small services, and few implicit `Yii::$app` dependencies is easier to understand and easier to place in the new application."
 msgstr "Ejecuta el análisis estático y las pruebas en Yii 2.0 antes de reutilizar código en Yii3. El código con tipos explícitos, servicios pequeños y pocas dependencias implícitas de `Yii::$app` es más fácil de entender y de ubicar en la nueva aplicación."
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Yii 2.0 applications commonly keep framework roles in top-level directories:"
+#, fuzzy
+#| msgid "Yii 2.0 applications commonly keep framework roles in top-level directories:"
+msgid "Yii2 applications commonly keep framework roles in top-level directories:"
 msgstr "Las aplicaciones Yii 2.0 suelen organizar los roles del framework en directorios de primer nivel:"
 
 #. type: Fenced code block (text)
@@ -516,7 +542,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "The Yii 2.0 advanced template splits the same roles by application:"
+#, fuzzy
+#| msgid "The Yii 2.0 advanced template splits the same roles by application:"
+msgid "The Yii2 advanced template splits the same roles by application:"
 msgstr "La plantilla avanzada de Yii 2.0 divide esos mismos roles por aplicación:"
 
 #. type: Fenced code block (text)
@@ -535,14 +563,27 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "The current Yii3 application template is organized around source code, configuration, public files, and runtime files:"
+#, fuzzy
+#| msgid "The current Yii3 application template is organized around source code, configuration, public files, and runtime files:"
+msgid "The current Yii3 application template groups files into source code, configuration, public files, and runtime files."
 msgstr "La plantilla de aplicación actual de Yii3 se organiza en torno al código fuente, la configuración, los archivos públicos y los archivos de tiempo de ejecución:"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| Yii 2.0 basic | Yii 2.0 advanced | Yii3 |\n"
+#| "|---------------|------------------|------|\n"
+#| "| `controllers/` | `frontend/controllers/`, `backend/controllers/` | `src/Web/*/Action.php` or controller-like classes |\n"
+#| "| `models/` | `common/models/`, app-specific models | `src/Domain`, `src/Shared`, `src/Web/*`, or `src/Db` by responsibility |\n"
+#| "| `views/` | `frontend/views/`, `backend/views/` | templates near the feature, for example `src/Web/HomePage/template.php` |\n"
+#| "| `views/layouts/` | app layout directories | layout classes/templates, for example `src/Web/Shared/Layout/Main` |\n"
+#| "| `assets/` | app asset bundles | `assets/` for source files and `src/Web/.../*Asset.php` for bundles |\n"
+#| "| `web/` | `frontend/web/`, `backend/web/` | `public/` |\n"
+#| "| `commands/` | `console/controllers/` | `src/Console/*Command.php` |\n"
+#| "| `config/*.php` | app and common config files | `config/common`, `config/web`, `config/console`, `config/environments` |\n"
 msgid ""
-"| Yii 2.0 basic | Yii 2.0 advanced | Yii3 |\n"
+"| Yii2 basic | Yii2 advanced | Yii3 |\n"
 "|---------------|------------------|------|\n"
 "| `controllers/` | `frontend/controllers/`, `backend/controllers/` | `src/Web/*/Action.php` or controller-like classes |\n"
 "| `models/` | `common/models/`, app-specific models | `src/Domain`, `src/Shared`, `src/Web/*`, or `src/Db` by responsibility |\n"
@@ -577,7 +618,9 @@ msgstr "Composer y autocarga"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Yii 2.0 applications usually require `vendor/autoload.php` and `vendor/yiisoft/yii2/Yii.php` in `web/index.php`.  Yii3 applications require only Composer's autoloader and application bootstrap code."
+#, fuzzy
+#| msgid "Yii 2.0 applications usually require `vendor/autoload.php` and `vendor/yiisoft/yii2/Yii.php` in `web/index.php`.  Yii3 applications require only Composer's autoloader and application bootstrap code."
+msgid "Yii2 applications usually require `vendor/autoload.php` and `vendor/yiisoft/yii2/Yii.php` in `web/index.php`.  Yii3 applications require only Composer's autoloader and application bootstrap code."
 msgstr "Las aplicaciones Yii 2.0 suelen incluir `vendor/autoload.php` y `vendor/yiisoft/yii2/Yii.php` en `web/index.php`. Las aplicaciones Yii3 solo incluyen el cargador automático de Composer y el código de arranque de la aplicación."
 
 #. type: Plain text
@@ -587,7 +630,9 @@ msgstr "Después, vuelve a generar los archivos de autocarga de Composer:"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Install Yii3 packages intentionally. Yii3 is split into focused packages, so features such as database access, forms, validation, assets, data widgets, authentication, and caching are separate Composer dependencies."
+#, fuzzy
+#| msgid "Install Yii3 packages intentionally. Yii3 is split into focused packages, so features such as database access, forms, validation, assets, data widgets, authentication, and caching are separate Composer dependencies."
+msgid "Install Yii3 packages intentionally. Yii3 consists of focused packages, so features such as database access, forms, validation, assets, data widgets, authentication, and caching are separate Composer dependencies."
 msgstr "Instala los paquetes de Yii3 de forma deliberada. Yii3 está dividido en paquetes especializados, así que funcionalidades como el acceso a bases de datos, los formularios, la validación, los assets, los widgets de datos, la autenticación y la caché son dependencias de Composer independientes."
 
 #. type: Title ##
@@ -598,7 +643,9 @@ msgstr "Configuración y servicios"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "In Yii 2.0, many services are configured as application components and accessed through the service locator:"
+#, fuzzy
+#| msgid "In Yii 2.0, many services are configured as application components and accessed through the service locator:"
+msgid "In Yii2, you configure many services as application components and access them through the service locator."
 msgstr "En Yii 2.0, muchos servicios se configuran como componentes de la aplicación y se accede a ellos a través del localizador de servicios:"
 
 #. type: Fenced code block (php)
@@ -615,7 +662,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "In Yii3, services are configured for the container and injected where they are needed:"
+#, fuzzy
+#| msgid "In Yii3, services are configured for the container and injected where they are needed:"
+msgid "In Yii3, you configure services for the container and inject them where you need them."
 msgstr "En Yii3, los servicios se configuran para el contenedor y se inyectan allí donde se necesitan:"
 
 #. type: Fenced code block (php)
@@ -703,7 +752,9 @@ msgstr "Script de entrada y arranque"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "A Yii 2.0 basic entry script commonly creates the application directly:"
+#, fuzzy
+#| msgid "A Yii 2.0 basic entry script commonly creates the application directly:"
+msgid "A Yii2 basic entry script commonly creates the application directly:"
 msgstr "Un script de entrada de la plantilla básica de Yii 2.0 suele crear la aplicación directamente:"
 
 #. type: Fenced code block (php)
@@ -732,7 +783,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "In Yii3, use the application template entry script as the source of truth. It loads Composer and bootstraps the configured application runner. Avoid recreating the old `yii\\web\\Application` pattern in `public/index.php`; put configuration in config files and dependencies in the container."
+#, fuzzy
+#| msgid "In Yii3, use the application template entry script as the source of truth. It loads Composer and bootstraps the configured application runner. Avoid recreating the old `yii\\web\\Application` pattern in `public/index.php`; put configuration in config files and dependencies in the container."
+msgid "In Yii3, use the application template entry script as the source of truth. It loads Composer and bootstraps the configured application runner. Avoid recreating the old `yii\\web\\Application` pattern in `public/index.php`. Put configuration in config files and dependencies in the container."
 msgstr "En Yii3, toma como referencia el script de entrada de la plantilla de aplicación. Carga Composer y arranca el ejecutor (runner) de la aplicación configurado. Evita recrear el antiguo patrón `yii\\web\\Application` en `public/index.php`; pon la configuración en los archivos de configuración y las dependencias en el contenedor."
 
 #. type: Title ##
@@ -743,7 +796,9 @@ msgstr "Controladores, acciones y enrutamiento"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Yii 2.0 routes usually point to controller action methods:"
+#, fuzzy
+#| msgid "Yii 2.0 routes usually point to controller action methods:"
+msgid "Yii2 routes usually point to controller action methods:"
 msgstr "En Yii 2.0, las rutas suelen apuntar a métodos de acción de controladores:"
 
 #. type: Fenced code block (php)
@@ -826,7 +881,9 @@ msgstr "Las rutas son explícitas:"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "When redesigning a controller flow, list all Yii 2.0 actions and create named routes for the flows you still need.  Then implement each flow as an invokable class or a controller-like service. Constructor injection replaces calls to `Yii::$app` and controller properties."
+#, fuzzy
+#| msgid "When redesigning a controller flow, list all Yii 2.0 actions and create named routes for the flows you still need.  Then implement each flow as an invokable class or a controller-like service. Constructor injection replaces calls to `Yii::$app` and controller properties."
+msgid "When redesigning a controller flow, list all Yii2 actions and create named routes for the flows you still need.  Then implement each flow as an invokable class or a controller-like service. Constructor injection replaces calls to `Yii::$app` and controller properties."
 msgstr "Al rediseñar el flujo de un controlador, enumera todas las acciones de Yii 2.0 y crea rutas con nombre para los flujos que todavía necesites. Después, implementa cada flujo como una clase invocable o como un servicio similar a un controlador. La inyección por constructor sustituye a las llamadas a `Yii::$app` y a las propiedades del controlador."
 
 #. type: Title ##
@@ -837,7 +894,9 @@ msgstr "Solicitudes, respuestas, sesiones y cookies"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Yii 2.0 actions often read request data and write response data through application components:"
+#, fuzzy
+#| msgid "Yii 2.0 actions often read request data and write response data through application components:"
+msgid "Yii2 actions often read request data and write response data through application components:"
 msgstr "Las acciones de Yii 2.0 suelen leer los datos de la solicitud y escribir los de la respuesta a través de componentes de la aplicación:"
 
 #. type: Fenced code block (php)
@@ -926,7 +985,9 @@ msgstr "Vistas, layouts, assets y URL"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "In Yii 2.0, controller rendering finds files under `views/{controller}` and layouts under `views/layouts`:"
+#, fuzzy
+#| msgid "In Yii 2.0, controller rendering finds files under `views/{controller}` and layouts under `views/layouts`:"
+msgid "In Yii2, controller rendering finds files under `views/{controller}` and layouts under `views/layouts`:"
 msgstr "En Yii 2.0, el renderizado del controlador busca los archivos en `views/{controller}` y los layouts en `views/layouts`:"
 
 #. type: Fenced code block (php)
@@ -1084,7 +1145,9 @@ msgstr "Formularios y validación"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Yii 2.0 frequently combines form data, labels, validation, and sometimes persistence in a `yii\\base\\Model` or `yii\\db\\ActiveRecord` class:"
+#, fuzzy
+#| msgid "Yii 2.0 frequently combines form data, labels, validation, and sometimes persistence in a `yii\\base\\Model` or `yii\\db\\ActiveRecord` class:"
+msgid "Yii2 frequently combines form data, labels, validation, and sometimes persistence in a `yii\\base\\Model` or `yii\\db\\ActiveRecord` class:"
 msgstr "Yii 2.0 a menudo combina los datos del formulario, las etiquetas, la validación y, a veces, la persistencia en una clase `yii\\base\\Model` o `yii\\db\\ActiveRecord`:"
 
 #. type: Fenced code block (php)
@@ -1137,23 +1200,29 @@ msgstr "Active Record y persistencia"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "There are two common Yii3 choices for code that used Yii 2.0 Active Record classes."
+#, fuzzy
+#| msgid "There are two common Yii3 choices for code that used Yii 2.0 Active Record classes."
+msgid "There are two common Yii3 choices for code that used Yii2 Active Record classes."
 msgstr "Hay dos opciones habituales en Yii3 para el código que usaba clases Active Record de Yii 2.0."
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "The first path is architectural: move business logic to services and domain objects, then use repositories for persistence. This is recommended when the Yii 2.0 model contains validation, form scenarios, authorization checks, mailing, file uploads, and database access in the same class."
+#, fuzzy
+#| msgid "The first path is architectural: move business logic to services and domain objects, then use repositories for persistence. This is recommended when the Yii 2.0 model contains validation, form scenarios, authorization checks, mailing, file uploads, and database access in the same class."
+msgid "The first path is architectural: move business logic to services and domain objects, then use repositories for persistence. We recommend this approach when the Yii2 model combines validation, form scenarios, authorization checks, mailing, file uploads, and database access in the same class."
 msgstr "El primer camino es arquitectónico: traslada la lógica de negocio a servicios y objetos de dominio, y después usa repositorios para la persistencia. Es lo recomendable cuando el modelo de Yii 2.0 contiene en la misma clase validación, escenarios de formulario, comprobaciones de autorización, envío de correo, subida de archivos y acceso a la base de datos."
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "The second path is incremental: represent the database model with [yiisoft/active-record](https://github.com/yiisoft/active-record). This is closer to Yii 2.0 and can be significantly faster when your Active Record classes mostly describe tables and relations."
+#, fuzzy
+#| msgid "The second path is incremental: represent the database model with [yiisoft/active-record](https://github.com/yiisoft/active-record). This is closer to Yii 2.0 and can be significantly faster when your Active Record classes mostly describe tables and relations."
+msgid "The second path is incremental: represent the database model with [yiisoft/active-record](https://github.com/yiisoft/active-record). This is closer to Yii2 and can be significantly faster when your Active Record classes mostly describe tables and relations."
 msgstr "El segundo camino es incremental: representa el modelo de la base de datos con [yiisoft/active-record](https://github.com/yiisoft/active-record). Se parece más a Yii 2.0 y puede ser bastante más rápido cuando tus clases Active Record se limitan sobre todo a describir tablas y relaciones."
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Yii 2.0:"
-msgstr "Yii 2.0:"
+msgid "Yii2:"
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/guide/intro/upgrade-from-v2.md
@@ -1260,7 +1329,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Do not move Yii 2.0 `rules()` directly into the Active Record class. In Yii3, validation belongs to validator rules, form models, command objects, or services:"
+#, fuzzy
+#| msgid "Do not move Yii 2.0 `rules()` directly into the Active Record class. In Yii3, validation belongs to validator rules, form models, command objects, or services:"
+msgid "Do not move Yii2 `rules()` directly into the Active Record class. In Yii3, validation belongs to validator rules, form models, command objects, or services:"
 msgstr "No traslades `rules()` de Yii 2.0 directamente a la clase Active Record. En Yii3, la validación corresponde a las reglas del validador, los modelos de formulario, los objetos de comando o los servicios:"
 
 #. type: Fenced code block (php)
@@ -1354,12 +1425,16 @@ msgstr "el uso directo de `Yii::$app->db` debe convertirse en dependencias de ba
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Yii 2.0 migrations and Yii3 `yiisoft/db-migration` migrations are not compatible. Start a new migration history or create structure dumps for the current schema, then use Yii3 migrations for future schema changes."
+#, fuzzy
+#| msgid "Yii 2.0 migrations and Yii3 `yiisoft/db-migration` migrations are not compatible. Start a new migration history or create structure dumps for the current schema, then use Yii3 migrations for future schema changes."
+msgid "Yii2 migrations and Yii3 `yiisoft/db-migration` migrations are not compatible. Start a new migration history or create structure dumps for the current schema, then use Yii3 migrations for future schema changes."
 msgstr "Las migraciones de Yii 2.0 y las migraciones de `yiisoft/db-migration` de Yii3 no son compatibles. Empieza un nuevo historial de migraciones o crea volcados de la estructura del esquema actual y, después, usa las migraciones de Yii3 para los futuros cambios del esquema."
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Yii 2.0 `GridView` is commonly used with `ActiveDataProvider`:"
+#, fuzzy
+#| msgid "Yii 2.0 `GridView` is commonly used with `ActiveDataProvider`:"
+msgid "Yii2 `GridView` is commonly used with `ActiveDataProvider`:"
 msgstr "En Yii 2.0, `GridView` se usa habitualmente con `ActiveDataProvider`:"
 
 #. type: Fenced code block (php)
@@ -1484,7 +1559,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "A Yii 2.0 search model usually becomes a query service that:"
+#, fuzzy
+#| msgid "A Yii 2.0 search model usually becomes a query service that:"
+msgid "A Yii2 search model usually becomes a query service that:"
 msgstr "Un modelo de búsqueda de Yii 2.0 suele convertirse en un servicio de consulta que:"
 
 #. type: Bullet: '1. '
@@ -1520,7 +1597,9 @@ msgstr "Filtros, middleware y control de acceso"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Yii 2.0 controller filters and behaviors usually look like this:"
+#, fuzzy
+#| msgid "Yii 2.0 controller filters and behaviors usually look like this:"
+msgid "Yii2 controller filters and behaviors usually look like this:"
 msgstr "Los filtros y comportamientos (behaviors) de los controladores de Yii 2.0 suelen tener este aspecto:"
 
 #. type: Fenced code block (php)
@@ -1565,7 +1644,9 @@ msgstr "Comandos de consola"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Yii 2.0 console commands extend `yii\\console\\Controller`:"
+#, fuzzy
+#| msgid "Yii 2.0 console commands extend `yii\\console\\Controller`:"
+msgid "Yii2 console commands extend `yii\\console\\Controller`:"
 msgstr "Los comandos de consola de Yii 2.0 extienden `yii\\console\\Controller`:"
 
 #. type: Fenced code block (php)
@@ -1640,7 +1721,9 @@ msgstr "Traslada las dependencias de los comandos a la inyección por constructo
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Yii 2.0 REST controllers, serializers, and response formatters do not move directly to Yii3. Start from PSR-7 responses and explicit routing. Build one resource at a time:"
+#, fuzzy
+#| msgid "Yii 2.0 REST controllers, serializers, and response formatters do not move directly to Yii3. Start from PSR-7 responses and explicit routing. Build one resource at a time:"
+msgid "Yii2 REST controllers, serializers, and response formatters do not move directly to Yii3. Start from PSR-7 responses and explicit routing. Build one resource at a time:"
 msgstr "Los controladores REST, los serializadores y los formateadores de respuesta de Yii 2.0 no se trasladan directamente a Yii3. Parte de respuestas PSR-7 y de un enrutamiento explícito. Construye un recurso cada vez:"
 
 #. type: Bullet: '1. '
@@ -1675,7 +1758,9 @@ msgstr "Consulta [Respuesta](../runtime/response.md), [Autenticación](../securi
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "Do not postpone tests until the whole Yii3 application is done. For each new request flow, add:"
+#, fuzzy
+#| msgid "Do not postpone tests until the whole Yii3 application is done. For each new request flow, add:"
+msgid "Do not wait until you finish the entire Yii3 application to write tests. For each new request flow, add:"
 msgstr "No dejes las pruebas para cuando toda la aplicación Yii3 esté terminada. Para cada nuevo flujo de solicitud, añade:"
 
 #. type: Bullet: '- '
@@ -1710,13 +1795,16 @@ msgstr "Consulta [Pruebas](../testing/overview.md), [Pruebas unitarias](../testi
 
 #. type: Title ##
 #: ../src/guide/intro/upgrade-from-v2.md
-#, no-wrap
-msgid "Refactoring Yii 2.0 code before reusing it"
+#, fuzzy, no-wrap
+#| msgid "Refactoring Yii 2.0 code before reusing it"
+msgid "Refactoring Yii2 code before reusing it"
 msgstr "Refactorizar el código de Yii 2.0 antes de reutilizarlo"
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "These changes are useful even if the old application stays on Yii 2.0 for a while:"
+#, fuzzy
+#| msgid "These changes are useful even if the old application stays on Yii 2.0 for a while:"
+msgid "These changes are useful even if the old application stays on Yii2 for a while:"
 msgstr "Estos cambios son útiles aunque la aplicación antigua siga en Yii 2.0 durante un tiempo:"
 
 #. type: Bullet: '- '
@@ -1756,5 +1844,7 @@ msgstr "Añade pruebas para cada flujo antes de reconstruirlo en Yii3."
 
 #. type: Plain text
 #: ../src/guide/intro/upgrade-from-v2.md
-msgid "The less framework state your Yii 2.0 code assumes, the easier it is to understand what should be reused and what should be redesigned for Yii3."
+#, fuzzy
+#| msgid "The less framework state your Yii 2.0 code assumes, the easier it is to understand what should be reused and what should be redesigned for Yii3."
+msgid "The less framework state your Yii2 code assumes, the easier it is to decide what to reuse and what to redesign for Yii3."
 msgstr "Cuanto menos estado del framework presuponga tu código de Yii 2.0, más fácil será entender qué debe reutilizarse y qué debe rediseñarse para Yii3."

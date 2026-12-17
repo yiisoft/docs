@@ -11,19 +11,19 @@ yiiframework.com](https://www.yiiframework.com/status/3.0).
 
 ## Yii-specific packages (framework and extensions)
     
-- named `yiisoft/yii-something` or more specific: `yii-type-something` e.g.:
+- named `yiisoft/yii-something` or a more specific name such as
+  `yii-type-something`. Examples include
     - modules: `yii-module-users`, `yii-module-pages`
     - themes: `yii-theme-adminlte`, `yii-theme-hyde`
     - widgets: `yii-widget-datepicker`
-    - ...
-- titled as "Yii Framework ..."
+- have titles that start with "Yii Framework"
 - may have any dependencies and Yii-specific code
 
 ## General purpose packages (libraries)
   
 - you can use these independently of Yii Framework
 - named as `yiisoft/something` without yii-prefix
-- titled as "Yii ..."
+- have titles that start with "Yii"
 - must not have dependencies on any Yii-specific packages
 - should have as fewer dependencies as possible
 
@@ -34,8 +34,8 @@ packages:
 
 - Package may have `config` directory with Yii-specific defaults.
 - Package may have "config-plugin" in "extra" section of `composer.json`.
-- Package mustn't have dependencies in `require` section of `composer.json`
-  that are used in `config` only.
+- Do not list dependencies you use only in `config` in the `require` section
+  of `composer.json`.
 - You should namespace parameters with `vendor/package-name`:
 
 ```php
@@ -61,8 +61,8 @@ Each package version number doesn't depend on any other package version or
 framework name/version, only on its own public contract.  The framework as a
 whole has the "Yii3" name.
 
-It's alright to use packages with different major versions together, as long
-as they're compatible.
+You can use packages with different major versions together as long as
+they're compatible.
 
 ## PHP versions support
 

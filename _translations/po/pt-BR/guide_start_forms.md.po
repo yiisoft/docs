@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-30 09:05+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-06-30 09:05+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,7 +16,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/cookbook/deployment/docker-swarm-caddy.md ../src/cookbook/deployment/docker-swarm-traefik.md ../src/guide/start/forms.md ../src/guide/start/hello.md
+#: ../src/cookbook/deployment/docker-swarm-caddy.md
+#: ../src/cookbook/deployment/docker-swarm-traefik.md
+#: ../src/guide/start/forms.md ../src/guide/start/hello.md
 #, no-wrap
 msgid "Summary"
 msgstr "Resumo"
@@ -88,8 +90,8 @@ msgstr "Criando um formulário"
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "The data to be requested from the user will be represented by a `Form` class as shown below and saved in the file `/src/Web/Echo/Form.php`:"
-msgstr "Os dados que serão pedidos ao usuário ficam representados por uma classe `Form`, como mostrado abaixo, salva no arquivo `/src/Web/Echo/Form.php`:"
+msgid "Define a `Form` class to represent the data you request from the user.  Save the following class in `/src/Web/Echo/Form.php`."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/guide/start/forms.md
@@ -361,7 +363,9 @@ msgstr "Validando vários campos juntos"
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "Property attributes are enough when each field can be validated independently. When a rule depends on several fields, put a `Callback` rule on the form model class and attach an error to the field that should display it."
+#, fuzzy
+#| msgid "Property attributes are enough when each field can be validated independently. When a rule depends on several fields, put a `Callback` rule on the form model class and attach an error to the field that should display it."
+msgid "Property attributes suffice when you can validate each field independently. When a rule depends on several fields, put a `Callback` rule on the form model class and attach an error to the field that should display it."
 msgstr "Atributos nas propriedades bastam quando cada campo pode ser validado de forma independente. Quando uma regra depende de vários campos, coloque uma regra `Callback` na classe do form model e associe o erro ao campo que deve exibi-lo."
 
 #. type: Plain text
@@ -495,7 +499,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "The class-level `Callback` receives the whole object as `$value`, but using `$this` is usually clearer in a form model method. Returning an empty `Result` means the cross-field rule passed. The third argument of `addError()` is the value path; `['dateFrom']` makes the error appear on the `dateFrom` field when rendering the form."
+#, fuzzy
+#| msgid "The class-level `Callback` receives the whole object as `$value`, but using `$this` is usually clearer in a form model method. Returning an empty `Result` means the cross-field rule passed. The third argument of `addError()` is the value path; `['dateFrom']` makes the error appear on the `dateFrom` field when rendering the form."
+msgid "The class-level `Callback` receives the whole object as `$value`, but using `$this` is usually clearer in a form model method. Returning an empty `Result` means the cross-field rule passed. The third argument of `addError()` is the value path. The path `['dateFrom']` makes the error appear on the `dateFrom` field when rendering the form."
 msgstr "O `Callback` no nível da classe recebe o objeto inteiro como `$value`, mas usar `$this` costuma ser mais claro em um método do form model. Retornar um `Result` vazio significa que a regra entre campos passou. O terceiro argumento de `addError()` é o caminho do valor; `['dateFrom']` faz o erro aparecer no campo `dateFrom` quando o formulário é renderizado."
 
 #. type: Title ##
@@ -506,7 +512,9 @@ msgstr "Usando o formulário"
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "Now that you have a form, use it in your action from \"[Saying Hello](hello.md)\"."
+#, fuzzy
+#| msgid "Now that you have a form, use it in your action from \"[Saying Hello](hello.md)\"."
+msgid "Now that you have a form, use it in your action from [Saying Hello](hello.md)."
 msgstr "Agora que você tem um formulário, use-o na sua action do \"[Dizendo olá](hello.md)\"."
 
 #. type: Plain text
@@ -733,12 +741,16 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "The template renders the CSRF token value as a hidden input to ensure that the request originates from the form page and not from another website. It will be submitted along with POST form data. Omitting it would result in [HTTP response code 422](https://tools.ietf.org/html/rfc4918#section-11.2)."
+#, fuzzy
+#| msgid "The template renders the CSRF token value as a hidden input to ensure that the request originates from the form page and not from another website. It will be submitted along with POST form data. Omitting it would result in [HTTP response code 422](https://tools.ietf.org/html/rfc4918#section-11.2)."
+msgid "The template renders the CSRF token value as a hidden input to ensure that the request originates from the form page and not from another website. The browser submits it with the POST form data. Omitting it would result in [HTTP response code 422](https://tools.ietf.org/html/rfc4918#section-11.2)."
 msgstr "O template renderiza o valor do token CSRF como um input oculto para garantir que a requisição vem da página do formulário e não de outro site. Ele é enviado junto com os dados POST do formulário. Sem ele, o resultado seria o [código de resposta HTTP 422](https://tools.ietf.org/html/rfc4918#section-11.2)."
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "You use `Field::text()` to output \"message\" field, so it takes care about filling the value, escaping it, rendering field label and validation errors."
+#, fuzzy
+#| msgid "You use `Field::text()` to output \"message\" field, so it takes care about filling the value, escaping it, rendering field label and validation errors."
+msgid "You use `Field::text()` to render the \"message\" field. It fills in the value, escapes it, and renders the label and validation errors."
 msgstr "Você usa `Field::text()` para exibir o campo \"message\", então ele cuida de preencher o valor, escapá-lo e renderizar o label do campo e os erros de validação."
 
 #. type: Plain text
@@ -765,7 +777,9 @@ msgstr "http://localhost:8080/say\n"
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "You will see a page with a form input field and a label that indicates what data to enter.  Also, the form has a \"submit\" button labeled \"Say\". If you click the \"submit\" button without entering anything, you will see that the field is required. If you enter a single character, the form displays an error message next to the problematic input field."
+#, fuzzy
+#| msgid "You will see a page with a form input field and a label that indicates what data to enter.  Also, the form has a \"submit\" button labeled \"Say\". If you click the \"submit\" button without entering anything, you will see that the field is required. If you enter a single character, the form displays an error message next to the problematic input field."
+msgid "The form has an input field, a label that tells you what to enter, and a submit button labeled **Say**.  If you select **Say** with the field empty, the form tells you that the field is required.  If you enter a single character, the form displays an error message next to the field."
 msgstr "Você vai ver uma página com um campo de formulário e um label indicando qual dado informar.  O formulário também tem um botão \"submit\" com o texto \"Say\". Se você clicar no botão \"submit\" sem digitar nada, vai ver que o campo é obrigatório. Se digitar um único caractere, o formulário mostra uma mensagem de erro ao lado do campo com problema."
 
 #. type: Plain text
@@ -775,7 +789,9 @@ msgstr "![Formulário com erro de validação](/images/guide/start/form-error.pn
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "After you enter a valid message and click the \"submit\" button, the page echoes the data that you entered."
+#, fuzzy
+#| msgid "After you enter a valid message and click the \"submit\" button, the page echoes the data that you entered."
+msgid "After you enter a valid message and select **Say**, the page displays your message."
 msgstr "Depois de digitar uma mensagem válida e clicar no botão \"submit\", a página mostra de volta os dados que você digitou."
 
 #. type: Plain text
@@ -795,5 +811,7 @@ msgstr "Você também aprendeu a receber dados dos usuários e a exibi-los de vo
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "In the next section, you will learn how to work with databases, which are needed in nearly every application."
+#, fuzzy
+#| msgid "In the next section, you will learn how to work with databases, which are needed in nearly every application."
+msgid "In the next section, you will learn how to work with databases. Nearly every application needs one."
 msgstr "Na próxima seção, você vai aprender a trabalhar com bancos de dados, que são necessários em quase toda aplicação."

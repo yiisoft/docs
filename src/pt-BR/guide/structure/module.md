@@ -8,9 +8,10 @@ design, não uma classe base obrigatória. Um módulo pode ser:
 - um [pacote Composer](package.md) instalado em `vendor/`;
 - código que começa na aplicação e depois é extraído para um pacote.
 
-Use um módulo quando um grupo de actions, serviços de domínio, repositórios,
-handlers de eventos, views, assets, comandos e a configuração relacionada
-mudam juntos e têm um nome que faz sentido para o negócio.
+Use a module for code and configuration that change together and have a
+common name that makes sense to the business.  A module can group actions,
+domain services, repositories, event handlers, views, assets, commands, and
+their configuration.
 
 Por exemplo, um módulo de blog pode ficar na aplicação assim:
 
@@ -41,8 +42,8 @@ mas numa fronteira maior da estrutura da aplicação. Prefira
 `App\Repository\PostRepositoryInterface` global quando o repositório
 pertence apenas aos posts do blog.
 
-Trate as classes de um módulo como API pública apenas quando se espera que
-outro módulo as use. Boas classes de API pública normalmente são:
+Treat module classes as a public API only when you expect another module to
+use them. Good public API classes are usually:
 
 - comandos ou queries que expressam um caso de uso;
 - DTOs ou value objects trocados entre módulos;
@@ -59,10 +60,9 @@ evento.
 
 Coloque a interface onde o contrato pertence:
 
-- Se a interface descreve uma capacidade fornecida por um módulo, coloque-a
-  nesse módulo. Por exemplo, `App\Blog\Post\PostRepositoryInterface`
-  pertence ao módulo de blog porque descreve como os posts do blog são
-  lidos.
+- If the interface describes a capability provided by a module, place it in
+  that module. For example, `App\Blog\Post\PostRepositoryInterface` belongs
+  to the blog module because it describes how to read blog posts.
 - Se a interface descreve o que um módulo precisa do mundo externo,
   coloque-a no módulo consumidor. Por exemplo,
   `App\Order\Customer\CustomerVerifierInterface` pertence ao módulo de
@@ -231,7 +231,7 @@ pacotes. A diferença é onde a configuração fica:
 
 - a configuração de um módulo da aplicação fica na aplicação raiz, em
   `config/`;
-- a configuração de um módulo em pacote fica no pacote e é declarada em
+- the package stores its own module configuration and declares it in
   `extra.config-plugin`.
 
 Locais comuns para a configuração de módulos da aplicação são:
@@ -282,8 +282,7 @@ Escolha o menor acoplamento que atenda ao comportamento:
   aconteceu.
 - Use um serviço de aplicação ou uma classe de caso de uso quando a
   orquestração pertence a um lugar fora dos dois módulos.
-- Use um pacote quando o módulo precisa ser reutilizado por mais de uma
-  aplicação.
+- Use a package when several applications need to reuse the module.
 
 Evite chamadas a service locator e estado global dentro das classes do
 módulo. Deixe que actions, comandos e serviços recebam as suas dependências

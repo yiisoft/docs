@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-02 22:17+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-06-02 22:17+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -24,7 +24,7 @@ msgstr "单一应用程序模板"
 
 #. type: Plain text
 #: ../src/cookbook/deployment/autoscaling.md
-msgid "Autoscaling works when any application instance can handle any request and can be added or removed without special local state. In Yii applications this mostly means keeping runtime state outside the container or VM, making health checks cheap, and running migrations and workers separately from web replicas."
+msgid "For autoscaling to work, each instance must handle any request. You must also be able to add or remove instances without relying on local state. In Yii applications, keep runtime state outside the container or VM, keep health checks inexpensive, and run migrations and workers separately from web replicas."
 msgstr ""
 
 #. type: Title ##
@@ -35,7 +35,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/deployment/autoscaling.md
-msgid "Do not store user-visible state on the local filesystem of a web instance. Local files disappear when an instance is replaced and are not visible to other replicas."
+msgid "Do not store user-visible state on the local filesystem of a web instance. Other replicas cannot see those files, and replacing the instance removes them."
 msgstr ""
 
 #. type: Plain text
@@ -303,7 +303,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/cookbook/deployment/autoscaling.md
-msgid "a request can be served correctly after the previous request went to another replica;"
+msgid "each replica can handle a request correctly even if another replica handled the previous request;"
 msgstr ""
 
 #. type: Bullet: '- '
@@ -313,7 +313,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/cookbook/deployment/autoscaling.md
-msgid "uploaded files remain available after the handling instance is removed;"
+msgid "uploaded files remain available after you remove the instance that handled the upload;"
 msgstr ""
 
 #. type: Bullet: '- '
@@ -323,7 +323,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/cookbook/deployment/autoscaling.md
-msgid "migrations are run by exactly one deployment step;"
+msgid "exactly one deployment step runs migrations;"
 msgstr ""
 
 #. type: Bullet: '- '

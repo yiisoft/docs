@@ -1,10 +1,9 @@
 # Usar paquetes
 
-El código reutilizable se distribuye como [paquetes de
-Composer](https://getcomposer.org/doc/05-repositories.md#package). Un
-paquete puede ser una biblioteca de infraestructura, una integración con
-Yii, una funcionalidad reutilizable o un módulo que representa un contexto
-de la aplicación.
+Developers distribute reusable code as [Composer
+packages](https://getcomposer.org/doc/05-repositories.md#package).  A
+package can be an infrastructure library, a Yii integration, a reusable
+feature, or a module representing an application context.
 
 Esta página explica cómo usar paquetes en una aplicación. Para crear un
 paquete preparado para Yii, consulta [Diseñar paquetes para aplicaciones
@@ -30,8 +29,7 @@ Composer actualiza dos archivos:
 Incluye ambos archivos en el control de versiones para que los demás
 entornos instalen las mismas versiones de las dependencias.
 
-Los paquetes instalados se guardan en el directorio `vendor/` de la
-aplicación.
+Composer stores installed packages in the application's `vendor/` directory.
 
 > [!WARNING]
 > Nunca edites directamente los archivos de `vendor/`. En su lugar, cambia la configuración de la aplicación, extiende clases, decora servicios o

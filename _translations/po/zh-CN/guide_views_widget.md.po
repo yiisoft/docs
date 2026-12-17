@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 13:00+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 13:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,6 +18,10 @@ msgstr ""
 #. type: Title ##
 #: ../src/cookbook/making-http-requests.md
 #: ../src/cookbook/sentry-integration.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
 #: ../src/guide/views/view.md ../src/guide/views/widget.md
@@ -34,8 +38,8 @@ msgstr "基本概念"
 
 #. type: Plain text
 #: ../src/guide/views/view.md ../src/guide/views/widget.md
-msgid "These packages are included by default in the `yiisoft/app` application template."
-msgstr "这些包默认包含在 `yiisoft/app` 应用程序模板中。"
+msgid "The `yiisoft/app` application template includes these packages by default."
+msgstr ""
 
 #. type: Title #
 #: ../src/guide/views/widget.md
@@ -45,13 +49,15 @@ msgstr "小部件"
 
 #. type: Plain text
 #: ../src/guide/views/widget.md
-msgid "Widgets are reusable, self-contained components that encapsulate complex HTML generation logic.  They provide a clean way to create configurable UI elements that can be used across different views and applications. Yii3 provides a flexible widget system through the `yiisoft/widget` package."
+#, fuzzy
+#| msgid "Widgets are reusable, self-contained components that encapsulate complex HTML generation logic.  They provide a clean way to create configurable UI elements that can be used across different views and applications. Yii3 provides a flexible widget system through the `yiisoft/widget` package."
+msgid "Widgets are reusable, self-contained components that encapsulate complex HTML generation logic.  They let you create configurable UI elements that you can reuse across views and applications. Yii3 provides a flexible widget system through the `yiisoft/widget` package."
 msgstr "小部件是可重用的独立组件，封装了复杂的 HTML 生成逻辑。它们提供了一种简洁的方式来创建可配置的 UI 元素，可在不同的视图和应用程序中使用。Yii3 通过 `yiisoft/widget` 包提供了灵活的小部件系统。"
 
 #. type: Plain text
 #: ../src/guide/views/widget.md
-msgid "The widget functionality is provided by the `yiisoft/widget` package:"
-msgstr "小部件功能由 `yiisoft/widget` 包提供："
+msgid "The `yiisoft/widget` package provides widget functionality."
+msgstr ""
 
 #. type: Fenced code block (bash)
 #: ../src/guide/views/widget.md
@@ -100,7 +106,9 @@ msgstr "小部件配置"
 
 #. type: Plain text
 #: ../src/guide/views/widget.md
-msgid "Widgets can be configured with properties and methods, making them highly customizable and reusable across different contexts."
+#, fuzzy
+#| msgid "Widgets can be configured with properties and methods, making them highly customizable and reusable across different contexts."
+msgid "You can configure widgets through properties and methods to customize them and reuse them in different contexts."
 msgstr "小部件可以通过属性和方法进行配置，使其在不同上下文中具有高度可定制性和可重用性。"
 
 #. type: Title ##

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-09-25 14:35+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-09-25 14:35+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -29,11 +29,14 @@ msgstr "010 — Estilo de código"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Code formatting used in Yii 3 packages is based on [PER Coding Style 3.0](https://www.php-fig.org/per/coding-style/)  with extra rules added on top of it."
+#, fuzzy
+#| msgid "Code formatting used in Yii 3 packages is based on [PER Coding Style 3.0](https://www.php-fig.org/per/coding-style/)  with extra rules added on top of it."
+msgid "Yii3 packages follow [PER Coding Style 3.0](https://www.php-fig.org/per/coding-style/)  with the additional rules in this document."
 msgstr "A formatação de código usada nos pacotes do Yii 3 é baseada no [PER Coding Style 3.0](https://www.php-fig.org/per/coding-style/)  com regras extras adicionadas por cima."
 
 #. type: Title ###
-#: ../src/internals/010-code-style.md ../src/internals/017-tags.md ../src/internals/018-widgets.md
+#: ../src/internals/010-code-style.md ../src/internals/017-tags.md
+#: ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Names"
 msgstr "Nomes"
@@ -45,7 +48,9 @@ msgstr "Use apenas inglês."
 
 #. type: Bullet: '- '
 #: ../src/internals/010-code-style.md
-msgid "Use camelCase notation, including abbreviations (e.g., `enableIdn`)."
+#, fuzzy
+#| msgid "Use camelCase notation, including abbreviations (e.g., `enableIdn`)."
+msgid "Use camelCase notation, including abbreviations (for example, `enableIdn`)."
 msgstr "Use a notação camelCase, inclusive em abreviações (por exemplo, `enableIdn`)."
 
 #. type: Bullet: '- '
@@ -97,7 +102,9 @@ msgstr "Comentários"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Inline comments are to be avoided unless code couldn't be understood without them.  A good example is a workaround for a bug in a certain PHP version."
+#, fuzzy
+#| msgid "Inline comments are to be avoided unless code couldn't be understood without them.  A good example is a workaround for a bug in a certain PHP version."
+msgid "Avoid inline comments unless readers can't understand the code without them.  A good example is a workaround for a bug in a certain PHP version."
 msgstr "Evite comentários inline, a menos que o código não possa ser entendido sem eles.  Um bom exemplo é um contorno para um bug em determinada versão do PHP."
 
 #. type: Plain text
@@ -159,8 +166,8 @@ msgstr "Sem alinhamento"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Property, variable and constant value assignments shouldn't be aligned.  The same applies to phpdoc tags. The reason is that aligned statements often cause larger diff and even conflicts."
-msgstr "Atribuições de valores a propriedades, variáveis e constantes não devem ser alinhadas.  O mesmo vale para as tags phpdoc. O motivo é que instruções alinhadas costumam gerar diffs maiores e até conflitos."
+msgid "You shouldn't align assignments to properties, variables, or constants. The same applies to PHPDoc tags.  Alignment often makes diffs larger and can cause merge conflicts."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/internals/010-code-style.md
@@ -212,7 +219,9 @@ msgstr "Chamadas encadeadas"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Chained calls should be formatted for better readability.  If it's a long chain that doesn't fit the line length of 120 characters, then each call should on a new line:"
+#, fuzzy
+#| msgid "Chained calls should be formatted for better readability.  If it's a long chain that doesn't fit the line length of 120 characters, then each call should on a new line:"
+msgid "Format chained calls for readability. If a chain exceeds the 120-character line limit, put each call on a new line."
 msgstr "Chamadas encadeadas devem ser formatadas para melhor legibilidade.  Se for uma cadeia longa que não cabe no limite de 120 caracteres por linha, cada chamada deve ficar em uma nova linha:"
 
 #. type: Fenced code block (php)
@@ -235,7 +244,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "If it's a short chain, it's alright for it to be on a single line:"
+#, fuzzy
+#| msgid "If it's a short chain, it's alright for it to be on a single line:"
+msgid "You can write a short chain on a single line."
 msgstr "Se for uma cadeia curta, não há problema em deixá-la em uma única linha:"
 
 #. type: Fenced code block (php)
@@ -279,7 +290,9 @@ msgstr "Private por padrão"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Constants, properties and methods should be private by default."
+#, fuzzy
+#| msgid "Constants, properties and methods should be private by default."
+msgid "Constants, properties, and methods should be private by default."
 msgstr "Constantes, propriedades e métodos devem ser private por padrão."
 
 #. type: Title ###
@@ -315,14 +328,17 @@ msgid "Properties"
 msgstr "Propriedades"
 
 #. type: Title ##
-#: ../src/internals/010-code-style.md ../src/internals/017-tags.md ../src/internals/018-widgets.md
+#: ../src/internals/010-code-style.md ../src/internals/017-tags.md
+#: ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Methods"
 msgstr "Métodos"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Within each category, items should be sorted by visibility:"
+#, fuzzy
+#| msgid "Within each category, items should be sorted by visibility:"
+msgid "Within each category, sort items by visibility."
 msgstr "Dentro de cada categoria, os itens devem ser ordenados por visibilidade:"
 
 #. type: Bullet: '- '
@@ -348,8 +364,8 @@ msgstr "Classes abstratas"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Abstract classes *shouldn't* be prefixed or postfixed with `Abstract`."
-msgstr "Classes abstratas *não devem* ter o prefixo ou sufixo `Abstract`."
+msgid "You *shouldn't* use `Abstract` as a prefix or suffix for abstract class names."
+msgstr ""
 
 #. type: Title ####
 #: ../src/internals/010-code-style.md
@@ -398,8 +414,8 @@ msgstr "Métodos de verificação booleana"
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Methods that are there to check if something is true should be named like the following:"
-msgstr "Métodos que servem para verificar se algo é verdadeiro devem ser nomeados assim:"
+msgid "Use the following naming patterns for methods that check whether a condition holds."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/internals/010-code-style.md
@@ -421,8 +437,8 @@ msgstr "Flags em métodos "
 
 #. type: Plain text
 #: ../src/internals/010-code-style.md
-msgid "Boolean flags in methods are better to be avoided. It's a sign the method may be doing too much, and there should be two methods instead of one."
-msgstr "É melhor evitar flags booleanas em métodos. Elas são um sinal de que o método pode estar fazendo coisas demais e de que deveria haver dois métodos em vez de um."
+msgid "Avoid boolean flags in methods. A flag can indicate that a method does too much.  If so, you should split it into two methods."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/internals/010-code-style.md

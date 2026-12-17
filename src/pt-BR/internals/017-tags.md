@@ -1,8 +1,7 @@
 # 017 - Tags
 
-Diferente das classes comuns, as tags são usadas em templates de view, então
-a sintaxe é importante.  Ela deve ser fácil de escrever, fácil de ler e não
-muito verbosa, porque construções parecidas são usadas repetidas vezes.
+Template authors use tags repeatedly in views. Keep tag syntax concise and
+easy to read and write.
 
 ## Nomes de classes
 
@@ -12,10 +11,10 @@ muito verbosa, porque construções parecidas são usadas repetidas vezes.
 
 ## Herança
 
-A herança é permitida com algumas restrições:
+You can use inheritance with the following restrictions.
 
 - Se uma classe não é abstrata, ela deve ser final.
-- A hierarquia deve ser mantida o mais linear possível.
+- Keep the hierarchy as linear as possible.
 
 ## Imutabilidade
 
@@ -39,5 +38,5 @@ As tags devem:
 
 ### Flags booleanas
 
-O método que corresponde a um atributo booleano deve ter o nome do atributo
-e aceitar um argumento booleano como flag.
+Name the method after the boolean attribute and give it a boolean flag
+argument.

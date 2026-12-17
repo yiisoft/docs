@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-09-25 14:35+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-09-25 14:35+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -23,7 +23,9 @@ msgstr "Fazendo deploy de aplicações Yii com o Angie Docker Proxy"
 
 #. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-msgid "[Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) is a small reverse proxy for Docker Compose projects. It runs in a separate container alongside the applications, reads the Docker API through the Docker socket, discovers containers using the `VIRTUAL_HOST` and `VIRTUAL_PORT` environment variables, generates the Angie configuration, and automatically obtains TLS certificates using ACME."
+#, fuzzy
+#| msgid "[Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) is a small reverse proxy for Docker Compose projects. It runs in a separate container alongside the applications, reads the Docker API through the Docker socket, discovers containers using the `VIRTUAL_HOST` and `VIRTUAL_PORT` environment variables, generates the Angie configuration, and automatically obtains TLS certificates using ACME."
+msgid "[Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) is a small reverse proxy for Docker Compose projects.  It runs in a separate container alongside your applications and reads the Docker API through the Docker socket.  It discovers containers using the `VIRTUAL_HOST` and `VIRTUAL_PORT` environment variables.  It generates the Angie configuration and automatically obtains TLS certificates using ACME."
 msgstr "O [Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) é um pequeno proxy reverso para projetos Docker Compose. Ele roda em um container separado, ao lado das aplicações, lê a API do Docker pelo socket do Docker, descobre containers pelas variáveis de ambiente `VIRTUAL_HOST` e `VIRTUAL_PORT`, gera a configuração do Angie e obtém certificados TLS automaticamente via ACME."
 
 #. type: Plain text
@@ -68,7 +70,10 @@ msgstr ""
 "    end\n"
 
 #. type: Title ##
-#: ../src/cookbook/deployment/angie-docker-proxy.md ../src/cookbook/deployment/docker-swarm-caddy.md ../src/cookbook/deployment/docker-swarm-traefik.md ../src/cookbook/preface.md
+#: ../src/cookbook/deployment/angie-docker-proxy.md
+#: ../src/cookbook/deployment/docker-swarm-caddy.md
+#: ../src/cookbook/deployment/docker-swarm-traefik.md
+#: ../src/cookbook/preface.md
 #, no-wrap
 msgid "Prerequisites"
 msgstr "Pré-requisitos"
@@ -104,7 +109,8 @@ msgid "Basic knowledge of Docker and command-line tools."
 msgstr "Conhecimento básico de Docker e de ferramentas de linha de comando."
 
 #. type: Title ##
-#: ../src/cookbook/deployment/angie-docker-proxy.md ../src/guide/intro/upgrade-from-v1.md ../src/guide/intro/upgrade-from-v2.md
+#: ../src/cookbook/deployment/angie-docker-proxy.md
+#: ../src/guide/intro/upgrade-from-v1.md ../src/guide/intro/upgrade-from-v2.md
 #, no-wrap
 msgid "Project structure"
 msgstr "Estrutura do projeto"
@@ -303,7 +309,9 @@ msgstr "O Angie Docker Proxy monitora a API do Docker e descobre os containers c
 
 #. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-msgid "When containers are added, removed, or updated, the proxy regenerates its configuration and performs a graceful reload.  Existing connections continue to be handled while the updated configuration is applied."
+#, fuzzy
+#| msgid "When containers are added, removed, or updated, the proxy regenerates its configuration and performs a graceful reload.  Existing connections continue to be handled while the updated configuration is applied."
+msgid "The proxy detects when you add, remove, or update a container. It regenerates its configuration and performs a graceful reload, so it continues to handle existing connections while it applies the changes."
 msgstr "Quando containers são adicionados, removidos ou atualizados, o proxy gera a configuração de novo e faz um reload gracioso.  As conexões existentes continuam sendo atendidas enquanto a configuração atualizada é aplicada."
 
 #. type: Plain text
@@ -458,7 +466,9 @@ msgstr "Limitações"
 
 #. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-msgid "This setup is intended for Docker Compose. Kubernetes doesn't expose workloads through the Docker API and requires an Ingress or Gateway API controller. Docker Swarm also uses the Docker API, but Swarm deployment isn't covered in this guide."
+#, fuzzy
+#| msgid "This setup is intended for Docker Compose. Kubernetes doesn't expose workloads through the Docker API and requires an Ingress or Gateway API controller. Docker Swarm also uses the Docker API, but Swarm deployment isn't covered in this guide."
+msgid "This setup targets Docker Compose. Kubernetes doesn't expose workloads through the Docker API and requires an Ingress or Gateway API controller. Docker Swarm also uses the Docker API, but Swarm deployment isn't covered in this guide."
 msgstr "Esta configuração é feita para o Docker Compose. O Kubernetes não expõe workloads pela API do Docker e exige um controller de Ingress ou de Gateway API. O Docker Swarm também usa a API do Docker, mas o deploy no Swarm não é coberto neste guia."
 
 #. type: Title ##

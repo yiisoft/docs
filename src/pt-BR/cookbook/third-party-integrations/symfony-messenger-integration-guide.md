@@ -13,7 +13,7 @@ composer require symfony/messenger
 
 ## Como usar com o Yii
 
-### 1. Crie uma Message e um Handler.
+### 1. Create a Message and Handler
 
 ```php
 namespace App\Messages;
@@ -44,10 +44,10 @@ final readonly class MyMessageHandler
 }
 ```
 
-### 2. Implemente a ServiceProviderInterface.
+### 2. Implement the ServiceProviderInterface
 
-Essa instância da ServiceProviderInterface é usada para configurar alguns
-comandos do Symfony Messenger.
+Use this instance of `ServiceProviderInterface` to configure certain Symfony
+Messenger commands.
 
 ```php
 namespace App\Services;
@@ -90,7 +90,7 @@ final readonly class ServiceProvider implements ServiceProviderInterface
 }
 ```
 
-### 3. Configure o Symfony Messenger.
+### 3. Configure the Symfony Messenger
 
 O exemplo usa o pacote
 [symfony/doctrine-messenger](https://packagist.org/packages/symfony/doctrine-messenger)
@@ -304,7 +304,7 @@ return [
 ];
 ```
 
-### 4. Integre os comandos do Symfony Messenger ao console do Yii.
+### 4. Integrate the Symfony Messenger commands into the Yii console
 
 Adicione os comandos em `config/console/commands.php`:
 ```php
@@ -330,7 +330,7 @@ return [
 ];
 ```
 
-### 5. Despache uma mensagem.
+### 5. Dispatch a message
 
 Exemplo:
 
@@ -353,7 +353,7 @@ final readonly class MyController
 }
 ```
 
-### 6. Consuma as mensagens.
+### 6. Consume messages
 
 Exemplo:
 ```bash

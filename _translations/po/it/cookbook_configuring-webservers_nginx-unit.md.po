@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-15 10:10+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-09-05 14:50+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -32,7 +32,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/configuring-webservers/nginx-unit.md
-msgid "Run Yii-based apps using [NGINX Unit](https://unit.nginx.org/) with a PHP language module.  The same configuration format is used by [FreeUnit](https://github.com/freeunitorg/freeunit), a community LTS fork of Unit.  With FreeUnit Docker images, such as `ghcr.io/freeunitorg/freeunit:latest-php8.5`, put the configuration in `/var/lib/unit/config.json`."
+msgid "Run Yii-based apps using [NGINX Unit](https://unit.nginx.org/) with a PHP language module.  [FreeUnit](https://github.com/freeunitorg/freeunit), a community LTS fork of Unit, uses the same configuration format.  With FreeUnit Docker images, such as `ghcr.io/freeunitorg/freeunit:latest-php8.5`, put the configuration in `/var/lib/unit/config.json`."
 msgstr ""
 
 #. type: Plain text

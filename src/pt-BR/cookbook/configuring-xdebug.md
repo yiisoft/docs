@@ -63,8 +63,7 @@ services:
       - "host.docker.internal:host-gateway"
 ```
 
-Reconstrua a imagem de desenvolvimento se o Xdebug foi adicionado depois que
-a imagem já tinha sido construída:
+If you added Xdebug after building the development image, rebuild the image.
 
 ```shell
 make build
@@ -87,10 +86,10 @@ Quando o PHP roda no Docker, configure um servidor em **Settings** > **PHP** > *
 - Mapeamento de caminhos: mapeie a raiz do projeto no host para `/app` no
   container.
 
-Use a raiz do projeto no mapeamento. Mapear só `public/` deixa sem
-mapeamento os arquivos em `src/`, `config/` e `vendor/`. O caminho no
-container precisa ser igual ao caminho usado pelo PHP. No template padrão, o
-projeto é montado em `/app`.
+Use the project root for the mapping. Mapping only `public/` leaves files
+under `src/`, `config/`, and `vendor/` unmapped. The path in the container
+must match the path PHP uses. The default template mounts the project into
+`/app`.
 
 Com PHP local, o PhpStorm normalmente usa os mesmos caminhos do sistema de
 arquivos que o PHP, então mapeamentos de caminhos costumam ser

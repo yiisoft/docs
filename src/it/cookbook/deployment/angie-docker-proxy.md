@@ -1,11 +1,11 @@
 # Deploying Yii applications with Angie Docker Proxy
 
 [Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) is a
-small reverse proxy for Docker Compose projects. It runs in a separate
-container alongside the applications, reads the Docker API through the
-Docker socket, discovers containers using the `VIRTUAL_HOST` and
-`VIRTUAL_PORT` environment variables, generates the Angie configuration, and
-automatically obtains TLS certificates using ACME.
+small reverse proxy for Docker Compose projects.  It runs in a separate
+container alongside your applications and reads the Docker API through the
+Docker socket.  It discovers containers using the `VIRTUAL_HOST` and
+`VIRTUAL_PORT` environment variables.  It generates the Angie configuration
+and automatically obtains TLS certificates using ACME.
 
 This approach is useful when you need to run several web applications on one
 server and enable HTTPS for them without manually editing the reverse proxy
@@ -138,9 +138,9 @@ configured with `VIRTUAL_HOST` and `VIRTUAL_PORT`.  It generates the Angie
 configuration, obtains TLS certificates using ACME, and forwards incoming
 requests to the corresponding containers through the shared Docker network.
 
-When containers are added, removed, or updated, the proxy regenerates its
-configuration and performs a graceful reload.  Existing connections continue
-to be handled while the updated configuration is applied.
+The proxy detects when you add, remove, or update a container. It
+regenerates its configuration and performs a graceful reload, so it
+continues to handle existing connections while it applies the changes.
 
 For configuration options and implementation details, see the [Angie Docker
 Proxy documentation](https://hub.docker.com/r/angiesoftware/proxy).
@@ -219,8 +219,8 @@ docker compose down -v
 
 ## Limitations
 
-This setup is intended for Docker Compose. Kubernetes doesn't expose
-workloads through the Docker API and requires an Ingress or Gateway API
+This setup targets Docker Compose. Kubernetes doesn't expose workloads
+through the Docker API and requires an Ingress or Gateway API
 controller. Docker Swarm also uses the Docker API, but Swarm deployment
 isn't covered in this guide.
 

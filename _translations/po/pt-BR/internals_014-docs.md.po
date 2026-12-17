@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-05 22:22+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-05 22:22+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -223,7 +223,9 @@ msgstr "PHPDoc"
 
 #. type: Plain text
 #: ../src/internals/014-docs.md
-msgid "PHPDoc mustn't be added if it doesn't add anything to what it describes. The following is a bad example:"
+#, fuzzy
+#| msgid "PHPDoc mustn't be added if it doesn't add anything to what it describes. The following is a bad example:"
+msgid "Do not add PHPDoc that merely repeats what it describes. Here is a bad example."
 msgstr "Não se deve adicionar PHPDoc se ele não acrescentar nada ao que descreve. Este é um mau exemplo:"
 
 #. type: Fenced code block (php)
@@ -419,7 +421,9 @@ msgstr "Checklist do readme"
 
 #. type: Plain text
 #: ../src/internals/014-docs.md
-msgid "Each package readme should be placed into `README.md` and contain the following:"
+#, fuzzy
+#| msgid "Each package readme should be placed into `README.md` and contain the following:"
+msgid "Put the readme for each package in `README.md` and include the following items."
 msgstr "O readme de cada pacote deve ficar em `README.md` e conter o seguinte:"
 
 #. type: Bullet: '- '
@@ -454,7 +458,9 @@ msgstr "[ ] Instalação. Normalmente `composer require`."
 
 #. type: Bullet: '- '
 #: ../src/internals/014-docs.md
-msgid "[ ] Getting started. One or two common usage examples are demonstrated."
+#, fuzzy
+#| msgid "[ ] Getting started. One or two common usage examples are demonstrated."
+msgid "[ ] Getting started. Show one or two common usage examples."
 msgstr "[ ] Primeiros passos. Um ou dois exemplos de uso comuns."
 
 #. type: Bullet: '- '

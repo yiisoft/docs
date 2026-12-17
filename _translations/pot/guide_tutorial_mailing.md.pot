@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-09-04 11:19+0500\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,13 +17,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Mailing"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "Yii simplifies the composition and sending of email messages using the "
 "[yiisoft/mailer](https://github.com/yiisoft/mailer) package. This package "
@@ -34,20 +34,21 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
-"To send actual emails, you can use the [Symfony Mailer](https://github.com/"
-"yiisoft/mailer-symfony) implementation, which is used in the examples below."
+"To send emails, you can use the [Symfony Mailer](https://github.com/yiisoft/"
+"mailer-symfony) implementation.  The following examples use this "
+"implementation."
 msgstr ""
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Configuring the Mailer"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "The mailer service allows you to create a message instance, populate it with "
 "data, and send it. Typically, you get an instance from the DI container as "
@@ -55,12 +56,12 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "You can also create an instance manually as follows:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "\n"
@@ -76,40 +77,40 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "The `Yiisoft\\Mailer\\MailerInterface` provides two main methods:"
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`send()` - Sends the given email message."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`sendMultiple()` - Sends many messages at once."
 msgstr ""
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Creating a Message"
 msgstr ""
 
 #. type: Title ###
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Simple Text Message"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "To create a simple message with a text body, use `Yiisoft\\Mailer\\Message`:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "$message = new \\Yiisoft\\Mailer\\Message(\n"
@@ -121,13 +122,13 @@ msgid ""
 msgstr ""
 
 #. type: Title ###
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Simple HTML Message"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "$message = new \\Yiisoft\\Mailer\\Message(\n"
@@ -139,20 +140,20 @@ msgid ""
 msgstr ""
 
 #. type: Title ###
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "HTML Message from template"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "For this example, we will use package rendering package [view](https://"
 "github.com/yiisoft/view)."
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "/**\n"
@@ -173,18 +174,18 @@ msgid ""
 msgstr ""
 
 #. type: Title ###
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Using Layouts"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "You can also pass parameters to layouts from your template message:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "/**\n"
@@ -210,13 +211,13 @@ msgid ""
 msgstr ""
 
 #. type: Title ###
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Layout Example"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "You can wrap the view rendering result in a layout, similar to how layouts "
 "work in web applications. This is useful for setting up shared content like "
@@ -224,7 +225,7 @@ msgid ""
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "<?php\n"
@@ -249,246 +250,246 @@ msgid ""
 msgstr ""
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Adding More Data"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "The `Yiisoft\\Mailer\\MessageInterface` provides several methods to "
 "customize your message:"
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withCharset()` - Returns a new instance with the specified charset."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`withFrom()` - Returns a new instance with the specified sender email "
 "address."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
-"`withTo()` - Returns a new instance with the specified recipient(s) email "
+"`withTo()` - Returns a new instance with the specified email addresses for "
+"one or more recipients."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/guide/tutorial/mailing.md
+msgid ""
+"`withReplyTo()` - Returns a new instance with the specified `Reply-To` "
 "address."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
-msgid ""
-"`withReplyTo()` - Returns a new instance with the specified reply-to address."
-msgstr ""
-
-#. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`withCc()` - Returns a new instance with the specified Cc (extra copy "
 "receiver) addresses."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`withBcc()` - Returns a new instance with the specified Bcc (hidden copy "
 "receiver) addresses."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`withSubject()` - Returns a new instance with the specified message subject."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
-msgid ""
-"`withDate()` - Returns a new instance with the specified date when the "
-"message was sent."
+#: ../src/guide/tutorial/mailing.md
+msgid "`withDate()` - Returns a new instance with the specified send date."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`withPriority()` - Returns a new instance with the specified priority of "
 "this message."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`withReturnPath()` - Returns a new instance with the specified return-path "
 "(the bounce address) of this message."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`withSender()` - Returns a new instance with the specified actual sender "
 "email address."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`withHtmlBody()` - Returns a new instance with the specified message HTML "
 "content."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`withTextBody()` - Returns a new instance with the specified message plain "
 "text content."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`withAddedHeader()` - Returns a new instance with the specified added custom "
 "header value."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`withHeader()` - Returns a new instance with the specified custom header "
 "value."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`withHeaders()` - Returns a new instance with the specified custom header "
 "values."
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "These methods are immutable, meaning they return a new instance of the "
 "message with the updated data."
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "Note `with` prefix. It indicates that the method is immutable and returns a "
 "new instance of the class with the changed data."
 msgstr ""
 
 #. type: Title ###
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Getters"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "The following getters are available to retrieve message data:"
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getCharset()` - Returns the charset of this message."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getFrom()` - Returns the message sender email address."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
-msgid "`getTo()` - Returns the message recipient(s) email address."
+#: ../src/guide/tutorial/mailing.md
+msgid ""
+"`getTo()` - Returns the email addresses of the recipients of this message."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
-msgid "`getReplyTo()` - Returns the reply-to address of this message."
+#: ../src/guide/tutorial/mailing.md
+msgid "`getReplyTo()` - Returns the `Reply-To` address of this message."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`getCc()` - Returns the Cc (extra copy receiver) addresses of this message."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`getBcc()` - Returns the Bcc (hidden copy receiver) addresses of this "
 "message."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getSubject()` - Returns the message subject."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
-"`getDate()` - Returns the date when the message was sent, or null if it "
-"wasn't set."
+"`getDate()` - Returns the send date of the message, or `null` if you haven't "
+"set it."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getPriority()` - Returns the priority of this message."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`getReturnPath()` - Returns the return-path (the bounce address) of this "
 "message."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getSender()` - Returns the message actual sender email address."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getHtmlBody()` - Returns the message HTML body."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getTextBody()` - Returns the message text body."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getHeader()` - Returns all values for the specified header."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`__toString()` - Returns string representation of this message."
 msgstr ""
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Attaching Files"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "You can attach files to your message using the `withAttached()` method:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "use Yiisoft\\Mailer\\File;\n"
@@ -505,20 +506,20 @@ msgid ""
 msgstr ""
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Embedding Images"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "You can embed images into the message content using the `withEmbedded()` "
 "method. This is particularly useful when composing messages with views:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "$logo = 'path/to/logo';\n"
@@ -539,31 +540,32 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
-"In your view or layout template, you can reference the embedded image using "
-"its CID:"
+"In your view or layout template, reference the embedded image by its CID.  "
+"For a logo that identifies the sender, use the sender's name as the "
+"alternative text."
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
-msgid "<img src=\"<?= $logoCid; ?>\">\n"
+msgid "<img alt=\"Example Company\" src=\"<?= $logoCid; ?>\">\n"
 msgstr ""
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Sending a Message"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "To send an email message:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "/**\n"
@@ -586,18 +588,18 @@ msgid ""
 msgstr ""
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Sending Multiple Messages"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "You can send multiple messages at once:"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "$messages = [];\n"
@@ -612,20 +614,20 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "The `sendMultiple()` method returns a `Yiisoft\\Mailer\\SendResults` object "
 "containing arrays of successfully sent and failed messages."
 msgstr ""
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Implementing your own mail driver"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "To create a custom mail solution, implement the "
 "`Yiisoft\\Mailer\\MailerInterface` and `Yiisoft\\Mailer\\MessageInterface` "
@@ -633,13 +635,13 @@ msgid ""
 msgstr ""
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "For Development"
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "For local or test development, you can use simplified implementations of the "
 "mailer that does not send emails.  The package provides these "
@@ -647,35 +649,35 @@ msgid ""
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`Yiisoft\\Mailer\\StubMailer` - A simple mailer that stores messages in a "
 "local array."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`Yiisoft\\Mailer\\FileMailer` - A mock mailer that saves email messages as "
 "files instead of sending them."
 msgstr ""
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "`Yiisoft\\Mailer\\NullMailer` - A mailer that discards messages without "
 "sending or storing them."
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid ""
 "To use one of these mailers, configure it in your development environment "
 "file Example: `environments/local/di.php`"
 msgstr ""
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "return [\n"

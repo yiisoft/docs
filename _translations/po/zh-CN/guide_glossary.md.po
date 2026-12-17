@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-30 06:43+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-08 08:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -30,7 +30,7 @@ msgstr "动作"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Action is a callable, class, or class method that handles a matched route and returns a response.  Read more in [\"Actions\"](structure/action.md)."
+msgid "Action is a callable, class, or class method that handles a matched route and returns a response.  Read more in [Actions](structure/action.md)."
 msgstr ""
 
 #. type: Title ##
@@ -41,7 +41,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Alias is a string used by Yii to refer to the class or directory such as `@app/vendor`.  Read more in [\"Aliases\"](concept/aliases.md)."
+#, fuzzy
+#| msgid "Alias is a string used by Yii to refer to the class or directory such as `@app/vendor`.  Read more in [\"Aliases\"](concept/aliases.md)."
+msgid "Alias is a string used by Yii to refer to the class or directory such as `@app/vendor`.  Read more in [Aliases](concept/aliases.md)."
 msgstr "别名是 Yii 用于引用类或目录的字符串，例如 `@app/vendor`。详见[“别名”](concept/aliases.md)。"
 
 #. type: Title ##
@@ -53,7 +55,7 @@ msgstr "应用"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Application is an object that starts up, handles a request through configured middleware, and shuts down.  Read more in [\"Application\"](structure/application.md)."
+msgid "Application is an object that starts up, handles a request through configured middleware, and shuts down.  Read more in [Application](structure/application.md)."
 msgstr ""
 
 #. type: Title ##
@@ -64,7 +66,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Asset refers to a resource file. Typically, it contains JavaScript or CSS code but can be any static content accessed via HTTP.  Read more in [\"Assets\"](views/asset.md)."
+#, fuzzy
+#| msgid "Asset refers to a resource file. Typically, it contains JavaScript or CSS code but can be any static content accessed via HTTP.  Read more in [\"Assets\"](views/asset.md)."
+msgid "Asset refers to a resource file. Typically, it contains JavaScript or CSS code but can be any static content accessed via HTTP.  Read more in [Assets](views/asset.md)."
 msgstr "资源是指资源文件。通常包含 JavaScript 或 CSS 代码，但也可以是任何通过 HTTP 访问的静态内容。详见[“资源”](views/asset.md)。"
 
 #. type: Title ##
@@ -76,7 +80,7 @@ msgstr "资源包"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Asset bundle is a PHP class that declares a group of CSS, JavaScript, image, or font files that should be published and registered together.  Read more in [\"Asset Bundles\"](views/asset.md#asset-bundles)."
+msgid "An asset bundle is a PHP class that declares a group of CSS, JavaScript, image, or font files that you should publish and register together.  Read more in [Asset Bundles](views/asset.md#asset-bundles)."
 msgstr ""
 
 #. type: Title ##
@@ -88,7 +92,7 @@ msgstr "认证"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Authentication is the process of determining the identity of the current user.  Read more in [\"Authentication\"](security/authentication.md)."
+msgid "Authentication is the process of determining the identity of the current user.  Read more in [Authentication](security/authentication.md)."
 msgstr ""
 
 #. type: Title ##
@@ -100,7 +104,7 @@ msgstr "授权"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Authorization is the process of checking whether an authenticated or anonymous user is allowed to perform an action.  Read more in [\"Authorization\"](security/authorization.md)."
+msgid "Authorization checks whether an authenticated or anonymous user has permission to perform an action.  Read more in [Authorization](security/authorization.md)."
 msgstr ""
 
 #. type: Title ##
@@ -112,7 +116,7 @@ msgstr "类自动加载"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Autoloading is the process of loading PHP classes automatically when they are first used.  Read more in [\"Class autoloading\"](concept/autoloading.md)."
+msgid "Autoloading is the process of loading PHP classes automatically when they are first used.  Read more in [Class autoloading](concept/autoloading.md)."
 msgstr ""
 
 #. type: Title #
@@ -130,7 +134,7 @@ msgstr "引导"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Bootstrap is application startup code that prepares services, configuration, and runtime state before request handling.  Read more in [\"Configuration\"](concept/configuration.md)."
+msgid "Bootstrap is application startup code that prepares services, configuration, and runtime state before request handling.  Read more in [Configuration](concept/configuration.md)."
 msgstr ""
 
 #. type: Title #
@@ -149,7 +153,7 @@ msgstr ""
 #: ../src/guide/glossary.md
 #, fuzzy
 #| msgid "The Configuration may refer either to the process of setting properties of an object or to a configuration file that stores settings for an object, or a class of objects.  Read more in [\"Configuration\"](concept/configuration.md)."
-msgid "Configuration may refer either to the process of setting properties of an object or to a configuration file that stores settings for an object, or a class of objects.  Read more in [\"Configuration\"](concept/configuration.md)."
+msgid "Configuration may refer either to the process of setting properties of an object or to a configuration file that stores settings for an object, or a class of objects.  Read more in [Configuration](concept/configuration.md)."
 msgstr "配置既可以指设置对象属性的过程，也可以指存储对象或一类对象设置的配置文件。详见[“配置”](concept/configuration.md)。"
 
 #. type: Title ##
@@ -161,7 +165,7 @@ msgstr "容器"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Container is an object that creates services, resolves their dependencies, and returns configured instances.  Read more in [\"DI container\"](concept/di-container.md#di-container)."
+msgid "Container is an object that creates services, resolves their dependencies, and returns configured instances.  Read more in [DI container](concept/di-container.md#di-container)."
 msgstr ""
 
 #. type: Title ##
@@ -173,7 +177,7 @@ msgstr "在控制器中"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Controller is a class that groups action methods for related routes.  Read more in [\"Actions\"](structure/action.md)."
+msgid "Controller is a class that groups action methods for related routes.  Read more in [Actions](structure/action.md)."
 msgstr ""
 
 #. type: Title ##
@@ -185,7 +189,7 @@ msgstr "Cookie"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Cookie is a small piece of data stored by a browser and sent with later requests to the same site.  Read more in [\"Cookies\"](runtime/cookies.md)."
+msgid "Cookie is a small piece of data stored by a browser and sent with later requests to the same site.  Read more in [Cookies](runtime/cookies.md)."
 msgstr ""
 
 #. type: Title ##
@@ -196,7 +200,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "CSRF means cross-site request forgery, an attack where another site tries to make a user's browser submit an unwanted request to your application.  Read more in [\"Avoiding CSRF\"](security/best-practices.md#avoiding-csrf)."
+msgid "CSRF means cross-site request forgery, an attack where another site tries to make a user's browser submit an unwanted request to your application.  Read more in [Avoiding CSRF](security/best-practices.md#avoiding-csrf)."
 msgstr ""
 
 #. type: Title #
@@ -215,7 +219,7 @@ msgstr ""
 #: ../src/guide/glossary.md
 #, fuzzy
 #| msgid "Dependency Injection is a programming technique where an object injects a dependent object.  Read more in [\"Dependency injection and container\"](concept/di-container.md)."
-msgid "Dependency injection is a programming technique where an object receives its dependencies from the outside.  Read more in [\"Dependency injection and container\"](concept/di-container.md)."
+msgid "Dependency injection is a programming technique where an object receives its dependencies from the outside.  Read more in [Dependency injection and container](concept/di-container.md)."
 msgstr "依赖注入是一种编程技术，通过该技术将依赖对象注入到另一个对象中。详见[“依赖注入与容器”](concept/di-container.md)。"
 
 #. type: Title #
@@ -233,7 +237,7 @@ msgstr "入口脚本"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Entry script is the first PHP script executed for a web or console application.  Read more in [\"Entry scripts\"](structure/entry-script.md)."
+msgid "Entry script is the first PHP script executed for a web or console application.  Read more in [Entry scripts](structure/entry-script.md)."
 msgstr ""
 
 #. type: Title ##
@@ -245,7 +249,7 @@ msgstr "事件"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Event is an object that represents something that happened and can be passed to listeners.  Read more in [\"Events\"](concept/events.md)."
+msgid "An event is an object that represents something that happened. You can pass it to listeners.  Read more in [Events](concept/events.md)."
 msgstr ""
 
 #. type: Title #
@@ -263,7 +267,7 @@ msgstr "缓存处理器"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Handler is callable code selected by routing or middleware to process a request and produce a response.  Read more in [\"Routing and URL generation\"](runtime/routing.md)."
+msgid "Handler is callable code selected by routing or middleware to process a request and produce a response.  Read more in [Routing and URL generation](runtime/routing.md)."
 msgstr ""
 
 #. type: Title #
@@ -298,7 +302,7 @@ msgstr "包"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Layout is a view template that wraps page-specific content with shared page structure.  Read more in [\"Working with layouts\"](views/view.md#working-with-layouts)."
+msgid "Layout is a view template that wraps page-specific content with shared page structure.  Read more in [Working with layouts](views/view.md#working-with-layouts)."
 msgstr ""
 
 #. type: Title #
@@ -316,7 +320,7 @@ msgstr "数据库迁移"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Migration is a versioned PHP class that applies or reverts a database schema or data change.  Read more in [\"Migrations\"](databases/db-migrations.md)."
+msgid "Migration is a versioned PHP class that applies or reverts a database schema or data change.  Read more in [Migrations](databases/db-migrations.md)."
 msgstr ""
 
 #. type: Title ##
@@ -327,7 +331,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Middleware is a processor in the request processing stack. Given a request, it may either produce a response or do some action and pass processing to the next middleware.  Read more in [\"Middleware\"](structure/middleware.md)."
+#, fuzzy
+#| msgid "Middleware is a processor in the request processing stack. Given a request, it may either produce a response or do some action and pass processing to the next middleware.  Read more in [\"Middleware\"](structure/middleware.md)."
+msgid "Middleware is a processor in the request processing stack. Given a request, it may either produce a response or do some action and pass processing to the next middleware.  Read more in [Middleware](structure/middleware.md)."
 msgstr "中间件是请求处理栈中的一个处理器。对于给定的请求，它既可以直接生成响应，也可以执行某些操作后将处理传递给下一个中间件。详见[“中间件”](structure/middleware.md)。"
 
 #. type: Title ##
@@ -338,7 +344,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Model is an object that represents application data and usually contains validation or business rules for that data.  Read more in [\"Working with forms\"](start/forms.md)."
+msgid "Model is an object that represents application data and usually contains validation or business rules for that data.  Read more in [Working with forms](start/forms.md)."
 msgstr ""
 
 #. type: Title ##
@@ -349,7 +355,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "The module is a namespace that groups some code based on a use-case. It's typically used within the main application and may contain any source code, define additional URL handlers or console commands."
+#, fuzzy
+#| msgid "The module is a namespace that groups some code based on a use-case. It's typically used within the main application and may contain any source code, define additional URL handlers or console commands."
+msgid "The module is a namespace that groups some code based on a use-case. It's typically used within the main application and can contain any source code. It can also define additional URL handlers or console commands."
 msgstr "模块是根据使用场景对代码进行分组的命名空间。它通常在主应用程序中使用，可以包含任意源代码、定义额外的 URL 处理器或控制台命令。"
 
 #. type: Title #
@@ -397,7 +405,7 @@ msgstr "参数"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Parameter is a configuration value that can be used by application or package config files.  Read more in [\"Parameters\"](concept/configuration.md#parameters)."
+msgid "A parameter is a configuration value that application or package config files can use.  Read more in [Parameters](concept/configuration.md#parameters)."
 msgstr ""
 
 #. type: Title #
@@ -434,7 +442,7 @@ msgstr "请求"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Request is a PSR-7 object that represents an incoming HTTP message, including method, URI, headers, body, uploaded files, and attributes.  Read more in [\"Request\"](runtime/request.md)."
+msgid "Request is a PSR-7 object that represents an incoming HTTP message, including method, URI, headers, body, uploaded files, and attributes.  Read more in [Request](runtime/request.md)."
 msgstr ""
 
 #. type: Title ##
@@ -446,7 +454,7 @@ msgstr "响应"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Response is a PSR-7 object that represents an outgoing HTTP message, including status code, headers, and body.  Read more in [\"Response\"](runtime/response.md)."
+msgid "Response is a PSR-7 object that represents an outgoing HTTP message, including status code, headers, and body.  Read more in [Response](runtime/response.md)."
 msgstr ""
 
 #. type: Title ##
@@ -458,7 +466,7 @@ msgstr "路由"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Route describes which request method and URL pattern should be handled by which action or middleware.  Read more in [\"Routing and URL generation\"](runtime/routing.md)."
+msgid "A route specifies which action or middleware should handle a given request method and URL pattern.  Read more in [Routing and URL generation](runtime/routing.md)."
 msgstr ""
 
 #. type: Title ##
@@ -487,7 +495,7 @@ msgstr "服务"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Service is a focused object that performs application work or provides infrastructure behavior and is usually stored in the DI container.  Read more in [\"Service components\"](../cookbook/organizing-code/service.md)."
+msgid "Service is a focused object that performs application work or provides infrastructure behavior and is usually stored in the DI container.  Read more in [Service components](../cookbook/organizing-code/service.md)."
 msgstr ""
 
 #. type: Title ##
@@ -499,7 +507,7 @@ msgstr "服务提供者"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Service provider is a class that registers related service definitions for the DI container.  Read more in [\"Service providers\"](concept/configuration.md#service-providers)."
+msgid "Service provider is a class that registers related service definitions for the DI container.  Read more in [Service providers](concept/configuration.md#service-providers)."
 msgstr ""
 
 #. type: Title ##
@@ -511,7 +519,7 @@ msgstr "会话"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Session is server-side storage associated with a browser across multiple requests.  Read more in [\"Sessions\"](runtime/sessions.md)."
+msgid "Session is server-side storage associated with a browser across multiple requests.  Read more in [Sessions](runtime/sessions.md)."
 msgstr ""
 
 #. type: Title #
@@ -528,7 +536,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Template is a file used by a view or template engine to produce presentation output such as HTML.  Read more in [\"Views\"](views/view.md)."
+msgid "Template is a file used by a view or template engine to produce presentation output such as HTML.  Read more in [Views](views/view.md)."
 msgstr ""
 
 #. type: Title #
@@ -559,7 +567,7 @@ msgstr "概述"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "View is responsible for presenting data to end users, usually by executing a template with provided data.  Read more in [\"Views\"](views/view.md)."
+msgid "View is responsible for presenting data to end users, usually by executing a template with provided data.  Read more in [Views](views/view.md)."
 msgstr ""
 
 #. type: Title #
@@ -577,5 +585,5 @@ msgstr "小部件"
 
 #. type: Plain text
 #: ../src/guide/glossary.md
-msgid "Widget is a reusable view component that renders a piece of user interface.  Read more in [\"Widgets\"](views/widget.md)."
+msgid "Widget is a reusable view component that renders a piece of user interface.  Read more in [Widgets](views/widget.md)."
 msgstr ""

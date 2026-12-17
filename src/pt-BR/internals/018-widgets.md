@@ -1,9 +1,7 @@
 # 018 - Widgets
 
-Diferente das classes comuns, os widgets são usados em templates de view,
-então a sintaxe é importante.  Ela deve ser fácil de escrever, fácil de ler
-e não muito verbosa, porque construções parecidas são usadas repetidas
-vezes.
+Template authors use widgets repeatedly in views. Keep widget syntax concise
+and easy to read and write.
 
 ## Nomes de classes
 
@@ -11,10 +9,10 @@ Os widgets não têm prefixo nem sufixo.
 
 ## Herança
 
-A herança é permitida com algumas restrições:
+You can use inheritance with the following restrictions.
 
 - Se uma classe não é abstrata, ela deve ser final.
-- A hierarquia deve ser mantida o mais linear possível.
+- Keep the hierarchy as linear as possible.
 
 ## Imutabilidade
 
@@ -34,5 +32,5 @@ Os widgets devem:
 
 ### Flags booleanas
 
-O método que corresponde a um atributo booleano deve ter o nome do atributo
-e aceitar um argumento booleano como flag.
+Name the method after the boolean attribute and give it a boolean flag
+argument.

@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 22:11+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -35,10 +35,10 @@ msgstr ""
 #. type: Plain text
 #: ../src/cookbook/using-yii-in-third-party-apps.md
 msgid ""
-"Sometimes a project already has an entry point owned by another framework, "
-"CMS, or legacy application, but you still want to reuse Yii services: "
-"configuration, DI definitions, domain services, logging, mailers, database "
-"connections, or console-oriented application code."
+"Another framework, a CMS, or a legacy application may already control your "
+"project's entry point.  You can still reuse Yii configuration, DI "
+"definitions, domain services, logging, mailers, database connections, and "
+"console application code."
 msgstr ""
 
 #. type: Plain text
@@ -260,7 +260,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/cookbook/using-yii-in-third-party-apps.md
-msgid "`di` is shared by web and console entry points;"
+msgid "web and console entry points share `di`;"
 msgstr ""
 
 #. type: Bullet: '- '
@@ -324,8 +324,7 @@ msgstr ""
 #: ../src/cookbook/using-yii-in-third-party-apps.md
 msgid ""
 "If the third-party application is a worker, daemon, or event-loop server, "
-"avoid mutable shared state in services. Yii services resolved from the "
-"container are shared by default, so design them as stateless services or "
-"create a fresh container for each isolated job when stateful dependencies "
-"are unavoidable."
+"avoid mutable shared state in services.  The Yii container shares services "
+"by default. Design them as stateless services or create a fresh container "
+"for each isolated job when you can't avoid stateful dependencies."
 msgstr ""

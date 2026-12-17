@@ -20,18 +20,23 @@ Yii 是一个通用的 Web 编程框架。你可以使用它来开发各种类�
   - 明确性。
   - 一致性。
   
-  Yii 不会为了追随某些设计模式而过度设计。
-- Yii 广泛使用 PSR 接口，能够复用 PHP 社区的成果，甚至在需要时替换核心实现。
-- Yii 既是一套类库，也是一个全栈框架，提供了许多经过验证的即用功能：
-  缓存、日志、模板引擎、数据抽象、开发工具、代码生成等。
-- Yii 具有高度可扩展性。您可以自定义或替换核心代码的任何部分，也可以
-  利用 Yii 的稳固架构来使用或开发可再发布的包。
-- 高性能始终是 Yii 的首要目标。
+  Yii will never try to over-design things mainly to follow some design patterns.
+- Yii extensively uses PSR interfaces with the ability to reuse what PHP community created and even
+  replace core implementations if needed.
+- Yii is both a set of libraries and a full-stack framework. Its proven, ready-to-use features
+  include caching, logging, template engine, data abstraction, development tools, code generation, and more.
+- Yii is extensible. You can customize or replace every piece of the core's code. You can also
+  take advantage of Yii's solid architecture to use or develop redistributable packages.
+- High performance is always a primary goal of Yii.
 
-Yii 由一支 [强大的核心开发团队](https://www.yiiframework.com/team/) 支撑，并获得
-[OpenCollective 基金会](https://opencollective.com/yiisoft) 的资金支持，同时拥有一个持续为 Yii
-发展做出贡献的庞大专业社区。Yii 开发团队密切关注最新的 Web
-开发趋势，以及其他框架和项目中发现的最佳实践和功能。在其他地方发现的最相关的最佳实践和功能都被融入核心框架，并通过简洁优雅的接口对外暴露。
+A [strong core developer team](https://www.yiiframework.com/team/) supports
+Yii with funding from the [OpenCollective
+foundation](https://opencollective.com/yiisoft). A large community of
+professionals also contributes to Yii's ongoing development. The team
+follows web development trends and studies the best practices and features
+of other frameworks and projects. It incorporates the most relevant ones
+into the core framework and makes them available through simple, elegant
+interfaces.
 
 
 ## Yii 版本

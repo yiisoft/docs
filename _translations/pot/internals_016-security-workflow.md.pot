@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-09 18:47+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,10 +31,10 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/internals/016-security-workflow.md
-#, no-wrap
 msgid ""
-"If an issue is reported directly to a public page such as a repository issue or a forum topic, get the message\n"
-"and delete the issue. Say thanks to the reporter and point to the security form for next time.  \n"
+"If someone reports a security issue publicly, for example in a repository "
+"issue or a forum topic, save the message and delete the issue. Thank the "
+"reporter and ask them to use the security form next time."
 msgstr ""
 
 #. type: Fenced code block (mermaid)

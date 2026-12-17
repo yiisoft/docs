@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-01-10 15:51+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -36,7 +36,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/internals/003-roadmap.md
-msgid "We want Yii 3 to:"
+msgid "We want Yii3 to:"
 msgstr ""
 
 #. type: Bullet: '- '
@@ -46,12 +46,12 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/internals/003-roadmap.md
-msgid "Be based on the best practices such as SOLID, GRASP, etc. and teach them to the community."
+msgid "Follow best practices such as SOLID and GRASP and teach them to the community."
 msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/internals/003-roadmap.md
-msgid "Keep the most good things from Yii 2."
+msgid "Keep the most good things from Yii2."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -289,7 +289,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/internals/003-roadmap.md
-msgid "[x] Make sure type hinting is used everywhere."
+msgid "[x] Use type hints everywhere."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -410,7 +410,7 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/internals/003-roadmap.md
-msgid "[x] Possibly eliminate base application (still needed)"
+msgid "[x] Consider removing the base application (still needed)"
 msgstr ""
 
 #. type: Bullet: '- '
@@ -442,8 +442,10 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/internals/003-roadmap.md
-msgid "[ ] Upgrading from Yii 2."
-msgstr ""
+#, fuzzy
+#| msgid "Upgrading from Version 2.0"
+msgid "[ ] Upgrading from Yii2."
+msgstr "Обновление с версии 2.0"
 
 #. type: Title ##
 #: ../src/internals/003-roadmap.md
@@ -453,8 +455,10 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/internals/003-roadmap.md
-msgid "RBAC is implemented as [a framework-independent package](https://github.com/yiisoft/rbac)."
-msgstr ""
+#, fuzzy
+#| msgid "Configuring container <span id=\"configuring-container\"></span>"
+msgid "Yii provides RBAC as [a framework-independent package](https://github.com/yiisoft/rbac)."
+msgstr "Конфигурирование контейнера <span id=\"configuring-container\"></span>"
 
 #. type: Bullet: '- '
 #: ../src/internals/003-roadmap.md
@@ -471,7 +475,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/internals/003-roadmap.md
-msgid "View is implemented as [framework-independent package](https://github.com/yiisoft/view)."
+msgid "Yii provides View as [a framework-independent package](https://github.com/yiisoft/view)."
 msgstr ""
 
 #. type: Bullet: '- '

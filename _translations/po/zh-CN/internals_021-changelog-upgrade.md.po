@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-01-08 08:54+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-08 08:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -34,7 +34,9 @@ msgstr "变更日志"
 
 #. type: Plain text
 #: ../src/internals/021-changelog-upgrade.md
-msgid "Changelog is written for each version released. The file name is `CHANGELOG.md`. The format is the following:"
+#, fuzzy
+#| msgid "Changelog is written for each version released. The file name is `CHANGELOG.md`. The format is the following:"
+msgid "Write a changelog entry for each release in `CHANGELOG.md`. Use the following format."
 msgstr "每个发布的版本都会编写变更日志。文件名为 `CHANGELOG.md`。格式如下："
 
 #. type: Fenced code block (markdown)
@@ -58,7 +60,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/internals/021-changelog-upgrade.md
-msgid "There \"My package\" is the name of the package, `1.0.1` is the version released followed by release date.  For each version, there are a number of lines listing the changes.  \"Bug\" refers to a change type.  The following types are used:"
+#, fuzzy
+#| msgid "There \"My package\" is the name of the package, `1.0.1` is the version released followed by release date.  For each version, there are a number of lines listing the changes.  \"Bug\" refers to a change type.  The following types are used:"
+msgid "In this example, `My package` is the package name. The release date follows the version number `1.0.1`.  For each version, there are a number of lines listing the changes.  \"Bug\" refers to a change type.  Use the following change types."
 msgstr "其中“My package”是包的名称，`1.0.1` 是发布的版本，后面跟着发布日期。对于每个版本，都有多行列出变更内容。\"Bug\" 指的是变更类型。使用以下类型："
 
 #. type: Bullet: '- '
@@ -83,12 +87,16 @@ msgstr "Bug — Bug 修复。"
 
 #. type: Plain text
 #: ../src/internals/021-changelog-upgrade.md
-msgid "In the changelog file lines should be ordered as New, Chg, Enh, Bug."
+#, fuzzy
+#| msgid "In the changelog file lines should be ordered as New, Chg, Enh, Bug."
+msgid "List changes in the changelog in this order — New, Chg, Enh, Bug."
 msgstr "在变更日志文件中，行应按 New、Chg、Enh、Bug 的顺序排列。"
 
 #. type: Plain text
 #: ../src/internals/021-changelog-upgrade.md
-msgid "\"#42\" above is the number of issue or pull requests corresponding to the change. \"author1\" is the GitHub nickname of the code author. \"author2\" is an additional author. An author's nickname MUST be prefixed with `@`."
+#, fuzzy
+#| msgid "\"#42\" above is the number of issue or pull requests corresponding to the change. \"author1\" is the GitHub nickname of the code author. \"author2\" is an additional author. An author's nickname MUST be prefixed with `@`."
+msgid "\"#42\" above is the number of issue or pull requests corresponding to the change. \"author1\" is the GitHub nickname of the code author. \"author2\" is an additional author. You MUST prefix each author's nickname with `@`."
 msgstr "上面的“#42”是对应变更的 issue 或 pull request 编号。“author1”是代码作者的 GitHub 昵称。“author2”是额外的作者。作者的昵称必须以 `@` 为前缀。"
 
 #. type: Title ##
@@ -99,7 +107,9 @@ msgstr "升级"
 
 #. type: Plain text
 #: ../src/internals/021-changelog-upgrade.md
-msgid "Upgrade guide is created when there is a new major version that isn't compatible with the previous one.  It describes steps necessary to upgrade application code."
+#, fuzzy
+#| msgid "Upgrade guide is created when there is a new major version that isn't compatible with the previous one.  It describes steps necessary to upgrade application code."
+msgid "Create an upgrade guide for each new major version that breaks compatibility with the previous version.  It describes steps necessary to upgrade application code."
 msgstr "当有新的主版本与之前的版本不兼容时，会创建升级指南。它描述了升级应用程序代码所需的步骤。"
 
 #. type: Plain text

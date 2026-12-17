@@ -129,11 +129,11 @@ public function actionProfile(\Yiisoft\Session\SessionInterface $session)
 
 ## Mensagens flash
 
-Quando você precisa que um dado fique na sessão até ser lido, como ao exibir
-uma mensagem na próxima página, o que você precisa são as mensagens
-"flash".  Uma mensagem flash é um tipo especial de dado que só fica
-disponível na requisição atual e na próxima.  Depois disso, ela é apagada
-automaticamente.
+In case you need some data to remain in session until read, such as in case
+of displaying a message on the next page, "flash" messages are what you
+need.  A flash message is a special type of data that's available only in
+the current request and the next request.  The session then deletes it
+automatically.
 
 O uso de `FlashInteface` é o seguinte:
 

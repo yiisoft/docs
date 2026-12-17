@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-09-05 10:48+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -24,7 +24,9 @@ msgstr "Aliases"
 
 #. type: Plain text
 #: ../src/guide/concept/aliases.md
-msgid "You can use aliases to represent file paths or URLs so that you don't have to hard-code absolute paths or URLs in your project. An alias must start with the `@` character to be differentiated from normal file paths and URLs. Alias defined without leading `@` will be prefixed with `@` character."
+#, fuzzy
+#| msgid "You can use aliases to represent file paths or URLs so that you don't have to hard-code absolute paths or URLs in your project. An alias must start with the `@` character to be differentiated from normal file paths and URLs. Alias defined without leading `@` will be prefixed with `@` character."
+msgid "Aliases let you avoid hard-coding absolute file paths or URLs in your project.  An alias must start with `@` to distinguish it from a regular file path or URL.  If you define an alias without a leading `@`, Yii adds the `@` for you."
 msgstr ""
 "Anda dapat menggunakan alias untuk merepresentasikan path file atau URL sehingga Anda tidak perlu menulis path absolut atau URL secara hard-code di\n"
 "proyek Anda. Sebuah alias harus diawali karakter `@` agar dapat dibedakan dari path file dan URL biasa. Alias yang\n"
@@ -32,7 +34,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/aliases.md
-msgid "Default Yii application has some aliases pre-defined in `config/params.php`. For example, the alias `@public` represents the web root path; `@baseUrl` represents the base URL for the currently running Web application."
+#, fuzzy
+#| msgid "Default Yii application has some aliases pre-defined in `config/params.php`. For example, the alias `@public` represents the web root path; `@baseUrl` represents the base URL for the currently running Web application."
+msgid "Default Yii application has some aliases pre-defined in `config/params.php`. For example, the alias `@public` represents the web root path. The alias `@baseUrl` represents the base URL of the current web application."
 msgstr ""
 "Aplikasi Yii bawaan memiliki beberapa alias yang sudah didefinisikan di `config/params.php`. Misalnya, alias `@public` merepresentasikan\n"
 "path web root; `@baseUrl` merepresentasikan URL dasar untuk aplikasi Web yang sedang berjalan."
@@ -95,10 +99,8 @@ msgstr ""
 #, no-wrap
 msgid ""
 "> [!NOTE]\n"
-"> The file path or URL being aliased may *not* necessarily refer to an existing file or resource.\n"
+"> An alias can refer to a file or resource that doesn't exist.\n"
 msgstr ""
-"> [!NOTE]\n"
-"> Path file atau URL yang dialias tidak harus selalu merujuk pada file atau sumber daya yang benar-benar ada.\n"
 
 #. type: Plain text
 #: ../src/guide/concept/aliases.md
@@ -226,7 +228,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/concept/aliases.md
-msgid "The path/URL represented by a derived alias is determined by replacing the root alias part with its corresponding path/URL in the derived alias."
+#, fuzzy
+#| msgid "The path/URL represented by a derived alias is determined by replacing the root alias part with its corresponding path/URL in the derived alias."
+msgid "To resolve a derived alias, replace its root alias with the corresponding path or URL."
 msgstr ""
 "Path/URL yang direpresentasikan oleh alias turunan ditentukan dengan mengganti bagian alias akar dengan path/URL yang sesuai\n"
 "pada alias turunan tersebut."
@@ -342,7 +346,9 @@ msgstr "`@layout` - direktori berkas layout."
 
 #. type: Bullet: '- '
 #: ../src/guide/concept/aliases.md
-msgid "`@resources` - directory with views, asset sources and other resources."
+#, fuzzy
+#| msgid "`@resources` - directory with views, asset sources and other resources."
+msgid "`@resources` - directory with views, asset sources, and other resources."
 msgstr "`@resources` - direktori yang berisi view, sumber aset, dan sumber daya lainnya."
 
 #. type: Bullet: '- '

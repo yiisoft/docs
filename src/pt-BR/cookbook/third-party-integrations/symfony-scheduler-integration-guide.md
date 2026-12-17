@@ -1,10 +1,8 @@
 # Guia de integração com o Symfony Scheduler
 
-O componente [Symfony
-Scheduler](https://symfony.com/doc/current/scheduler.html) gerencia o
-agendamento de tarefas na sua aplicação PHP, como rodar uma tarefa toda
-noite às 3h, a cada duas semanas exceto em feriados, ou qualquer outro
-agendamento personalizado de que você precise.
+Use [Symfony Scheduler](https://symfony.com/doc/current/scheduler.html) to
+schedule tasks in your PHP application.  For example, run a task every night
+at 3 AM, every two weeks except on holidays, or on a custom schedule.
 
 ## Instalação
 
@@ -14,7 +12,7 @@ composer require symfony/scheduler
 
 ## Como usar com o Yii
 
-### 1. Crie uma Message e um Handler.
+### 1. Create a Message and Handler
 
 ```php
 namespace App\Messages;
@@ -45,7 +43,7 @@ final readonly class MyMessageHandler
 }
 ```
 
-### 2. Associe mensagens recorrentes a um Schedule.
+### 2. Attaching Recurring Messages to a Schedule
 
 ```php
 namespace App\Scheduler;
@@ -69,7 +67,7 @@ class MyScheduleProvider implements ScheduleProviderInterface
 }
 ```
 
-### 3. Configure o Symfony Scheduler.
+### 3. Configure the Symfony Scheduler
 
 Dependendo das suas necessidades, o componente Symfony Scheduler oferece
 duas formas de consumir mensagens: usando o comando `messenger:consume` ou
@@ -90,9 +88,8 @@ Instale o pacote Symfony Cache:
 composer require symfony/cache
 ```
 
-Implemente a ServiceProviderInterface. Essa instância da
-ServiceProviderInterface é usada para configurar alguns comandos do Symfony
-Messenger.
+Implement `ServiceProviderInterface`. Use this instance to configure certain
+Symfony Messenger commands.
 
 ```php
 namespace App\Services;
@@ -259,7 +256,7 @@ return [
 ];
 ```
 
-### 4. Integre os comandos do Symfony Messenger ao console do Yii.
+### 4. Integrate the Symfony Messenger commands into the Yii console
 
 Adicione os comandos em `config/console/commands.php`:
 ```php
@@ -285,7 +282,7 @@ return [
 ];
 ```
 
-### 5. Consuma as mensagens.
+### 5. Consume messages
 
 Exemplo:
 ```bash

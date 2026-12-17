@@ -61,12 +61,11 @@ Copie-o para criar seu arquivo de configuração local:
 cp .env.example .env
 ```
 
-O arquivo `.env` é carregado automaticamente por `src/bootstrap.php` usando
-o [phpdotenv](https://github.com/vlucas/phpdotenv) somente quando `APP_ENV`
-ainda não está presente no ambiente do processo. Isso significa que **as
-variáveis de ambiente fornecidas pelo Docker sempre têm precedência** sobre
-o arquivo `.env` da raiz — os dois fluxos de trabalho podem coexistir com
-segurança no mesmo diretório do projeto.
+`src/bootstrap.php` automatically loads the `.env` file using
+[phpdotenv](https://github.com/vlucas/phpdotenv) only when `APP_ENV` is not
+already present in the process environment. This means **Docker-provided
+environment variables always take precedence** over the root `.env` file —
+both workflows can coexist safely in the same project directory.
 
 > [!NOTE]
 > `phpdotenv` é uma dependência de desenvolvimento e não é instalado em produção
@@ -95,14 +94,14 @@ IMAGE=app
 IMAGE_TAG=latest
 ```
 
-| Variável     | Finalidade                                                              |
+| Variable     | Purpose                                                                 |
 |--------------|-------------------------------------------------------------------------|
-| `STACK_NAME` | Nome do projeto Docker Compose e nome da stack do Docker Swarm.         |
-| `DEV_PORT`   | Porta do host onde a aplicação é exposta em desenvolvimento (`make up`). |
-| `PROD_HOST`  | Hostname usado pelos labels do Caddy para HTTPS automático em produção. |
-| `PROD_SSH`   | Host Docker remoto para deploy em um nó Swarm via SSH.                  |
-| `IMAGE`      | Nome da imagem Docker usada no build e no push.                         |
-| `IMAGE_TAG`  | Tag da imagem Docker (`latest` por padrão; use uma versão no CI/CD).    |
+| `STACK_NAME` | Docker Compose project name and Docker Swarm stack name.                |
+| `DEV_PORT`   | Host port to expose the application on in development (`make up`).      |
+| `PROD_HOST`  | Hostname used by Caddy labels for automatic HTTPS in production.        |
+| `PROD_SSH`   | Remote Docker host for deploying to a Swarm node via SSH.               |
+| `IMAGE`      | Docker image name used during build and push.                           |
+| `IMAGE_TAG`  | Docker image tag. Defaults to `latest`. Use a version string in CI/CD.  |
 
 ### docker/dev/.env
 
@@ -144,14 +143,14 @@ XDEBUG_MODE=coverage
 COMPOSER_CACHE_DIR=/app/runtime/cache/composer
 ```
 
-| Variável             | Finalidade                                                                                    |
+| Variable             | Purpose                                                                                       |
 |----------------------|-----------------------------------------------------------------------------------------------|
-| `APP_ENV`            | Define o ambiente como `test` para que a aplicação carregue a configuração específica de testes. |
-| `APP_DEBUG`          | Desativado nos testes para corresponder a um contexto de execução realista.                   |
-| `APP_C3`             | Ativa a coleta remota de cobertura de código com [c3](https://github.com/Codeception/c3).     |
-| `SERVER_NAME`        | Endereço do servidor Caddy.                                                                   |
-| `XDEBUG_MODE`        | `coverage` ativa o driver de cobertura de código do Xdebug, necessário para os relatórios de cobertura. |
-| `COMPOSER_CACHE_DIR` | Cache persistente do Composer dentro do volume.                                               |
+| `APP_ENV`            | Sets the environment to `test` so the application loads test-specific configuration.         |
+| `APP_DEBUG`          | Set to `false` so tests run in a realistic environment.                                      |
+| `APP_C3`             | Enables [c3](https://github.com/Codeception/c3) remote code coverage collection.            |
+| `SERVER_NAME`        | Caddy server address.                                                                         |
+| `XDEBUG_MODE`        | `coverage` activates Xdebug's code coverage driver required for coverage reports.            |
+| `COMPOSER_CACHE_DIR` | Persistent Composer cache inside the volume.                                                  |
 
 ### docker/prod/.env
 
@@ -166,15 +165,15 @@ APP_DEBUG=false
 SERVER_NAME=:80
 ```
 
-O ambiente de produção usa intencionalmente uma configuração
-mínima. Segredos e overrides específicos de host devem ser gerenciados pelas
-ferramentas de deploy e nunca commitados no controle de versão.
+The production environment intentionally uses a minimal
+configuration. Manage secrets and host-specific overrides with deployment
+tools. Never commit them to version control.
 
 ### Arquivos env de override
 
-Cada diretório de ambiente contém um `.gitignore` que exclui um arquivo
-`override.env`.  Esse arquivo é opcional e, quando presente, é mesclado por
-cima do `.env` principal daquele ambiente:
+Each environment directory contains a `.gitignore` that excludes an
+`override.env` file.  If you supply this optional file, its values override
+those in the environment's main `.env` file.
 
 ```
 # docker/dev/override.env.example
@@ -187,15 +186,14 @@ Copie o arquivo de exemplo para criar seus overrides locais:
 cp docker/dev/override.env.example docker/dev/override.env
 ```
 
-Use arquivos de override para configurações específicas do desenvolvedor,
-como chaves de IDE do Xdebug ou caminhos locais de bind, que não devem ser
-compartilhados com o time.
+Use override files for developer-specific settings that you shouldn't share
+with the team, such as Xdebug IDE keys or local bind paths.
 
 ## Arquivos Compose
 
-A configuração do Compose é dividida em vários arquivos que o Docker Compose
-mescla em tempo de execução.  Essa abordagem evita duplicar configurações
-compartilhadas e mantém o arquivo de cada ambiente pequeno e focado.
+Docker Compose merges several configuration files at runtime.  This approach
+avoids duplicating shared settings and keeps each environment's file focused
+and small.
 
 ### docker/compose.yml (base)
 
@@ -259,8 +257,8 @@ Pontos principais:
 - **`env_file`** — Carrega `docker/dev/.env` e, opcionalmente, o
   `override.env` local do desenvolvedor.
 - **`ports`** — Expõe a porta 80 (ou `DEV_PORT` de `docker/.env`) no host.
-- **`volumes`** — Monta o projeto inteiro em `/app` para que mudanças no
-  código sejam refletidas imediatamente, sem rebuild da imagem.
+- **`volumes`** — Mounts the entire project into `/app` so you see code
+  changes immediately without rebuilding the image.
 
 ### docker/test/compose.yml
 
@@ -314,13 +312,12 @@ networks:
     external: true
 ```
 
-Em vez de fazer build de uma imagem, o arquivo de produção referencia uma
-imagem pré-construída (`${IMAGE}:${IMAGE_TAG}`).  O bloco `deploy` configura
-o comportamento do Docker Swarm: duas réplicas com estratégia de atualização
-gradual `start-first` e rollback automático em caso de falha. Os labels
-`caddy` são lidos por um [Caddy Docker
-Proxy](https://github.com/lucaslorentz/caddy-docker-proxy) rodando no mesmo
-Swarm para configurar o roteamento HTTPS automático.
+Instead of building an image, the production file references a pre-built
+image (`${IMAGE}:${IMAGE_TAG}`).  The `deploy` block configures Docker Swarm
+behaviour: two replicas with a rolling `start-first` update strategy and
+automatic rollback on failure. A [Caddy Docker
+Proxy](https://github.com/lucaslorentz/caddy-docker-proxy)  in the same
+Swarm reads the `caddy` labels to configure automatic HTTPS routing.
 
 > [!NOTE]
 > A rede `caddy_public` precisa existir no Swarm antes do deploy.
@@ -387,20 +384,20 @@ USER www-data
 
 O Dockerfile define quatro estágios:
 
-| Estágio        | Finalidade                                                                                       |
+| Stage          | Purpose                                                                                          |
 |----------------|--------------------------------------------------------------------------------------------------|
-| `composer`     | Copia o binário do Composer da imagem oficial para evitar instalá-lo nos outros estágios.        |
-| `base`         | Instala o FrankenPHP, extensões PHP comuns e pacotes de sistema compartilhados por todos os ambientes. |
-| `dev`          | Estende `base` com Xdebug e Composer. Cria um usuário não root com o mesmo UID/GID do usuário do host para evitar problemas de permissão com volumes montados. |
-| `prod-builder` | Estende `base`, copia o código-fonte da aplicação e executa `composer install --no-dev` usando um cache de build. Remove `composer.lock` e `composer.json` em seguida para manter a imagem final limpa. |
-| `prod`         | Copia apenas a aplicação construída de `prod-builder` para uma imagem `base` limpa. Isso gera uma imagem final pequena, porque o binário do Composer e os arquivos intermediários não são incluídos. |
+| `composer`     | Copies the Composer binary from the official image to avoid installing it in other stages.       |
+| `base`         | Installs FrankenPHP, common PHP extensions, and system packages shared by all environments.      |
+| `dev`          | Extends `base` with Xdebug and Composer. Creates a non-root user matching the host user's UID/GID to prevent permission issues with mounted volumes. |
+| `prod-builder` | Extends `base`, copies the application source, and runs `composer install --no-dev` using a build cache. Removes `composer.lock` and `composer.json` afterward to keep the final image clean. |
+| `prod`         | Copies only the built application from `prod-builder` into a clean `base` image. This produces a small final image because the Composer binary and intermediate files are not included. |
 
 > [!TIP]
 > Ao construir a imagem de produção, você seleciona um estágio específico com `--target prod`. O estágio `prod-builder`
 > é um passo intermediário e nunca é enviado para um registry.
 
-O alvo `dev` é selecionado ao executar `make up` ou `make build`, enquanto
-`make prod-build` usa o alvo `prod`.
+Both `make up` and `make build` select the `dev` target, while `make
+prod-build` selects `prod`.
 
 ## Comandos make
 

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-05 22:01+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-05 22:01+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,19 +16,30 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/cookbook/deployment/docker-swarm-caddy.md ../src/cookbook/deployment/docker-swarm-traefik.md ../src/guide/views/asset.md
+#: ../src/cookbook/configuring-xdebug.md
+#: ../src/cookbook/deployment/docker-swarm-caddy.md
+#: ../src/cookbook/deployment/docker-swarm-traefik.md
+#: ../src/guide/views/asset.md
 #, no-wrap
 msgid "Troubleshooting"
 msgstr "Solução de problemas"
 
 #. type: Title ##
-#: ../src/cookbook/making-http-requests.md ../src/cookbook/sentry-integration.md ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md ../src/guide/views/view.md ../src/guide/views/widget.md
+#: ../src/cookbook/making-http-requests.md
+#: ../src/cookbook/sentry-integration.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
+#: ../src/guide/views/view.md ../src/guide/views/widget.md
 #, no-wrap
 msgid "Installation"
 msgstr "Instalação"
 
 #. type: Title #
-#: ../src/guide/views/asset.md
+#: ../src/guide/structure/designing-packages.md ../src/guide/views/asset.md
 #, no-wrap
 msgid "Assets"
 msgstr "Assets"
@@ -40,8 +51,8 @@ msgstr "O gerenciamento de assets é essencial em aplicações web modernas. Ass
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-msgid "The asset management functionality is provided by the `yiisoft/assets` package:"
-msgstr "A funcionalidade de gerenciamento de assets vem do pacote `yiisoft/assets`:"
+msgid "The `yiisoft/assets` package provides asset management."
+msgstr ""
 
 #. type: Fenced code block (bash)
 #: ../src/guide/views/asset.md
@@ -51,11 +62,12 @@ msgstr "composer require yiisoft/assets\n"
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-msgid "This package is included by default in the `yiisoft/app` application template."
-msgstr "Esse pacote já vem incluído por padrão no template de aplicação `yiisoft/app`."
+msgid "The `yiisoft/app` application template includes this package by default."
+msgstr ""
 
 #. type: Title ##
-#: ../src/guide/views/asset.md ../src/guide/views/view.md ../src/guide/views/widget.md
+#: ../src/guide/views/asset.md ../src/guide/views/view.md
+#: ../src/guide/views/widget.md
 #, no-wrap
 msgid "Basic Concepts"
 msgstr "Conceitos básicos"
@@ -174,12 +186,18 @@ msgstr "Propriedades do asset bundle"
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Path Configuration:**\n"
+#| "- `$basePath` (`string|null`) - Physical path where web-accessible asset files are located.\n"
+#| "- `$baseUrl` (`string|null`) - Web-accessible URL path for assets.\n"
+#| "- `$sourcePath` (`string|null`) - Source directory for assets that need to be published.\n"
+#| "- `$cdn` (`bool`) - Whether the bundle uses CDN files exclusively.\n"
 msgid ""
 "**Path Configuration:**\n"
-"- `$basePath` (`string|null`) - Physical path where web-accessible asset files are located.\n"
+"- `$basePath` (`string|null`) - Physical path to the web-accessible asset files.\n"
 "- `$baseUrl` (`string|null`) - Web-accessible URL path for assets.\n"
-"- `$sourcePath` (`string|null`) - Source directory for assets that need to be published.\n"
+"- `$sourcePath` (`string|null`) - Source directory for assets you need to publish.\n"
 "- `$cdn` (`bool`) - Whether the bundle uses CDN files exclusively.\n"
 msgstr ""
 "**Configuração de caminhos:**\n"
@@ -559,7 +577,9 @@ msgstr "Publicação a partir do source path"
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-msgid "When assets are located in non-web-accessible directories (like vendor packages), they need to be published:"
+#, fuzzy
+#| msgid "When assets are located in non-web-accessible directories (like vendor packages), they need to be published:"
+msgid "Publish assets that reside outside web-accessible directories, for example, in vendor packages."
 msgstr "Quando os assets ficam em diretórios não acessíveis pela web (como pacotes do vendor), eles precisam ser publicados:"
 
 #. type: Fenced code block (php)
@@ -780,7 +800,9 @@ msgstr "Para assets hospedados em CDN, defina `$cdn` como `true`. O asset manage
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-msgid "If every asset file is an absolute URL, leave `$basePath`, `$baseUrl`, and `$sourcePath` unset. If all files are served from the same CDN base URL, set `$baseUrl` to that URL and use relative paths in `$css` and `$js`. `$basePath` and `$sourcePath` aren't needed for CDN-only bundles."
+#, fuzzy
+#| msgid "If every asset file is an absolute URL, leave `$basePath`, `$baseUrl`, and `$sourcePath` unset. If all files are served from the same CDN base URL, set `$baseUrl` to that URL and use relative paths in `$css` and `$js`. `$basePath` and `$sourcePath` aren't needed for CDN-only bundles."
+msgid "If every asset file is an absolute URL, leave `$basePath`, `$baseUrl`, and `$sourcePath` unset.  If you serve all files from the same CDN base URL, set `$baseUrl` to that URL and use relative paths in `$css` and `$js`. You don't need `$basePath` or `$sourcePath` for CDN-only bundles."
 msgstr "Se todos os arquivos de asset forem URLs absolutas, deixe `$basePath`, `$baseUrl` e `$sourcePath` sem valor. Se todos os arquivos vierem da mesma URL base da CDN, defina `$baseUrl` com essa URL e use caminhos relativos em `$css` e `$js`. `$basePath` e `$sourcePath` não são necessários em bundles só de CDN."
 
 #. type: Fenced code block (php)
@@ -1358,7 +1380,8 @@ msgstr ""
 "}\n"
 
 #. type: Title ##
-#: ../src/guide/views/asset.md ../src/guide/views/script-style-meta.md ../src/guide/views/template-engines.md
+#: ../src/guide/views/asset.md ../src/guide/views/script-style-meta.md
+#: ../src/guide/views/template-engines.md
 #, no-wrap
 msgid "Best Practices"
 msgstr "Boas práticas"
@@ -1411,11 +1434,16 @@ msgstr "Problemas comuns"
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Asset not found:**\n"
+#| "- Check that the asset file exists in the specified path\n"
+#| "- Verify `$basePath` and `$baseUrl` are configured correctly\n"
+#| "- Ensure assets are published if using `$sourcePath`\n"
 msgid ""
 "**Asset not found:**\n"
 "- Check that the asset file exists in the specified path\n"
-"- Verify `$basePath` and `$baseUrl` are configured correctly\n"
+"- Check the values of `$basePath` and `$baseUrl`\n"
 "- Ensure assets are published if using `$sourcePath`\n"
 msgstr ""
 "**Asset não encontrado:**\n"
@@ -1439,11 +1467,15 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "**Assets not appearing in HTML:**\n"
+#| "- Make sure you're calling `$this->addCssFiles()` and `$this->addJsFiles()` in your layout\n"
+#| "- Verify that `$this->head()`, `$this->beginBody()`, and `$this->endBody()` are called in the layout\n"
 msgid ""
 "**Assets not appearing in HTML:**\n"
 "- Make sure you're calling `$this->addCssFiles()` and `$this->addJsFiles()` in your layout\n"
-"- Verify that `$this->head()`, `$this->beginBody()`, and `$this->endBody()` are called in the layout\n"
+"- Verify that your layout calls `$this->head()`, `$this->beginBody()`, and `$this->endBody()`\n"
 msgstr ""
 "**Assets não aparecem no HTML:**\n"
 "- Verifique se você chama `$this->addCssFiles()` e `$this->addJsFiles()` no seu layout\n"

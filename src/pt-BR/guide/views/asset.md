@@ -8,14 +8,13 @@ otimização e da publicação desses recursos.
 
 ## Instalação
 
-A funcionalidade de gerenciamento de assets vem do pacote `yiisoft/assets`:
+The `yiisoft/assets` package provides asset management.
 
 ```bash
 composer require yiisoft/assets
 ```
 
-Esse pacote já vem incluído por padrão no template de aplicação
-`yiisoft/app`.
+The `yiisoft/app` application template includes this package by default.
 
 ## Conceitos básicos
 
@@ -72,11 +71,11 @@ final class MainAsset extends AssetBundle
 
 ### Propriedades do asset bundle
 
-**Configuração de caminhos:**
-- `$basePath` (`string|null`) - Caminho físico onde ficam os arquivos de asset acessíveis pela web.
-- `$baseUrl` (`string|null`) - Caminho da URL acessível pela web para os assets.
-- `$sourcePath` (`string|null`) - Diretório de origem dos assets que precisam ser publicados.
-- `$cdn` (`bool`) - Indica se o bundle usa exclusivamente arquivos de CDN.
+**Path Configuration:**
+- `$basePath` (`string|null`) - Physical path to the web-accessible asset files.
+- `$baseUrl` (`string|null`) - Web-accessible URL path for assets.
+- `$sourcePath` (`string|null`) - Source directory for assets you need to publish.
+- `$cdn` (`bool`) - Whether the bundle uses CDN files exclusively.
 
 **Arquivos de asset:**
 - `$css` - Array de arquivos CSS
@@ -249,8 +248,8 @@ $this->addJsVars($assetManager->getJsVars());
 
 ### Publicação a partir do source path
 
-Quando os assets ficam em diretórios não acessíveis pela web (como pacotes
-do vendor), eles precisam ser publicados:
+Publish assets that reside outside web-accessible directories, for example,
+in vendor packages.
 
 ```php
 <?php
@@ -356,11 +355,10 @@ Para assets hospedados em CDN, defina `$cdn` como `true`. O asset manager
 vai pular a publicação local e as verificações de arquivos locais para esse
 bundle.
 
-Se todos os arquivos de asset forem URLs absolutas, deixe `$basePath`,
-`$baseUrl` e `$sourcePath` sem valor. Se todos os arquivos vierem da mesma
-URL base da CDN, defina `$baseUrl` com essa URL e use caminhos relativos em
-`$css` e `$js`. `$basePath` e `$sourcePath` não são necessários em bundles
-só de CDN.
+If every asset file is an absolute URL, leave `$basePath`, `$baseUrl`, and
+`$sourcePath` unset.  If you serve all files from the same CDN base URL, set
+`$baseUrl` to that URL and use relative paths in `$css` and `$js`. You don't
+need `$basePath` or `$sourcePath` for CDN-only bundles.
 
 ```php
 <?php
@@ -654,19 +652,19 @@ final class MobileAsset extends AssetBundle
 
 ### Problemas comuns
 
-**Asset não encontrado:**
-- Verifique se o arquivo de asset existe no caminho especificado
-- Confira se `$basePath` e `$baseUrl` estão configurados corretamente
-- Garanta que os assets foram publicados se você usa `$sourcePath`
+**Asset not found:**
+- Check that the asset file exists in the specified path
+- Check the values of `$basePath` and `$baseUrl`
+- Ensure assets are published if using `$sourcePath`
 
 **Dependências não carregam:**
 - Confira se os bundles de dependência estão registrados corretamente
 - Verifique se há dependências circulares
 - Garanta que os bundles de dependência estão configurados corretamente
 
-**Assets não aparecem no HTML:**
-- Verifique se você chama `$this->addCssFiles()` e `$this->addJsFiles()` no seu layout
-- Confira se `$this->head()`, `$this->beginBody()` e `$this->endBody()` são chamados no layout
+**Assets not appearing in HTML:**
+- Make sure you're calling `$this->addCssFiles()` and `$this->addJsFiles()` in your layout
+- Verify that your layout calls `$this->head()`, `$this->beginBody()`, and `$this->endBody()`
 
 **Problemas de permissão:**
 - Verifique se o servidor web tem permissão de escrita no diretório de assets

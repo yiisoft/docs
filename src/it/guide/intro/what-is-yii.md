@@ -27,24 +27,23 @@ sapere come si posiziona Yii rispetto ad esso:
   - Esplicitezza.
   - Coerenza.
   
-  Yii non cercherà mai di sovradimensionare le cose principalmente per seguire alcuni modelli di progettazione.
-- Yii utilizza ampiamente le interfacce PSR con la possibilità di riutilizzare ciò che la comunità PHP ha creato e persino di
-  sostituire le implementazioni di base, se necessario.
-- Yii è sia un insieme di librerie che un framework full-stack che fornisce molte funzionalità collaudate e pronte all'uso:
-  caching, logging, motore di template, astrazione dei dati, strumenti di sviluppo, generazione di codice e altro ancora.
-- Yii è estensibile. È possibile personalizzare o sostituire ogni parte del codice del core. È inoltre possibile
-  sfruttare la solida architettura di Yii per utilizzare o sviluppare pacchetti ridistribuibili.
-- Le prestazioni elevate sono sempre un obiettivo primario di Yii.
+  Yii will never try to over-design things mainly to follow some design patterns.
+- Yii extensively uses PSR interfaces with the ability to reuse what PHP community created and even
+  replace core implementations if needed.
+- Yii is both a set of libraries and a full-stack framework. Its proven, ready-to-use features
+  include caching, logging, template engine, data abstraction, development tools, code generation, and more.
+- Yii is extensible. You can customize or replace every piece of the core's code. You can also
+  take advantage of Yii's solid architecture to use or develop redistributable packages.
+- High performance is always a primary goal of Yii.
 
-Yii è supportato da un [forte team di sviluppatori
-principali](https://www.yiiframework.com/team/) sostenuto finanziariamente
-dalla [fondazione OpenCollective](https://opencollective.com/yiisoft),
-nonché da una vasta comunità di professionisti che contribuiscono
-costantemente allo sviluppo di Yii. Il team di sviluppatori Yii segue da
-vicino le ultime tendenze nello sviluppo web e le migliori pratiche e
-funzionalità presenti in altri framework e progetti. Le migliori pratiche e
-funzionalità più rilevanti trovate altrove vengono incorporate nel framework
-principale ed esposte tramite interfacce semplici ed eleganti.
+A [strong core developer team](https://www.yiiframework.com/team/) supports
+Yii with funding from the [OpenCollective
+foundation](https://opencollective.com/yiisoft). A large community of
+professionals also contributes to Yii's ongoing development. The team
+follows web development trends and studies the best practices and features
+of other frameworks and projects. It incorporates the most relevant ones
+into the core framework and makes them available through simple, elegant
+interfaces.
 
 
 ## Versioni di Yii

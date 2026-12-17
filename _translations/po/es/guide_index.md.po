@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-11 10:37+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-11-19 09:00+0000\n"
 "Last-Translator: Pedro Flores\n"
 "Language-Team: none\n"
@@ -260,7 +260,9 @@ msgstr "[Autenticación](security/authentication.md)"
 
 #. type: Bullet: '- '
 #: ../src/guide/index.md
-msgid "[Authorization](security/authorization.md) TODO: verify and complete!"
+#, fuzzy
+#| msgid "[Authorization](security/authorization.md) TODO: verify and complete!"
+msgid "[Authorization](security/authorization.md) TODO: verify and complete"
 msgstr "[Autorización](security/authorization.md) TODO: verify and complete!"
 
 #. type: Bullet: '- '
@@ -326,7 +328,9 @@ msgstr "[Active Record](https://github.com/yiisoft/active-record/blob/master/REA
 
 #. type: Bullet: '- '
 #: ../src/guide/index.md
-msgid "[Migrations](databases/db-migrations.md) TODO: verify/update!"
+#, fuzzy
+#| msgid "[Migrations](databases/db-migrations.md) TODO: verify/update!"
+msgid "[Migrations](databases/db-migrations.md) TODO: verify and update"
 msgstr "[Migraciones](databases/db-migrations.md) TODO: verify/update!"
 
 #. type: Title #
@@ -342,17 +346,23 @@ msgstr "[Vista](views/view.md)"
 
 #. type: Bullet: '- '
 #: ../src/guide/index.md
-msgid "[Assets](views/asset.md) TODO: verify!"
+#, fuzzy
+#| msgid "[Assets](views/asset.md) TODO: verify!"
+msgid "[Assets](views/asset.md) TODO: verify"
 msgstr "[Assets](views/asset.md) TODO: verify!"
 
 #. type: Bullet: '- '
 #: ../src/guide/index.md
-msgid "[Scripts, styles and metatags](views/script-style-meta.md) TODO: verify!"
+#, fuzzy
+#| msgid "[Scripts, styles and metatags](views/script-style-meta.md) TODO: verify!"
+msgid "[Scripts, styles, and meta tags](views/script-style-meta.md) TODO: verify"
 msgstr "[Scripts, estilos y metaetiquetas](views/script-style-meta.md) TODO: verify!"
 
 #. type: Bullet: '- '
 #: ../src/guide/index.md
-msgid "[Template engines](views/template-engines.md) TODO: verify!"
+#, fuzzy
+#| msgid "[Template engines](views/template-engines.md) TODO: verify!"
+msgid "[Template engines](views/template-engines.md) TODO: verify"
 msgstr "[Motores de plantillas](views/template-engines.md) TODO: verify!"
 
 #. type: Bullet: '- '
@@ -362,7 +372,9 @@ msgstr "[Inyecciones de vista](views/view-injections.md)"
 
 #. type: Bullet: '- '
 #: ../src/guide/index.md
-msgid "[Widgets](views/widget.md) TODO: verify!"
+#, fuzzy
+#| msgid "[Widgets](views/widget.md) TODO: verify!"
+msgid "[Widgets](views/widget.md) TODO: verify"
 msgstr "[Widgets](views/widget.md) TODO: verify!"
 
 #. type: Title ##

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-09-25 14:35+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-09-04 11:19+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -20,7 +20,9 @@ msgstr ""
 #: ../src/cookbook/making-http-requests.md
 #: ../src/cookbook/sentry-integration.md
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
 #: ../src/guide/views/view.md ../src/guide/views/widget.md
@@ -31,6 +33,7 @@ msgstr ""
 #. type: Title ##
 #: ../src/cookbook/sentry-integration.md ../src/guide/concept/configuration.md
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #: ../src/guide/views/view-injections.md
 #, no-wrap
@@ -39,14 +42,15 @@ msgstr "Configuración"
 
 #. type: Title ##
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-#: ../src/guide/tutorial/using-yii-with-swoole.md
 #, no-wrap
 msgid "Starting a server"
 msgstr ""
 
 #. type: Title ##
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #, no-wrap
 msgid "On worker scope"
@@ -70,7 +74,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "RoadRunner works on Linux, macOS and Windows. The best way to install it is to use a Composer:"
+msgid "RoadRunner works on Linux, macOS, and Windows. We recommend installing it with Composer."
 msgstr ""
 
 #. type: Fenced code block
@@ -81,8 +85,10 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "After installation is done, run"
-msgstr ""
+#, fuzzy
+#| msgid "installation"
+msgid "After installation, run"
+msgstr "instalación (installation)"
 
 #. type: Fenced code block
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
@@ -141,7 +147,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "We're specifying that the entry script is `worker.php`, the server listens on port 8080, `public` directory files are served statically except `.php` and `.htaccess`. The `max_worker_memory` is a soft limit: if a worker exceeds 192 MB, it will restart after finishing its current request. Also, we're sending an additional header."
+msgid "This configuration sets `worker.php` as the entry script. The server listens on port 8080 and serves files from `public` as static files except for `.php` and `.htaccess`. The `max_worker_memory` setting is a soft limit.  If a worker exceeds 192 MB, it restarts after finishing its current request. We also send an additional header."
 msgstr ""
 
 #. type: Title ##
@@ -152,7 +158,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "RoadRunner has a [KV plugin](https://docs.roadrunner.dev/docs/key-value/overview-kv) that can be used as a PSR-16 cache storage. It is useful when the application already runs under RoadRunner and needs a cache shared by workers."
+msgid "You can use RoadRunner's [KV plugin](https://docs.roadrunner.dev/docs/key-value/overview-kv) as PSR-16 cache storage. It is useful when the application already runs under RoadRunner and needs a cache shared by workers."
 msgstr ""
 
 #. type: Plain text
@@ -184,7 +190,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "The `memory` driver stores values inside the RoadRunner process, so its data is lost when RoadRunner stops.  For persistent cache storage, use another KV driver from the RoadRunner documentation."
+msgid "The `memory` driver stores values inside the RoadRunner process, so stopping RoadRunner clears the data.  For persistent cache storage, use another KV driver from the RoadRunner documentation."
 msgstr ""
 
 #. type: Plain text
@@ -316,7 +322,6 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-#: ../src/guide/tutorial/using-yii-with-swoole.md
 msgid "To start a server, execute the following command:"
 msgstr ""
 
@@ -328,12 +333,12 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "Each worker's scope is isolated from other workers. Memory isn't shared."
+msgid "Each worker has its own scope and memory. Workers don't share memory."
 msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
-msgid "A single worker serves multiple requests where the scope is shared."
+msgid "A single worker shares its scope across the multiple requests it handles."
 msgstr ""
 
 #. type: Bullet: '- '

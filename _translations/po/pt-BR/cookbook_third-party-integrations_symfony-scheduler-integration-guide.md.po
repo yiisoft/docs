@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-08 12:04+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-10-08 12:04+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,31 +16,43 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/cookbook/making-http-requests.md ../src/cookbook/sentry-integration.md ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md ../src/guide/tutorial/using-yii-with-frankenphp.md ../src/guide/tutorial/using-yii-with-rapira.md ../src/guide/tutorial/using-yii-with-roadrunner.md ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md ../src/guide/views/view.md ../src/guide/views/widget.md
+#: ../src/cookbook/making-http-requests.md
+#: ../src/cookbook/sentry-integration.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
+#: ../src/guide/tutorial/using-yii-with-roadrunner.md
+#: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
+#: ../src/guide/views/view.md ../src/guide/views/widget.md
 #, no-wrap
 msgid "Installation"
 msgstr "Instalação"
 
 #. type: Fenced code block (shell)
-#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid "composer require symfony/messenger\n"
 msgstr "composer require symfony/messenger\n"
 
 #. type: Title ##
-#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid "How to use with Yii"
 msgstr "Como usar com o Yii"
 
 #. type: Title ###
-#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
-#, no-wrap
-msgid "1. Create a Message and Handler."
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#, fuzzy, no-wrap
+msgid "1. Create a Message and Handler"
 msgstr "1. Crie uma Message e um Handler."
 
 #. type: Fenced code block (php)
-#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid ""
 "namespace App\\Messages;\n"
@@ -62,7 +74,8 @@ msgstr ""
 "}\n"
 
 #. type: Fenced code block (php)
-#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid ""
 "namespace App\\Messages;\n"
@@ -98,7 +111,8 @@ msgstr ""
 "}\n"
 
 #. type: Fenced code block (php)
-#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid ""
 "namespace App\\Services;\n"
@@ -180,18 +194,21 @@ msgstr ""
 "}\n"
 
 #. type: Title ###
-#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
-#, no-wrap
-msgid "4. Integrate the Symfony Messenger commands into the Yii console."
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#, fuzzy, no-wrap
+msgid "4. Integrate the Symfony Messenger commands into the Yii console"
 msgstr "4. Integre os comandos do Symfony Messenger ao console do Yii."
 
 #. type: Plain text
-#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 msgid "Add the commands to `config/console/commands.php`:"
 msgstr "Adicione os comandos em `config/console/commands.php`:"
 
 #. type: Fenced code block (php)
-#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
 msgid ""
 "use Symfony\\Component\\Messenger\\Command\\ConsumeMessagesCommand;\n"
@@ -237,7 +254,8 @@ msgstr ""
 "];\n"
 
 #. type: Plain text
-#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 msgid "Example:"
 msgstr "Exemplo:"
 
@@ -249,7 +267,9 @@ msgstr "Guia de integração com o Symfony Scheduler"
 
 #. type: Plain text
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
-msgid "The [Symfony Scheduler](https://symfony.com/doc/current/scheduler.html) component manages task scheduling within your PHP application, like running a task each night at 3 AM, every two weeks except for holidays or any other custom schedule you might need."
+#, fuzzy
+#| msgid "The [Symfony Scheduler](https://symfony.com/doc/current/scheduler.html) component manages task scheduling within your PHP application, like running a task each night at 3 AM, every two weeks except for holidays or any other custom schedule you might need."
+msgid "Use [Symfony Scheduler](https://symfony.com/doc/current/scheduler.html) to schedule tasks in your PHP application.  For example, run a task every night at 3 AM, every two weeks except on holidays, or on a custom schedule."
 msgstr "O componente [Symfony Scheduler](https://symfony.com/doc/current/scheduler.html) gerencia o agendamento de tarefas na sua aplicação PHP, como rodar uma tarefa toda noite às 3h, a cada duas semanas exceto em feriados, ou qualquer outro agendamento personalizado de que você precise."
 
 #. type: Fenced code block (shell)
@@ -260,8 +280,9 @@ msgstr "composer require symfony/scheduler\n"
 
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
-#, no-wrap
-msgid "2. Attaching Recurring Messages to a Schedule."
+#, fuzzy, no-wrap
+#| msgid "2. Attaching Recurring Messages to a Schedule."
+msgid "2. Attaching Recurring Messages to a Schedule"
 msgstr "2. Associe mensagens recorrentes a um Schedule."
 
 #. type: Fenced code block (php)
@@ -310,8 +331,9 @@ msgstr ""
 
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
-#, no-wrap
-msgid "3. Configure the Symfony Scheduler."
+#, fuzzy, no-wrap
+#| msgid "3. Configure the Symfony Scheduler."
+msgid "3. Configure the Symfony Scheduler"
 msgstr "3. Configure o Symfony Scheduler."
 
 #. type: Plain text
@@ -337,8 +359,10 @@ msgstr "composer require symfony/cache\n"
 
 #. type: Plain text
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
-msgid "Implement the ServiceProviderInterface. This instance of the ServiceProviderInterface is used to configure certain Symfony Messenger commands."
-msgstr "Implemente a ServiceProviderInterface. Essa instância da ServiceProviderInterface é usada para configurar alguns comandos do Symfony Messenger."
+#, fuzzy
+#| msgid "This instance of the ServiceProviderInterface is used to configure certain Symfony Messenger commands."
+msgid "Implement `ServiceProviderInterface`. Use this instance to configure certain Symfony Messenger commands."
+msgstr "Essa instância da ServiceProviderInterface é usada para configurar alguns comandos do Symfony Messenger."
 
 #. type: Plain text
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
@@ -591,8 +615,9 @@ msgstr ""
 
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
-#, no-wrap
-msgid "5. Consume messages."
+#, fuzzy, no-wrap
+#| msgid "5. Consume messages."
+msgid "5. Consume messages"
 msgstr "5. Consuma as mensagens."
 
 #. type: Fenced code block (bash)

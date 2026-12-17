@@ -1,9 +1,9 @@
 # Events
 
 Events allow you to run custom code at certain execution points without
-changing the code that emits the event.  You attach a custom code called a
-listener to an event. When the event is dispatched, the listener is
-executed.
+changing the code that emits the event.  You attach custom code called a
+listener to an event. When you dispatch the event, the dispatcher calls the
+listener.
 
 For example, when a user signs up, you need to send a welcome email. You can
 do it in `SignupService`.  Later, when you also need to resize the user's
@@ -11,8 +11,7 @@ avatar image, the service has to know about that too.
 
 A cleaner flow is to dispatch a `UserSignedUp` event from
 `SignupService`. The welcome email sender and the avatar processor listen to
-this event. Additional signup-related work can be added by registering
-another listener.
+this event. To handle more work during signup, register another listener.
 
 Yii uses [yiisoft/yii-event](https://github.com/yiisoft/yii-event) for
 application event configuration. It builds on the
@@ -86,11 +85,12 @@ return [
 ```
 
 The listener may be a closure, a callable array, an invokable object, an
-invokable class name, or a DI alias.  For closure and callable array
-listeners, parameters after the first event parameter are resolved from the
-DI container.  Invokable class names are instantiated by the container.
+invokable class name, or a DI alias.
 
-Dependencies are resolved when the event is dispatched.
+Yii resolves listener dependencies at dispatch time.  For closures and
+callable arrays, Yii passes the event as the first argument.  The injector
+resolves the remaining parameters using the DI container.  For invokable
+class names, the container provides an instance of the class.
 
 ## Dispatching events
 
@@ -119,8 +119,8 @@ and calls them one by one.
 
 ## Event listener order
 
-When several listeners are configured for the same event, they are called in
-the order they are listed in the config.  If an event implements
+If you configure several listeners for one event, the dispatcher calls them
+in configuration order.  If an event implements
 `Psr\EventDispatcher\StoppableEventInterface`, the dispatcher checks
 `isPropagationStopped()` before calling the next listener. When it returns
 `true`, the dispatcher stops processing the event.
@@ -131,9 +131,9 @@ can run on its own.
 
 ## Event hierarchy
 
-Events don't have names or wildcard matching. Event class names, interfaces,
-and inheritance can be used when one listener should handle several related
-events:
+Events don't have names or wildcard matching. To handle several related
+events with one listener, use event class names, interfaces, and
+inheritance.
 
 ```php
 interface DocumentEvent

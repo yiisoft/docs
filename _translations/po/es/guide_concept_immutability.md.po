@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 08:02+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-11-19 09:00+0000\n"
 "Last-Translator: Pedro Flores\n"
 "Language-Team: none\n"
@@ -17,25 +17,27 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. type: Title ##
-#: ../src/en/guide/concept/immutability.md ../src/en/internals/017-tags.md
-#: ../src/en/internals/018-widgets.md
+#: ../src/guide/concept/immutability.md ../src/internals/017-tags.md
+#: ../src/internals/018-widgets.md
 #, no-wrap
 msgid "Immutability"
 msgstr "Inmutabilidad"
 
 #. type: Plain text
-#: ../src/en/guide/concept/immutability.md
-msgid "Immutability means an object's state cannot change after it has been created.  Instead of modifying an instance, you create a new instance with the desired changes.  This approach is common for value objects such as Money, IDs, and DTOs. It helps to avoid accidental side effects: methods cannot silently change shared state, which makes code easier to reason about."
+#: ../src/guide/concept/immutability.md
+#, fuzzy
+#| msgid "Immutability means an object's state cannot change after it has been created.  Instead of modifying an instance, you create a new instance with the desired changes.  This approach is common for value objects such as Money, IDs, and DTOs. It helps to avoid accidental side effects: methods cannot silently change shared state, which makes code easier to reason about."
+msgid "An immutable object's state cannot change after creation.  Instead of modifying an instance, you create a new instance with the desired changes.  This approach is common for value objects such as Money, IDs, and DTOs. It helps to avoid accidental side effects: methods cannot silently change shared state, which makes code easier to reason about."
 msgstr "La inmutabilidad significa que el estado de un objeto no puede cambiar después de crearlo. En lugar de modificar una instancia, creas una nueva instancia con los cambios deseados. Este enfoque es habitual en los objetos de valor, como Money, los identificadores y los DTO. Ayuda a evitar efectos secundarios accidentales: los métodos no pueden cambiar en silencio un estado compartido, lo que hace que el código sea más fácil de entender."
 
 #. type: Title ##
-#: ../src/en/guide/concept/immutability.md
+#: ../src/guide/concept/immutability.md
 #, no-wrap
 msgid "Mutable pitfalls (what we avoid)"
 msgstr "Problemas de la mutabilidad (lo que evitamos)"
 
 #. type: Fenced code block (php)
-#: ../src/en/guide/concept/immutability.md
+#: ../src/guide/concept/immutability.md
 #, no-wrap
 msgid ""
 "// A shared base query built once and reused:\n"
@@ -59,18 +61,18 @@ msgstr ""
 "// Vaya: sigue limitado a 1 porque el limit(1) anterior modificó $base.\n"
 
 #. type: Title ##
-#: ../src/en/guide/concept/immutability.md
+#: ../src/guide/concept/immutability.md
 #, no-wrap
 msgid "Creating an immutable object in PHP"
 msgstr "Crear un objeto inmutable en PHP"
 
 #. type: Plain text
-#: ../src/en/guide/concept/immutability.md
+#: ../src/guide/concept/immutability.md
 msgid "There is no direct way to modify an instance, but you can use clone to create a new instance with the desired changes.  That is what `with*` methods do."
 msgstr "No hay una forma directa de modificar una instancia, pero puedes usar clone para crear una nueva instancia con los cambios deseados. Eso es lo que hacen los métodos `with*`."
 
 #. type: Fenced code block (php)
-#: ../src/en/guide/concept/immutability.md
+#: ../src/guide/concept/immutability.md
 #, no-wrap
 msgid ""
 "final class Money\n"
@@ -220,45 +222,55 @@ msgstr ""
 "// $price sigue siendo 1000 USD y $discounted es 800 USD\n"
 
 #. type: Bullet: '- '
-#: ../src/en/guide/concept/immutability.md
-msgid "We mark the class `final` to prevent subclass mutations; alternatively, design for extension carefully."
+#: ../src/guide/concept/immutability.md
+#, fuzzy
+#| msgid "We mark the class `final` to prevent subclass mutations; alternatively, design for extension carefully."
+msgid "We mark the class `final` to prevent subclass mutations. Alternatively, design for extension carefully."
 msgstr "Marcamos la clase como `final` para evitar mutaciones en subclases; otra opción es diseñarla con cuidado para que se pueda extender."
 
 #. type: Bullet: '- '
-#: ../src/en/guide/concept/immutability.md
+#: ../src/guide/concept/immutability.md
 msgid "Validate in the constructor and `with*` methods so every instance is always valid."
 msgstr "Valida en el constructor y en los métodos `with*` para que todas las instancias sean siempre válidas."
 
 #. type: Plain text
-#: ../src/en/guide/concept/immutability.md
-#, no-wrap
+#: ../src/guide/concept/immutability.md
+#, fuzzy, no-wrap
+#| msgid ""
+#| "> [!TIP]\n"
+#| "> If you define a simple DTO, you can use modern PHP `readonly` and leave properties `public`. The `readonly` keyword\n"
+#| "> would ensure that the properties cannot be modified after the object is created.\n"
 msgid ""
 "> [!TIP]\n"
-"> If you define a simple DTO, you can use modern PHP `readonly` and leave properties `public`. The `readonly` keyword\n"
-"> would ensure that the properties cannot be modified after the object is created.\n"
+"> For a simple DTO, you can use the `readonly` keyword in modern PHP and leave properties `public`.\n"
+"> With `readonly`, you cannot modify the properties after you create the object.\n"
 msgstr ""
 "> [!TIP]\n"
 "> Si defines un DTO sencillo, puedes usar `readonly` del PHP moderno y dejar las propiedades como `public`. La palabra clave `readonly`\n"
 "> garantiza que las propiedades no se puedan modificar después de crear el objeto.\n"
 
 #. type: Title ##
-#: ../src/en/guide/concept/immutability.md
+#: ../src/guide/concept/immutability.md
 #, no-wrap
 msgid "Using clone (and why it is inexpensive)"
 msgstr "Usar clone (y por qué es barato)"
 
 #. type: Plain text
-#: ../src/en/guide/concept/immutability.md
-msgid "PHP's clone performs a shallow copy of the object. For immutable value objects that contain only scalars or other immutable objects, shallow cloning is enough and fast. In modern PHP, cloning small value objects is inexpensive in both time and memory."
+#: ../src/guide/concept/immutability.md
+#, fuzzy
+#| msgid "PHP's clone performs a shallow copy of the object. For immutable value objects that contain only scalars or other immutable objects, shallow cloning is enough and fast. In modern PHP, cloning small value objects is inexpensive in both time and memory."
+msgid "In PHP, `clone` makes a shallow copy of an object. A shallow copy is sufficient for immutable value objects that contain only scalars or other immutable objects. In modern PHP, cloning small value objects takes little time and memory."
 msgstr "El clone de PHP hace una copia superficial del objeto. En los objetos de valor inmutables que solo contienen escalares u otros objetos inmutables, la clonación superficial es suficiente y rápida. En el PHP moderno, clonar objetos de valor pequeños es barato tanto en tiempo como en memoria."
 
 #. type: Plain text
-#: ../src/en/guide/concept/immutability.md
-msgid "If your object holds mutable sub-objects that must also be copied, implement `__clone` to deep-clone them:"
+#: ../src/guide/concept/immutability.md
+#, fuzzy
+#| msgid "If your object holds mutable sub-objects that must also be copied, implement `__clone` to deep-clone them:"
+msgid "If you also need to copy mutable objects inside your object, implement `__clone` to deep-clone them."
 msgstr "Si tu objeto contiene subobjetos mutables que también hay que copiar, implementa `__clone` para clonarlos en profundidad:"
 
 #. type: Fenced code block (php)
-#: ../src/en/guide/concept/immutability.md
+#: ../src/guide/concept/immutability.md
 #, no-wrap
 msgid ""
 "final class Order\n"
@@ -312,22 +324,24 @@ msgstr ""
 "}\n"
 
 #. type: Title ##
-#: ../src/en/guide/concept/immutability.md
+#: ../src/guide/concept/immutability.md
 #, no-wrap
 msgid "Usage style"
 msgstr "Estilo de uso"
 
 #. type: Bullet: '- '
-#: ../src/en/guide/concept/immutability.md
+#: ../src/guide/concept/immutability.md
 msgid "Build a value object once and pass it around. If you need a change, use a `with*` method that returns a new instance."
 msgstr "Construye un objeto de valor una vez y pásalo de un lado a otro. Si necesitas un cambio, usa un método `with*` que devuelva una nueva instancia."
 
 #. type: Bullet: '- '
-#: ../src/en/guide/concept/immutability.md
-msgid "Prefer scalar/immutable fields inside immutable objects; if a field can mutate, isolate it and deep-clone in `__clone` when needed."
+#: ../src/guide/concept/immutability.md
+#, fuzzy
+#| msgid "Prefer scalar/immutable fields inside immutable objects; if a field can mutate, isolate it and deep-clone in `__clone` when needed."
+msgid "Prefer scalar or immutable fields inside immutable objects. If a field can mutate, isolate it and make a deep copy in `__clone` when needed."
 msgstr "Usa preferentemente campos escalares o inmutables dentro de los objetos inmutables; si un campo puede mutar, aíslalo y clónalo en profundidad en `__clone` cuando haga falta."
 
 #. type: Plain text
-#: ../src/en/guide/concept/immutability.md
+#: ../src/guide/concept/immutability.md
 msgid "Immutability aligns well with Yii's preference for predictable, side-effect-free code and makes services, caching, and configuration more robust."
 msgstr "La inmutabilidad encaja bien con la preferencia de Yii por un código predecible y sin efectos secundarios, y hace que los servicios, la caché y la configuración sean más robustos."

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 23:04+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-09-25 14:35+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -41,7 +41,9 @@ msgstr "Yii 社区创建了这本手册。"
 
 #. type: Plain text
 #: ../src/cookbook/third-party-integrations/index.md
-msgid "Feel free to pull-request your own writings. Team members will review it, give feedback and merge the best possible way."
+#, fuzzy
+#| msgid "Feel free to pull-request your own writings. Team members will review it, give feedback and merge the best possible way."
+msgid "Submit your article in a pull request. Team members will review it, give feedback, and decide how to merge it."
 msgstr "欢迎提交你自己的文章。团队成员将审查它，提供反馈并以最佳方式合并。"
 
 #. type: Bullet: '- '

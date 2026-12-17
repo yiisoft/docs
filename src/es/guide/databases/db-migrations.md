@@ -1,23 +1,18 @@
 # Migraciones
 
-During the course of developing and maintaining a database-driven
-application, the structure of the database being used evolves just like the
-source code does. For example, during the development of an application, a
-new table may be found necessary; after the application is deployed to
-production, it may be discovered that an index should be created to improve
-the query performance; and so on. Because a database structure change often
-requires some source code changes, Yii supports the so-called *database
-migration* feature that allows you to keep track of database changes in
-terms of *database migrations* which are version-controlled together with
-the source code.
+Your database schema evolves with your application. During development, you
+might need a new table.  After deployment to production, you might need an
+index to speed up queries.  Schema changes often require source code
+changes. Yii lets you track database changes as *database migrations* and
+keep them under version control with the source code.
 
-The following steps show how database migration can be used by a team during
-development:
+For example, two developers can share database changes through version
+control.
 
-1. Tim creates a new migration (e.g. creates a new table, changes a column
-   definition, etc.).
-2. Tim commits the new migration into the source control system (e.g. Git,
-   Mercurial).
+1. Tim creates a migration. For example, it might add a table or change a
+   column definition.
+2. Tim commits the migration to a version control system such as Git or
+   Mercurial.
 3. Doug updates his repository from the source control system and receives
    the new migration.
 4. Doug applies the migration to his local development database, thereby
@@ -66,16 +61,12 @@ section we will describe in detail how to accomplish various tasks using
 these tools.
 
 > [!TIP]
-> Migrations could affect not only database schema but adjust existing data to fit new schema, create RBAC
-hierarchy or clean up cache.
+> Migrations can change the schema, adapt existing data to the new schema, create an RBAC hierarchy, or clear the cache.
 
 > [!NOTE]
-> When manipulating data using a migration you may find that using your Active Record or entity classes
-> for this might be useful because some of the logic is already implemented there. Keep in mind however, that in contrast
-> to code written in the migrations, whose nature is to stay constant forever, application logic is subject to change.
-> So when using Active Record or entity classes in migration code, changes to the logic in the source code
-> may accidentally break the existing migrations. For this reason migration code should be kept independent of other
-> application logic such.
+> Active Record or entity classes may already contain the logic you need to update data in a migration.
+> However, application logic changes over time, while existing migrations must stay the same.
+> Changes to those classes could break older migrations. Keep migration code independent of application logic.
 
 ## Initial configuration
 
@@ -99,9 +90,8 @@ Add the following configuration to `config/common/params.php`:
 ```
 
 If you want to place migrations elsewhere, you can define the path in
-`newMigrationPath`. If your migrations to be applied are from multiple
-sources, such as external modules, `sourcePaths` could be used to define
-these.
+`newMigrationPath`. If migrations come from multiple sources, such as
+external modules, use `sourcePaths` to specify them.
 
 You need a database connection configured as well. See [Working with
 databases](../start/databases.md) for an example of configuring it for
@@ -128,8 +118,8 @@ make shell
 
 
 > [!NOTE]
-> Because the `name` argument will be used as part of the generated migration class name,
-> it should only contain letters, digits, and/or underscore characters.
+> Yii uses the `name` argument in the generated migration class name.
+> Use only letters, digits, and underscores in this argument.
 
 The above command will create a new PHP class file named
 `src/Migration/M251225221906CreateNewsTable.php`.  The file contains the
@@ -160,13 +150,11 @@ final class M251225221906CreateNewsTable implements RevertibleMigrationInterface
 }
 ```
 
-In the migration class, you are expected to write code in the `up()` method
-that makes changes to the database structure.  You may also want to write
-code in the `down()` method to revert the changes made by `up()`. The `up()`
-method is invoked when you upgrade the database with this migration, while
-the `down()` method is invoked when you downgrade the database.  The
-following code shows how you may implement the migration class to create a
-`news` table:
+In the migration class, put the code that changes the database structure in
+`up()`.  You can also implement `down()` to undo the changes that `up()`
+makes.  Yii calls `up()` when you upgrade the database with this migration
+and `down()` when you downgrade it.  The following code shows how you may
+implement the migration class to create a `news` table:
 
 ```php
 <?php
@@ -199,10 +187,9 @@ final class M251225221906CreateNewsTable implements RevertibleMigrationInterface
 ```
 
 Migration builder `$b` in the above manages database schema while the column
-builder `$cb` manages column types. Both allow using *abstract types*. When
-a migration is applied to a particular database, the abstract types will be
-translated into the corresponding database physical types and corresponding
-SQL to define them.
+builder `$cb` manages column types. Both support *abstract types*. When you
+apply a migration, Yii translates each abstract type into the corresponding
+physical type for that database and generates the SQL to define it.
 
 Methods available in migration builder belong to the following types:
 
@@ -226,9 +213,8 @@ Methods available in migration builder belong to the following types:
   - addForeignKey / dropForeignKey
   - createIndex / dropIndex
 
-Additionally, there's a `columnBuilder()` which is used to obtain a column
-builder as in example above. The builder has static methods that define
-various column types:
+Use `columnBuilder()` to get a column builder, as in the preceding example.
+The builder provides static methods for defining different column types.
 
 - Keys
     - primaryKey
@@ -266,8 +252,8 @@ various column types:
   - json
 - enum
 
-All the above methods create a base type which could be adjusted with
-additional methods:
+Each of these methods creates a base type. You can adjust it with additional
+methods.
 
 - null / notNull
 - defaultValue
@@ -292,23 +278,21 @@ you should implement `Yiisoft\Db\Migration\MigrationInterface` that has
 
 ### Transactional migrations
 
-While performing complex DB migrations, it is important to ensure each
-migration to either succeed or fail as a whole so that the database can
-maintain integrity and consistency. To achieve this goal, it is recommended
-that you may enclose the DB operations of each migration in a transaction
-automatically by adding `TransactionalMigrationInterface` to `implements` of
-your migration.
+To maintain database integrity and consistency, each complex migration
+should succeed or fail as a whole.  To have Yii automatically wrap the
+migration's database operations in a transaction, add
+`TransactionalMigrationInterface` to the list of interfaces your migration
+class declares with `implements`.
 
-As a result, if any operation in the `up()` or `down()` method fails, all
-prior operations will be rolled back automatically.
+If any operation in `up()` or `down()` fails, the transaction automatically
+rolls back all previous operations in that migration.
 
-> Note: Not all DBMS support transactions. And some DB queries cannot be put into a transaction. For some examples,
+> Note: Not all DBMS support transactions. Some queries cannot run inside a transaction. For examples,
 please refer to [implicit commit](https://dev.mysql.com/doc/refman/5.7/en/implicit-commit.html).
 
 ## Generating a migration
 
-Instead of writing migrations by hand, the command provides a convenient way
-generate some of the code.
+The command can generate part of the migration code for you.
 
 ```shell
 make shell
@@ -356,8 +340,8 @@ final class M251227095006CreateMyFirstTableTable implements RevertibleMigrationI
 Commands available are:
 
 - create - empty migration.
-- table - creating a table. Use `--fields` specify a list of fields to
-  use. Types could be specified as well such as
+- table - Create a table. Use `--fields` to list the fields. You can also
+  specify their types, for example,
   `id:primaryKey,name:string:defaultValue("Alex"),user_id:integer:foreignKey,category_id2:integer:foreignKey(category
   id2)`.
 - dropTable - dropping a table.
@@ -374,16 +358,13 @@ available new migrations using the following command:
 ./yii migrate:up
 ```
 
-This command will list all migrations that have not been applied so far. If
-you confirm that you want to apply these migrations, it will run the `up()`
-method in every new migration class, one after another, in the order of
-their timestamp values. If any of the migrations fails, the command will
-quit without applying the rest of the migrations.
+This command lists pending migrations. If you confirm, it calls `up()` on
+each new migration class in timestamp order.  If a migration fails, the
+command stops without applying the remaining migrations.
 
-For each migration that has been successfully applied, the command will
-insert a row into a database table named `migration` to record the
-successful application of the migration. This will allow the migration tool
-to identify which migrations have been applied and which have not.
+After each successful migration, the command inserts a row into the
+`migration` table.  The migration tool uses these records to distinguish
+completed migrations from pending ones.
 
 Sometimes, you may only want to apply one or a few new migrations, instead
 of all available migrations.  You can do so by specifying the number of
@@ -396,8 +377,8 @@ the following command will try to apply the next three available migrations:
 
 ## Reverting Migrations
 
-To revert (undo) one or multiple migrations that have been applied before,
-you can run the following command:
+To undo one or more migrations that you previously applied, run the
+following command.
 
 ```
 ./yii migrate:down            # revert the most recently applied migration
@@ -411,8 +392,8 @@ entire reverting process.
 
 ## Redoing Migrations
 
-Redoing migrations means first reverting the specified migrations and then
-applying again. This can be done as follows:
+To redo migrations, use the following command. It first reverts the
+specified migrations and then applies them again.
 
 ```
 ./yii migrate:redo            # redo the last applied migration
@@ -424,8 +405,8 @@ applying again. This can be done as follows:
 
 ## Listing Migrations
 
-To list which migrations have been applied and which are not, you may use
-the following commands:
+Use the following commands to list the migrations you have applied and those
+still pending.
 
 ```
 ./yii migrate/history            # showing the last 10 applied migrations
@@ -437,14 +418,13 @@ the following commands:
 ./yii migrate:new --all          # showing all new migrations
 ```
 
-### Upgrading from Yii 2.0
+### Upgrading from Yii2
 
-Migrations in Yii 2.0 and the
+Migrations in Yii2 and the
 [yiisoft/db-migration](https://github.com/yiisoft/db-migration/) package are
 not compatible, and the `migration` table is also not compatible.
 
-A probable solution is to use structure dumps and rename the old `migration`
-table. Upon the initial execution of migrations, a new `migration` table
-with new fields will be created. All further changes in the database schema
-are applied using the new `migration` component and recorded in the new
-migration table.
+One possible solution is to use structure dumps and rename the old
+`migration` table. The first time you run migrations, Yii creates a new
+`migration` table with new fields. The new `migration` component applies all
+subsequent schema changes and records them in the new migration table.

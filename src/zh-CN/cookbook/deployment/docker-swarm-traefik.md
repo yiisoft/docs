@@ -1,9 +1,10 @@
 # 将 Yii 应用部署到 Docker Swarm 和 Traefik
 
-本指南将引导你从空白服务器开始，使用 [Traefik](https://traefik.io/traefik)
-作为反向代理，从容器注册表（[Forgejo](https://forgejo.org/) 或
-[Gitea](https://about.gitea.com/)）部署 Yii 应用程序到 [Docker
-Swarm](https://docs.docker.com/engine/swarm/)。
+This guide walks you through deploying a Yii application to [Docker
+Swarm](https://docs.docker.com/engine/swarm/)  starting from a blank
+server. You'll use [Traefik](https://traefik.io/traefik) as a reverse proxy
+and deploy from a container registry ([Forgejo](https://forgejo.org/) or
+[Gitea](https://about.gitea.com/)).
 
 ```mermaid
 graph LR

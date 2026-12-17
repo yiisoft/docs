@@ -5,13 +5,10 @@
 [Sentry](https://sentry.io/) – это инструмент мониторинга и отладки производительности и стабильности.
 Sentry представляет доступ к событиям, которые вы отправите туда из вашего приложения.
 
-Чаще всего Sentry используется для мониторинга ошибок (исключений).
-Ошибки можно "обогатить" контекстом для лучшего понимания вызванной
-проблемы:
-- Аргументы, с которыми вызывалось приложение
-- Теги, для группировки исключений
-- Состояние среды окружения: переменные окружения, состояние приложения и
-прочие "глобальные" аттрибуты
+Developers most often use Sentry to monitor errors (exceptions).  You can
+enrich errors with context to better understand the problem: - Request
+arguments - Tags for grouping exceptions - Environment state: environment
+variables, application state, and other global attributes
 
 Полный список всех возможностей можно найти на официальном сайте:
 https://sentry.io/welcome/
@@ -47,14 +44,14 @@ composer require php-http/httplug php-http/guzzle7-adapter --prefer-dist
 
 Далее сконфигурируем приложение.
 
-Для начала зарегистрируйтесь в [Sentry](https://sentry.io) и создайте
-проект.
+Sign up for [Sentry](https://sentry.io) and create a project.
 
 Далее в настройках проекта, на вкладке `General Settings`, найдите поле
 `Security Token` и скопируйте оттуда значение.
 
-Теперь положите этот токен в настройки пакета. По умолчанию конфиг лежит в `config/packages/yiisoft/yii-sentry/config/params.php`.
-Скопированный токен запишите в значение элемента массива по ключу `yiisoft/yii-sentry` => `options` => `dsn`. Пример:
+Add this token to the package configuration. The default configuration file is
+`config/packages/yiisoft/yii-sentry/config/params.php`.
+Set the copied token as the value of the array element at `yiisoft/yii-sentry` => `options` => `dsn`. Example:
 
 ```diff
 'yiisoft/yii-sentry' => [
@@ -92,7 +89,7 @@ return [
 
 ### Веб
 
-Поддержка Sentry для `web` реализована как `middleware`.
+Sentry uses middleware to support `web`.
 
 А это значит, что достаточно будет добавить `SentryMiddleware` в глобальный
 список `middleware` в `config/web/application.php`:

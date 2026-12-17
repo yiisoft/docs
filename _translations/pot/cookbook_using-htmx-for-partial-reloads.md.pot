@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-09 10:43+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,9 +36,9 @@ msgstr ""
 msgid ""
 "This recipe uses `GridView` as an example because it has links and forms "
 "that naturally benefit from partial reloads.  The same pattern works for any "
-"widget or page fragment: render the fragment separately, add htmx attributes "
-"to the controls that should refresh it, and return only that fragment for "
-"htmx requests."
+"widget or page fragment. Render the fragment separately.  Add htmx "
+"attributes to the controls that should refresh it and return only that "
+"fragment for htmx requests."
 msgstr ""
 
 #. type: Title ##
@@ -549,7 +549,7 @@ msgstr ""
 #: ../src/cookbook/using-htmx-for-partial-reloads.md
 msgid ""
 "Open the list page and use sorting, filtering, or pagination. The browser "
-"URL should change, and only the grid HTML should be replaced."
+"URL should change, and htmx should replace only the grid HTML."
 msgstr ""
 
 #. type: Plain text

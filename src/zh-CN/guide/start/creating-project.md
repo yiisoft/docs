@@ -4,8 +4,8 @@
 和本地安装所有内容的内置开发服务器的命令。
 
 > [!NOTE]
-> 如果你想使用其他 Web 服务器，
-> 请参阅 ["配置 Web 服务器"](../../cookbook/configuring-webservers/general.md)。
+> If you want to use another web server,
+> see [Configuring web servers](../../cookbook/configuring-webservers/general.md).
 
 我们建议从项目模板开始，这是一个实现了一些基本功能的最小可工作的 Yii 项目。它可以作为你项目的良好起点。
 

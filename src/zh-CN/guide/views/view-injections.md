@@ -1,8 +1,10 @@
 # 视图注入
 
-视图注入旨在提供一种标准化的方式，将参数传递给应用程序的公共视图层。它允许开发者管理在各个视图中可用的数据，从而确保代码的灵活性和可复用性。
+View injections provide a standard way to pass parameters to the common view
+layer of an application.  You can manage which data different views share,
+making your code more flexible and reusable.
 
-使用视图注入需要引入 `yiisoft/yii-view-renderer` 包：
+To use view injections, require the `yiisoft/yii-view-renderer` package.
 
 
 ```sh
@@ -64,7 +66,10 @@ class MyCustomParametersInjection implements Yiisoft\Yii\View\Renderer\CommonPar
 
 ## 为不同布局使用独立注入
 
-如果您的应用程序有多个布局，可以为每个布局创建独立的参数注入类。这种方式允许您根据每个布局的具体需求定制注入的参数，从而提高应用程序的灵活性和可维护性。
+If your application has multiple layouts, you can create a separate
+parameter injection for each one.  You can then tailor each layout's
+parameters independently. This makes the application more flexible and
+easier to maintain.
 
 为特定布局创建自定义视图注入类：
 

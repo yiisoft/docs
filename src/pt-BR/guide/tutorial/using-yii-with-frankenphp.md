@@ -84,8 +84,8 @@ script não é executado a cada requisição.
 
 ### Configuração do servidor
 
-O FrankenPHP é configurado por um `Caddyfile`. Em produção, ele pode ficar
-assim:
+Configure FrankenPHP through a `Caddyfile`. For example, you can use the
+following configuration in production.
 
 ```caddyfile
 {
@@ -108,10 +108,9 @@ assim:
 }
 ```
 
-Essa configuração diz ao FrankenPHP para servir o diretório `public` e
-atender todas as requisições com o `worker.php`.  Os assets estáticos
-continuam sendo servidos de `public`, enquanto as requisições PHP são
-processadas pelo worker de longa duração.
+This configuration tells FrankenPHP to serve the `public` directory and
+handle all requests with `worker.php`.  FrankenPHP still serves static
+assets from `public`. The long-running worker handles PHP requests.
 
 Em desenvolvimento, adicione `watch` para que o FrankenPHP recarregue os
 workers quando arquivos PHP mudarem:
@@ -254,9 +253,9 @@ com event loop](using-with-event-loop.md).
 
 ## Configuração adicional
 
-O `FrankenPHPApplicationRunner` vem configurado por padrão para os templates
-de aplicação do Yii e segue o conceito de [configuração do container de
-dependências](../concept/configuration.md#configuracao-do-container).
+By default, `FrankenPHPApplicationRunner` uses the configuration for Yii
+application templates and follows the [dependency container
+configuration](../concept/configuration.md#container-configuration) concept.
 
 O construtor permite sobrescrever a configuração padrão de bootstrap,
 eventos, DI, params e tratamento de erros.  Você também pode fornecer uma

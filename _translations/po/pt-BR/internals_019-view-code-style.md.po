@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 08:02+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,29 +16,31 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid "019 — View code style"
 msgstr "019 — Estilo de código das views"
 
 #. type: Plain text
-#: ../src/en/internals/019-view-code-style.md
-msgid "The PHP code in the view files shouldn't be complicated.  The code must contain the logic responsible for formatting the data, but not the logic for requesting this data."
+#: ../src/internals/019-view-code-style.md
+#, fuzzy
+#| msgid "The PHP code in the view files shouldn't be complicated.  The code must contain the logic responsible for formatting the data, but not the logic for requesting this data."
+msgid "Keep the PHP code in view files simple.  The code must contain the logic responsible for formatting the data, but not the logic for requesting this data."
 msgstr "O código PHP nos arquivos de view não deve ser complicado.  O código deve conter a lógica responsável por formatar os dados, mas não a lógica para buscar esses dados."
 
 #. type: Title ##
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid "Heading"
 msgstr "Cabeçalho"
 
 #. type: Plain text
-#: ../src/en/internals/019-view-code-style.md
-msgid "View file heading is used to place phpdoc describing variables available and to import classes:"
-msgstr "O cabeçalho do arquivo de view é usado para colocar o phpdoc que descreve as variáveis disponíveis e para importar classes:"
+#: ../src/internals/019-view-code-style.md
+msgid "At the top of the view file, describe the available variables in PHPDoc and import the classes you need."
+msgstr ""
 
 #. type: Fenced code block (php)
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid ""
 "<?php\n"
@@ -60,18 +62,20 @@ msgstr ""
 "use Yiisoft\\Html\\Html;\n"
 
 #. type: Title ##
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid "Control structures"
 msgstr "Estruturas de controle"
 
 #. type: Plain text
-#: ../src/en/internals/019-view-code-style.md
-msgid "Alternative syntax for control structures such as `foreach` and `if` is preferred:"
+#: ../src/internals/019-view-code-style.md
+#, fuzzy
+#| msgid "Alternative syntax for control structures such as `foreach` and `if` is preferred:"
+msgid "Prefer the alternative syntax for control structures such as `foreach` and `if`."
 msgstr "Prefira a sintaxe alternativa para estruturas de controle como `foreach` e `if`:"
 
 #. type: Fenced code block (php)
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid ""
 "<?php foreach ($posts as $post): ?>   \n"
@@ -85,29 +89,31 @@ msgstr ""
 "<?php endforeach; ?>\n"
 
 #. type: Title ##
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid "Short echo"
 msgstr "Short echo"
 
 #. type: Plain text
-#: ../src/en/internals/019-view-code-style.md
-msgid "Short echo is preferred:"
-msgstr "Prefira o short echo:"
+#: ../src/internals/019-view-code-style.md
+msgid "Prefer the short echo syntax."
+msgstr ""
 
 #. type: Fenced code block (php)
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid "<?= Html::encode($name) ?>\n"
 msgstr "<?= Html::encode($name) ?>\n"
 
 #. type: Title ##
-#: ../src/en/internals/019-view-code-style.md
+#: ../src/internals/019-view-code-style.md
 #, no-wrap
 msgid "Class methods"
 msgstr "Métodos de classe"
 
 #. type: Plain text
-#: ../src/en/internals/019-view-code-style.md
-msgid "All class methods used in view files must be public regardless if the view is rendered by the class itself."
+#: ../src/internals/019-view-code-style.md
+#, fuzzy
+#| msgid "All class methods used in view files must be public regardless if the view is rendered by the class itself."
+msgid "All class methods you use in view files must be public, even if the class itself renders the view."
 msgstr "Todos os métodos de classe usados em arquivos de view devem ser públicos, mesmo que a view seja renderizada pela própria classe."

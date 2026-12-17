@@ -1,6 +1,7 @@
 # 018 - 小部件
 
-与常规类不同，小部件用于视图模板，因此语法很重要。它应该既易于编写、易于阅读，又不过于冗长，因为类似的结构会被反复使用。
+Template authors use widgets repeatedly in views. Keep widget syntax concise
+and easy to read and write.
 
 ## 类名
 
@@ -8,10 +9,10 @@
 
 ## 继承
 
-允许继承，但有一些限制：
+You can use inheritance with the following restrictions.
 
 - 如果类不是抽象的，它应该是 final 的。
-- 层次结构应尽可能保持线性。
+- Keep the hierarchy as linear as possible.
 
 ## 不可变性
 
@@ -29,4 +30,5 @@
 
 ### 布尔标志
 
-对应于布尔属性的方法应以该属性命名，并接受一个布尔标志参数。
+Name the method after the boolean attribute and give it a boolean flag
+argument.

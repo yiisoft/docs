@@ -1,8 +1,8 @@
 # Decir hola
 
-Esta sección describe cómo crear una nueva página "Hello" en tu
-aplicación. Es una página sencilla que devuelve lo que le pases o, si no le
-pasas nada, simplemente dice "Hello!".
+This section describes how to create a new "Hello" page in your
+application.  The page displays whatever you pass to it. If you pass
+nothing, it displays `Hello!`.
 
 Para conseguirlo, definirás una ruta y crearás [un
 manejador](../structure/action.md) que haga el trabajo y construya la
@@ -55,14 +55,14 @@ final readonly class Action
 }
 ```
 
-En este ejemplo, el método `__invoke` recibe el parámetro `$message`, que
-obtiene el mensaje de la URL gracias al atributo `RouteArgument`. Su valor
-predeterminado es `"Hello!"`. Si la solicitud se hace a `/say/Goodbye`, la
-acción asigna el valor "Goodbye" a la variable `$message`.
+In this example, the `RouteArgument` attribute supplies the message from the
+URL to the `$message` parameter of `__invoke`. The default value is
+`"Hello!"`. When you request `/say/Goodbye`, the action assigns "Goodbye" to
+`$message`.
 
-La aplicación pasa la respuesta por la [pila de
-middlewares](../structure/middleware.md) hasta el emisor, que envía la
-respuesta al usuario final.
+The application passes the response through the [middleware
+stack](../structure/middleware.md) to the emitter that sends the response to
+the user.
 
 ## Configurar el router
 
@@ -105,10 +105,10 @@ apunten a ella.
 Después de crear la acción y la vista, abre
 `http://localhost/say/Hello+World` en tu navegador.
 
-Esta URL muestra una página con el texto "The message is: Hello World".
+This URL displays a page with `The message is: Hello World`.
 
-Si omites el parámetro `message` en la URL, la página muestra "The message
-is: Hello!".
+If you omit the `message` parameter in the URL, the page displays `The
+message is: Hello!`.
 
 ## Crear una plantilla de vista
 
@@ -128,11 +128,10 @@ use Yiisoft\Html\Html;
 <p>The message is: <?= Html::encode($message) ?></p>
 ```
 
-En el código anterior, el parámetro `message` se codifica en HTML antes de
-imprimirlo. Es necesario porque el parámetro procede del usuario final y es
-vulnerable a [ataques de cross-site scripting
-(XSS)](https://en.wikipedia.org/wiki/Cross-site_scripting), que insertan
-JavaScript malicioso en el parámetro.
+The template HTML-encodes the `message` parameter before printing it. A user
+could embed malicious JavaScript in this parameter. Encoding it helps
+prevent [cross-site scripting (XSS)
+attacks](https://en.wikipedia.org/wiki/Cross-site_scripting).
 
 Naturalmente, puedes poner más contenido en la vista `say`. El contenido
 puede incluir etiquetas HTML, texto plano e incluso sentencias PHP. De
@@ -178,12 +177,11 @@ gestionar la complejidad.
 
 ## Resumen
 
-En esta sección has trabajado con las partes de manejador y de plantilla de
-una aplicación web típica. Has creado un manejador como parte de una clase
-para gestionar una solicitud concreta. También has creado una vista para
-componer el contenido de la respuesta. En este ejemplo sencillo no ha
-intervenido ninguna fuente de datos, ya que el único dato usado era el
-parámetro `message`.
+In this section, you've touched the handler and template parts of the
+typical web application.  You created a handler as part of a class to handle
+a specific request. You also created a view to compose the response's
+content. This example didn't need a separate data source because it used
+only the `message` parameter.
 
 También has aprendido cómo funciona el enrutamiento en Yii, que actúa como
 puente entre las solicitudes de los usuarios y los manejadores.

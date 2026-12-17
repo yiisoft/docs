@@ -1,13 +1,13 @@
 # Widgets
 
 Widgets are reusable, self-contained components that encapsulate complex
-HTML generation logic.  They provide a clean way to create configurable UI
-elements that can be used across different views and applications. Yii3
-provides a flexible widget system through the `yiisoft/widget` package.
+HTML generation logic.  They let you create configurable UI elements that
+you can reuse across views and applications. Yii3 provides a flexible widget
+system through the `yiisoft/widget` package.
 
 ## Установка
 
-The widget functionality is provided by the `yiisoft/widget` package:
+The `yiisoft/widget` package provides widget functionality.
 
 ```bash
 composer require yiisoft/widget
@@ -19,8 +19,7 @@ For ready-made widgets (like forms, navigation, etc.), you can also install:
 composer require yiisoft/yii-widgets
 ```
 
-These packages are included by default in the `yiisoft/app` application
-template.
+The `yiisoft/app` application template includes these packages by default.
 
 ## Basic Concepts
 
@@ -36,8 +35,8 @@ inject dependencies through the DI container.
 
 ### Widget Configuration
 
-Widgets can be configured with properties and methods, making them highly
-customizable and reusable across different contexts.
+You can configure widgets through properties and methods to customize them
+and reuse them in different contexts.
 
 ## Creating Custom Widgets
 

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-05 22:01+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 13:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,6 +17,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. type: Title ##
+#: ../src/cookbook/configuring-xdebug.md
 #: ../src/cookbook/deployment/docker-swarm-caddy.md
 #: ../src/cookbook/deployment/docker-swarm-traefik.md
 #: ../src/guide/views/asset.md
@@ -27,7 +28,10 @@ msgstr "Testing"
 #. type: Title ##
 #: ../src/cookbook/making-http-requests.md
 #: ../src/cookbook/sentry-integration.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
 #: ../src/guide/views/view.md ../src/guide/views/widget.md
@@ -36,7 +40,7 @@ msgid "Installation"
 msgstr ""
 
 #. type: Title #
-#: ../src/guide/views/asset.md
+#: ../src/guide/structure/designing-packages.md ../src/guide/views/asset.md
 #, no-wrap
 msgid "Assets"
 msgstr ""
@@ -48,7 +52,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-msgid "The asset management functionality is provided by the `yiisoft/assets` package:"
+msgid "The `yiisoft/assets` package provides asset management."
 msgstr ""
 
 #. type: Fenced code block (bash)
@@ -59,7 +63,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-msgid "This package is included by default in the `yiisoft/app` application template."
+msgid "The `yiisoft/app` application template includes this package by default."
 msgstr ""
 
 #. type: Title ##
@@ -153,9 +157,9 @@ msgstr ""
 #, no-wrap
 msgid ""
 "**Path Configuration:**\n"
-"- `$basePath` (`string|null`) - Physical path where web-accessible asset files are located.\n"
+"- `$basePath` (`string|null`) - Physical path to the web-accessible asset files.\n"
 "- `$baseUrl` (`string|null`) - Web-accessible URL path for assets.\n"
-"- `$sourcePath` (`string|null`) - Source directory for assets that need to be published.\n"
+"- `$sourcePath` (`string|null`) - Source directory for assets you need to publish.\n"
 "- `$cdn` (`bool`) - Whether the bundle uses CDN files exclusively.\n"
 msgstr ""
 
@@ -449,7 +453,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-msgid "When assets are located in non-web-accessible directories (like vendor packages), they need to be published:"
+msgid "Publish assets that reside outside web-accessible directories, for example, in vendor packages."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -594,7 +598,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/asset.md
-msgid "If every asset file is an absolute URL, leave `$basePath`, `$baseUrl`, and `$sourcePath` unset. If all files are served from the same CDN base URL, set `$baseUrl` to that URL and use relative paths in `$css` and `$js`. `$basePath` and `$sourcePath` aren't needed for CDN-only bundles."
+msgid "If every asset file is an absolute URL, leave `$basePath`, `$baseUrl`, and `$sourcePath` unset.  If you serve all files from the same CDN base URL, set `$baseUrl` to that URL and use relative paths in `$css` and `$js`. You don't need `$basePath` or `$sourcePath` for CDN-only bundles."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -1022,7 +1026,7 @@ msgstr ""
 msgid ""
 "**Asset not found:**\n"
 "- Check that the asset file exists in the specified path\n"
-"- Verify `$basePath` and `$baseUrl` are configured correctly\n"
+"- Check the values of `$basePath` and `$baseUrl`\n"
 "- Ensure assets are published if using `$sourcePath`\n"
 msgstr ""
 
@@ -1042,7 +1046,7 @@ msgstr ""
 msgid ""
 "**Assets not appearing in HTML:**\n"
 "- Make sure you're calling `$this->addCssFiles()` and `$this->addJsFiles()` in your layout\n"
-"- Verify that `$this->head()`, `$this->beginBody()`, and `$this->endBody()` are called in the layout\n"
+"- Verify that your layout calls `$this->head()`, `$this->beginBody()`, and `$this->endBody()`\n"
 msgstr ""
 
 #. type: Plain text

@@ -57,7 +57,7 @@
 
 - [安全概述](security/overview.md)
 - [认证](security/authentication.md)
-- [授权](security/authorization.md) TODO: verify and complete!
+- [Authorization](security/authorization.md) TODO: verify and complete
 - [使用 passwords](security/passwords.md)
 - [加密](security/cryptography.md)
 - [Trusted request](security/trusted-request.md)
@@ -77,16 +77,16 @@
   DB](https://github.com/yiisoft/db/blob/master/docs/guide/en/README.md)
 - [Active
   Record](https://github.com/yiisoft/active-record/blob/master/README.md)
-- [迁移](databases/db-migrations.md) TODO: verify/update!
+- [Migrations](databases/db-migrations.md) TODO: verify and update
 
 ## 视图
 
 - [视图](views/view.md)
-- [资源](views/asset.md) TODO: verify!
-- [脚本、样式和元标签](views/script-style-meta.md) TODO: verify!
-- [模板引擎](views/template-engines.md) TODO: verify!
+- [Assets](views/asset.md) TODO: verify
+- [Scripts, styles, and meta tags](views/script-style-meta.md) TODO: verify
+- [Template engines](views/template-engines.md) TODO: verify
 - [视图注入](views/view-injections.md)
-- [小部件](views/widget.md) TODO: verify!
+- [Widgets](views/widget.md) TODO: verify
 
 ## 从用户获取数据
 

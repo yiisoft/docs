@@ -7,9 +7,9 @@ padrão, o pacote inclui um mailer de arquivo, que grava o conteúdo dos
 e-mails num arquivo em vez de enviá-los. Isso é especialmente útil nas fases
 iniciais do desenvolvimento da aplicação.
 
-Para enviar e-mails de verdade, você pode usar a implementação com [Symfony
-Mailer](https://github.com/yiisoft/mailer-symfony), que é a usada nos
-exemplos abaixo.
+To send emails, you can use the [Symfony
+Mailer](https://github.com/yiisoft/mailer-symfony) implementation.  The
+following examples use this implementation.
 
 ## Configurando o mailer
 
@@ -151,18 +151,17 @@ a mensagem:
 - `withCharset()` - Retorna uma nova instância com o charset informado.
 - `withFrom()` - Retorna uma nova instância com o endereço de e-mail do
   remetente informado.
-- `withTo()` - Retorna uma nova instância com o(s) endereço(s) de e-mail
-  do(s) destinatário(s) informado(s).
-- `withReplyTo()` - Retorna uma nova instância com o endereço de resposta
-  (reply-to) informado.
+- `withTo()` - Returns a new instance with the specified email addresses for
+  one or more recipients.
+- `withReplyTo()` - Returns a new instance with the specified `Reply-To`
+  address.
 - `withCc()` - Retorna uma nova instância com os endereços em Cc
   (destinatários de cópia) informados.
 - `withBcc()` - Retorna uma nova instância com os endereços em Bcc
   (destinatários de cópia oculta) informados.
 - `withSubject()` - Retorna uma nova instância com o assunto da mensagem
   informado.
-- `withDate()` - Retorna uma nova instância com a data de envio da mensagem
-  informada.
+- `withDate()` - Returns a new instance with the specified send date.
 - `withPriority()` - Retorna uma nova instância com a prioridade da mensagem
   informada.
 - `withReturnPath()` - Retorna uma nova instância com o return-path
@@ -192,16 +191,15 @@ Os getters a seguir estão disponíveis para obter os dados da mensagem:
 
 - `getCharset()` - Retorna o charset da mensagem.
 - `getFrom()` - Retorna o endereço de e-mail do remetente da mensagem.
-- `getTo()` - Retorna o(s) endereço(s) de e-mail do(s) destinatário(s) da
-  mensagem.
-- `getReplyTo()` - Retorna o endereço de resposta (reply-to) da mensagem.
+- `getTo()` - Returns the email addresses of the recipients of this message.
+- `getReplyTo()` - Returns the `Reply-To` address of this message.
 - `getCc()` - Retorna os endereços em Cc (destinatários de cópia) da
   mensagem.
 - `getBcc()` - Retorna os endereços em Bcc (destinatários de cópia oculta)
   da mensagem.
 - `getSubject()` - Retorna o assunto da mensagem.
-- `getDate()` - Retorna a data de envio da mensagem, ou null se ela não foi
-  definida.
+- `getDate()` - Returns the send date of the message, or `null` if you
+  haven't set it.
 - `getPriority()` - Retorna a prioridade da mensagem.
 - `getReturnPath()` - Retorna o return-path (endereço de bounce) da
   mensagem.
@@ -253,11 +251,12 @@ return new \Yiisoft\Mailer\Message(
         );
 ```
 
-No template da view ou do layout, você pode referenciar a imagem incorporada
-pelo seu CID:
+In your view or layout template, reference the embedded image by its CID.
+For a logo that identifies the sender, use the sender's name as the
+alternative text.
 
 ```php
-<img src="<?= $logoCid; ?>">
+<img alt="Example Company" src="<?= $logoCid; ?>">
 ```
 
 ## Enviando uma mensagem

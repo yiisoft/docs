@@ -1,18 +1,14 @@
 # Cache
 
-O cache é uma forma barata e eficaz de melhorar o desempenho de uma
-aplicação.  Ao armazenar dados relativamente estáticos no cache e servi-los
-a partir dele quando solicitados, a aplicação economiza o tempo que, de
-outra forma, precisaria para gerar os dados do zero a cada vez.
+Caching is an inexpensive and effective way to improve the performance of an
+application.  Store relatively static data in the cache and serve it from
+there on request.  This saves the time it would take to generate the data
+from scratch for each request.
 
-O cache pode ocorrer em diferentes níveis e lugares de uma aplicação. No
-lado do servidor, no nível mais baixo, o cache pode ser usado para armazenar
-dados básicos, como uma lista com as informações dos artigos mais recentes
-obtida do banco de dados; e, no nível mais alto, o cache pode ser usado para
-armazenar fragmentos ou páginas web inteiras, como o resultado da
-renderização dos artigos mais recentes. No lado do cliente, você pode usar o
-cache HTTP para manter o conteúdo das páginas visitadas mais recentemente no
-cache do navegador.
+On the server, you can cache data at different levels. For example, cache a
+list of recent articles from the database, or cache the rendered list as a
+page fragment or a complete web page.  On the client, use HTTP caching to
+keep recently visited pages in the browser cache.
 
 O Yii suporta todos estes mecanismos de cache:
 

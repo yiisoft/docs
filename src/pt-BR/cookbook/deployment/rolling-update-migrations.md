@@ -11,8 +11,8 @@ A regra segura é:
    atual de produção.
 2. Faça o deploy do código que passa a usar essas mudanças no banco de
    dados.
-3. Remova estruturas obsoletas do banco de dados só depois que todas as
-   instâncias antigas da aplicação tiverem saído.
+3. Remove obsolete database structures only after you retire all instances
+   of the old application version.
 
 Isso costuma ser chamado de padrão expand and contract. Primeiro expanda o
 schema para que as duas versões possam usá-lo. Depois atualize o código da
@@ -20,19 +20,18 @@ aplicação. Por fim, contraia o schema em um deploy posterior.
 
 ## Por que isso importa
 
-Durante um rolling update, as requisições podem ser atendidas por versões
-diferentes da aplicação:
+During a rolling update, different versions of the application may serve
+requests.
 
 - código antigo, que não conhece o novo schema;
 - código novo, que espera o novo schema;
 - workers em segundo plano, que podem ficar atrás das instâncias web;
 - comandos agendados, que podem rodar durante o deploy.
 
-Se uma migration remove ou renomeia uma coluna antes que todas as instâncias
-antigas parem de usá-la, o código antigo falha. Se o código que exige uma
-coluna nova vai para produção antes de a coluna existir, o código novo
-falha. O plano de migrations precisa manter válido cada estado
-intermediário.
+If a migration drops or renames a column before all old instances stop using
+it, the old code fails.  If you deploy code that requires a new column
+before the column exists, the new code fails.  The migration plan must keep
+every intermediate state valid.
 
 ## Fluxo de deploy
 
@@ -74,7 +73,7 @@ public function up(MigrationBuilder $b): void
 
 Depois, faça o deploy do código que grava e lê `display_name`.
 
-Se a coluna precisar ser obrigatória no futuro:
+If you plan to make the column mandatory, follow these steps.
 
 1. Adicione-a como coluna que aceita nulo.
 2. Faça o deploy do código que a preenche em linhas novas e atualizadas.
@@ -94,7 +93,8 @@ releases:
 2. Preencha-a a partir da coluna antiga.
 3. Faça o deploy do código que grava nas duas colunas e lê a nova coluna,
    com fallback para a antiga.
-4. Espere até que todo o código antigo tenha saído.
+4. Wait until no application instance, worker, or scheduled command can run
+   the old code.
 5. Faça o deploy do código que usa só a nova coluna.
 6. Remova a coluna antiga em uma migration de limpeza posterior.
 
@@ -120,8 +120,8 @@ versão exatos do banco de dados antes de aplicar a mudança.
 Remover é uma etapa de limpeza, não a primeira etapa:
 
 1. Faça o deploy do código que não lê nem grava mais a coluna ou a tabela.
-2. Confirme que as instâncias antigas da aplicação, os workers e os comandos
-   agendados pararam.
+2. Confirm that all processes running the old code have stopped and no
+   worker or scheduled command can restart it.
 3. Confirme que nenhum relatório externo ou script de manutenção depende
    dela.
 4. Remova-a em uma migration separada.
@@ -167,10 +167,9 @@ rodar com a aplicação no ar:
 - guarde o progresso quando um preenchimento for grande demais para uma
   única execução de migration.
 
-Para preenchimentos muito grandes, use um comando de console ou um job em
-segundo plano depois da migration de schema. A migration de schema deve
-preparar o banco de dados; o processo em segundo plano deve mover os dados
-aos poucos.
+For very large backfills, use a console command or background job after the
+schema migration. The schema migration should prepare the database. The
+background process should move the data gradually.
 
 ## Revertendo
 
@@ -194,9 +193,8 @@ Um plano de rollback prático é:
 Antes de aplicar uma migration em produção, verifique que:
 
 - o código atual de produção funciona depois da migration;
-- o código novo funciona antes e depois de todas as instâncias serem
-  atualizadas;
-- workers antigos e comandos agendados foram considerados;
+- the new code works before and after you update all instances;
+- the plan accounts for old workers and scheduled commands;
 - inserts e updates mantêm as colunas obrigatórias válidas em todas as fases
   do deploy;
 - operações de schema demoradas não vão bloquear o tráfego de produção de

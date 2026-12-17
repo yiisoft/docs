@@ -7,11 +7,11 @@
   relatadas que possam exigir mudanças na API.
 - Todas as dependências são estáveis.
 - Cobertura de testes próxima de 100% e, idealmente, score MSI de 100%.
-- O README está em ordem.
+- The README is ready for release.
 - Tudo tem type hints, exceto em casos especiais.
 - A análise do Psalm passa pelo menos no nível 2.
-- O phpdoc está em ordem.
-- A API pública está em ordem.
+- The PHPDoc is ready for release.
+- The public API is ready for release.
 
 ## Política de branches de release
 
@@ -51,8 +51,8 @@ a política de branches de release, em vez de `master`.
 
 5. Selecione o tipo de versão (major, minor ou patch).
 
-6. Na pergunta "Push commits and tags, and release on GitHub?", confira o
-   diff. Se o diff estiver correto, responda "yes".
+6. When asked "Push commits and tags, and release on GitHub?" review the
+   diff. If it looks correct, answer `yes`.
 
 7. Para releases major e minor, adicione um registro com as notas de release
    em [Yii Framework News](https://www.yiiframework.com/news).

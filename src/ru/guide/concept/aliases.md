@@ -1,15 +1,14 @@
 # Псевдонимы (алиасы)
 
-Вы можете использовать псевдонимы для представления путей к файлам или
-URL-адресов, чтобы вам не приходилось жестко указывать абсолютные пути или
-URL-адреса в вашем проекте. Каждый псевдоним должен начинаться с символа
-`@`, чтобы отличаться от обычных файловых путей или URL. Алиас, определенный
-без предшествующего `@` будет префиксироваться с помощью символа `@`.
+Aliases let you avoid hard-coding absolute file paths or URLs in your
+project.  An alias must start with `@` to distinguish it from a regular file
+path or URL.  If you define an alias without a leading `@`, Yii adds the `@`
+for you.
 
-По умолчанию Yii-приложение имеет несколько алисов, предопределенных в
-`config/params.php`. Например, алиас `@public` представляет корневой путь
-для web; `@baseUrl` представляет базовый URL для запущенного в текущий
-момент Web-приложения.
+Default Yii application has some aliases pre-defined in
+`config/params.php`. For example, the alias `@public` represents the web
+root path. The alias `@baseUrl` represents the base URL of the current web
+application.
 
 ## Defining aliases
 
@@ -37,8 +36,8 @@ return [
 ];
 ```
 
-> Примечание: Псевдонимизированный файловый путь или URL *не обязательно* может ссылаться на существующий файл или 
-> ресурс.
+> [!NOTE]
+> An alias can refer to a file or resource that doesn't exist.
 
 Учитывая определенный псевдоним, вы можете создать новый, добавив слэш `/`,
 за которым следует один или несколько
@@ -106,9 +105,8 @@ public function actionIndex(Aliases $aliases)
 }
 ```
 
-Путь/URL, представленный производным псевдонимом, определяется путем замены
-части корневого псевдонима на
-соответствующий путь/URL в производном псевдониме.
+To resolve a derived alias, replace its root alias with the corresponding
+path or URL.
 
 > Примечание: Метод `get()` не проверяет, относится ли результирующий путь/URL-адрес к существующему файлу или ресурсу.
 
@@ -157,6 +155,5 @@ public function actionIndex(Aliases $aliases)
 - `@runtime` - путь времени выполнения текущего запущенного приложения. По
   умолчанию - `@root/runtime`.
 - `@layout` - директория с макетами.
-- `@resources` - директория с представлениями, исходниками ресурсов (asset)
-  и другими ресурсами.
+- `@resources` - directory with views, asset sources, and other resources.
 - `@views` - базовая директория шаблонов представлений приложения.

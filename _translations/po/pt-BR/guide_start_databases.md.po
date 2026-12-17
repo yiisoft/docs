@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-11 10:37+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-10-11 10:37+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -16,7 +16,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title ##
-#: ../src/cookbook/organizing-code/domain.md ../src/cookbook/organizing-code/service.md ../src/guide/start/databases.md
+#: ../src/cookbook/organizing-code/domain.md
+#: ../src/cookbook/organizing-code/service.md ../src/guide/start/databases.md
 #, no-wrap
 msgid "Repository"
 msgstr "Repositório"
@@ -85,8 +86,8 @@ msgstr "[PDO](https://www.php.net/manual/en/book.pdo.php)"
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
-msgid "For non-relational ones, there are usually official libraries available:"
-msgstr "Para os não relacionais, geralmente existem bibliotecas oficiais:"
+msgid "Examples of official libraries for non-relational databases include the following."
+msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/guide/start/databases.md
@@ -97,11 +98,6 @@ msgstr "[ElasticSearch](https://github.com/elastic/elasticsearch-php)"
 #: ../src/guide/start/databases.md
 msgid "[Redis](https://redis.io/docs/latest/develop/clients/php/)"
 msgstr "[Redis](https://redis.io/docs/latest/develop/clients/php/)"
-
-#. type: Bullet: '    - '
-#: ../src/guide/start/databases.md ../src/internals/000-packages.md
-msgid "..."
-msgstr "..."
 
 #. type: Title ##
 #: ../src/guide/start/databases.md
@@ -121,11 +117,15 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "If you used Yii 2.0 database access layer, `yiisoft/db` is the closest Yii3 equivalent. It provides database\n"
+#| "connections, commands, schema support, and a query builder. Instead of calling `Yii::$app->db`, configure a\n"
+#| "connection as a service and inject `ConnectionInterface` where the database is needed.\n"
 msgid ""
-"If you used Yii 2.0 database access layer, `yiisoft/db` is the closest Yii3 equivalent. It provides database\n"
+"If you used Yii2 database access layer, `yiisoft/db` is the closest Yii3 equivalent. It provides database\n"
 "connections, commands, schema support, and a query builder. Instead of calling `Yii::$app->db`, configure a\n"
-"connection as a service and inject `ConnectionInterface` where the database is needed.\n"
+"connection as a service and inject `ConnectionInterface` wherever you need database access.\n"
 msgstr ""
 "Se você usava a camada de acesso ao banco de dados do Yii 2.0, o `yiisoft/db` é o equivalente mais próximo no Yii3. Ele oferece\n"
 "conexões, comandos, suporte a esquema e um query builder. Em vez de chamar `Yii::$app->db`, configure uma\n"
@@ -133,7 +133,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
-msgid "If you used Yii 2.0 Active Record, you can install `yiisoft/active-record`. It is useful when your model classes mostly describe tables and relations. For applications where Yii 2.0 Active Record classes also contain form validation, request scenarios, authorization checks, or business workflows, move those responsibilities to form models, services, and domain objects instead of putting them back into the record class."
+#, fuzzy
+#| msgid "If you used Yii 2.0 Active Record, you can install `yiisoft/active-record`. It is useful when your model classes mostly describe tables and relations. For applications where Yii 2.0 Active Record classes also contain form validation, request scenarios, authorization checks, or business workflows, move those responsibilities to form models, services, and domain objects instead of putting them back into the record class."
+msgid "If you used Yii2 Active Record, you can install `yiisoft/active-record`. It is useful when your model classes mostly describe tables and relations. Your Yii2 Active Record classes might also handle form validation, request scenarios, authorization checks, or business workflows. When you migrate, move these responsibilities out of the record class and into form models, services, and domain objects."
 msgstr "Se você usava o Active Record do Yii 2.0, pode instalar o `yiisoft/active-record`. Ele é útil quando suas classes de model descrevem principalmente tabelas e relações. Em aplicações em que as classes Active Record do Yii 2.0 também contêm validação de formulário, cenários de requisição, verificações de autorização ou fluxos de negócio, mova essas responsabilidades para form models, serviços e objetos de domínio em vez de colocá-las de volta na classe do registro."
 
 #. type: Plain text
@@ -148,7 +150,9 @@ msgstr "actions e serviços da aplicação dependem de métodos do repositório 
 
 #. type: Bullet: '- '
 #: ../src/guide/start/databases.md
-msgid "the repository hides whether persistence is implemented with `yiisoft/db`, Active Record, Cycle, Doctrine, or another storage;"
+#, fuzzy
+#| msgid "the repository hides whether persistence is implemented with `yiisoft/db`, Active Record, Cycle, Doctrine, or another storage;"
+msgid "the repository hides whether the application uses `yiisoft/db`, Active Record, Cycle, Doctrine, or another storage system for persistence;"
 msgstr "o repositório esconde se a persistência é feita com `yiisoft/db`, Active Record, Cycle, Doctrine ou outro armazenamento;"
 
 #. type: Bullet: '- '
@@ -174,7 +178,9 @@ msgstr "Instalando o PostgreSQL"
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
-msgid "You need to install PostgreSQL. If you prefer not to use Docker, [get the installer from official website](https://www.postgresql.org/download/), install it and create a database."
+#, fuzzy
+#| msgid "You need to install PostgreSQL. If you prefer not to use Docker, [get the installer from official website](https://www.postgresql.org/download/), install it and create a database."
+msgid "You need to install PostgreSQL. If you prefer not to use Docker, [get the installer from official website](https://www.postgresql.org/download/), install it, and create a database."
 msgstr "Você precisa instalar o PostgreSQL. Se preferir não usar Docker, [baixe o instalador no site oficial](https://www.postgresql.org/download/), instale e crie um banco de dados."
 
 #. type: Plain text
@@ -348,8 +354,10 @@ msgstr "Agora que temos o banco de dados, é hora de definir a conexão."
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
-msgid "First we need a package to be installed:"
-msgstr "Primeiro, precisamos instalar um pacote:"
+#, fuzzy
+#| msgid "Install the package"
+msgid "First, install the following package."
+msgstr "Instale o pacote"
 
 #. type: Fenced code block (sh)
 #: ../src/guide/start/databases.md
@@ -441,8 +449,8 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
-msgid "`db` host is resolved automatically within the Docker network."
-msgstr "O host `db` é resolvido automaticamente dentro da rede do Docker."
+msgid "Docker automatically resolves the host name `db` within its network."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
@@ -544,7 +552,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
-msgid "The alias class names are used as service IDs and type hints. They don't need PHP files of their own."
+#, fuzzy
+#| msgid "The alias class names are used as service IDs and type hints. They don't need PHP files of their own."
+msgid "Use the alias class names as service IDs and type hints. They don't need PHP files of their own."
 msgstr "Os nomes das classes alias são usados como IDs de serviço e type hints. Eles não precisam de arquivos PHP próprios."
 
 #. type: Plain text
@@ -639,7 +649,9 @@ msgstr "Criando e aplicando migrations"
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
-msgid "For the initial state of the application and for further database changes, it is a good idea to use migrations.  These are files that create database changes. Applied migrations are tracked in the database, allowing us to know the current state and which migrations remain to be applied."
+#, fuzzy
+#| msgid "For the initial state of the application and for further database changes, it is a good idea to use migrations.  These are files that create database changes. Applied migrations are tracked in the database, allowing us to know the current state and which migrations remain to be applied."
+msgid "For the initial state of the application and for further database changes, it is a good idea to use migrations.  These files change the database. Yii tracks the migrations it applies in the database, so you can see the current state and identify pending migrations."
 msgstr "Para o estado inicial da aplicação e para as mudanças seguintes no banco de dados, é uma boa ideia usar migrations.  Elas são arquivos que aplicam mudanças no banco de dados. As migrations aplicadas ficam registradas no banco, o que permite saber o estado atual e quais migrations ainda faltam aplicar."
 
 #. type: Plain text
@@ -725,8 +737,8 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
-msgid "The `M251102141707Page` name of the migration class is generated so replace the `Page` suffix with the actual migration name. The `M251102141707` prefix is needed to find and sort migrations in the order they were added."
-msgstr "O nome `M251102141707Page` da classe da migration é gerado, então substitua o sufixo `Page` pelo nome real da migration. O prefixo `M251102141707` é necessário para encontrar e ordenar as migrations na ordem em que foram adicionadas."
+msgid "When copying the example, keep the class name that `migrate:create` generated for your migration.  In `M251102141707Page`, the suffix `Page` comes from the migration name.  Yii uses the timestamp prefix (`M251102141707` in this example) to find migrations and sort them in creation order."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
@@ -741,7 +753,9 @@ msgstr "make composer require ramsey/uuid\n"
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
-msgid "While the storage space is a bit bigger than using int, the workflow with such IDs is beneficial. Since you generate the ID yourself so you can define a set of related data and save it in a single transaction.  The entities that define this set of data in the code are often called an \"aggregate\"."
+#, fuzzy
+#| msgid "While the storage space is a bit bigger than using int, the workflow with such IDs is beneficial. Since you generate the ID yourself so you can define a set of related data and save it in a single transaction.  The entities that define this set of data in the code are often called an \"aggregate\"."
+msgid "While the storage space is a bit bigger than using int, the workflow with such IDs is beneficial. Since you generate the ID yourself so you can define a set of related data and save it in a single transaction.  The entities that define this set of data in the code are often called an *aggregate*."
 msgstr "O espaço de armazenamento é um pouco maior do que com int, mas o fluxo de trabalho com esse tipo de ID compensa. Como você mesmo gera o ID, pode definir um conjunto de dados relacionados e salvá-lo em uma única transação.  As entidades que definem esse conjunto de dados no código costumam ser chamadas de \"agregado\"."
 
 #. type: Plain text
@@ -848,7 +862,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
-msgid "Now that we have an entity, we need a place for methods to save it, delete it, and select either a single page or multiple pages. This is the repository boundary described earlier: the rest of the application works with `Page` objects and doesn't need to know how they are stored."
+#, fuzzy
+#| msgid "Now that we have an entity, we need a place for methods to save it, delete it, and select either a single page or multiple pages. This is the repository boundary described earlier: the rest of the application works with `Page` objects and doesn't need to know how they are stored."
+msgid "Now that we have an entity, we need methods to save a page, delete it, and retrieve one or more pages.  These methods belong in the repository. As described earlier, this lets the rest of the application work with `Page` objects without knowing how the repository stores them."
 msgstr "Agora que temos uma entidade, precisamos de um lugar para os métodos que a salvam, a excluem e selecionam uma única página ou várias. Essa é a fronteira de repositório descrita antes: o resto da aplicação trabalha com objetos `Page` e não precisa saber como eles são armazenados."
 
 #. type: Plain text
@@ -1361,8 +1377,8 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
-msgid "In this view we have a form that submits a request for page deletion. Handing it with `GET` is common as well, but it is very wrong. Since deletion changes data, it needs to be handled by one of the non-idempotent HTTP methods.  We use POST and a form in our example, but it could be `DELETE` and async request made with JavaScript.  The button could be later styled properly to look similar to the \"Edit\"."
-msgstr "Nesta view há um formulário que envia uma requisição para excluir a página. Tratar isso com `GET` também é comum, mas é muito errado. Como a exclusão altera dados, ela precisa ser tratada por um dos métodos HTTP não idempotentes.  No nosso exemplo usamos POST e um formulário, mas poderia ser `DELETE` e uma requisição assíncrona feita com JavaScript.  Depois, o botão pode ganhar um estilo adequado para ficar parecido com o \"Edit\"."
+msgid "Deleting a page changes data, so never use `GET` for this operation. The form in this view sends a `POST` request to delete the page. To send an asynchronous `DELETE` request from JavaScript, you would also need to configure the route to accept `DELETE`.  You can style the button later to look like the **Edit** button."
+msgstr ""
 
 #. type: Title ###
 #: ../src/guide/start/databases.md
@@ -1673,7 +1689,9 @@ msgstr "Repare que `Uuid::uuid7()->toString()` não funciona no MySQL; lá você
 
 #. type: Plain text
 #: ../src/guide/start/databases.md
-msgid "In the above we use a special slug in the URL for new pages so the URL looks like `http://localhost/pages/new`. If the page isn't new, we pre-fill the form with the data from the database. Similar to how we did in [Working with forms](forms.md), we handle the form submission. After successful save we redirect to the page view."
+#, fuzzy
+#| msgid "In the above we use a special slug in the URL for new pages so the URL looks like `http://localhost/pages/new`. If the page isn't new, we pre-fill the form with the data from the database. Similar to how we did in [Working with forms](forms.md), we handle the form submission. After successful save we redirect to the page view."
+msgid "The **Create** link uses the special slug `new` to open the form at `http://localhost/pages/new/edit`.  For an existing page, the action fills in the form with data from the database.  It handles submission as in [Working with forms](forms.md) and redirects to the page view after a successful save."
 msgstr "Acima, usamos um slug especial na URL para páginas novas, então a URL fica como `http://localhost/pages/new`. Se a página não for nova, preenchemos o formulário com os dados do banco de dados. Assim como fizemos em [Trabalhando com formulários](forms.md), tratamos o envio do formulário. Depois de salvar com sucesso, redirecionamos para a view da página."
 
 #. type: Plain text

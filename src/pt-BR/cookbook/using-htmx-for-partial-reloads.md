@@ -4,11 +4,11 @@ O [htmx](https://htmx.org/) permite que links e formulários requisitem fragment
 aplicação Yii, isso funciona bem para grids: ordenação, filtros e paginação podem atualizar só o grid enquanto o resto
 da página continua no lugar.
 
-Esta receita usa o `GridView` como exemplo porque ele tem links e
-formulários que se beneficiam naturalmente de recargas parciais.  O mesmo
-padrão funciona para qualquer widget ou fragmento de página: renderize o
-fragmento separadamente, adicione atributos do htmx aos controles que devem
-atualizá-lo e retorne apenas esse fragmento nas requisições do htmx.
+This recipe uses `GridView` as an example because it has links and forms
+that naturally benefit from partial reloads.  The same pattern works for any
+widget or page fragment. Render the fragment separately.  Add htmx
+attributes to the controls that should refresh it and return only that
+fragment for htmx requests.
 
 ## Instale o GridView
 
@@ -377,8 +377,8 @@ respostas separadas.
 
 ## Experimente
 
-Abra a página da lista e use a ordenação, os filtros ou a paginação. A URL
-do navegador deve mudar, e apenas o HTML do grid deve ser substituído.
+Open the list page and use sorting, filtering, or pagination. The browser
+URL should change, and htmx should replace only the grid HTML.
 
 Nas ferramentas de desenvolvedor do navegador, as requisições do htmx devem
 incluir o header `HX-Request`. As respostas devem conter apenas o container

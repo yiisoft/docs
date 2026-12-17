@@ -25,7 +25,9 @@ Yii 项目旨在构建和支持 _practical_ 和 _helpful_ 的工具和社区。
 
 ### 合理的默认值和灵活性
 
-我们更喜欢用户可以自定义的合理默认值和约定。我们寻求灵活性、纪律性和简单性之间的平衡，以满足常见需求。
+We prefer sensible defaults and conventions that users can customize.  We
+seek a balance between flexibility, discipline, and simplicity that meets
+common needs.
 
 ### 以实践为导向
 
@@ -53,7 +55,7 @@ Yii 项目旨在构建和支持 _practical_ 和 _helpful_ 的工具和社区。
 
 ### 明确表达
 
-我们更喜欢明确、显而易见的解决方案和代码。解决方案应该清楚地表达它们的确切作用。例如：
+We prefer explicit solutions. The code should make its purpose obvious.
 
 - 除非抽象有实际目的，否则直接的解决方案比抽象的解决方案更好。
 - 明确的失败比静默失败或掩盖错误更好。

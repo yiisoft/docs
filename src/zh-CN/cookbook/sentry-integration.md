@@ -5,8 +5,10 @@
 [Sentry](https://sentry.io/) 是一个用于监控和调试应用程序稳定性和性能的工具。
 Sentry 让你可以访问从应用程序发送到那里的事件。
 
-最常见的是，Sentry 用于监控错误（异常）。你可以使用上下文丰富错误信息以更好地理解问题：- 请求参数 - 用于分组异常的标签 -
-环境状态：环境变量、应用程序状态和其他全局属性
+Developers most often use Sentry to monitor errors (exceptions).  You can
+enrich errors with context to better understand the problem: - Request
+arguments - Tags for grouping exceptions - Environment state: environment
+variables, application state, and other global attributes
 
 你可以在官方网站上找到完整的功能列表：https://sentry.io/welcome/
 
@@ -39,12 +41,13 @@ composer require php-http/httplug php-http/guzzle7-adapter --prefer-dist
 
 接下来，配置应用程序。
 
-首先，在 [Sentry](https://sentry.io) 注册并创建一个项目。
+Sign up for [Sentry](https://sentry.io) and create a project.
 
 然后，在项目设置的“常规设置”选项卡中，找到“安全令牌”字段并复制其值。
 
-现在将此令牌放入包配置中。默认情况下，配置位于 `config/packages/yiisoft/yii-sentry/config/params.php`。
-将复制的令牌设置为数组元素 `yiisoft/yii-sentry` => `options` => `dsn` 的值。示例：
+Add this token to the package configuration. The default configuration file is
+`config/packages/yiisoft/yii-sentry/config/params.php`.
+Set the copied token as the value of the array element at `yiisoft/yii-sentry` => `options` => `dsn`. Example:
 
 ```diff
 'yiisoft/yii-sentry' => [
@@ -82,7 +85,7 @@ return [
 
 ### Web
 
-对 `web` 的 Sentry 支持是作为中间件实现的。
+Sentry uses middleware to support `web`.
 
 这意味着你只需要将 `SentryMiddleware` 添加到 `config/web/application.php` 中的全局中间件列表中：
 

@@ -72,8 +72,8 @@ guia.  Defina o handler com `action()` como:
 - Uma action de handler (um array no formato [HandlerClass, handlerMethod]).
 - Um callable.
 
-No caso de uma action de handler, uma classe do tipo `HandlerClass` é
-instanciada e o seu método `handlerMethod` é chamado:
+For a handler action, Yii creates an instance of `HandlerClass` and calls
+its `handlerMethod`.
 
 ```php
 use Psr\Http\Message\ServerRequestInterface;
@@ -88,7 +88,7 @@ final readonly class HandlerClass
 }
 ```
 
-O callable é chamado como está:
+Yii invokes the callable directly.
 
 ```php
 static function (ServerRequestInterface $request, RequestHandlerInterface $next) use ($responseFactory) {
@@ -107,9 +107,8 @@ Obtenha a requisição e o handler atuais usando os type hints
 
 ### Argumentos de rota nas actions
 
-Os parâmetros nomeados da rota ficam guardados em `CurrentRoute`.  Para
-passar um parâmetro de rota para um parâmetro do método da action, use o
-atributo `RouteArgument`:
+`CurrentRoute` stores named route parameters.  To pass a route parameter to
+an action method parameter, use the `RouteArgument` attribute:
 
 ```php
 <?php
@@ -287,9 +286,9 @@ HTTP/1.1 204 No Content
 Allow: GET
 ```
 
-Essa resposta é gerada a partir das rotas configuradas, antes de a action da
-rota ser executada.  Se um endpoint de API precisar de headers CORS,
-adicione um middleware de CORS a um grupo de rotas:
+The router generates this response from the configured routes before the
+route action runs.  If an API endpoint needs CORS headers, attach CORS
+middleware to a route group:
 
 ```php
 <?php
@@ -373,9 +372,9 @@ Depois usamos o método `generate()` para obter a URL.  Ele aceita o nome da
 rota, argumentos de rota, parâmetros de query e um fragmento (hash).  O
 código retorna `/test/submit/42`.
 
-Os argumentos de rota preenchem os placeholders do padrão da rota.  Os
-argumentos que não aparecem no padrão são adicionados à query string, desde
-que o array de parâmetros de query ainda não tenha o mesmo nome:
+The URL generator fills placeholders in the route pattern with route
+arguments.  It adds any remaining arguments to the query string unless the
+query parameters array already contains a parameter with the same name.
 
 ```php
 $url = $urlGenerator->generate(
@@ -541,22 +540,22 @@ precisam casar exatamente para a rota ser escolhida.
 
 ### Parâmetros nomeados
 
-Um padrão pode ter um ou mais parâmetros nomeados, escritos no formato
-`{ParamName:RegExp}`, onde `ParamName` é o nome do parâmetro e `RegExp` é
-uma expressão regular opcional usada para casar o valor.  Se `RegExp` não
-for informada, o valor do parâmetro deve ser uma string sem barras.
+A pattern can include one or more named parameters in the form
+`{ParamName:RegExp}`.  Here, `ParamName` is the parameter name and `RegExp`
+is an optional regular expression that matches parameter values.  If you
+omit `RegExp`, the value should be a string without a slash.
 
 > [!NOTE]
-> Você só pode usar expressões regulares dentro dos parâmetros. O resto do padrão é tratado como texto puro.
+> You can only use regular expressions inside parameters. The router treats the rest of the pattern as plain text.
 
 Você não pode usar grupos de captura. Por exemplo, `{lang:(en|de)}` não é um
 placeholder válido, porque `()` é um grupo de captura. Em vez disso, use
 `{lang:en|de}` ou `{lang:(?:en|de)}`.
 
-Quando uma rota casa, o router preenche os argumentos de `CurrentRoute` com
-os valores das partes correspondentes da URL.  Quando você usa a regra para
-criar uma URL, ela pega os valores dos parâmetros informados e os insere nas
-posições onde os parâmetros foram declarados.
+On a route match router fills `CurrentRoute` arguments with values matching
+the corresponding parts of the URL.  When you use the rule to create a URL,
+it inserts each parameter value where the corresponding parameter appears in
+the pattern.
 
 Vamos usar alguns exemplos para mostrar como os parâmetros nomeados
 funcionam. Suponha que você declarou os três padrões a seguir:

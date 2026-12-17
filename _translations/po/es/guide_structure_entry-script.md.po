@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-07 15:22+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-11-19 09:00+0000\n"
 "Last-Translator: Pedro Flores\n"
 "Language-Team: none\n"
@@ -29,7 +29,9 @@ msgstr "Los scripts de entrada son el primer paso del proceso de arranque de la 
 
 #. type: Plain text
 #: ../src/guide/structure/entry-script.md
-msgid "Entry scripts for Web applications must be stored under Web-accessible directories so that they can be accessed by end users. They're often named as `index.php`, but can also use any other names, provided Web servers can locate them."
+#, fuzzy
+#| msgid "Entry scripts for Web applications must be stored under Web-accessible directories so that they can be accessed by end users. They're often named as `index.php`, but can also use any other names, provided Web servers can locate them."
+msgid "Put web application entry scripts in web-accessible directories so users can reach them.  The usual file name is `index.php`, but you can choose another name if the web server can locate the script."
 msgstr "Los scripts de entrada de las aplicaciones web deben guardarse en directorios accesibles desde la web para que los usuarios finales puedan acceder a ellos. Suelen llamarse `index.php`, pero pueden tener cualquier otro nombre, siempre que los servidores web puedan encontrarlos."
 
 #. type: Plain text
@@ -244,7 +246,9 @@ msgstr "Entornos de ejecución alternativos"
 
 #. type: Plain text
 #: ../src/guide/structure/entry-script.md
-msgid "For alternative runtimes such as FrankenPHP, Rapira, RoadRunner, or Swoole, special entry scripts should be used. See:"
+#, fuzzy
+#| msgid "For alternative runtimes such as FrankenPHP, Rapira, RoadRunner, or Swoole, special entry scripts should be used. See:"
+msgid "Use the appropriate entry script for alternative runtimes such as FrankenPHP, Rapira, RoadRunner, or Swoole."
 msgstr "Con entornos de ejecución alternativos como FrankenPHP, Rapira, RoadRunner o Swoole, hay que usar scripts de entrada especiales. Consulta:"
 
 #. type: Bullet: '- '

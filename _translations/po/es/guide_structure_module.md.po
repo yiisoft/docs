@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-02 22:29+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-11-19 09:00+0000\n"
 "Last-Translator: Pedro Flores\n"
 "Language-Team: none\n"
@@ -17,6 +17,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. type: Fenced code block (sh)
+#: ../src/cookbook/custom-migration-template.md
 #: ../src/cookbook/using-yii-in-third-party-apps.md
 #: ../src/guide/structure/designing-packages.md
 #: ../src/guide/structure/module.md ../src/guide/structure/package.md
@@ -61,8 +62,8 @@ msgstr "código que empieza en la aplicación y más adelante se extrae a un paq
 
 #. type: Plain text
 #: ../src/guide/structure/module.md
-msgid "Use a module when a group of actions, domain services, repositories, event handlers, views, assets, commands, and related configuration changes together and has a name that makes sense to the business."
-msgstr "Usa un módulo cuando un grupo de acciones, servicios de dominio, repositorios, manejadores de eventos, vistas, assets, comandos y configuración relacionada cambia a la vez y tiene un nombre con sentido para el negocio."
+msgid "Use a module for code and configuration that change together and have a common name that makes sense to the business.  A module can group actions, domain services, repositories, event handlers, views, assets, commands, and their configuration."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/module.md
@@ -111,7 +112,9 @@ msgstr "Agrupa el código de un módulo primero por contexto y después por tipo
 
 #. type: Plain text
 #: ../src/guide/structure/module.md
-msgid "Treat module classes as a public API only when another module is expected to use them. Good public API classes are usually:"
+#, fuzzy
+#| msgid "Treat module classes as a public API only when another module is expected to use them. Good public API classes are usually:"
+msgid "Treat module classes as a public API only when you expect another module to use them. Good public API classes are usually:"
 msgstr "Trata las clases de un módulo como API pública solo cuando se espere que otro módulo las use. Las buenas clases de API pública suelen ser:"
 
 #. type: Bullet: '- '
@@ -152,7 +155,9 @@ msgstr "Pon cada interfaz donde corresponda el contrato:"
 
 #. type: Bullet: '- '
 #: ../src/guide/structure/module.md
-msgid "If the interface describes a capability provided by a module, place it in that module. For example, `App\\Blog\\Post\\PostRepositoryInterface` belongs to the blog module because it describes how blog posts are read."
+#, fuzzy
+#| msgid "If the interface describes a capability provided by a module, place it in that module. For example, `App\\Blog\\Post\\PostRepositoryInterface` belongs to the blog module because it describes how blog posts are read."
+msgid "If the interface describes a capability provided by a module, place it in that module. For example, `App\\Blog\\Post\\PostRepositoryInterface` belongs to the blog module because it describes how to read blog posts."
 msgstr "Si la interfaz describe una capacidad que proporciona un módulo, colócala en ese módulo. Por ejemplo, `App\\Blog\\Post\\PostRepositoryInterface` pertenece al módulo de blog porque describe cómo se leen las publicaciones del blog."
 
 #. type: Bullet: '- '
@@ -459,7 +464,9 @@ msgstr "la configuración de los módulos de la aplicación reside en la aplicac
 
 #. type: Bullet: '- '
 #: ../src/guide/structure/module.md
-msgid "package module configuration lives in the package and is declared in `extra.config-plugin`."
+#, fuzzy
+#| msgid "package module configuration lives in the package and is declared in `extra.config-plugin`."
+msgid "the package stores its own module configuration and declares it in `extra.config-plugin`."
 msgstr "la configuración de los módulos distribuidos como paquetes reside en el paquete y se declara en `extra.config-plugin`."
 
 #. type: Plain text
@@ -560,8 +567,8 @@ msgstr "Usa un servicio de la aplicación o una clase de caso de uso cuando la o
 
 #. type: Bullet: '- '
 #: ../src/guide/structure/module.md
-msgid "Use a package when the module must be reused by more than one application."
-msgstr "Usa un paquete cuando el módulo deba reutilizarse en más de una aplicación."
+msgid "Use a package when several applications need to reuse the module."
+msgstr ""
 
 #. type: Plain text
 #: ../src/guide/structure/module.md

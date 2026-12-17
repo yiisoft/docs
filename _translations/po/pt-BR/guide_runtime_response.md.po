@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-05-09 20:32+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-05-09 20:32+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -22,7 +22,8 @@ msgid "Headers"
 msgstr "Headers"
 
 #. type: Title ##
-#: ../src/guide/runtime/request.md ../src/guide/runtime/response.md ../src/internals/006-git-commit-messages.md
+#: ../src/guide/runtime/request.md ../src/guide/runtime/response.md
+#: ../src/internals/006-git-commit-messages.md
 #, no-wrap
 msgid "Body"
 msgstr "Corpo"
@@ -69,7 +70,9 @@ msgstr "O Yii usa o [`Response` da PSR-7](https://www.php-fig.org/psr/psr-7/) na
 
 #. type: Plain text
 #: ../src/guide/runtime/response.md
-msgid "The object should be constructed and returned as a result of the execution of controller actions or other middleware.  Usually, the middleware has a response factory injected into its constructor."
+#, fuzzy
+#| msgid "The object should be constructed and returned as a result of the execution of controller actions or other middleware.  Usually, the middleware has a response factory injected into its constructor."
+msgid "Controller actions or other middleware should construct and return the response object.  Usually, the middleware has a response factory injected into its constructor."
 msgstr "O objeto deve ser criado e retornado como resultado da execução das actions de controllers ou de outros middlewares.  Normalmente, o middleware recebe uma response factory injetada no construtor."
 
 #. type: Fenced code block (php)
@@ -173,8 +176,10 @@ msgstr "$response = $response->withAddedHeader('Set-Cookie', 'qwerty=219ffwef9w0
 
 #. type: Plain text
 #: ../src/guide/runtime/response.md
-msgid "And, if needed, headers could be removed:"
-msgstr "E, se necessário, os headers podem ser removidos:"
+#, fuzzy
+#| msgid "You can set headers like this:"
+msgid "You can also remove headers if needed."
+msgstr "Você pode definir headers assim:"
 
 #. type: Fenced code block (php)
 #: ../src/guide/runtime/response.md
@@ -237,13 +242,21 @@ msgstr "Existem status diferentes usados para redirecionamento:"
 
 #. type: Plain text
 #: ../src/guide/runtime/response.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "| Code | Usage                        | What is it for                                                                                                                                                          |\n"
+#| "|------|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n"
+#| "| 301  | `Status::MOVED_PERMANENTLY`  | Permanently changed a URL structure. Search engines update their indexes, and browsers cache it.                                                                        |\n"
+#| "| 308  | `Status::PERMANENT_REDIRECT` | Like 301, but guarantees the HTTP method won't change.                                                                                                                  |\n"
+#| "| 302  | `Status::FOUND`              | Temporary changes like maintenance pages. Original URL should still be used for future requests. Search engines typically don't update their indexes.                   |\n"
+#| "| 307  | `Status::TEMPORARY_REDIRECT` | Like 302, but guarantees the HTTP method won't change.                                                                                                                  |\n"
+#| "| 303  | `Status::SEE_OTHER`          | After form submissions to prevent duplicate submissions if the user refreshes. Explicitly tells to use `GET` for the redirect, even if the original request was `POST`. |\n"
 msgid ""
 "| Code | Usage                        | What is it for                                                                                                                                                          |\n"
 "|------|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n"
 "| 301  | `Status::MOVED_PERMANENTLY`  | Permanently changed a URL structure. Search engines update their indexes, and browsers cache it.                                                                        |\n"
 "| 308  | `Status::PERMANENT_REDIRECT` | Like 301, but guarantees the HTTP method won't change.                                                                                                                  |\n"
-"| 302  | `Status::FOUND`              | Temporary changes like maintenance pages. Original URL should still be used for future requests. Search engines typically don't update their indexes.                   |\n"
+"| 302  | `Status::FOUND`              | Temporary changes like maintenance pages. Future requests should use the original URL. Search engines typically don't update their indexes.                           |\n"
 "| 307  | `Status::TEMPORARY_REDIRECT` | Like 302, but guarantees the HTTP method won't change.                                                                                                                  |\n"
 "| 303  | `Status::SEE_OTHER`          | After form submissions to prevent duplicate submissions if the user refreshes. Explicitly tells to use `GET` for the redirect, even if the original request was `POST`. |\n"
 msgstr ""

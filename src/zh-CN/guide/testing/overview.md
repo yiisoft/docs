@@ -54,8 +54,8 @@ APP_ENV=test vendor/bin/codecept run Functional HomePageCest
 APP_ENV=test vendor/bin/codecept run Functional HomePageCest:base
 ```
 
-`APP_ENV=test` is required for local commands because `tests/bootstrap.php`
-prepares the application environment before tests run.
+Set `APP_ENV=test` for local commands because `tests/bootstrap.php` prepares
+the application environment before tests run.
 
 ## Run tests in Docker
 

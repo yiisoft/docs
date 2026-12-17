@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-02 21:36+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-06-02 21:36+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -52,7 +52,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/runtime/request.md
-msgid "The method is `POST`, URI is `/contact`.  Extra headers are specifying host, preferred language and encoding.  The body could be anything.  In this case, it's a JSON payload."
+#, fuzzy
+#| msgid "The method is `POST`, URI is `/contact`.  Extra headers are specifying host, preferred language and encoding.  The body could be anything.  In this case, it's a JSON payload."
+msgid "The method is `POST`, URI is `/contact`.  Extra headers specify the host, preferred language, and encoding.  The body could be anything.  In this case, it's a JSON payload."
 msgstr "O método é `POST` e a URI é `/contact`.  Os headers extras informam o host, o idioma preferido e a codificação.  O corpo pode ser qualquer coisa.  Neste caso, é um payload JSON."
 
 #. type: Plain text
@@ -82,7 +84,9 @@ msgstr "Método"
 
 #. type: Plain text
 #: ../src/guide/runtime/request.md
-msgid "The method could be obtained from a request object:"
+#, fuzzy
+#| msgid "The method could be obtained from a request object:"
+msgid "You can get the method from the request object."
 msgstr "O método pode ser obtido do objeto de requisição:"
 
 #. type: Fenced code block (php)
@@ -322,7 +326,8 @@ msgstr ""
 "}\n"
 
 #. type: Title ##
-#: ../src/guide/runtime/request.md ../src/guide/runtime/response.md ../src/internals/006-git-commit-messages.md
+#: ../src/guide/runtime/request.md ../src/guide/runtime/response.md
+#: ../src/internals/006-git-commit-messages.md
 #, no-wrap
 msgid "Body"
 msgstr "Corpo"
@@ -417,7 +422,9 @@ msgstr "Upload de arquivos"
 
 #. type: Plain text
 #: ../src/guide/runtime/request.md
-msgid "Uploaded files that user submitted from a form with `enctype` attribute equals to `multipart/form-data` are handled via special request method:"
+#, fuzzy
+#| msgid "Uploaded files that user submitted from a form with `enctype` attribute equals to `multipart/form-data` are handled via special request method:"
+msgid "When a user uploads files through a form with the `enctype` attribute set to `multipart/form-data`, use the following request method to access the files."
 msgstr "Os arquivos enviados pelo usuário em um formulário com o atributo `enctype` igual a `multipart/form-data` são tratados por um método especial da requisição:"
 
 #. type: Fenced code block (php)
@@ -684,7 +691,9 @@ msgstr "Não confie apenas em `getClientMediaType()`. Esse valor vem do cliente.
 
 #. type: Bullet: '- '
 #: ../src/guide/runtime/request.md
-msgid "Check PHP limits such as `upload_max_filesize`, `post_max_size`, and `max_file_uploads` when expected files are rejected before the action runs."
+#, fuzzy
+#| msgid "Check PHP limits such as `upload_max_filesize`, `post_max_size`, and `max_file_uploads` when expected files are rejected before the action runs."
+msgid "If an upload fails before the action runs, check PHP limits such as `upload_max_filesize`, `post_max_size`, and `max_file_uploads`."
 msgstr "Verifique limites do PHP como `upload_max_filesize`, `post_max_size` e `max_file_uploads` quando arquivos esperados forem rejeitados antes de a action rodar."
 
 #. type: Bullet: '- '

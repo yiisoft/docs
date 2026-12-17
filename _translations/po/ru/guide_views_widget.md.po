@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-12-24 13:00+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -19,6 +19,10 @@ msgstr ""
 #. type: Title ##
 #: ../src/cookbook/making-http-requests.md
 #: ../src/cookbook/sentry-integration.md
+#: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
+#: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
+#: ../src/guide/tutorial/using-yii-with-frankenphp.md
+#: ../src/guide/tutorial/using-yii-with-rapira.md
 #: ../src/guide/tutorial/using-yii-with-roadrunner.md
 #: ../src/guide/tutorial/using-yii-with-swoole.md ../src/guide/views/asset.md
 #: ../src/guide/views/view.md ../src/guide/views/widget.md
@@ -35,7 +39,7 @@ msgstr "Основные принципы"
 
 #. type: Plain text
 #: ../src/guide/views/view.md ../src/guide/views/widget.md
-msgid "These packages are included by default in the `yiisoft/app` application template."
+msgid "The `yiisoft/app` application template includes these packages by default."
 msgstr ""
 
 #. type: Title #
@@ -46,12 +50,12 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/widget.md
-msgid "Widgets are reusable, self-contained components that encapsulate complex HTML generation logic.  They provide a clean way to create configurable UI elements that can be used across different views and applications. Yii3 provides a flexible widget system through the `yiisoft/widget` package."
+msgid "Widgets are reusable, self-contained components that encapsulate complex HTML generation logic.  They let you create configurable UI elements that you can reuse across views and applications. Yii3 provides a flexible widget system through the `yiisoft/widget` package."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/views/widget.md
-msgid "The widget functionality is provided by the `yiisoft/widget` package:"
+msgid "The `yiisoft/widget` package provides widget functionality."
 msgstr ""
 
 #. type: Fenced code block (bash)
@@ -104,7 +108,7 @@ msgstr "Настройка"
 
 #. type: Plain text
 #: ../src/guide/views/widget.md
-msgid "Widgets can be configured with properties and methods, making them highly customizable and reusable across different contexts."
+msgid "You can configure widgets through properties and methods to customize them and reuse them in different contexts."
 msgstr ""
 
 #. type: Title ##

@@ -1,11 +1,11 @@
 # Fazendo deploy de aplicações Yii com o Angie Docker Proxy
 
-O [Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) é um
-pequeno proxy reverso para projetos Docker Compose. Ele roda em um container
-separado, ao lado das aplicações, lê a API do Docker pelo socket do Docker,
-descobre containers pelas variáveis de ambiente `VIRTUAL_HOST` e
-`VIRTUAL_PORT`, gera a configuração do Angie e obtém certificados TLS
-automaticamente via ACME.
+[Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) is a
+small reverse proxy for Docker Compose projects.  It runs in a separate
+container alongside your applications and reads the Docker API through the
+Docker socket.  It discovers containers using the `VIRTUAL_HOST` and
+`VIRTUAL_PORT` environment variables.  It generates the Angie configuration
+and automatically obtains TLS certificates using ACME.
 
 Essa abordagem é útil quando você precisa rodar várias aplicações web em um
 servidor e habilitar HTTPS para elas sem editar manualmente a configuração
@@ -138,9 +138,9 @@ configurados com `VIRTUAL_HOST` e `VIRTUAL_PORT`.  Ele gera a configuração
 do Angie, obtém certificados TLS via ACME e encaminha as requisições
 recebidas para os containers correspondentes pela rede Docker compartilhada.
 
-Quando containers são adicionados, removidos ou atualizados, o proxy gera a
-configuração de novo e faz um reload gracioso.  As conexões existentes
-continuam sendo atendidas enquanto a configuração atualizada é aplicada.
+The proxy detects when you add, remove, or update a container. It
+regenerates its configuration and performs a graceful reload, so it
+continues to handle existing connections while it applies the changes.
 
 Para opções de configuração e detalhes de implementação, veja a
 [documentação do Angie Docker
@@ -220,10 +220,10 @@ docker compose down -v
 
 ## Limitações
 
-Esta configuração é feita para o Docker Compose. O Kubernetes não expõe
-workloads pela API do Docker e exige um controller de Ingress ou de Gateway
-API. O Docker Swarm também usa a API do Docker, mas o deploy no Swarm não é
-coberto neste guia.
+This setup targets Docker Compose. Kubernetes doesn't expose workloads
+through the Docker API and requires an Ingress or Gateway API
+controller. Docker Swarm also uses the Docker API, but Swarm deployment
+isn't covered in this guide.
 
 ## Para mais informações
 

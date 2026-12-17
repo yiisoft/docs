@@ -1,16 +1,16 @@
 # Configurando uma aplicação para autoscaling
 
-O autoscaling funciona quando qualquer instância da aplicação consegue
-atender qualquer requisição e pode ser adicionada ou removida sem estado
-local especial. Em aplicações Yii, isso significa principalmente manter o
-estado de runtime fora do container ou da VM, deixar os health checks
-baratos e rodar migrations e workers separados das réplicas web.
+For autoscaling to work, each instance must handle any request. You must
+also be able to add or remove instances without relying on local state. In
+Yii applications, keep runtime state outside the container or VM, keep
+health checks inexpensive, and run migrations and workers separately from
+web replicas.
 
 ## Mantenha as instâncias web sem estado
 
-Não guarde estado visível ao usuário no sistema de arquivos local de uma
-instância web. Arquivos locais somem quando uma instância é substituída e
-não ficam visíveis para as outras réplicas.
+Do not store user-visible state on the local filesystem of a web
+instance. Other replicas cannot see those files, and replacing the instance
+removes them.
 
 Mova estes recursos para serviços compartilhados:
 
@@ -158,14 +158,14 @@ fornecidos pela plataforma.
 
 Antes de habilitar o autoscaling, verifique que:
 
-- uma requisição é atendida corretamente depois que a requisição anterior
-  foi para outra réplica;
+- each replica can handle a request correctly even if another replica
+  handled the previous request;
 - login e mensagens flash funcionam sem sticky sessions;
-- arquivos enviados continuam disponíveis depois que a instância que os
-  recebeu é removida;
+- uploaded files remain available after you remove the instance that handled
+  the upload;
 - cache misses em uma instância não corrompem nem escondem dados em outra
   instância;
-- as migrations são executadas por exatamente uma etapa do deploy;
+- exactly one deployment step runs migrations;
 - workers em segundo plano e comandos agendados não são multiplicados por
   acidente;
 - os health checks são rápidos e não sobrecarregam o banco de dados;

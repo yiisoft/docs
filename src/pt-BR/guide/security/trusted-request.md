@@ -1,20 +1,17 @@
 # Requisição confiável
 
-Obter informações do usuário, como host e endereço IP, funciona de imediato
-em uma configuração normal, em que um único servidor web atende o
-site. Porém, se sua aplicação Yii roda atrás de um proxy reverso, você
-precisa adicionar configuração para obter essas informações, já que o
-cliente direto passa a ser o proxy e o endereço IP do usuário é repassado
-para a aplicação Yii por um header definido pelo proxy.
+With a single web server, Yii can retrieve the host and the user's IP
+address without extra configuration.  Behind a reverse proxy, the proxy is
+the direct client. It passes the user's IP address in a request header.  You
+need to configure Yii to retrieve this information.
 
 Você não deve confiar cegamente nos headers fornecidos por proxies, a menos
 que confie explicitamente no proxy.  O Yii permite configurar proxies
 confiáveis via `Yiisoft\Yii\Web\Middleware\TrustedHostsNetworkResolver`.
 Você deve adicioná-lo à [pilha de middlewares](../structure/middleware.md).
 
-A seguir está uma configuração de requisição para uma aplicação que roda
-atrás de um conjunto de proxies reversos localizados na rede IP
-`10.0.2.0/24`:
+The following example configures requests for an application behind several
+reverse proxies in the `10.0.2.0/24` IP network.
 
 ```php
 /** @var \Yiisoft\Yii\Web\Middleware\TrustedHostsNetworkResolver $trustedHostsNetworkResolver */
@@ -40,5 +37,5 @@ $trustedHostsNetworkResolver = $trustedHostsNetworkResolver
     );
 ```
 
-Com a configuração acima, os headers `X-ProxyUser-Ip` e `Front-End-Https`
-são usados para obter o IP e o protocolo do usuário.
+With this configuration, Yii reads the user's IP address from
+`X-ProxyUser-Ip` and the protocol from `Front-End-Https`.

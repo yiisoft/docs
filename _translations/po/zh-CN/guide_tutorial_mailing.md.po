@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-09-04 11:19+0500\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-09-04 11:19+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,39 +16,41 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Mailing"
 msgstr "邮件发送"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "Yii simplifies the composition and sending of email messages using the [yiisoft/mailer](https://github.com/yiisoft/mailer) package. This package provides content composition functionality and a basic interface for sending emails. By default, the package includes a file mailer that writes email contents into a file instead of sending them. This is particularly useful during the initial stages of application development."
 msgstr "Yii 通过 [yiisoft/mailer](https://github.com/yiisoft/mailer) 包简化了电子邮件的编写与发送。该包提供了内容组织功能和基本的邮件发送接口。默认情况下，包内置了一个文件邮件发送器，它将邮件内容写入文件而非实际发送，在应用程序开发初期非常实用。"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
-msgid "To send actual emails, you can use the [Symfony Mailer](https://github.com/yiisoft/mailer-symfony) implementation, which is used in the examples below."
+#: ../src/guide/tutorial/mailing.md
+#, fuzzy
+#| msgid "To send actual emails, you can use the [Symfony Mailer](https://github.com/yiisoft/mailer-symfony) implementation, which is used in the examples below."
+msgid "To send emails, you can use the [Symfony Mailer](https://github.com/yiisoft/mailer-symfony) implementation.  The following examples use this implementation."
 msgstr "要发送真实的电子邮件，可以使用 [Symfony Mailer](https://github.com/yiisoft/mailer-symfony) 实现，以下示例均基于此实现。"
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Configuring the Mailer"
 msgstr "配置邮件发送器"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "The mailer service allows you to create a message instance, populate it with data, and send it. Typically, you get an instance from the DI container as `Yiisoft\\Mailer\\MailerInterface`."
 msgstr "邮件发送器服务允许您创建消息实例、填充数据并发送。通常通过 DI 容器以 `Yiisoft\\Mailer\\MailerInterface` 的形式获取实例。"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "You can also create an instance manually as follows:"
 msgstr "您也可以按如下方式手动创建实例："
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "\n"
@@ -64,39 +66,39 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "The `Yiisoft\\Mailer\\MailerInterface` provides two main methods:"
 msgstr "`Yiisoft\\Mailer\\MailerInterface` 提供了两个主要方法："
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`send()` - Sends the given email message."
 msgstr "`send()` - 发送指定的电子邮件消息。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`sendMultiple()` - Sends many messages at once."
 msgstr "`sendMultiple()` - 一次性发送多条消息。"
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Creating a Message"
 msgstr "创建消息"
 
 #. type: Title ###
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Simple Text Message"
 msgstr "简单文本消息"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "To create a simple message with a text body, use `Yiisoft\\Mailer\\Message`:"
 msgstr "要创建带有纯文本正文的简单消息，请使用 `Yiisoft\\Mailer\\Message`："
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "$message = new \\Yiisoft\\Mailer\\Message(\n"
@@ -108,13 +110,13 @@ msgid ""
 msgstr ""
 
 #. type: Title ###
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Simple HTML Message"
 msgstr "简单 HTML 消息"
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "$message = new \\Yiisoft\\Mailer\\Message(\n"
@@ -126,18 +128,18 @@ msgid ""
 msgstr ""
 
 #. type: Title ###
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "HTML Message from template"
 msgstr "从模板创建 HTML 消息"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "For this example, we will use package rendering package [view](https://github.com/yiisoft/view)."
 msgstr "本示例将使用渲染包 [view](https://github.com/yiisoft/view)。"
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "/**\n"
@@ -158,18 +160,18 @@ msgid ""
 msgstr ""
 
 #. type: Title ###
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Using Layouts"
 msgstr "使用布局"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "You can also pass parameters to layouts from your template message:"
 msgstr "您也可以从模板消息向布局传递参数："
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "/**\n"
@@ -195,18 +197,18 @@ msgid ""
 msgstr ""
 
 #. type: Title ###
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Layout Example"
 msgstr "布局示例"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "You can wrap the view rendering result in a layout, similar to how layouts work in web applications. This is useful for setting up shared content like CSS styles:"
 msgstr "您可以将视图渲染结果包裹在布局中，与 Web 应用程序中布局的工作方式类似，这对于设置 CSS 样式等共享内容非常有用："
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "<?php\n"
@@ -231,205 +233,217 @@ msgid ""
 msgstr ""
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Adding More Data"
 msgstr "添加更多数据"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "The `Yiisoft\\Mailer\\MessageInterface` provides several methods to customize your message:"
 msgstr "`Yiisoft\\Mailer\\MessageInterface` 提供了多个方法来自定义消息："
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withCharset()` - Returns a new instance with the specified charset."
 msgstr "`withCharset()` - 返回指定字符集的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withFrom()` - Returns a new instance with the specified sender email address."
 msgstr "`withFrom()` - 返回指定发件人邮箱地址的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
-msgid "`withTo()` - Returns a new instance with the specified recipient(s) email address."
-msgstr "`withTo()` - 返回指定收件人邮箱地址的新实例。"
+#: ../src/guide/tutorial/mailing.md
+#, fuzzy
+#| msgid "`withFrom()` - Returns a new instance with the specified sender email address."
+msgid "`withTo()` - Returns a new instance with the specified email addresses for one or more recipients."
+msgstr "`withFrom()` - 返回指定发件人邮箱地址的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
-msgid "`withReplyTo()` - Returns a new instance with the specified reply-to address."
+#: ../src/guide/tutorial/mailing.md
+#, fuzzy
+#| msgid "`withReplyTo()` - Returns a new instance with the specified reply-to address."
+msgid "`withReplyTo()` - Returns a new instance with the specified `Reply-To` address."
 msgstr "`withReplyTo()` - 返回指定回复地址的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withCc()` - Returns a new instance with the specified Cc (extra copy receiver) addresses."
 msgstr "`withCc()` - 返回指定抄送地址的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withBcc()` - Returns a new instance with the specified Bcc (hidden copy receiver) addresses."
 msgstr "`withBcc()` - 返回指定密送地址的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withSubject()` - Returns a new instance with the specified message subject."
 msgstr "`withSubject()` - 返回指定邮件主题的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
-msgid "`withDate()` - Returns a new instance with the specified date when the message was sent."
-msgstr "`withDate()` - 返回指定发送日期的新实例。"
+#: ../src/guide/tutorial/mailing.md
+#, fuzzy
+#| msgid "`withCharset()` - Returns a new instance with the specified charset."
+msgid "`withDate()` - Returns a new instance with the specified send date."
+msgstr "`withCharset()` - 返回指定字符集的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withPriority()` - Returns a new instance with the specified priority of this message."
 msgstr "`withPriority()` - 返回指定优先级的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withReturnPath()` - Returns a new instance with the specified return-path (the bounce address) of this message."
 msgstr "`withReturnPath()` - 返回指定退信地址的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withSender()` - Returns a new instance with the specified actual sender email address."
 msgstr "`withSender()` - 返回指定实际发件人邮箱地址的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withHtmlBody()` - Returns a new instance with the specified message HTML content."
 msgstr "`withHtmlBody()` - 返回指定 HTML 正文内容的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withTextBody()` - Returns a new instance with the specified message plain text content."
 msgstr "`withTextBody()` - 返回指定纯文本正文内容的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withAddedHeader()` - Returns a new instance with the specified added custom header value."
 msgstr "`withAddedHeader()` - 返回添加了指定自定义请求头值的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withHeader()` - Returns a new instance with the specified custom header value."
 msgstr "`withHeader()` - 返回指定自定义请求头值的新实例。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`withHeaders()` - Returns a new instance with the specified custom header values."
 msgstr "`withHeaders()` - 返回指定多个自定义请求头值的新实例。"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "These methods are immutable, meaning they return a new instance of the message with the updated data."
 msgstr "这些方法均为不可变方法，即返回包含更新数据的新消息实例。"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "Note `with` prefix. It indicates that the method is immutable and returns a new instance of the class with the changed data."
 msgstr "注意 `with` 前缀，它表示该方法是不可变的，会返回包含变更数据的新类实例。"
 
 #. type: Title ###
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Getters"
 msgstr "获取器"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "The following getters are available to retrieve message data:"
 msgstr "以下获取器可用于读取消息数据："
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getCharset()` - Returns the charset of this message."
 msgstr "`getCharset()` - 返回消息的字符集。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getFrom()` - Returns the message sender email address."
 msgstr "`getFrom()` - 返回发件人邮箱地址。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
-msgid "`getTo()` - Returns the message recipient(s) email address."
-msgstr "`getTo()` - 返回收件人邮箱地址。"
-
-#. type: Bullet: '- '
-#: en/tutorial/mailing.md
-msgid "`getReplyTo()` - Returns the reply-to address of this message."
+#: ../src/guide/tutorial/mailing.md
+#, fuzzy
+#| msgid "`getReplyTo()` - Returns the reply-to address of this message."
+msgid "`getTo()` - Returns the email addresses of the recipients of this message."
 msgstr "`getReplyTo()` - 返回回复地址。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
+#, fuzzy
+#| msgid "`getReplyTo()` - Returns the reply-to address of this message."
+msgid "`getReplyTo()` - Returns the `Reply-To` address of this message."
+msgstr "`getReplyTo()` - 返回回复地址。"
+
+#. type: Bullet: '- '
+#: ../src/guide/tutorial/mailing.md
 msgid "`getCc()` - Returns the Cc (extra copy receiver) addresses of this message."
 msgstr "`getCc()` - 返回抄送地址。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getBcc()` - Returns the Bcc (hidden copy receiver) addresses of this message."
 msgstr "`getBcc()` - 返回密送地址。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getSubject()` - Returns the message subject."
 msgstr "`getSubject()` - 返回邮件主题。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
-msgid "`getDate()` - Returns the date when the message was sent, or null if it wasn't set."
+#: ../src/guide/tutorial/mailing.md
+#, fuzzy
+#| msgid "`getDate()` - Returns the date when the message was sent, or null if it wasn't set."
+msgid "`getDate()` - Returns the send date of the message, or `null` if you haven't set it."
 msgstr "`getDate()` - 返回消息发送日期，若未设置则返回 null。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getPriority()` - Returns the priority of this message."
 msgstr "`getPriority()` - 返回消息优先级。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getReturnPath()` - Returns the return-path (the bounce address) of this message."
 msgstr "`getReturnPath()` - 返回退信地址。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getSender()` - Returns the message actual sender email address."
 msgstr "`getSender()` - 返回实际发件人邮箱地址。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getHtmlBody()` - Returns the message HTML body."
 msgstr "`getHtmlBody()` - 返回消息的 HTML 正文。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getTextBody()` - Returns the message text body."
 msgstr "`getTextBody()` - 返回消息的纯文本正文。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`getHeader()` - Returns all values for the specified header."
 msgstr "`getHeader()` - 返回指定请求头的所有值。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`__toString()` - Returns string representation of this message."
 msgstr "`__toString()` - 返回消息的字符串表示。"
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Attaching Files"
 msgstr "附加文件"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "You can attach files to your message using the `withAttached()` method:"
 msgstr "可以使用 `withAttached()` 方法向消息附加文件："
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "use Yiisoft\\Mailer\\File;\n"
@@ -446,18 +460,18 @@ msgid ""
 msgstr ""
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Embedding Images"
 msgstr "嵌入图片"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "You can embed images into the message content using the `withEmbedded()` method. This is particularly useful when composing messages with views:"
 msgstr "可以使用 `withEmbedded()` 方法将图片嵌入消息内容，在使用视图编写消息时尤为有用："
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "$logo = 'path/to/logo';\n"
@@ -478,29 +492,29 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
-msgid "In your view or layout template, you can reference the embedded image using its CID:"
-msgstr "在视图或布局模板中，可以通过 CID 引用嵌入的图片："
+#: ../src/guide/tutorial/mailing.md
+msgid "In your view or layout template, reference the embedded image by its CID.  For a logo that identifies the sender, use the sender's name as the alternative text."
+msgstr ""
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
-msgid "<img src=\"<?= $logoCid; ?>\">\n"
+msgid "<img alt=\"Example Company\" src=\"<?= $logoCid; ?>\">\n"
 msgstr ""
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Sending a Message"
 msgstr "发送消息"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "To send an email message:"
 msgstr "发送电子邮件消息的方法："
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "/**\n"
@@ -523,18 +537,18 @@ msgid ""
 msgstr ""
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Sending Multiple Messages"
 msgstr "批量发送消息"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "You can send multiple messages at once:"
 msgstr "可以一次性发送多条消息："
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "$messages = [];\n"
@@ -549,54 +563,54 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "The `sendMultiple()` method returns a `Yiisoft\\Mailer\\SendResults` object containing arrays of successfully sent and failed messages."
 msgstr "`sendMultiple()` 方法返回一个 `Yiisoft\\Mailer\\SendResults` 对象，其中包含发送成功和发送失败的消息数组。"
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "Implementing your own mail driver"
 msgstr "实现自定义邮件驱动"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "To create a custom mail solution, implement the `Yiisoft\\Mailer\\MailerInterface` and `Yiisoft\\Mailer\\MessageInterface` interfaces."
 msgstr "要创建自定义邮件解决方案，请实现 `Yiisoft\\Mailer\\MailerInterface` 和 `Yiisoft\\Mailer\\MessageInterface` 接口。"
 
 #. type: Title ##
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid "For Development"
 msgstr "开发环境"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "For local or test development, you can use simplified implementations of the mailer that does not send emails.  The package provides these implementations:"
 msgstr "在本地或测试开发环境中，可以使用不实际发送邮件的简化邮件发送器实现。该包提供了以下实现："
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`Yiisoft\\Mailer\\StubMailer` - A simple mailer that stores messages in a local array."
 msgstr "`Yiisoft\\Mailer\\StubMailer` - 将消息存储在本地数组中的简单邮件发送器。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`Yiisoft\\Mailer\\FileMailer` - A mock mailer that saves email messages as files instead of sending them."
 msgstr "`Yiisoft\\Mailer\\FileMailer` - 将邮件消息保存为文件而非实际发送的模拟邮件发送器。"
 
 #. type: Bullet: '- '
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "`Yiisoft\\Mailer\\NullMailer` - A mailer that discards messages without sending or storing them."
 msgstr "`Yiisoft\\Mailer\\NullMailer` - 直接丢弃消息、不发送也不存储的空邮件发送器。"
 
 #. type: Plain text
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 msgid "To use one of these mailers, configure it in your development environment file Example: `environments/local/di.php`"
 msgstr "要使用其中一种发送器，请在开发环境配置文件中进行配置，例如 `environments/local/di.php`："
 
 #. type: Fenced code block (php)
-#: en/tutorial/mailing.md
+#: ../src/guide/tutorial/mailing.md
 #, no-wrap
 msgid ""
 "return [\n"

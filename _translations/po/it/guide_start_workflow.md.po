@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-06-05 20:33+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2025-12-24 13:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,7 +31,7 @@ msgstr "Struttura applicativa"
 
 #. type: Plain text
 #: ../src/guide/start/workflow.md
-msgid "After installing Yii, you have a working Yii application.  This section introduces the application's built-in functionality, how the code is organized, and how the application handles requests in general."
+msgid "After installing Yii, you have a working Yii application.  This section introduces the application's built-in functionality, code structure, and request handling."
 msgstr ""
 
 #. type: Plain text
@@ -63,7 +63,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/workflow.md
-msgid "In addition to the web application, you can access a console script via `./yii` or, in case of Docker, `make yii`.  Use this script to run background and maintenance tasks for the application, which the [Console Application Section](../tutorial/console-applications.md) describes."
+msgid "The project also includes a console script. Run it with `./yii` or, in case of Docker, `make yii`.  Use this script to run background and maintenance tasks for the application, which the [Console Application Section](../tutorial/console-applications.md) describes."
 msgstr ""
 
 #. type: Title ##
@@ -152,12 +152,12 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/workflow.md
-msgid "In general, the files in the application fall into two groups: those under `app/public` and those under other directories. You can access the former directly via HTTP (i.e., in a browser), while you shouldn't expose the latter."
+msgid "In general, the files in the application fall into two groups: those under `app/public` and those under other directories. A browser can access files in `app/public` directly over HTTP.  Keep files in other directories private."
 msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/workflow.md
-msgid "Each application has an entry script `public/index.php`, the only web-accessible PHP script in the application.  The entry script uses an [application runner](https://github.com/yiisoft/yii-runner) to create an instance of an incoming request with the help of one of PSR-7 packages and passes it to an [application](../structure/application.md)  instance. The application executes a set of middleware sequentially to process the request.  It then passes the result to the emitter, which sends the response to the browser."
+msgid "Each application has an entry script `public/index.php`, the only web-accessible PHP script in the application.  The entry script uses an [application runner](https://github.com/yiisoft/yii-runner) and a PSR-7 package to create an object that represents the incoming request. It passes this object to an [application](../structure/application.md)  instance. The application executes a set of middleware sequentially to process the request.  It then passes the result to the emitter, which sends the response to the browser."
 msgstr ""
 
 #. type: Plain text

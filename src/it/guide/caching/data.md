@@ -54,10 +54,9 @@ Yii provides the following handlers:
 - `ArrayCache` — provides caching for the current request only by storing
   the values in an array.
 - [APCu](https://github.com/yiisoft/cache-apcu) - uses a PHP
-  [APC](https://www.php.net/manual/en/book.apcu.php) extension.  You can
-  consider this option as the fastest one when dealing with cache for a
-  centralized thick application (e.g., one server, no dedicated load
-  balancers, etc.).
+  [APC](https://www.php.net/manual/en/book.apcu.php) extension.  APCu can be
+  the fastest option for a centralized thick application, for example, one
+  with a single server and no dedicated load balancers.
 - [Database](https://github.com/yiisoft/cache-db) — uses a database table to
   store cached data.
 - [File](https://github.com/yiisoft/cache-file) — uses standard files to
@@ -65,19 +64,19 @@ Yii provides the following handlers:
   data, such as page content.
 - [Memcached](https://github.com/yiisoft/cache-memcached) — uses a PHP
   [memcached](https://secure.php.net/manual/en/book.memcached.php)
-  extension. You can consider this option as the fastest one when dealing
-  with cache in a distributed application
-  (e.g., with several servers, load balancers, etc.)
-- [Wincache](https://github.com/yiisoft/cache-wincache) — uses PHP [WinCache](https://iis.net/downloads/microsoft/wincache-extension)
-  ([see also](https://secure.php.net/manual/en/book.wincache.php)) extension.
+  extension. Memcached can be the fastest option for a distributed
+  application, for example, one with several servers and load balancers.
+- [Wincache](https://github.com/yiisoft/cache-wincache) — uses PHP
+  [WinCache](https://iis.net/downloads/microsoft/wincache-extension)  ([see
+  also](https://secure.php.net/manual/en/book.wincache.php)) extension.
 
 [You could find more handlers at
 packagist.org](https://packagist.org/providers/psr/simple-cache-implementation).
 
 > [!TIP]
-> You may use different cache storage in the same application. A common strategy is:
-> - To use memory-based cache storage to store small but constantly used data (e.g., statistics)
-> - To use file-based or database-based cache storage to store big and less often used data (e.g., page content)
+> You can combine storage types in the same application.
+> For example, keep small, frequently used data such as statistics in memory.
+> Store larger, less frequently used data such as page content in files or a database.
 
 Cache handlers are usually set up in a [dependency injection
 container](../concept/di-container.md) so that they can be globally
@@ -178,8 +177,8 @@ Below is a summary of the available cache dependencies:
 - `\Yiisoft\Cache\Dependency\FileDependency`: invalidates the cache when the
   file's last modification time is different.
 - `\Yiisoft\Cache\Dependency\TagDependency`: associates a cached data item
-  with one or many tags. You may invalidate the cached data items with the
-  specified tag(s) by calling `TagDependency::invalidate()`.
+  with one or many tags. You may invalidate the cached data items with one
+  or more of the specified tags by calling `TagDependency::invalidate()`.
 
 You may combine many dependencies using
 `\Yiisoft\Cache\Dependency\AnyDependency` or

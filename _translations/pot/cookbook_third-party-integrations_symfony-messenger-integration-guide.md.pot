@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-12 12:37+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -62,7 +62,7 @@ msgstr ""
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
-msgid "1. Create a Message and Handler."
+msgid "1. Create a Message and Handler"
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -105,14 +105,14 @@ msgstr ""
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
 #, no-wrap
-msgid "2. Implement the ServiceProviderInterface."
+msgid "2. Implement the ServiceProviderInterface"
 msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
 msgid ""
-"This instance of the ServiceProviderInterface is used to configure certain "
-"Symfony Messenger commands."
+"Use this instance of `ServiceProviderInterface` to configure certain Symfony "
+"Messenger commands."
 msgstr ""
 
 #. type: Fenced code block (php)
@@ -163,7 +163,7 @@ msgstr ""
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
 #, no-wrap
-msgid "3. Configure the Symfony Messenger."
+msgid "3. Configure the Symfony Messenger"
 msgstr ""
 
 #. type: Plain text
@@ -419,7 +419,7 @@ msgstr ""
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
 #: ../src/cookbook/third-party-integrations/symfony-scheduler-integration-guide.md
 #, no-wrap
-msgid "4. Integrate the Symfony Messenger commands into the Yii console."
+msgid "4. Integrate the Symfony Messenger commands into the Yii console"
 msgstr ""
 
 #. type: Plain text
@@ -458,7 +458,7 @@ msgstr ""
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
 #, no-wrap
-msgid "5. Dispatch a message."
+msgid "5. Dispatch a message"
 msgstr ""
 
 #. type: Plain text
@@ -492,7 +492,7 @@ msgstr ""
 #. type: Title ###
 #: ../src/cookbook/third-party-integrations/symfony-messenger-integration-guide.md
 #, no-wrap
-msgid "6. Consume messages."
+msgid "6. Consume messages"
 msgstr ""
 
 #. type: Fenced code block (bash)

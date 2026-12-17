@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-06-30 09:05+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-01-25 14:50+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -93,8 +93,8 @@ msgstr "Создание проекта"
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "The data to be requested from the user will be represented by a `Form` class as shown below and saved in the file `/src/Web/Echo/Form.php`:"
-msgstr "Данные, которые будут запрошены у пользователя, будут представлены классом `Form`, как показано ниже, и сохранены в файле `/src/Web/Echo/Form.php`:"
+msgid "Define a `Form` class to represent the data you request from the user.  Save the following class in `/src/Web/Echo/Form.php`."
+msgstr ""
 
 #. type: Fenced code block (php)
 #: ../src/guide/start/forms.md
@@ -270,7 +270,7 @@ msgstr "Разрешение псевдонимов <span id=\"resolving-aliases
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "Property attributes are enough when each field can be validated independently. When a rule depends on several fields, put a `Callback` rule on the form model class and attach an error to the field that should display it."
+msgid "Property attributes suffice when you can validate each field independently. When a rule depends on several fields, put a `Callback` rule on the form model class and attach an error to the field that should display it."
 msgstr ""
 
 #. type: Plain text
@@ -345,7 +345,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "The class-level `Callback` receives the whole object as `$value`, but using `$this` is usually clearer in a form model method. Returning an empty `Result` means the cross-field rule passed. The third argument of `addError()` is the value path; `['dateFrom']` makes the error appear on the `dateFrom` field when rendering the form."
+msgid "The class-level `Callback` receives the whole object as `$value`, but using `$this` is usually clearer in a form model method. Returning an empty `Result` means the cross-field rule passed. The third argument of `addError()` is the value path. The path `['dateFrom']` makes the error appear on the `dateFrom` field when rendering the form."
 msgstr ""
 
 #. type: Title ##
@@ -357,7 +357,9 @@ msgstr "Работа с формами"
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "Now that you have a form, use it in your action from \"[Saying Hello](hello.md)\"."
+#, fuzzy
+#| msgid "Now that you have a form, use it in your action from \"[Saying Hello](hello.md)\"."
+msgid "Now that you have a form, use it in your action from [Saying Hello](hello.md)."
 msgstr "Теперь, когда у вас есть форма, используйте её в вашем обработчике из раздела \"[Говорим «Привет»](hello.md)\"."
 
 #. type: Plain text
@@ -503,12 +505,16 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "The template renders the CSRF token value as a hidden input to ensure that the request originates from the form page and not from another website. It will be submitted along with POST form data. Omitting it would result in [HTTP response code 422](https://tools.ietf.org/html/rfc4918#section-11.2)."
+#, fuzzy
+#| msgid "The template renders the CSRF token value as a hidden input to ensure that the request originates from the form page and not from another website. It will be submitted along with POST form data. Omitting it would result in [HTTP response code 422](https://tools.ietf.org/html/rfc4918#section-11.2)."
+msgid "The template renders the CSRF token value as a hidden input to ensure that the request originates from the form page and not from another website. The browser submits it with the POST form data. Omitting it would result in [HTTP response code 422](https://tools.ietf.org/html/rfc4918#section-11.2)."
 msgstr "Шаблон отображает значение CSRF-токена как скрытое поле, чтобы убедиться, что запрос исходит со страницы формы, а не с другого веб-сайта. Он будет отправлен вместе с POST-данными формы. Его отсутствие приведёт к [HTTP-коду ответа 422](https://tools.ietf.org/html/rfc4918#section-11.2)."
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "You use `Field::text()` to output \"message\" field, so it takes care about filling the value, escaping it, rendering field label and validation errors."
+#, fuzzy
+#| msgid "You use `Field::text()` to output \"message\" field, so it takes care about filling the value, escaping it, rendering field label and validation errors."
+msgid "You use `Field::text()` to render the \"message\" field. It fills in the value, escapes it, and renders the label and validation errors."
 msgstr "`Field::text()` выводит поле \\\"message\\\" и автоматически заполняет значение, экранирует его, отображает метку и ошибки валидации."
 
 #. type: Plain text
@@ -536,7 +542,9 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "You will see a page with a form input field and a label that indicates what data to enter.  Also, the form has a \"submit\" button labeled \"Say\". If you click the \"submit\" button without entering anything, you will see that the field is required. If you enter a single character, the form displays an error message next to the problematic input field."
+#, fuzzy
+#| msgid "You will see a page with a form input field and a label that indicates what data to enter.  Also, the form has a \"submit\" button labeled \"Say\". If you click the \"submit\" button without entering anything, you will see that the field is required. If you enter a single character, the form displays an error message next to the problematic input field."
+msgid "The form has an input field, a label that tells you what to enter, and a submit button labeled **Say**.  If you select **Say** with the field empty, the form tells you that the field is required.  If you enter a single character, the form displays an error message next to the field."
 msgstr "Вы увидите страницу с полем ввода и меткой, указывающей, какие данные нужно ввести. Также есть кнопка отправки с надписью \\\"Say\\\". Если нажать её без ввода данных, появится сообщение о том, что поле обязательно для заполнения. Если ввести один символ, отобразится ошибка валидации."
 
 #. type: Plain text
@@ -546,7 +554,9 @@ msgstr "![Форма с ошибкой валидации](/images/guide/start/f
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "After you enter a valid message and click the \"submit\" button, the page echoes the data that you entered."
+#, fuzzy
+#| msgid "After you enter a valid message and click the \"submit\" button, the page echoes the data that you entered."
+msgid "After you enter a valid message and select **Say**, the page displays your message."
 msgstr "После того как вы введёте корректное сообщение и нажмёте кнопку отправки, страница отобразит введённые вами данные."
 
 #. type: Plain text
@@ -566,5 +576,7 @@ msgstr "Вы также узнали, как получать информаци
 
 #. type: Plain text
 #: ../src/guide/start/forms.md
-msgid "In the next section, you will learn how to work with databases, which are needed in nearly every application."
+#, fuzzy
+#| msgid "In the next section, you will learn how to work with databases, which are needed in nearly every application."
+msgid "In the next section, you will learn how to work with databases. Nearly every application needs one."
 msgstr "В следующем разделе вы узнаете, как работать с базами данных, которые необходимы почти в каждом приложении."

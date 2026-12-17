@@ -4,30 +4,26 @@ Ao construir uma aplicação, é importante organizar o código de forma que ele
 seja fácil de entender, manter e escalar. Uma abordagem popular é estruturar
 o código por caso de uso com vertical slices.
 
-Vertical slices são partes autocontidas de funcionalidade que cobrem toda a
-stack, da interface do usuário à camada de acesso a dados.  O desenvolvedor
-organiza cada slice em torno de um caso de uso específico, como criar um
-novo usuário ou atualizar um produto.
+Vertical slices are self-contained pieces of functionality that cover the
+entire stack, from the user interface to the data access layer.  Organize
+each slice around a specific use case, such as creating a new user or
+updating a product.
 
-Ao estruturar o código da forma clássica, por tipo (models, views,
-controllers, helpers etc.), é fácil perder de vista o quadro geral e como as
-diferentes partes do código interagem para atender funcionalidades ou casos
-de uso específicos.  Isso pode levar a duplicação de código, acoplamento
-forte e manutenção difícil à medida que a aplicação cresce.
+A traditional structure groups code by type, such as models, views,
+controllers, and helpers.  This can make it hard to see how the pieces work
+together to support a feature.  As the application grows, you risk
+duplicating code, coupling components tightly, and making maintenance
+harder.
 
-Por outro lado, estruturar o código por caso de uso faz os desenvolvedores
-focarem em uma funcionalidade ou fluxo específico e entenderem como as
-diferentes partes do código trabalham juntas para atendê-lo. Essa abordagem
-também ajuda a manter o código relacionado junto, em um único diretório, o
-que facilita a navegação e a manutenção. O vertical slicing também incentiva
-o uso de conceitos de domain-driven design, como entidades, repositórios e
-serviços, que ajudam a promover uma boa separação de responsabilidades e
-modularidade.
+Organizing code by use case helps you focus on one feature or workflow and
+see how its parts interact.  Keeping related code in a single directory
+makes it easier to find and maintain.  Vertical slicing also encourages
+domain-driven design concepts such as entities, repositories, and services.
+These can help separate concerns and keep the application modular.
 
-Além disso, estruturar o código por caso de uso pode facilitar os testes e o
-debug da aplicação, já que o namespace do caso de uso encapsula cada
-funcionalidade ou fluxo em seu próprio diretório, com limites claros e
-interfaces bem definidas.
+Each use case has its own namespace and directory with clear boundaries and
+well-defined interfaces.  This isolation can make the application easier to
+test and debug.
 
 Veja um exemplo de estrutura de diretórios de uma aplicação PHP organizada
 com vertical slices:
@@ -72,10 +68,9 @@ src/
 Cada vertical slice tem seu próprio diretório, que contém o código associado
 ao caso de uso.
 
-Os subdiretórios de caso de uso e suas respectivas classes são organizados
-por tipo dentro de cada diretório, omitindo o diretório quando há uma única
-classe daquele tipo. Se um código é compartilhado entre vários casos de uso,
-ele sobe um nível, como em `Model` ou `Service`.
+Within each use case, group classes into subdirectories by type. Omit the
+subdirectory for a type with only one class.  If several use cases share
+code, move it up one level, for example into `Model` or `Service`.
 
 ## Referências
 

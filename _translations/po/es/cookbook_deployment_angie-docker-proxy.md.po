@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-09-25 14:35+0000\n"
+"POT-Creation-Date: 2026-12-17 11:06+0000\n"
 "PO-Revision-Date: 2026-09-25 14:35+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -24,7 +24,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-msgid "[Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) is a small reverse proxy for Docker Compose projects. It runs in a separate container alongside the applications, reads the Docker API through the Docker socket, discovers containers using the `VIRTUAL_HOST` and `VIRTUAL_PORT` environment variables, generates the Angie configuration, and automatically obtains TLS certificates using ACME."
+msgid "[Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) is a small reverse proxy for Docker Compose projects.  It runs in a separate container alongside your applications and reads the Docker API through the Docker socket.  It discovers containers using the `VIRTUAL_HOST` and `VIRTUAL_PORT` environment variables.  It generates the Angie configuration and automatically obtains TLS certificates using ACME."
 msgstr ""
 
 #. type: Plain text
@@ -258,7 +258,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-msgid "When containers are added, removed, or updated, the proxy regenerates its configuration and performs a graceful reload.  Existing connections continue to be handled while the updated configuration is applied."
+msgid "The proxy detects when you add, remove, or update a container. It regenerates its configuration and performs a graceful reload, so it continues to handle existing connections while it applies the changes."
 msgstr ""
 
 #. type: Plain text
@@ -407,7 +407,7 @@ msgstr "Introducción"
 
 #. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-msgid "This setup is intended for Docker Compose. Kubernetes doesn't expose workloads through the Docker API and requires an Ingress or Gateway API controller. Docker Swarm also uses the Docker API, but Swarm deployment isn't covered in this guide."
+msgid "This setup targets Docker Compose. Kubernetes doesn't expose workloads through the Docker API and requires an Ingress or Gateway API controller. Docker Swarm also uses the Docker API, but Swarm deployment isn't covered in this guide."
 msgstr ""
 
 #. type: Title ##

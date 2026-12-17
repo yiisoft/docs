@@ -2,8 +2,9 @@
 
 安全问题通常通过 [安全表单](https://www.yiiframework.com/security) 发送。
 
-如果问题直接报告到公共页面（如仓库 issue 或论坛主题），请获取消息
-并删除该 issue。感谢报告者，并指出下次使用安全表单。
+If someone reports a security issue publicly, for example in a repository
+issue or a forum topic, save the message and delete the issue. Thank the
+reporter and ask them to use the security form next time.
 
 ```mermaid
 flowchart TD

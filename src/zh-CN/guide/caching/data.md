@@ -39,26 +39,28 @@ Yii 提供以下处理器：
 - `NullCache` —
   一个不进行实际缓存的缓存占位符。此处理器的目的是简化需要检查缓存可用性的代码。例如，在开发期间或服务器没有实际缓存支持时，您可以配置缓存服务使用此处理器。当您启用实际缓存支持时，可以切换到使用相应的缓存处理器。在这两种情况下，您都可以使用相同的代码而无需额外检查。
 - `ArrayCache` — 通过将值存储在数组中，仅为当前请求提供缓存。
-- [APCu](https://github.com/yiisoft/cache-apcu) - 使用 PHP
-  [APC](https://www.php.net/manual/en/book.apcu.php)
-  扩展。在处理集中式厚应用程序（例如，单服务器，无专用负载均衡器等）的缓存时，您可以将此选项视为最快的选项。
+- [APCu](https://github.com/yiisoft/cache-apcu) - uses a PHP
+  [APC](https://www.php.net/manual/en/book.apcu.php) extension.  APCu can be
+  the fastest option for a centralized thick application, for example, one
+  with a single server and no dedicated load balancers.
 - [数据库](https://github.com/yiisoft/cache-db) — 使用数据库表存储缓存数据。
 - [文件](https://github.com/yiisoft/cache-file) —
   使用标准文件存储缓存数据。这特别适合缓存大块数据，如页面内容。
-- [Memcached](https://github.com/yiisoft/cache-memcached) — 使用 PHP
+- [Memcached](https://github.com/yiisoft/cache-memcached) — uses a PHP
   [memcached](https://secure.php.net/manual/en/book.memcached.php)
-  扩展。在分布式应用程序中处理缓存时，您可以将此选项视为最快的选项
-  （例如，多个服务器、负载均衡器等）
-- [Wincache](https://github.com/yiisoft/cache-wincache) — 使用 PHP [WinCache](https://iis.net/downloads/microsoft/wincache-extension)
-  （[另见](https://secure.php.net/manual/en/book.wincache.php)）扩展。
+  extension. Memcached can be the fastest option for a distributed
+  application, for example, one with several servers and load balancers.
+- [Wincache](https://github.com/yiisoft/cache-wincache) — uses PHP
+  [WinCache](https://iis.net/downloads/microsoft/wincache-extension)  ([see
+  also](https://secure.php.net/manual/en/book.wincache.php)) extension.
 
 [您可以在 packagist.org
 找到更多处理器](https://packagist.org/providers/psr/simple-cache-implementation)。
 
 > [!TIP]
-> 您可以在同一应用程序中使用不同的缓存存储。常见策略是：
-> - 使用基于内存的缓存存储来存储小但经常使用的数据（例如，统计信息）
-> - 使用基于文件或数据库的缓存存储来存储大且不常使用的数据（例如，页面内容）
+> You can combine storage types in the same application.
+> For example, keep small, frequently used data such as statistics in memory.
+> Store larger, less frequently used data such as page content in files or a database.
 
 缓存处理器通常在[依赖注入容器](../concept/di-container.md)中设置，以便它们可以全局配置和访问。
 
@@ -135,8 +137,9 @@ TagDependency::invalidate($cache, 'item_42');
 - `\Yiisoft\Cache\Dependency\ValueDependency`：当指定值更改时使缓存失效。
 - `\Yiisoft\Cache\Dependency\CallbackDependency`：当指定 PHP 回调的结果不同时使缓存失效。
 - `\Yiisoft\Cache\Dependency\FileDependency`：当文件的最后修改时间不同时使缓存失效。
-- `\Yiisoft\Cache\Dependency\TagDependency`：将缓存的数据项与一个或多个标签关联。您可以通过调用
-  `TagDependency::invalidate()` 使具有指定标签的缓存数据项失效。
+- `\Yiisoft\Cache\Dependency\TagDependency`: associates a cached data item
+  with one or many tags. You may invalidate the cached data items with one
+  or more of the specified tags by calling `TagDependency::invalidate()`.
 
 您可以使用 `\Yiisoft\Cache\Dependency\AnyDependency` 或
 `\Yiisoft\Cache\Dependency\AllDependencies` 组合多个依赖项。

@@ -15,9 +15,9 @@ Accept-Encoding: gzip, deflate
 }
 ```
 
-O método é `POST` e a URI é `/contact`.  Os headers extras informam o host,
-o idioma preferido e a codificação.  O corpo pode ser qualquer coisa.  Neste
-caso, é um payload JSON.
+The method is `POST`, URI is `/contact`.  Extra headers specify the host,
+preferred language, and encoding.  The body could be anything.  In this
+case, it's a JSON payload.
 
 O Yii usa o [`ServerRequest` da PSR-7](https://www.php-fig.org/psr/psr-7/)
 para representar a requisição.  O objeto está disponível nas actions de
@@ -32,7 +32,7 @@ public function view(ServerRequestInterface $request): ResponseInterface
 
 ## Método
 
-O método pode ser obtido do objeto de requisição:
+You can get the method from the request object.
 
 ```php
 $method = $request->getMethod();
@@ -171,9 +171,8 @@ final readonly class JsonBodyParserMiddleware implements MiddlewareInterface
 
 ## Upload de arquivos
 
-Os arquivos enviados pelo usuário em um formulário com o atributo `enctype`
-igual a `multipart/form-data` são tratados por um método especial da
-requisição:
+When a user uploads files through a form with the `enctype` attribute set to
+`multipart/form-data`, use the following request method to access the files.
 
 ```php
 $files = $request->getUploadedFiles();
@@ -316,9 +315,8 @@ Observações:
   cliente. Use a validação de tipo MIME da regra `File`, a regra `Image`
   para validar imagens e dimensões, ou outro parser no servidor adequado ao
   formato do arquivo.
-- Verifique limites do PHP como `upload_max_filesize`, `post_max_size` e
-  `max_file_uploads` quando arquivos esperados forem rejeitados antes de a
-  action rodar.
+- If an upload fails before the action runs, check PHP limits such as
+  `upload_max_filesize`, `post_max_size`, and `max_file_uploads`.
 - Quando um formulário envia vários arquivos, o array retornado por
   `getUploadedFiles()` tem o mesmo formato dos nomes dos inputs de
   arquivo. Valide-os com `Each(new File(...))` e mova cada

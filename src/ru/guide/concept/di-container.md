@@ -69,36 +69,36 @@ final class CachedWidget
 ```
 
 We've avoided unnecessary inheritance and used `CacheInterface` in the
-`CacheWidget` to reduce coupling.  You can replace cache implementation
-without changing `CachedWidget` so it's becoming more stable. The less edits
-are made to the code, the less chance of breaking it.
+`CacheWidget` to reduce coupling.  You can replace the cache implementation
+without changing `CachedWidget`. The fewer changes you make to
+`CachedWidget`, the less likely you are to break it.
 
 The `CacheInterface` here is a dependency: a contract our object needs to
 function. In other words, our object depends on the contract.
 
-The process of putting an instance of a contract into an object
-(`CachedWidget`) is called dependency injection.  There are many ways to
+Passing an object that implements a contract to another object
+(`CachedWidget`) is a form of dependency injection.  There are many ways to
 perform it:
 
 - Внедрение через конструктор. Лучше всего подходит для обязательных
   зависимостей.
 - Через метод. Лучше использовать для необязательных зависимостей.
-- Через свойство. Лучше избегать использования в PHP, за исключением, может
-  быть, объектов передачи данных (DTO)
+- Property injection. Avoid it in PHP, except possibly for data transfer
+  objects.
 
 ### Why use private properties
 
-In the composition example above, note that the `$cache` property is
-declared as `private`.
+In the composition example, the class declares the `$cache` property as
+`private`.
 
-This approach embraces composition by ensuring objects have well-defined
-interfaces for interaction rather than direct property access, making the
-code more maintainable and less prone to certain types of mistakes.
+With composition, objects interact through well-defined interfaces. Keeping
+properties private prevents direct access from other objects, which makes
+the code easier to maintain and helps prevent mistakes.
 
 This design choice provides several benefits:
 
-- **Encapsulation**: Private properties with getters/setters allow you to
-  control access and make future changes without breaking existing code.
+- **Encapsulation**: Private properties with getters and setters allow you
+  to control access and make future changes without breaking existing code.
 - **Data integrity**: Setters can validate, normalize, or format values
   before storing them, ensuring properties contain valid data.
 - **Immutability**: Private properties enable immutable object patterns
@@ -110,10 +110,10 @@ This design choice provides several benefits:
 
 ## DI container
 
-Injecting basic dependencies is straightforward. You're choosing a place
-where you don't care about dependencies, which is usually an action handler,
-which you aren't going to unit-test ever, create instances of dependencies
-needed and pass these to dependent classes.
+To inject dependencies manually, choose a place where you can create them
+without affecting your unit tests.  This is usually an action handler you
+don't plan to unit test. Create the dependencies there and pass them to the
+classes that need them.
 
 It works well when there are few dependencies overall and when there are no
 nested dependencies. When there are many and each dependency has
@@ -164,7 +164,7 @@ class MyService implements MyServiceInterface
     }
 ```
 
-конфигурация может быть:
+You could use the following configuration.
 
 ```php
 return [
@@ -195,10 +195,9 @@ return [
 ];
 ```
 
-That's basically it. You define a map of interfaces to classes and define
-how to configure them. When an interface is requested in constructor or
-elsewhere, container creates an instance of a class and configures it as per
-the configuration:
+Map interfaces to classes and specify how to configure each class. When a
+constructor or another part of your application requests an interface, the
+container creates and configures an instance of the corresponding class.
 
 ```php
 final class MyAction
@@ -217,9 +216,8 @@ final class MyAction
 
 There are extra methods of declaring dependency configuration.
 
-For simplest cases where there are no custom values needed and all the
-constructor dependencies could be obtained from a container, you can use a
-class name as a value.
+You can use a class name as the value if you don't need custom values and
+the container can provide all the constructor dependencies.
 
 ```php
 interface EngineInterface
@@ -234,8 +232,8 @@ final class EngineMarkOne implements EngineInterface
 }
 ```
 
-In the above example, if we already have cache defined in the container,
-nothing besides the class name is needed:
+In this example, if the container already has a cache definition, you only
+need to specify the class name.
 
 ```php
 return [
@@ -267,8 +265,7 @@ NameProvider::class => [
 In this example, you may notice `NameProvider` specified twice. The key is
 what you may request as dependency and the value is how to create it.
 
-If the configuration is tricky and requires some logic, a closure can be
-used:
+You can use a closure if the configuration requires extra logic.
 
 ```php
 MyServiceInterface::class => static function(ContainerInterface $container) {
@@ -332,14 +329,13 @@ class MyController
 }
 ```
 
-Since it's [yiisoft/injector](https://github.com/yiisoft/injector) that
-instantiates and calls action handler, it checks the constructor and method
-argument types, gets dependencies of these types from a container and passes
-them as arguments. That's usually called auto-wiring. It happens for
-sub-dependencies as well, that's if you don't give dependency explicitly,
-the container would check if it has such a dependency first.  It's enough to
-declare a dependency you need, and it would be got from a container
-automatically.
+[yiisoft/injector](https://github.com/yiisoft/injector) creates the action handler and calls its method.
+It checks the parameter types of the constructor and method, gets the corresponding dependencies from the container,
+and passes them as arguments. This process is called autowiring.
+
+Autowiring also works for dependencies of dependencies. If you omit an
+explicit dependency, the container first checks whether it can supply it. In
+that case, you only need to declare the dependency.
 
 
 ## Ссылки
