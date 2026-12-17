@@ -213,7 +213,13 @@ export default {
                                 {text: 'Using a Custom Migration Template', link: '/cookbook/custom-migration-template'},
                                 {text: 'Custom Hydrator Type Casters', link: '/cookbook/custom-hydrator-type-casters'},
                                 {text: 'Using Yii in Third-Party Applications', link: '/cookbook/using-yii-in-third-party-apps'},
-                                {text: 'Third-Party Integrations', link: '/cookbook/third-party-integrations/'}
+                                {
+                                    text: 'Third-Party Integrations',
+                                    link: '/cookbook/third-party-integrations/',
+                                    items: [
+                                        {text: 'Doctrine ORM', link: '/cookbook/third-party-integrations/doctrine-orm'}
+                                    ]
+                                }
                             ]
                         },
                         {
