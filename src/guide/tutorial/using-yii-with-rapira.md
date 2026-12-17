@@ -9,7 +9,7 @@ See [Using Yii with event loop](using-with-event-loop.md) for the implications o
 
 The runner requires PHP 8.4–8.5. Install the Rapira binary following the
 [Rapira installation instructions](https://rapira.rs/docs/intro/installation), using a PHP version supported by the runner.
-The Composer packages provide the Yii integration; the server binary must be installed separately.
+The Composer packages provide the Yii integration. Install the server binary separately.
 
 Install the runner and its contract package in your Yii application:
 
@@ -67,7 +67,7 @@ $runner->run();
 ```
 
 The runner creates the container, starts the application, converts incoming requests to PSR-7 requests, and emits
-responses. It detects the Rapira execution mode, so the same entry script can be used with all three modes.
+responses. It detects the Rapira execution mode, so you can use the same entry script in all three modes.
 
 ### Server configuration
 
@@ -99,10 +99,10 @@ Open `http://127.0.0.1:8000` to access the application. Restart the server after
 
 ## Execution modes
 
-Set `mode` in the `[http.pool]` section of `rapira.toml` to choose how requests are processed:
+Set `mode` in the `[http.pool]` section of `rapira.toml` to choose how Rapira processes requests.
 
 - `classic` initializes the application for each request, similarly to PHP-FPM.
-- `worker` keeps the application in memory and receives requests through PHP's SAPI superglobals.
+- `worker` keeps the application in memory and receives requests through PHP SAPI superglobals.
 - `dispatcher` keeps the application in memory and receives request objects through Rapira's dispatcher API.
   The Yii runner processes these requests sequentially within each worker.
 
@@ -114,7 +114,7 @@ In worker and dispatcher modes, services may retain state between requests. The 
 `Yiisoft\Di\StateResetter::reset()` after each request, but you must configure resetters for your own stateful services.
 See the [Yii DI documentation](https://github.com/yiisoft/di#resetting-services-state).
 
-The `max_requests` setting limits how long a worker lives; it does not replace resetting request-specific state.
+The `max_requests` setting limits how long a worker lives. It does not replace resetting request-specific state.
 
 ## Additional configuration
 

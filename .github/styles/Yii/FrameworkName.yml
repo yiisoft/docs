@@ -1,0 +1,8 @@
+extends: substitution
+message: "Write '%s' as one word instead of '%s'."
+level: warning
+action:
+  name: replace
+swap:
+  'Yii\s+2': Yii2
+  'Yii\s+3': Yii3

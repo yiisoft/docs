@@ -17,7 +17,7 @@ xdg-mime query default x-scheme-handler/jetbrains
 
 The command should print a Toolbox or JetBrains daemon desktop file, for example `jetbrainsd.desktop`.
 
-PhpStorm should be running with the project open when you click stack trace links.
+PhpStorm should be running with the project open when you select stack trace links.
 
 ## Configure error trace links
 
@@ -40,7 +40,7 @@ return [
 Replace `my-app` with the `project` value from the Toolbox URL. If the Toolbox URL uses `origin`, keep `origin` in
 the link template and use its value.
 
-After that, open a debug error page and click a file link in the stack trace.
+After that, open a debug error page and select a file link in the stack trace.
 
 ## Map Docker paths to host paths
 
@@ -56,13 +56,13 @@ APP_HOST_PATH=/home/user/projects/my-app
 APP_IDE_PROJECT=my-app
 ```
 
-`docker/dev/override.env` is for developer-specific settings and shouldn't be committed. See
+Use `docker/dev/override.env` for developer-specific settings. Do not commit this file. See
 [Override env files](../guide/tutorial/docker.md#override-env-files) for details.
 
 In the application parameters, expose these environment values as `$params['app']['hostPath']` and
 `$params['app']['ideProject']`.
 
-With the default application template, `/app/src/Web/HomePage/Action.php` will be linked as
+With the default application template, a link for `/app/src/Web/HomePage/Action.php` points to
 `/home/user/projects/my-app/src/Web/HomePage/Action.php`.
 
 ## Configure `HtmlRenderer` manually

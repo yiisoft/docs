@@ -16,7 +16,7 @@ composer install
 ```
 
 Keep the project under the WSL filesystem, for example `/home/user/projects/my-app`. Avoid working from a mounted
-Windows path such as `/mnt/c/Users/user/projects/my-app`; it is much slower for Composer, tests, and tools that read
+Windows path such as `/mnt/c/Users/user/projects/my-app`. This is much slower for Composer, tests, and tools that read
 many small files.
 
 You can open the project from Windows editors through the WSL integration. In PhpStorm, open the project from the WSL
@@ -70,4 +70,4 @@ Use Docker with WSL when you want the application, database, and other services 
 
 Use Git Bash for small projects or quick checks that run directly on Windows.
 
-Use PowerShell or CMD when the command is known to be platform-neutral.
+Use PowerShell or CMD when you know the command works across platforms.

@@ -175,7 +175,7 @@ reproduce.
 
 ## Coverage
 
-Run coverage locally when Xdebug or another coverage driver is enabled:
+To run coverage locally, first enable Xdebug or another coverage driver.
 
 ```shell
 APP_ENV=test APP_C3=true XDEBUG_MODE=coverage vendor/bin/codecept run --coverage --coverage-html --disable-coverage-php

@@ -2,7 +2,7 @@
 
 This document defines naming convention for the framework groups used with [yiisoft/config](https://github.com/yiisoft/config).
 Note that this isn't a naming convention for config files.
-These could be anything and are mapped to group names via `composer.json`.
+You can name these files anything and map them to group names in `composer.json`.
 
 ## Config group name postfixes
 
@@ -13,7 +13,7 @@ These could be anything and are mapped to group names via `composer.json`.
 
 ## Parameters
 
-Application config parameters that are used in all configs.
+Application configuration parameters that all configs use.
 
 - `params` — common parameters
 - `params-web` — web application parameters

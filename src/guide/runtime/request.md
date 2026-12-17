@@ -15,7 +15,7 @@ Accept-Encoding: gzip, deflate
 ```
 
 The method is `POST`, URI is `/contact`.
-Extra headers are specifying host, preferred language and encoding.
+Extra headers specify the host, preferred language, and encoding.
 The body could be anything.
 In this case, it's a JSON payload. 
 
@@ -31,7 +31,7 @@ public function view(ServerRequestInterface $request): ResponseInterface
 
 ## Method
 
-The method could be obtained from a request object:
+You can get the method from the request object.
 
 ```php
 $method = $request->getMethod();
@@ -166,8 +166,8 @@ final readonly class JsonBodyParserMiddleware implements MiddlewareInterface
 
 ## File uploads
 
-Uploaded files that user submitted from a form with `enctype` attribute equals to `multipart/form-data` are handled
-via special request method:
+When a user uploads files through a form with the `enctype` attribute set to `multipart/form-data`,
+use the following request method to access the files.
 
 ```php
 $files = $request->getUploadedFiles();
@@ -301,8 +301,8 @@ Notes:
   path-like values, or duplicate names.
 - Do not rely on `getClientMediaType()` alone. It comes from the client. Use `File` MIME type validation, `Image` for
   image validation and dimension checks, or another server-side parser appropriate for the file format.
-- Check PHP limits such as `upload_max_filesize`, `post_max_size`, and `max_file_uploads` when expected files are
-  rejected before the action runs.
+- If an upload fails before the action runs, check PHP limits such as `upload_max_filesize`, `post_max_size`,
+  and `max_file_uploads`.
 - When a form uploads several files, the array returned by `getUploadedFiles()` has the same shape as the file input
   names. Validate them with `Each(new File(...))` and move each `UploadedFileInterface` separately.
 - `File` can also validate string file paths and `SplFileInfo` instances. Do not pass user-submitted paths directly:

@@ -26,7 +26,7 @@ Performance is a necessary condition of practicality. Software shouldn't waste m
 ### Sensible defaults and flexibility
 
 We prefer sensible defaults and conventions that users can customize.
-We seek a balance between flexibility, discipline and simplicity that meets common needs.
+We seek a balance between flexibility, discipline, and simplicity that meets common needs.
 
 ### Be practice-oriented
 
@@ -55,7 +55,7 @@ Solutions should be simple and expressive:
 
 ### Be Explicit
 
-We prefer explicit, obvious solutions and code. Solutions should clearly express exactly what they do. For example:
+We prefer explicit solutions. The code should make its purpose obvious.
 
 - A straightforward solution is better than an abstract one unless the abstraction has a practical purpose.
 - Loud fails are better than silent fails or masking errors.

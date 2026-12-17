@@ -1,8 +1,8 @@
 # Using Yii in third-party applications
 
-Sometimes a project already has an entry point owned by another framework, CMS, or legacy application, but you still
-want to reuse Yii services: configuration, DI definitions, domain services, logging, mailers, database connections, or
-console-oriented application code.
+Another framework, a CMS, or a legacy application may already control your project's entry point.
+You can still reuse Yii configuration, DI definitions, domain services, logging, mailers, database connections,
+and console application code.
 
 Yii3 has no global application singleton. Bootstrap the Yii container explicitly and pass the services you need to the
 third-party code.
@@ -128,7 +128,7 @@ explicitly delegates that whole responsibility to Yii.
 
 The default application template separates configuration by group:
 
-- `di` is shared by web and console entry points;
+- web and console entry points share `di`;
 - `di-console` is console-specific and includes `di` in the template;
 - `di-web` is web-specific and includes `di`;
 - `params-console` and `params-web` extend common `params`.
@@ -153,6 +153,6 @@ host application or bridge both applications to the same PSR-3 logger.
 
 ## Long-running host processes
 
-If the third-party application is a worker, daemon, or event-loop server, avoid mutable shared state in services. Yii
-services resolved from the container are shared by default, so design them as stateless services or create a fresh
-container for each isolated job when stateful dependencies are unavoidable.
+If the third-party application is a worker, daemon, or event-loop server, avoid mutable shared state in services.
+The Yii container shares services by default. Design them as stateless services or create a fresh container
+for each isolated job when you can't avoid stateful dependencies.

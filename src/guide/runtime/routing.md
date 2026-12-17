@@ -72,7 +72,7 @@ Specify a handler with `action()` as:
 - Handler action (an array of [HandlerClass, handlerMethod]).
 - A callable.
 
-In case of a handler action, a class of type `HandlerClass` is instantiated and its `handlerMethod` is called:
+For a handler action, Yii creates an instance of `HandlerClass` and calls its `handlerMethod`.
 
 ```php
 use Psr\Http\Message\ServerRequestInterface;
@@ -87,7 +87,7 @@ final readonly class HandlerClass
 }
 ```
 
-The callable is called as is:
+Yii invokes the callable directly.
 
 ```php
 static function (ServerRequestInterface $request, RequestHandlerInterface $next) use ($responseFactory) {
@@ -104,7 +104,7 @@ Get current request and handler by type-hinting for `ServerRequestInterface` and
 
 ### Route arguments in actions
 
-Named route parameters are stored in `CurrentRoute`.
+`CurrentRoute` stores named route parameters.
 To pass a route parameter to an action method parameter, use the `RouteArgument` attribute:
 
 ```php
@@ -276,7 +276,7 @@ HTTP/1.1 204 No Content
 Allow: GET
 ```
 
-This response is generated from the configured routes before the route action runs.
+The router generates this response from the configured routes before the route action runs.
 If an API endpoint needs CORS headers, attach CORS middleware to a route group:
 
 ```php
@@ -360,9 +360,9 @@ Then we use `generate()` method to get the actual URL.
 It accepts a route name, route arguments, query parameters, and a hash fragment.
 The code will return `/test/submit/42`.
 
-Route arguments are used to fill placeholders in the route pattern.
-Arguments that aren't used in the pattern are added to the query string when the query parameters array doesn't
-already contain the same name:
+The URL generator fills placeholders in the route pattern with route arguments.
+It adds any remaining arguments to the query string unless the query parameters array already contains
+a parameter with the same name.
 
 ```php
 $url = $urlGenerator->generate(
@@ -519,20 +519,19 @@ Basic patterns are static like `/test`. That means they must match exactly in or
 
 ### Named Parameters
 
-A pattern can include one or more named parameters which are specified in the pattern in the format
-of `{ParamName:RegExp}`, where `ParamName` specifies the parameter name and `RegExp` is an optional regular
-expression used to match parameter values.
-If `RegExp` isn't specified, it means the parameter value should be a string without any slash.
+A pattern can include one or more named parameters in the form `{ParamName:RegExp}`.
+Here, `ParamName` is the parameter name and `RegExp` is an optional regular expression that matches parameter values.
+If you omit `RegExp`, the value should be a string without a slash.
 
 > [!NOTE]
-> You can only use regular expressions inside parameters. The rest of the pattern is considered plain text.
+> You can only use regular expressions inside parameters. The router treats the rest of the pattern as plain text.
 
 You can't use capturing groups. For example `{lang:(en|de)}` isn't a valid placeholder, because `()` is
 a capturing group. Instead, you can use either `{lang:en|de}` or `{lang:(?:en|de)}`.
 
 On a route match router fills `CurrentRoute` arguments with values matching the corresponding parts of the URL.
-When you use the rule to create a URL, it will take the values of the provided parameters and insert them at the
-places where the parameters are declared.
+When you use the rule to create a URL, it inserts each parameter value where the corresponding parameter appears
+in the pattern.
 
 Let's use some examples to illustrate how named parameters work. Assume you've declared the following three patterns:
 

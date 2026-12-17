@@ -24,8 +24,8 @@ make composer require yiisoft/form-model
 
 ## Creating a form
 
-The data to be requested from the user will be represented by a `Form` class as shown below and
-saved in the file `/src/Web/Echo/Form.php`:
+Define a `Form` class to represent the data you request from the user.
+Save the following class in `/src/Web/Echo/Form.php`.
 
 ```php
 <?php
@@ -170,7 +170,7 @@ for the rule/handler structure.
 
 ## Validating several fields together
 
-Property attributes are enough when each field can be validated independently. When a rule depends on several fields,
+Property attributes suffice when you can validate each field independently. When a rule depends on several fields,
 put a `Callback` rule on the form model class and attach an error to the field that should display it.
 
 For example, a report filter may require the start date to be earlier than or equal to the end date:
@@ -239,11 +239,11 @@ final class ReportFilterForm extends FormModel
 
 The class-level `Callback` receives the whole object as `$value`, but using `$this` is usually clearer in a form model
 method. Returning an empty `Result` means the cross-field rule passed. The third argument of `addError()` is the value
-path; `['dateFrom']` makes the error appear on the `dateFrom` field when rendering the form.
+path. The path `['dateFrom']` makes the error appear on the `dateFrom` field when rendering the form.
 
 ## Using the form 
 
-Now that you have a form, use it in your action from "[Saying Hello](hello.md)".
+Now that you have a form, use it in your action from [Saying Hello](hello.md).
 
 Here's what you end up with in `/src/Web/Echo/Action.php`:
 
@@ -357,11 +357,11 @@ available in every view as `$csrf` thanks to the view injections listed in `conf
 ```
 
 The template renders the CSRF token value as a hidden input to ensure that the request originates from
-the form page and not from another website. It will be submitted along with POST form data. Omitting it would result in
+the form page and not from another website. The browser submits it with the POST form data. Omitting it would result in
 [HTTP response code 422](https://tools.ietf.org/html/rfc4918#section-11.2).
 
-You use `Field::text()` to output "message" field, so it takes care about filling the value, escaping it,
-rendering field label and validation errors.
+You use `Field::text()` to render the "message" field. It fills in the value, escapes it, and renders the label
+and validation errors.
 
 Now, in case you submit an empty message, you will get a validation error: "The message to be echoed must contain
 at least 2 characters."
@@ -374,14 +374,13 @@ To see how it works, use your browser to access the following URL:
 http://localhost:8080/say
 ```
 
-You will see a page with a form input field and a label that indicates what data to enter.
-Also, the form has a "submit" button labeled "Say". If you click the "submit" button without entering anything, you will see
-that the field is required. If you enter a single character, the form displays an error message next to
-the problematic input field.
+The form has an input field, a label that tells you what to enter, and a submit button labeled **Say**.
+If you select **Say** with the field empty, the form tells you that the field is required.
+If you enter a single character, the form displays an error message next to the field.
 
 ![Form with a validation error](/images/guide/start/form-error.png)
 
-After you enter a valid message and click the "submit" button, the page echoes the data that you entered.
+After you enter a valid message and select **Say**, the page displays your message.
 
 ![Form with a success message](/images/guide/start/form-success.png)
 
@@ -394,4 +393,4 @@ You've also learned how to get data from users and how to display data back in t
 This is a task that could take you a lot of time when developing an application, but Yii provides powerful widgets
 to make this task easy.
 
-In the next section, you will learn how to work with databases, which are needed in nearly every application.
+In the next section, you will learn how to work with databases. Nearly every application needs one.
