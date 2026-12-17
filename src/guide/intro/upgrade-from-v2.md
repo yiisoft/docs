@@ -1,10 +1,10 @@
 # Upgrading from Version 2.0
 
-> If you haven't used Yii 2.0, you can skip this section and get directly to "[getting started](../start/prerequisites.md)"
+> If you haven't used Yii2, you can skip this section and get directly to "[getting started](../start/prerequisites.md)"
 > section.
 
-Yii3 keeps many Yii ideas, but it is not a drop-in replacement for Yii 2.0. It uses PHP 8 features, PSR interfaces,
-dependency injection, explicit package composition, and a different application template. Use your Yii 2.0 experience
+Yii3 keeps many Yii ideas, but it is not a drop-in replacement for Yii2. It uses PHP 8 features, PSR interfaces,
+dependency injection, explicit package composition, and a different application template. Use your Yii2 experience
 to design a new Yii3 application deliberately instead of trying to reproduce the old application structure.
 
 For source applications, compare against:
@@ -17,8 +17,8 @@ For the target structure, compare against:
 - [yiisoft/app](https://github.com/yiisoft/app)
 - [Yii3 guide](../index.md)
 
-Before starting, [check maintenance policy and end-of-life dates for Yii 2.0](https://www.yiiframework.com/release-cycle).
-Keeping a mature Yii 2.0 application on Yii 2.0 can be a valid choice. A Yii3 project is most useful when you want the
+Before starting, [check maintenance policy and end-of-life dates for Yii2](https://www.yiiframework.com/release-cycle).
+Maintaining a mature Yii2 application can be a valid choice. A Yii3 project is most useful when you want the
 new package ecosystem, stricter typing, PSR middleware, and a more explicit architecture.
 
 ## Recommended approach
@@ -33,15 +33,15 @@ Build it in vertical slices:
 2. Configure Composer autoloading and add only the code needed for the slice you are building.
 3. Define configuration and routes before writing actions.
 4. Build one request flow at a time: route, action, input model, service, persistence, view, assets, tests.
-5. Keep the Yii 2.0 application running until you verify each flow in Yii3.
+5. Keep the Yii2 application running until you verify each flow in Yii3.
 
 Avoid moving the whole directory tree first. Yii3's defaults are intentionally different, and a mechanical copy tends
-to preserve Yii 2.0 service-locator assumptions. Prefer small, reviewed decisions over carrying old structure forward
+to preserve Yii2 service-locator assumptions. Prefer small, reviewed decisions over carrying old structure forward
 because it is familiar.
 
-## Prepare the Yii 2.0 application
+## Prepare the Yii2 application
 
-Useful preparation can happen before the Yii3 application is ready. These refactorings improve the Yii 2.0 project
+Useful preparation can happen before the Yii3 application is ready. These refactorings improve the Yii2 project
 itself and make the later rewrite less dependent on hidden framework state:
 
 - Replace `Yii::$app` access in reusable code with constructor arguments where practical. If a full dependency
@@ -52,7 +52,7 @@ itself and make the later rewrite less dependent on hidden framework state:
   gives you a natural place to change the implementation later.
 - Separate business rules from framework infrastructure. Domain code that does not extend Yii classes, read global
   application state, or render views is much easier to reuse or rewrite.
-- Move reusable behavior into Yii 2.0 components or services instead of keeping it inside large controllers and Active
+- Move reusable behavior into Yii2 components or services instead of keeping it inside large controllers and Active
   Record classes. You configure and inject services differently in Yii3, but the responsibility boundary is similar.
 - Add tests around routes and workflows you plan to rebuild first. They become the executable specification for the
   Yii3 slice.
@@ -90,13 +90,13 @@ Some Yii3 application-template choices are worth learning before you start movin
   [12-factor app configuration](https://12factor.net/config).
 - [Actions](../structure/action.md). Yii3 does not require controller inheritance. A route can point to any callable,
   and the default template uses invokable action classes.
-- [Application structure](../structure/overview.md). Yii3's default structure is different from Yii 2.0. The structure
+- [Application structure](../structure/overview.md). Yii3's default structure is different from Yii2. The structure
   is flexible, but start with the Yii3 template and change it only when the application needs it.
 
 ## PHP requirements
 
 Yii3 application templates require PHP 8.2 or above. As a result, application code can use language features that
-were not common in Yii 2.0 applications:
+were not common in Yii2 applications:
 
 - [Type declarations](https://www.php.net/manual/en/functions.arguments.php#functions.arguments.type-declaration)
 - [Return type declarations](https://www.php.net/manual/en/functions.returning-values.php#functions.returning-values.type-declaration)
@@ -111,12 +111,12 @@ were not common in Yii 2.0 applications:
 - [Constructor property promotion](https://www.php.net/manual/en/language.oop5.decon.php#language.oop5.decon.constructor.promotion)
 - [Attributes](https://www.php.net/manual/en/language.attributes.php)
 
-Run static analysis and tests on Yii 2.0 before reusing code in Yii3. Code with explicit types, small services, and
+Run static analysis and tests on Yii2 before reusing code in Yii3. Code with explicit types, small services, and
 few implicit `Yii::$app` dependencies is easier to understand and easier to place in the new application.
 
 ## Project structure
 
-Yii 2.0 applications commonly keep framework roles in top-level directories:
+Yii2 applications commonly keep framework roles in top-level directories:
 
 ```text
 assets/
@@ -130,7 +130,7 @@ web/
 widgets/
 ```
 
-The Yii 2.0 advanced template splits the same roles by application:
+The Yii2 advanced template splits the same roles by application:
 
 ```text
 backend/
@@ -152,7 +152,7 @@ tests/
 
 Typical mappings to consider are:
 
-| Yii 2.0 basic | Yii 2.0 advanced | Yii3 |
+| Yii2 basic | Yii2 advanced | Yii3 |
 |---------------|------------------|------|
 | `controllers/` | `frontend/controllers/`, `backend/controllers/` | `src/Web/*/Action.php` or controller-like classes |
 | `models/` | `common/models/`, app-specific models | `src/Domain`, `src/Shared`, `src/Web/*`, or `src/Db` by responsibility |
@@ -169,7 +169,7 @@ web contexts. Shared domain code can live in `src/Shared` or in application-spec
 
 ## Composer and autoloading
 
-Yii 2.0 applications usually require `vendor/autoload.php` and `vendor/yiisoft/yii2/Yii.php` in `web/index.php`.
+Yii2 applications usually require `vendor/autoload.php` and `vendor/yiisoft/yii2/Yii.php` in `web/index.php`.
 Yii3 applications require only Composer's autoloader and application bootstrap code.
 
 Configure your application namespace with PSR-4:
@@ -195,7 +195,7 @@ validation, assets, data widgets, authentication, and caching are separate Compo
 
 ## Configuration and services
 
-In Yii 2.0, you configure many services as application components and access them through the service locator.
+In Yii2, you configure many services as application components and access them through the service locator.
 
 ```php
 $cache = Yii::$app->cache;
@@ -240,7 +240,7 @@ See [Configuration](../concept/configuration.md), [Aliases](../concept/aliases.m
 
 ## Entry script and bootstrap
 
-A Yii 2.0 basic entry script commonly creates the application directly:
+A Yii2 basic entry script commonly creates the application directly:
 
 ```php
 defined('YII_DEBUG') or define('YII_DEBUG', true);
@@ -262,7 +262,7 @@ See [Entry scripts](../structure/entry-script.md) and [Application workflow](../
 
 ## Controllers, actions, and routing
 
-Yii 2.0 routes usually point to controller action methods:
+Yii2 routes usually point to controller action methods:
 
 ```php
 namespace app\controllers;
@@ -317,7 +317,7 @@ return [
 ];
 ```
 
-When redesigning a controller flow, list all Yii 2.0 actions and create named routes for the flows you still need.
+When redesigning a controller flow, list all Yii2 actions and create named routes for the flows you still need.
 Then implement each flow as an invokable class or a controller-like service. Constructor injection replaces calls to
 `Yii::$app` and controller properties.
 
@@ -326,7 +326,7 @@ See [Actions](../structure/action.md), [Middleware](../structure/middleware.md),
 
 ## Requests, responses, sessions, and cookies
 
-Yii 2.0 actions often read request data and write response data through application components:
+Yii2 actions often read request data and write response data through application components:
 
 ```php
 $id = Yii::$app->request->get('id');
@@ -371,7 +371,7 @@ See [Request](../runtime/request.md), [Response](../runtime/response.md), [Sessi
 
 ## Views, layouts, assets, and URLs
 
-In Yii 2.0, controller rendering finds files under `views/{controller}` and layouts under `views/layouts`:
+In Yii2, controller rendering finds files under `views/{controller}` and layouts under `views/layouts`:
 
 ```php
 return $this->render('view', [
@@ -446,7 +446,7 @@ and [Template engines](../views/template-engines.md).
 
 ## Forms and validation
 
-Yii 2.0 frequently combines form data, labels, validation, and sometimes persistence in a `yii\base\Model` or
+Yii2 frequently combines form data, labels, validation, and sometimes persistence in a `yii\base\Model` or
 `yii\db\ActiveRecord` class:
 
 ```php
@@ -492,17 +492,17 @@ See [Working with forms](../start/forms.md), [Validating input](https://github.c
 
 ## Active Record and persistence
 
-There are two common Yii3 choices for code that used Yii 2.0 Active Record classes.
+There are two common Yii3 choices for code that used Yii2 Active Record classes.
 
 The first path is architectural: move business logic to services and domain objects, then use repositories for
-persistence. We recommend this approach when the Yii 2.0 model combines validation, form scenarios,
+persistence. We recommend this approach when the Yii2 model combines validation, form scenarios,
 authorization checks, mailing, file uploads, and database access in the same class.
 
 The second path is incremental: represent the database model with
-[yiisoft/active-record](https://github.com/yiisoft/active-record). This is closer to Yii 2.0 and can be significantly
+[yiisoft/active-record](https://github.com/yiisoft/active-record). This is closer to Yii2 and can be significantly
 faster when your Active Record classes mostly describe tables and relations.
 
-Yii 2.0:
+Yii2:
 
 ```php
 final class Post extends \yii\db\ActiveRecord
@@ -555,7 +555,7 @@ final class Post extends ActiveRecord
 }
 ```
 
-Do not move Yii 2.0 `rules()` directly into the Active Record class. In Yii3, validation belongs to validator rules,
+Do not move Yii2 `rules()` directly into the Active Record class. In Yii3, validation belongs to validator rules,
 form models, command objects, or services:
 
 ```php
@@ -592,7 +592,7 @@ When deciding what to reuse, check each Active Record method:
 - events should use PSR-14 events or package-specific events;
 - direct `Yii::$app->db` usage should become injected database dependencies.
 
-Yii 2.0 migrations and Yii3 `yiisoft/db-migration` migrations are not compatible. Start a new migration history or
+Yii2 migrations and Yii3 `yiisoft/db-migration` migrations are not compatible. Start a new migration history or
 create structure dumps for the current schema, then use Yii3 migrations for future schema changes.
 
 See [Working with databases](../start/databases.md), [Migrations](../databases/db-migrations.md), and
@@ -600,7 +600,7 @@ See [Working with databases](../start/databases.md), [Migrations](../databases/d
 
 ## GridView and data widgets
 
-Yii 2.0 `GridView` is commonly used with `ActiveDataProvider`:
+Yii2 `GridView` is commonly used with `ActiveDataProvider`:
 
 ```php
 use yii\grid\GridView;
@@ -662,7 +662,7 @@ echo GridView::widget()
     );
 ```
 
-A Yii 2.0 search model usually becomes a query service that:
+A Yii2 search model usually becomes a query service that:
 
 1. reads filter and sort parameters from the request;
 2. validates them with `yiisoft/validator`;
@@ -674,7 +674,7 @@ workflow and [yii-dataview GridView docs](https://github.com/yiisoft/yii-datavie
 
 ## Filters, middleware, and access control
 
-Yii 2.0 controller filters and behaviors usually look like this:
+Yii2 controller filters and behaviors usually look like this:
 
 ```php
 public function behaviors(): array
@@ -699,7 +699,7 @@ See [Middleware](../structure/middleware.md), [Authentication](../security/authe
 
 ## Console commands
 
-Yii 2.0 console commands extend `yii\console\Controller`:
+Yii2 console commands extend `yii\console\Controller`:
 
 ```php
 final class ReportController extends \yii\console\Controller
@@ -739,7 +739,7 @@ See [Console applications](../tutorial/console-applications.md).
 
 ## REST APIs
 
-Yii 2.0 REST controllers, serializers, and response formatters do not move directly to Yii3. Start from PSR-7
+Yii2 REST controllers, serializers, and response formatters do not move directly to Yii3. Start from PSR-7
 responses and explicit routing. Build one resource at a time:
 
 1. define routes for collection and item operations;
@@ -766,9 +766,9 @@ component arrays.
 See [Testing overview](../testing/overview.md), [Unit tests](../testing/unit.md),
 [Functional tests](../testing/functional.md), and [End-to-end tests](../testing/end-to-end.md).
 
-## Refactoring Yii 2.0 code before reusing it
+## Refactoring Yii2 code before reusing it
 
-These changes are useful even if the old application stays on Yii 2.0 for a while:
+These changes are useful even if the old application stays on Yii2 for a while:
 
 - Replace `Yii::$app` access in domain code with constructor arguments.
 - Move queries out of controllers and views into repositories or query services.
@@ -778,5 +778,5 @@ These changes are useful even if the old application stays on Yii 2.0 for a whil
 - Replace route arrays scattered in views with named route constants or helper methods.
 - Add tests around each flow before rebuilding it in Yii3.
 
-The less framework state your Yii 2.0 code assumes, the easier it is to decide what to reuse and what to
+The less framework state your Yii2 code assumes, the easier it is to decide what to reuse and what to
 redesign for Yii3.

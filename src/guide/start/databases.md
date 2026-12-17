@@ -19,12 +19,12 @@ Examples of official libraries for non-relational databases include the followin
 Yii3 keeps database access in optional packages. A new application doesn't get a global `Yii::$app->db` component
 or a built-in Active Record layer automatically, so choose the package and boundary that fit your application.
 
-If you used Yii 2.0 database access layer, `yiisoft/db` is the closest Yii3 equivalent. It provides database
+If you used Yii2 database access layer, `yiisoft/db` is the closest Yii3 equivalent. It provides database
 connections, commands, schema support, and a query builder. Instead of calling `Yii::$app->db`, configure a
 connection as a service and inject `ConnectionInterface` wherever you need database access.
 
-If you used Yii 2.0 Active Record, you can install `yiisoft/active-record`. It is useful when your model classes
-mostly describe tables and relations. Your Yii 2.0 Active Record classes might also handle
+If you used Yii2 Active Record, you can install `yiisoft/active-record`. It is useful when your model classes
+mostly describe tables and relations. Your Yii2 Active Record classes might also handle
 form validation, request scenarios, authorization checks, or business workflows. When you migrate, move these
 responsibilities out of the record class and into form models, services, and domain objects.
 

@@ -385,9 +385,9 @@ Use the following commands to list the migrations you have applied and those sti
 ./yii migrate:new --all          # showing all new migrations
 ```
 
-### Upgrading from Yii 2.0
+### Upgrading from Yii2
 
-Migrations in Yii 2.0 and the [yiisoft/db-migration](https://github.com/yiisoft/db-migration/) package are not compatible,
+Migrations in Yii2 and the [yiisoft/db-migration](https://github.com/yiisoft/db-migration/) package are not compatible,
 and the `migration` table is also not compatible.
 
 One possible solution is to use structure dumps and rename the old `migration` table. The first time you run

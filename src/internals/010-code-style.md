@@ -1,6 +1,6 @@
 # 010 — Code style
 
-Yii 3 packages follow [PER Coding Style 3.0](https://www.php-fig.org/per/coding-style/)
+Yii3 packages follow [PER Coding Style 3.0](https://www.php-fig.org/per/coding-style/)
 with the additional rules in this document.
 
 ## Names

@@ -3,7 +3,7 @@
 > If you haven't used Yii 1.1, you can skip this section and get directly to
 > "[getting started](../start/prerequisites.md)" section.
 
-Yii3 is not an incremental upgrade from Yii 1.1. Yii 2.0 was a full rewrite, and Yii3 changes the architecture again.
+Yii3 is not an incremental upgrade from Yii 1.1. Yii2 was a full rewrite, and Yii3 changes the architecture again.
 Yii3 uses Composer packages, namespaces, PHP 8, PSR interfaces, dependency injection, explicit routes, and middleware.
 Features that Yii 1.1 built into the framework now come in separate packages.
 
@@ -11,7 +11,7 @@ Treat this as building a new Yii3 application with the benefit of Yii 1.1 experi
 database schema, user workflows, and selected code after refactoring. Do not try to reproduce the Yii 1.1 application
 structure in Yii3. A direct search-and-replace conversion is not realistic.
 
-For additional background, read the Yii 2.0 guide section
+For additional background, read the Yii2 guide section
 [Upgrading from Version 1.1](https://www.yiiframework.com/doc/guide/2.0/en/intro-upgrade-from-v1). It explains the
 first major break from Yii 1.1: Composer, namespaces, object configuration, view changes, controller return values,
 widgets, assets, helpers, forms, query builder, Active Record, and URL management. Yii3 builds on many of those changes
@@ -23,7 +23,7 @@ Choose one of these paths:
 
 - Build a new Yii3 application directly when the Yii 1.1 application is small or you are already rewriting request
   flows.
-- Move Yii 1.1 concepts to Yii 2.0 first when the team needs a smaller conceptual step.
+- Move Yii 1.1 concepts to Yii2 first when the team needs a smaller conceptual step.
 - Keep Yii 1.1 running and rebuild critical flows in Yii3 one by one.
 
 For most long-lived applications, the third option is the least risky. Create a Yii3 application, connect it to the

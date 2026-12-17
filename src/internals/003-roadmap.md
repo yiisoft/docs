@@ -1,10 +1,10 @@
 # 003 — Roadmap
 
-We want Yii 3 to:
+We want Yii3 to:
 
 - Not limit a developer to choosing architecture. Allow anything from "classic" MVC to DDD.
 - Follow best practices such as SOLID and GRASP and teach them to the community.
-- Keep the most good things from Yii 2.
+- Keep the most good things from Yii2.
 - Be more open to the global PHP community and infrastructure.
 
 ## PSRs compliance
@@ -126,7 +126,7 @@ Implemented as a [separate package that isn't dependent on a framework](https://
 
 - [ ] Follow best practices.
 - [ ] Don't use the "MVC" term.
-- [ ] Upgrading from Yii 2.
+- [ ] Upgrading from Yii2.
 
 ## RBAC
 
