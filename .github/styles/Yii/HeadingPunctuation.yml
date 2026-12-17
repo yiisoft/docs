@@ -4,4 +4,4 @@ level: warning
 scope: heading
 nonword: true
 tokens:
-  - '[a-zA-Z0-9][.!]$'
+  - '[.!]$'
