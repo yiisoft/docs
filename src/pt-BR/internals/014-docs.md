@@ -31,37 +31,8 @@ Microsoft](https://learn.microsoft.com/en-us/style-guide/welcome/).
 
 ### Tradução
 
-O guia definitivo usa o [po4a](https://github.com/mquinson/po4a) em uma GitHub Action para as traduções.  
-
-Algoritmo de tradução:
-
-- Instale uma aplicação para trabalhar com arquivos de tradução `.po`. Por
-  exemplo, [Poedit](https://poedit.net/),
-  [Lokalize](https://apps.kde.org/ru/lokalize/),
-  [Gtranslator](https://wiki.gnome.org/Apps/Gtranslator) ou outra.
-- Encontre o arquivo que você quer traduzir em
-  `_translations/guide/{lang}`. Observe que, se o arquivo original estiver
-  em uma subpasta, o nome da subpasta é adicionado ao nome do arquivo,
-  separado por um sublinhado. Por exemplo, para traduzir o arquivo
-  `guide/en/concept/aliases.md`, procure o arquivo
-  `_translations/guide/{lang}/concept_aliases.md.po`.
-- Abra o arquivo com extensão `.po` no `Poedit` a partir da pasta com a
-  localização desejada, por exemplo
-  `_translations/guide/ru/intro_what-is-yii.md.po`. Se ainda não existir a
-  localização, crie uma issue.
-- Traduza as strings necessárias e faça push das alterações
-- Abra um pull request para o repositório principal
-
-> [!CAUTION]
-> Não altere manualmente a tradução nos arquivos em `/guide/{lang}`.
-
-Se você alterou o texto em inglês e quer atualizar as traduções:
-
-- Abra um pull request para o repositório principal
-- Faça pull do branch atualizado depois que o workflow `Update docs
-  translation` da GitHub Action terminar com sucesso
-- Atualize a tradução nos arquivos `.po` com o `Poedit`
-- Faça push das alterações
+See [Translation](025-translation.md) for instructions on translating the
+guide, cookbook, and internals.
 
 ## Blocos
 
@@ -83,21 +54,6 @@ Alerts](https://docs.github.com/en/get-started/writing-on-github/getting-started
 
 > [!CAUTION]
 > Alerta sobre riscos ou consequências negativas de certas ações.
-```
-
-Ao traduzir a documentação, esses indicadores de bloco não devem ser
-traduzidos.  Mantenha-os intactos e traduza apenas o conteúdo do bloco.
-Para traduzir o rótulo do bloco, cada tradução do guia deve ter um arquivo
-`blocktypes.json` com as traduções. Veja a seguir um exemplo para o alemão:
-
-```json
-{
-    "Note": "Hinweis",
-    "Tip": "Tipp",
-    "Important": "Wichtig",
-    "Warning": "Achtung",
-    "Caution": "Vorsicht"
-}
 ```
 
 ## PHPDoc

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-17 11:06+0000\n"
+"POT-Creation-Date: 2026-12-17 12:20+0000\n"
 "PO-Revision-Date: 2025-12-24 08:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -83,66 +83,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/internals/014-docs.md
-#, no-wrap
-msgid "The definitive guide uses [po4a](https://github.com/mquinson/po4a) in GitHub Action for translations.  \n"
-msgstr ""
-
-#. type: Plain text
-#: ../src/internals/014-docs.md
-msgid "Translation algorithm:"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Install an application for working with `.po` translation files. For example, [Poedit](https://poedit.net/), [Lokalize](https://apps.kde.org/ru/lokalize/), [Gtranslator](https://wiki.gnome.org/Apps/Gtranslator) or another."
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Find file what you want to translate in `_translations/guide/{lang}`. Note that if the source file is in a subfolder, the subfolder name is appended to the file name and separated by an underscore, for example, for translating `guide/en/concept/aliases.md` file find `_translations/guide/{lang}/concept_aliases.md.po` file."
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Open the file with the `.po` extension in `Poedit` from the folder with the desired localization, for example `_translations/guide/ru/intro_what-is-yii.md.po`. If there is no localization yet, create an issue."
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Translate necessary strings and push the changes"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Open a pull request to the main repository"
-msgstr ""
-
-#. type: Plain text
-#: ../src/internals/014-docs.md
-#, no-wrap
-msgid ""
-"> [!CAUTION]\n"
-"> Do not change the translation in files in `/guide/{lang}` manually.\n"
-msgstr ""
-
-#. type: Plain text
-#: ../src/internals/014-docs.md
-msgid "If you have changed English and want to update translations:"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Pull updated branch after successful completion of workflow `Update docs translation` in GitHub Action"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Update translation in `.po` files by `Poedit`"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Push changes"
+msgid "See [Translation](025-translation.md) for instructions on translating the guide, cookbook, and internals."
 msgstr ""
 
 #. type: Title ##
@@ -174,24 +115,6 @@ msgid ""
 "\n"
 "> [!CAUTION]\n"
 "> Advises about risks or negative outcomes of certain actions.\n"
-msgstr ""
-
-#. type: Plain text
-#: ../src/internals/014-docs.md
-msgid "When translating documentation, these Block indicators should not be translated.  Keeps them intact as they are and only translate the block content.  For translating the label for the block, each guide translation should have a `blocktypes.json` file containing the translations. The following shows an example for German:"
-msgstr ""
-
-#. type: Fenced code block (json)
-#: ../src/internals/014-docs.md
-#, no-wrap
-msgid ""
-"{\n"
-"    \"Note\": \"Hinweis\",\n"
-"    \"Tip\": \"Tipp\",\n"
-"    \"Important\": \"Wichtig\",\n"
-"    \"Warning\": \"Achtung\",\n"
-"    \"Caution\": \"Vorsicht\"\n"
-"}\n"
 msgstr ""
 
 #. type: Title ##

@@ -47,3 +47,5 @@ desenvolver os pacotes do Yii.
 - [023 - GitHub Actions](023-github-actions.md) - Configuração do GitHub
   Actions
 - [024 — Middleware](024-middleware.md) - Middleware failure handlers
+- [025 — Translation](025-translation.md) - Translating the Yii3
+  documentation

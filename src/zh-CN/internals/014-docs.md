@@ -25,31 +25,8 @@
 
 ### 翻译
 
-权威指南在 GitHub Action 中使用 [po4a](https://github.com/mquinson/po4a) 进行翻译。
-
-翻译流程：
-
-- 安装用于处理 `.po`
-  翻译文件的应用程序。例如，[Poedit](https://poedit.net/)，[Lokalize](https://apps.kde.org/ru/lokalize/)，[Gtranslator](https://wiki.gnome.org/Apps/Gtranslator)
-  或其他。
-- 在 `_translations/guide/{lang}`
-  中找到要翻译的文件。请注意，如果源文件在子文件夹中，则子文件夹名称会附加到文件名并用下划线分隔，例如，要翻译
-  `guide/en/concept/aliases.md` 文件，请找到
-  `_translations/guide/{lang}/concept_aliases.md.po` 文件。
-- 在 `Poedit` 中从所需本地化的文件夹中打开扩展名为 `.po` 的文件，例如
-  `_translations/guide/ru/intro_what-is-yii.md.po`。如果还没有本地化，请创建一个 issue。
-- 翻译必要的字符串并推送更改
-- 向主仓库打开一个 pull request
-
-> [!CAUTION]
-> 不要手动更改 `/guide/{lang}` 中文件的翻译。
-
-如果您更改了英文并想更新翻译：
-
-- 向主仓库打开一个 pull request
-- 在 GitHub Action 中成功完成工作流程 `Update docs translation` 后拉取更新的分支
-- 通过 `Poedit` 更新 `.po` 文件中的翻译
-- 推送更改
+See [Translation](025-translation.md) for instructions on translating the
+guide, cookbook, and internals.
 
 ## 块
 
@@ -71,19 +48,6 @@
 
 > [!CAUTION]
 > Advises about risks or negative outcomes of certain actions.
-```
-
-翻译文档时，这些块指示符不应翻译。保持它们原样，只翻译块内容。要翻译块的标签，每个指南翻译都应该有一个包含翻译的 `blocktypes.json`
-文件。以下显示了德语的示例：
-
-```json
-{
-    "Note": "Hinweis",
-    "Tip": "Tipp",
-    "Important": "Wichtig",
-    "Warning": "Achtung",
-    "Caution": "Vorsicht"
-}
 ```
 
 ## PHPDoc

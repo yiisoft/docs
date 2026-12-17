@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-13 08:00+0000\n"
+"POT-Creation-Date: 2026-12-17 12:20+0000\n"
 "PO-Revision-Date: 2026-04-05 07:15+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -155,4 +155,9 @@ msgstr "[023 - GitHub Actions](023-github-actions.md) - Configuração do GitHub
 #. type: Bullet: '- '
 #: ../src/internals/index.md
 msgid "[024 — Middleware](024-middleware.md) - Middleware failure handlers"
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/internals/index.md
+msgid "[025 — Translation](025-translation.md) - Translating the Yii3 documentation"
 msgstr ""

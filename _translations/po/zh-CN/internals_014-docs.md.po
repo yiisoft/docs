@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-17 11:06+0000\n"
+"POT-Creation-Date: 2026-12-17 12:20+0000\n"
 "PO-Revision-Date: 2026-01-23 12:30+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -81,69 +81,8 @@ msgstr "翻译"
 
 #. type: Plain text
 #: ../src/internals/014-docs.md
-#, no-wrap
-msgid "The definitive guide uses [po4a](https://github.com/mquinson/po4a) in GitHub Action for translations.  \n"
-msgstr "权威指南在 GitHub Action 中使用 [po4a](https://github.com/mquinson/po4a) 进行翻译。\n"
-
-#. type: Plain text
-#: ../src/internals/014-docs.md
-msgid "Translation algorithm:"
-msgstr "翻译流程："
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Install an application for working with `.po` translation files. For example, [Poedit](https://poedit.net/), [Lokalize](https://apps.kde.org/ru/lokalize/), [Gtranslator](https://wiki.gnome.org/Apps/Gtranslator) or another."
-msgstr "安装用于处理 `.po` 翻译文件的应用程序。例如，[Poedit](https://poedit.net/)，[Lokalize](https://apps.kde.org/ru/lokalize/)，[Gtranslator](https://wiki.gnome.org/Apps/Gtranslator) 或其他。"
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Find file what you want to translate in `_translations/guide/{lang}`. Note that if the source file is in a subfolder, the subfolder name is appended to the file name and separated by an underscore, for example, for translating `guide/en/concept/aliases.md` file find `_translations/guide/{lang}/concept_aliases.md.po` file."
-msgstr "在 `_translations/guide/{lang}` 中找到要翻译的文件。请注意，如果源文件在子文件夹中，则子文件夹名称会附加到文件名并用下划线分隔，例如，要翻译 `guide/en/concept/aliases.md` 文件，请找到 `_translations/guide/{lang}/concept_aliases.md.po` 文件。"
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Open the file with the `.po` extension in `Poedit` from the folder with the desired localization, for example `_translations/guide/ru/intro_what-is-yii.md.po`. If there is no localization yet, create an issue."
-msgstr "在 `Poedit` 中从所需本地化的文件夹中打开扩展名为 `.po` 的文件，例如 `_translations/guide/ru/intro_what-is-yii.md.po`。如果还没有本地化，请创建一个 issue。"
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Translate necessary strings and push the changes"
-msgstr "翻译必要的字符串并推送更改"
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Open a pull request to the main repository"
-msgstr "向主仓库打开一个 pull request"
-
-#. type: Plain text
-#: ../src/internals/014-docs.md
-#, no-wrap
-msgid ""
-"> [!CAUTION]\n"
-"> Do not change the translation in files in `/guide/{lang}` manually.\n"
+msgid "See [Translation](025-translation.md) for instructions on translating the guide, cookbook, and internals."
 msgstr ""
-"> [!CAUTION]\n"
-"> 不要手动更改 `/guide/{lang}` 中文件的翻译。\n"
-
-#. type: Plain text
-#: ../src/internals/014-docs.md
-msgid "If you have changed English and want to update translations:"
-msgstr "如果您更改了英文并想更新翻译："
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Pull updated branch after successful completion of workflow `Update docs translation` in GitHub Action"
-msgstr "在 GitHub Action 中成功完成工作流程 `Update docs translation` 后拉取更新的分支"
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Update translation in `.po` files by `Poedit`"
-msgstr "通过 `Poedit` 更新 `.po` 文件中的翻译"
-
-#. type: Bullet: '- '
-#: ../src/internals/014-docs.md
-msgid "Push changes"
-msgstr "推送更改"
 
 #. type: Title ##
 #: ../src/internals/014-docs.md
@@ -174,24 +113,6 @@ msgid ""
 "\n"
 "> [!CAUTION]\n"
 "> Advises about risks or negative outcomes of certain actions.\n"
-msgstr ""
-
-#. type: Plain text
-#: ../src/internals/014-docs.md
-msgid "When translating documentation, these Block indicators should not be translated.  Keeps them intact as they are and only translate the block content.  For translating the label for the block, each guide translation should have a `blocktypes.json` file containing the translations. The following shows an example for German:"
-msgstr "翻译文档时，这些块指示符不应翻译。保持它们原样，只翻译块内容。要翻译块的标签，每个指南翻译都应该有一个包含翻译的 `blocktypes.json` 文件。以下显示了德语的示例："
-
-#. type: Fenced code block (json)
-#: ../src/internals/014-docs.md
-#, no-wrap
-msgid ""
-"{\n"
-"    \"Note\": \"Hinweis\",\n"
-"    \"Tip\": \"Tipp\",\n"
-"    \"Important\": \"Wichtig\",\n"
-"    \"Warning\": \"Achtung\",\n"
-"    \"Caution\": \"Vorsicht\"\n"
-"}\n"
 msgstr ""
 
 #. type: Title ##
