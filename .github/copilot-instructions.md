@@ -19,6 +19,8 @@ are available after the action is completed.
 
 Rules are:
 
-- Edits are permitted only in `src/cookbook`, `src/guide` and `src/internals`.
-- Conform to `src/internals/014-docs.md` except translations part.
+- Keep documentation edits in `src/cookbook`, `src/guide` and `src/internals`.
+- For navigation changes, update the Markdown table of contents and `src/.vitepress/config.js` together.
+  Update links in `README.md` when needed.
+- Follow `src/internals/014-docs.md` for writing and `src/internals/025-translation.md` for translations.
 - Follow individual package documentation when possible.
