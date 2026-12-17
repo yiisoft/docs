@@ -291,7 +291,8 @@ export default {
                                 {text: 'Config Groups', link: '/internals/022-config-groups'},
                                 {text: 'GitHub Actions', link: '/internals/023-github-actions'},
                                 {text: 'Middleware', link: '/internals/024-middleware'},
-                                {text: 'Translation', link: '/internals/025-translation'}
+                                {text: 'Translation', link: '/internals/025-translation'},
+                                {text: 'Deprecation policy', link: '/internals/026-deprecation-policy'}
                             ]
                         }
                     ]
