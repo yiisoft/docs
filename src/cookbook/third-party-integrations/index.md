@@ -9,5 +9,6 @@ Submit your article in a pull request. Team members will review it, give feedbac
 
 ---
 
+- [Using Doctrine ORM with Yii3](doctrine-orm.md)
 - [Symfony Messenger integration guide](symfony-messenger-integration-guide.md)
 - [Symfony Scheduler integration guide](symfony-scheduler-integration-guide.md)
