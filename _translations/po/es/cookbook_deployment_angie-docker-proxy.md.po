@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-17 11:06+0000\n"
+"POT-Creation-Date: 2026-12-18 21:17+0000\n"
 "PO-Revision-Date: 2026-09-25 14:35+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -24,7 +24,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-msgid "[Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) is a small reverse proxy for Docker Compose projects.  It runs in a separate container alongside your applications and reads the Docker API through the Docker socket.  It discovers containers using the `VIRTUAL_HOST` and `VIRTUAL_PORT` environment variables.  It generates the Angie configuration and automatically obtains TLS certificates using ACME."
+msgid "[Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) is a small reverse proxy for Docker Compose projects.  It runs in a separate container alongside your applications and reads the Docker API through the Docker socket.  It reads Docker labels on each application container to match public domains to internal ports.  It generates the Angie configuration and automatically obtains TLS certificates using ACME."
 msgstr ""
 
 #. type: Plain text
@@ -150,12 +150,9 @@ msgstr ""
 msgid ""
 "services:\n"
 "  angie-proxy:\n"
-"    image: angiesoftware/proxy:latest\n"
+"    image: angiesoftware/proxy:1.12.6-r1\n"
 "    environment:\n"
 "      - ANGIE_ACME_EMAIL=admin@example.com\n"
-"      - ANGIE_ACME_URL=https://acme-v02.api.letsencrypt.org/directory\n"
-"      - ANGIE_RESOLVER=1.1.1.1 8.8.8.8\n"
-"      - ANGIE_RESOLVER_VALID=300s\n"
 "      - ANGIE_PROXY_NETWORK=proxy\n"
 "    ports:\n"
 "      - \"80:80\"\n"
@@ -168,9 +165,9 @@ msgid ""
 "\n"
 "  yii-app:\n"
 "    image: registry.example.com/yii-app:1.0.0\n"
-"    environment:\n"
-"      - VIRTUAL_HOST=example-demo.example.com\n"
-"      - VIRTUAL_PORT=80\n"
+"    labels:\n"
+"      angie.virtual-host: \"example-demo.example.com\"\n"
+"      angie.virtual-port: \"80\"\n"
 "    networks:\n"
 "      - proxy\n"
 "\n"
@@ -184,17 +181,70 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-msgid "`VIRTUAL_HOST` is the application's public domain."
+msgid "Set the labels on the application service. `angie.virtual-host` specifies the public domain for routing and certificate issuance. `angie.virtual-port` specifies the port inside the container (default `80`).  Only the proxy needs to publish ports on the host."
 msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-msgid "`VIRTUAL_PORT` is the container's internal port to which Angie should proxy requests."
+msgid "Keep proxy settings such as `ANGIE_ACME_EMAIL` and `ANGIE_PROXY_NETWORK` under `environment` on `angie-proxy`.  By default, Angie uses Docker's DNS resolver (`127.0.0.11`) to look up the service name `yii-app` on the shared network."
 msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-msgid "Angie Docker Proxy automatically discovers `VIRTUAL_HOST` and `VIRTUAL_PORT` from the environment variables and issues certificates using the Angie ACME module and Let's Encrypt."
+#, no-wrap
+msgid ""
+"> [!NOTE]\n"
+"> Existing applications can still use `VIRTUAL_HOST` and `VIRTUAL_PORT`. To migrate, replace them with\n"
+"> `angie.virtual-host` and `angie.virtual-port` on all replicas of a service together. For a given domain,\n"
+"> Angie prefers containers with the host label and ignores containers that declare it only through `VIRTUAL_HOST`.\n"
+"> The port label takes precedence over `VIRTUAL_PORT` on each container.\n"
+">\n"
+"> If you used the previous example, remove the `ANGIE_RESOLVER` and `ANGIE_RESOLVER_VALID` overrides from\n"
+"> `angie-proxy`. Public DNS servers can't resolve Compose service names.\n"
+msgstr ""
+
+#. type: Title ##
+#: ../src/cookbook/deployment/angie-docker-proxy.md
+#, fuzzy, no-wrap
+#| msgid "Console applications"
+msgid "Optional application labels"
+msgstr "Aplicaciones de consola"
+
+#. type: Plain text
+#: ../src/cookbook/deployment/angie-docker-proxy.md
+msgid "For example, to allow requests up to 20 MB and wait up to two minutes between reads from the application, extend the `labels` block on `yii-app`:"
+msgstr ""
+
+#. type: Fenced code block (yaml)
+#: ../src/cookbook/deployment/angie-docker-proxy.md
+#, no-wrap
+msgid ""
+"labels:\n"
+"  angie.virtual-host: \"example-demo.example.com\"\n"
+"  angie.virtual-port: \"80\"\n"
+"  angie.client-max-body-size: \"20m\"\n"
+"  angie.proxy-read-timeout: \"120s\"\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/angie-docker-proxy.md
+#, no-wrap
+msgid ""
+"| Label | Effect |\n"
+"| --- | --- |\n"
+"| `angie.upstream` | Overrides the Compose service name for DNS lookups. Use a network alias such as `yii-backend` without a port. |\n"
+"| `angie.lb-method` | Selects how Angie distributes requests across replicas. For example, `least_conn` sends requests to the replica with the fewest active connections. |\n"
+"| `angie.virtual-proto` | Sets the protocol Angie uses to reach the application. The default is `http`. Use `https` if the application serves TLS on the specified port. |\n"
+"| `angie.ssl-redirect` | Redirects HTTP requests to HTTPS by default. Set it to `\"false\"` to forward HTTP requests to the application as well. |\n"
+"| `angie.client-max-body-size` | Limits the request body size for HTTPS requests. The default is `1m`. |\n"
+"| `angie.proxy-read-timeout` | Sets the timeout between successive reads from the application for HTTPS requests. The default is `60s`. |\n"
+"| `angie.server-snippet` | Adds directives to the HTTPS `server` block, for example `client_body_timeout 30s;`. |\n"
+"| `angie.location-snippet` | Adds directives to the HTTPS `location /` block, for example `proxy_buffering off;`. |\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/angie-docker-proxy.md
+msgid "Angie inserts snippets directly into its configuration. Use only trusted directives and include the terminating semicolon. For `angie.lb-method`, Angie adds the semicolon for you."
 msgstr ""
 
 #. type: Title ##
@@ -223,7 +273,7 @@ msgstr "Introducción"
 
 #. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-msgid "To expose another application, add it to `services` in `docker-compose.yml` and attach it to the `proxy` network:"
+msgid "Point a second domain to the same server and replace `example-demo2.example.com` with that domain.  Add the application to `services` in `docker-compose.yml` and attach it to the `proxy` network:"
 msgstr ""
 
 #. type: Fenced code block (yaml)
@@ -233,9 +283,9 @@ msgid ""
 "services:\n"
 "  second-app:\n"
 "    image: traefik/whoami\n"
-"    environment:\n"
-"      - VIRTUAL_HOST=example-demo2.example.com\n"
-"      - VIRTUAL_PORT=80\n"
+"    labels:\n"
+"      angie.virtual-host: \"example-demo2.example.com\"\n"
+"      angie.virtual-port: \"80\"\n"
 "    networks:\n"
 "      - proxy\n"
 msgstr ""
@@ -253,12 +303,12 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-msgid "Angie Docker Proxy monitors the Docker API and discovers containers configured with `VIRTUAL_HOST` and `VIRTUAL_PORT`.  It generates the Angie configuration, obtains TLS certificates using ACME, and forwards incoming requests to the corresponding containers through the shared Docker network."
+msgid "Angie Docker Proxy monitors the Docker API and groups application containers by domain.  It generates the Angie configuration, obtains TLS certificates using ACME, and forwards incoming requests to the corresponding containers through the shared Docker network."
 msgstr ""
 
 #. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-msgid "The proxy detects when you add, remove, or update a container. It regenerates its configuration and performs a graceful reload, so it continues to handle existing connections while it applies the changes."
+msgid "The proxy detects when you add, remove, or update a container. It generates and checks the new configuration.  If the check succeeds, Angie reloads gracefully and keeps existing connections open."
 msgstr ""
 
 #. type: Plain text
@@ -319,12 +369,9 @@ msgstr ""
 msgid "curl -I https://example-demo.example.com/\n"
 msgstr ""
 
-#. type: Fenced code block (text)
+#. type: Plain text
 #: ../src/cookbook/deployment/angie-docker-proxy.md
-#, no-wrap
-msgid ""
-"HTTP/1.1 200 OK\n"
-"Server: Angie/...\n"
+msgid "For an application that serves its home page at `/`, expect a `200` response over HTTP/2 or HTTP/1.1."
 msgstr ""
 
 #. type: Plain text
@@ -368,6 +415,17 @@ msgstr ""
 #: ../src/cookbook/deployment/angie-docker-proxy.md
 #, no-wrap
 msgid "docker compose logs -f angie-proxy\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/cookbook/deployment/angie-docker-proxy.md
+msgid "If HTTPS fails after you add a domain, check Angie's error log for ACME challenge failures and scheduled retries."
+msgstr ""
+
+#. type: Fenced code block (bash)
+#: ../src/cookbook/deployment/angie-docker-proxy.md
+#, no-wrap
+msgid "docker compose exec angie-proxy tail -n 50 /var/log/angie/error.log\n"
 msgstr ""
 
 #. type: Title ##
