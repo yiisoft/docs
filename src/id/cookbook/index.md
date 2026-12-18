@@ -23,8 +23,6 @@ Documentation](https://www.yiiframework.com/license#docs).
 - [Using a custom migration template](custom-migration-template.md)
 - [Custom hydrator type casters](custom-hydrator-type-casters.md)
 - [Using Yii in third-party applications](using-yii-in-third-party-apps.md)
-- [Third-party integrations](third-party-integrations/index.md)
-  - [Using Doctrine ORM with Yii3](third-party-integrations/doctrine-orm.md)
 - [Working on Windows](working-on-windows.md)
 - [Opening files directly in PhpStorm](opening-files-in-phpstorm.md)
 - [Configuring Xdebug](configuring-xdebug.md)

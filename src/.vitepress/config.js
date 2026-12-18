@@ -203,6 +203,7 @@ export default {
                     '/cookbook/': [
                         {
                             text: 'Cookbook',
+                            collapsed: false,
                             items: [
                                 {text: 'Preface', link: '/cookbook/preface'},
                                 {text: 'Making HTTP Requests', link: '/cookbook/making-http-requests'},
@@ -212,19 +213,27 @@ export default {
                                 {text: 'Sentry Integration', link: '/cookbook/sentry-integration'},
                                 {text: 'Using a Custom Migration Template', link: '/cookbook/custom-migration-template'},
                                 {text: 'Custom Hydrator Type Casters', link: '/cookbook/custom-hydrator-type-casters'},
-                                {text: 'Using Yii in Third-Party Applications', link: '/cookbook/using-yii-in-third-party-apps'},
+                                {text: 'Using Yii in Third-Party Applications', link: '/cookbook/using-yii-in-third-party-apps'}
+                            ]
+                        },
+                        {
+                            text: 'Third-Party Integrations',
+                            collapsed: true,
+                            items: [
+                                {text: 'Doctrine ORM', link: '/cookbook/third-party-integrations/doctrine-orm'},
                                 {
-                                    text: 'Third-Party Integrations',
-                                    link: '/cookbook/third-party-integrations/',
-                                    items: [
-                                        {text: 'Doctrine ORM', link: '/cookbook/third-party-integrations/doctrine-orm'}
-                                    ]
+                                    text: 'Symfony Messenger',
+                                    link: '/cookbook/third-party-integrations/symfony-messenger-integration-guide'
+                                },
+                                {
+                                    text: 'Symfony Scheduler',
+                                    link: '/cookbook/third-party-integrations/symfony-scheduler-integration-guide'
                                 }
                             ]
                         },
                         {
                             text: 'Developer\'s environment',
-                            collapsed: false,
+                            collapsed: true,
                             items: [
                                 {text: 'Working on Windows', link: '/cookbook/working-on-windows'},
                                 {text: 'Opening Files in PhpStorm', link: '/cookbook/opening-files-in-phpstorm'},
@@ -233,7 +242,7 @@ export default {
                         },
                         {
                             text: 'Configuring Web Servers',
-                            collapsed: false,
+                            collapsed: true,
                             items: [
                                 {text: 'General', link: '/cookbook/configuring-webservers/general'},
                                 {text: 'Apache', link: '/cookbook/configuring-webservers/apache'},
@@ -245,6 +254,7 @@ export default {
                         },
                         {
                             text: 'Organizing Code',
+                            collapsed: true,
                             items: [
                                 {text: 'Vertical Slices', link: '/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'},
                                 {text: 'Domain', link: '/cookbook/organizing-code/domain'},
@@ -253,6 +263,7 @@ export default {
                         },
                         {
                             text: 'Deployment',
+                            collapsed: true,
                             items: [
                                 {text: 'Docker Swarm', link: '/cookbook/deployment/docker-swarm'},
                                 {text: 'Angie Docker Proxy', link: '/cookbook/deployment/angie-docker-proxy'},
@@ -470,21 +481,37 @@ export default {
                     '/es/cookbook/': [
                         {
                             text: 'Recetario',
+                            collapsed: false,
                             items: [
                                 {text: 'Prefacio', link: '/es/cookbook/preface'},
                                 {text: 'Hacer solicitudes HTTP', link: '/es/cookbook/making-http-requests'},
+                                {text: 'Handling Webhooks', link: '/es/cookbook/handling-webhooks'},
                                 {text: 'Usar htmx para recargas parciales de página', link: '/es/cookbook/using-htmx-for-partial-reloads'},
                                 {text: 'Desactivar la protección CSRF', link: '/es/cookbook/disabling-csrf-protection'},
                                 {text: 'Integración con Sentry', link: '/es/cookbook/sentry-integration'},
                                 {text: 'Usar una plantilla de migración personalizada', link: '/es/cookbook/custom-migration-template'},
                                 {text: 'Type casters personalizados del hidratador', link: '/es/cookbook/custom-hydrator-type-casters'},
-                                {text: 'Usar Yii en aplicaciones de terceros', link: '/es/cookbook/using-yii-in-third-party-apps'},
-                                {text: 'Integraciones de terceros', link: '/es/cookbook/third-party-integrations/'}
+                                {text: 'Usar Yii en aplicaciones de terceros', link: '/es/cookbook/using-yii-in-third-party-apps'}
+                            ]
+                        },
+                        {
+                            text: 'Integraciones de terceros',
+                            collapsed: true,
+                            items: [
+                                {text: 'Doctrine ORM', link: '/es/cookbook/third-party-integrations/doctrine-orm'},
+                                {
+                                    text: 'Symfony Messenger',
+                                    link: '/es/cookbook/third-party-integrations/symfony-messenger-integration-guide'
+                                },
+                                {
+                                    text: 'Symfony Scheduler',
+                                    link: '/es/cookbook/third-party-integrations/symfony-scheduler-integration-guide'
+                                }
                             ]
                         },
                         {
                             text: 'Entorno del desarrollador',
-                            collapsed: false,
+                            collapsed: true,
                             items: [
                                 {text: 'Trabajar en Windows', link: '/es/cookbook/working-on-windows'},
                                 {text: 'Abrir archivos en PhpStorm', link: '/es/cookbook/opening-files-in-phpstorm'},
@@ -493,7 +520,7 @@ export default {
                         },
                         {
                             text: 'Configurar servidores web',
-                            collapsed: false,
+                            collapsed: true,
                             items: [
                                 {text: 'General', link: '/es/cookbook/configuring-webservers/general'},
                                 {text: 'Apache', link: '/es/cookbook/configuring-webservers/apache'},
@@ -505,6 +532,7 @@ export default {
                         },
                         {
                             text: 'Organizar el código',
+                            collapsed: true,
                             items: [
                                 {text: 'Porciones verticales', link: '/es/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'},
                                 {text: 'Dominio', link: '/es/cookbook/organizing-code/domain'},
@@ -513,10 +541,15 @@ export default {
                         },
                         {
                             text: 'Despliegue',
+                            collapsed: true,
                             items: [
                                 {text: 'Docker Swarm', link: '/es/cookbook/deployment/docker-swarm'},
                                 {text: 'Angie Docker Proxy', link: '/es/cookbook/deployment/angie-docker-proxy'},
                                 {text: 'Autoescalado', link: '/es/cookbook/deployment/autoscaling'},
+                                {
+                                    text: 'Running Background Tasks and Cron Jobs',
+                                    link: '/es/cookbook/deployment/background-tasks-and-cron'
+                                },
                                 {text: 'Migraciones con actualizaciones continuas', link: '/es/cookbook/deployment/rolling-update-migrations'}
                             ]
                         }
@@ -714,16 +747,58 @@ export default {
                     '/id/cookbook/': [
                         {
                             text: 'Cookbook',
+                            collapsed: false,
                             items: [
                                 {text: 'Prakata', link: '/id/cookbook/preface'},
                                 {text: 'Membuat HTTP Request', link: '/id/cookbook/making-http-requests'},
+                                {text: 'Handling Webhooks', link: '/id/cookbook/handling-webhooks'},
+                                {
+                                    text: 'Using htmx for Partial Page Reloads',
+                                    link: '/id/cookbook/using-htmx-for-partial-reloads'
+                                },
                                 {text: 'Menonaktifkan Proteksi CSRF', link: '/id/cookbook/disabling-csrf-protection'},
-                                {text: 'Integrasi Sentry', link: '/id/cookbook/sentry-integration'}
+                                {text: 'Integrasi Sentry', link: '/id/cookbook/sentry-integration'},
+                                {
+                                    text: 'Using a Custom Migration Template',
+                                    link: '/id/cookbook/custom-migration-template'
+                                },
+                                {
+                                    text: 'Custom Hydrator Type Casters',
+                                    link: '/id/cookbook/custom-hydrator-type-casters'
+                                },
+                                {
+                                    text: 'Using Yii in Third-Party Applications',
+                                    link: '/id/cookbook/using-yii-in-third-party-apps'
+                                }
+                            ]
+                        },
+                        {
+                            text: 'Third-Party Integrations',
+                            collapsed: true,
+                            items: [
+                                {text: 'Doctrine ORM', link: '/id/cookbook/third-party-integrations/doctrine-orm'},
+                                {
+                                    text: 'Symfony Messenger',
+                                    link: '/id/cookbook/third-party-integrations/symfony-messenger-integration-guide'
+                                },
+                                {
+                                    text: 'Symfony Scheduler',
+                                    link: '/id/cookbook/third-party-integrations/symfony-scheduler-integration-guide'
+                                }
+                            ]
+                        },
+                        {
+                            text: 'Developer\'s environment',
+                            collapsed: true,
+                            items: [
+                                {text: 'Working on Windows', link: '/id/cookbook/working-on-windows'},
+                                {text: 'Opening Files in PhpStorm', link: '/id/cookbook/opening-files-in-phpstorm'},
+                                {text: 'Configuring Xdebug', link: '/id/cookbook/configuring-xdebug'}
                             ]
                         },
                         {
                             text: 'Konfigurasi Web Server',
-                            collapsed: false,
+                            collapsed: true,
                             items: [
                                 {text: 'Umum', link: '/id/cookbook/configuring-webservers/general'},
                                 {text: 'Apache', link: '/id/cookbook/configuring-webservers/apache'},
@@ -735,14 +810,28 @@ export default {
                         },
                         {
                             text: 'Mengorganisir Kode',
+                            collapsed: true,
                             items: [
-                                {text: 'Vertical Slices', link: '/id/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'}
+                                {text: 'Vertical Slices', link: '/id/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'},
+                                {text: 'Domain', link: '/id/cookbook/organizing-code/domain'},
+                                {text: 'Service', link: '/id/cookbook/organizing-code/service'}
                             ]
                         },
                         {
                             text: 'Deployment',
+                            collapsed: true,
                             items: [
-                                {text: 'Docker Swarm', link: '/id/cookbook/deployment/docker-swarm'}
+                                {text: 'Docker Swarm', link: '/id/cookbook/deployment/docker-swarm'},
+                                {text: 'Angie Docker Proxy', link: '/id/cookbook/deployment/angie-docker-proxy'},
+                                {text: 'Autoscaling', link: '/id/cookbook/deployment/autoscaling'},
+                                {
+                                    text: 'Running Background Tasks and Cron Jobs',
+                                    link: '/id/cookbook/deployment/background-tasks-and-cron'
+                                },
+                                {
+                                    text: 'Rolling Update Migrations',
+                                    link: '/id/cookbook/deployment/rolling-update-migrations'
+                                }
                             ]
                         }
                     ],
@@ -913,19 +1002,61 @@ export default {
                     '/it/cookbook/': [
                         {
                             text: 'Ricettario',
+                            collapsed: false,
                             items: [
                                 {text: 'Prefazione', link: '/it/cookbook/preface'},
                                 {text: 'Effettuare richieste HTTP', link: '/it/cookbook/making-http-requests'},
+                                {text: 'Handling Webhooks', link: '/it/cookbook/handling-webhooks'},
+                                {
+                                    text: 'Using htmx for Partial Page Reloads',
+                                    link: '/it/cookbook/using-htmx-for-partial-reloads'
+                                },
                                 {
                                     text: 'Disattivazione della protezione CSRF',
                                     link: '/it/cookbook/disabling-csrf-protection'
                                 },
-                                {text: 'Integrazione Sentry', link: '/it/cookbook/sentry-integration'}
+                                {text: 'Integrazione Sentry', link: '/it/cookbook/sentry-integration'},
+                                {
+                                    text: 'Using a Custom Migration Template',
+                                    link: '/it/cookbook/custom-migration-template'
+                                },
+                                {
+                                    text: 'Custom Hydrator Type Casters',
+                                    link: '/it/cookbook/custom-hydrator-type-casters'
+                                },
+                                {
+                                    text: 'Using Yii in Third-Party Applications',
+                                    link: '/it/cookbook/using-yii-in-third-party-apps'
+                                }
+                            ]
+                        },
+                        {
+                            text: 'Third-Party Integrations',
+                            collapsed: true,
+                            items: [
+                                {text: 'Doctrine ORM', link: '/it/cookbook/third-party-integrations/doctrine-orm'},
+                                {
+                                    text: 'Symfony Messenger',
+                                    link: '/it/cookbook/third-party-integrations/symfony-messenger-integration-guide'
+                                },
+                                {
+                                    text: 'Symfony Scheduler',
+                                    link: '/it/cookbook/third-party-integrations/symfony-scheduler-integration-guide'
+                                }
+                            ]
+                        },
+                        {
+                            text: 'Developer\'s environment',
+                            collapsed: true,
+                            items: [
+                                {text: 'Working on Windows', link: '/it/cookbook/working-on-windows'},
+                                {text: 'Opening Files in PhpStorm', link: '/it/cookbook/opening-files-in-phpstorm'},
+                                {text: 'Configuring Xdebug', link: '/it/cookbook/configuring-xdebug'}
                             ]
                         },
                         {
                             text: 'Configurazione dei server Web',
-                            collapsed: false,
+                            collapsed: true,
                             items: [
                                 {text: 'Generale', link: '/it/cookbook/configuring-webservers/general'},
                                 {text: 'Apache', link: '/it/cookbook/configuring-webservers/apache'},
@@ -937,17 +1068,31 @@ export default {
                         },
                         {
                             text: 'Organizzare il codice',
+                            collapsed: true,
                             items: [
                                 {
                                     text: 'Sezioni verticali',
                                     link: '/it/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'
-                                }
+                                },
+                                {text: 'Domain', link: '/it/cookbook/organizing-code/domain'},
+                                {text: 'Service', link: '/it/cookbook/organizing-code/service'}
                             ]
                         },
                         {
                             text: 'Distribuzione',
+                            collapsed: true,
                             items: [
-                                {text: 'Docker Swarm', link: '/it/cookbook/deployment/docker-swarm'}
+                                {text: 'Docker Swarm', link: '/it/cookbook/deployment/docker-swarm'},
+                                {text: 'Angie Docker Proxy', link: '/it/cookbook/deployment/angie-docker-proxy'},
+                                {text: 'Autoscaling', link: '/it/cookbook/deployment/autoscaling'},
+                                {
+                                    text: 'Running Background Tasks and Cron Jobs',
+                                    link: '/it/cookbook/deployment/background-tasks-and-cron'
+                                },
+                                {
+                                    text: 'Rolling Update Migrations',
+                                    link: '/it/cookbook/deployment/rolling-update-migrations'
+                                }
                             ]
                         }
                     ],
@@ -1127,16 +1272,58 @@ export default {
                     '/ru/cookbook/': [
                         {
                             text: 'Рецепты',
+                            collapsed: false,
                             items: [
                                 {text: 'Предисловие', link: '/ru/cookbook/preface'},
                                 {text: 'Выполнение HTTP-запросов', link: '/ru/cookbook/making-http-requests'},
+                                {text: 'Handling Webhooks', link: '/ru/cookbook/handling-webhooks'},
+                                {
+                                    text: 'Using htmx for Partial Page Reloads',
+                                    link: '/ru/cookbook/using-htmx-for-partial-reloads'
+                                },
                                 {text: 'Отключение CSRF-защиты', link: '/ru/cookbook/disabling-csrf-protection'},
-                                {text: 'Интеграция с Sentry', link: '/ru/cookbook/sentry-integration'}
+                                {text: 'Интеграция с Sentry', link: '/ru/cookbook/sentry-integration'},
+                                {
+                                    text: 'Using a Custom Migration Template',
+                                    link: '/ru/cookbook/custom-migration-template'
+                                },
+                                {
+                                    text: 'Custom Hydrator Type Casters',
+                                    link: '/ru/cookbook/custom-hydrator-type-casters'
+                                },
+                                {
+                                    text: 'Using Yii in Third-Party Applications',
+                                    link: '/ru/cookbook/using-yii-in-third-party-apps'
+                                }
+                            ]
+                        },
+                        {
+                            text: 'Third-Party Integrations',
+                            collapsed: true,
+                            items: [
+                                {text: 'Doctrine ORM', link: '/ru/cookbook/third-party-integrations/doctrine-orm'},
+                                {
+                                    text: 'Symfony Messenger',
+                                    link: '/ru/cookbook/third-party-integrations/symfony-messenger-integration-guide'
+                                },
+                                {
+                                    text: 'Symfony Scheduler',
+                                    link: '/ru/cookbook/third-party-integrations/symfony-scheduler-integration-guide'
+                                }
+                            ]
+                        },
+                        {
+                            text: 'Developer\'s environment',
+                            collapsed: true,
+                            items: [
+                                {text: 'Working on Windows', link: '/ru/cookbook/working-on-windows'},
+                                {text: 'Opening Files in PhpStorm', link: '/ru/cookbook/opening-files-in-phpstorm'},
+                                {text: 'Configuring Xdebug', link: '/ru/cookbook/configuring-xdebug'}
                             ]
                         },
                         {
                             text: 'Настройка веб-серверов',
-                            collapsed: false,
+                            collapsed: true,
                             items: [
                                 {text: 'Общие настройки', link: '/ru/cookbook/configuring-webservers/general'},
                                 {text: 'Apache', link: '/ru/cookbook/configuring-webservers/apache'},
@@ -1148,14 +1335,28 @@ export default {
                         },
                         {
                             text: 'Организация кода',
+                            collapsed: true,
                             items: [
-                                {text: 'Вертикальные срезы', link: '/ru/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'}
+                                {text: 'Вертикальные срезы', link: '/ru/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'},
+                                {text: 'Domain', link: '/ru/cookbook/organizing-code/domain'},
+                                {text: 'Service', link: '/ru/cookbook/organizing-code/service'}
                             ]
                         },
                         {
                             text: 'Развёртывание',
+                            collapsed: true,
                             items: [
-                                {text: 'Docker Swarm', link: '/ru/cookbook/deployment/docker-swarm'}
+                                {text: 'Docker Swarm', link: '/ru/cookbook/deployment/docker-swarm'},
+                                {text: 'Angie Docker Proxy', link: '/ru/cookbook/deployment/angie-docker-proxy'},
+                                {text: 'Autoscaling', link: '/ru/cookbook/deployment/autoscaling'},
+                                {
+                                    text: 'Running Background Tasks and Cron Jobs',
+                                    link: '/ru/cookbook/deployment/background-tasks-and-cron'
+                                },
+                                {
+                                    text: 'Rolling Update Migrations',
+                                    link: '/ru/cookbook/deployment/rolling-update-migrations'
+                                }
                             ]
                         }
                     ],
@@ -1329,16 +1530,58 @@ export default {
                     '/zh-CN/cookbook/': [
                         {
                             text: '实用手册',
+                            collapsed: false,
                             items: [
                                 {text: '前言', link: '/zh-CN/cookbook/preface'},
                                 {text: '发起 HTTP 请求', link: '/zh-CN/cookbook/making-http-requests'},
+                                {text: 'Handling Webhooks', link: '/zh-CN/cookbook/handling-webhooks'},
+                                {
+                                    text: 'Using htmx for Partial Page Reloads',
+                                    link: '/zh-CN/cookbook/using-htmx-for-partial-reloads'
+                                },
                                 {text: '禁用 CSRF 保护', link: '/zh-CN/cookbook/disabling-csrf-protection'},
-                                {text: 'Sentry 集成', link: '/zh-CN/cookbook/sentry-integration'}
+                                {text: 'Sentry 集成', link: '/zh-CN/cookbook/sentry-integration'},
+                                {
+                                    text: 'Using a Custom Migration Template',
+                                    link: '/zh-CN/cookbook/custom-migration-template'
+                                },
+                                {
+                                    text: 'Custom Hydrator Type Casters',
+                                    link: '/zh-CN/cookbook/custom-hydrator-type-casters'
+                                },
+                                {
+                                    text: 'Using Yii in Third-Party Applications',
+                                    link: '/zh-CN/cookbook/using-yii-in-third-party-apps'
+                                }
+                            ]
+                        },
+                        {
+                            text: 'Third-Party Integrations',
+                            collapsed: true,
+                            items: [
+                                {text: 'Doctrine ORM', link: '/zh-CN/cookbook/third-party-integrations/doctrine-orm'},
+                                {
+                                    text: 'Symfony Messenger',
+                                    link: '/zh-CN/cookbook/third-party-integrations/symfony-messenger-integration-guide'
+                                },
+                                {
+                                    text: 'Symfony Scheduler',
+                                    link: '/zh-CN/cookbook/third-party-integrations/symfony-scheduler-integration-guide'
+                                }
+                            ]
+                        },
+                        {
+                            text: 'Developer\'s environment',
+                            collapsed: true,
+                            items: [
+                                {text: 'Working on Windows', link: '/zh-CN/cookbook/working-on-windows'},
+                                {text: 'Opening Files in PhpStorm', link: '/zh-CN/cookbook/opening-files-in-phpstorm'},
+                                {text: 'Configuring Xdebug', link: '/zh-CN/cookbook/configuring-xdebug'}
                             ]
                         },
                         {
                             text: '配置 Web 服务器',
-                            collapsed: false,
+                            collapsed: true,
                             items: [
                                 {text: '通用配置', link: '/zh-CN/cookbook/configuring-webservers/general'},
                                 {text: 'Apache', link: '/zh-CN/cookbook/configuring-webservers/apache'},
@@ -1350,14 +1593,28 @@ export default {
                         },
                         {
                             text: '组织代码',
+                            collapsed: true,
                             items: [
-                                {text: '垂直切片', link: '/zh-CN/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'}
+                                {text: '垂直切片', link: '/zh-CN/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'},
+                                {text: 'Domain', link: '/zh-CN/cookbook/organizing-code/domain'},
+                                {text: 'Service', link: '/zh-CN/cookbook/organizing-code/service'}
                             ]
                         },
                         {
                             text: '部署',
+                            collapsed: true,
                             items: [
-                                {text: 'Docker Swarm', link: '/zh-CN/cookbook/deployment/docker-swarm'}
+                                {text: 'Docker Swarm', link: '/zh-CN/cookbook/deployment/docker-swarm'},
+                                {text: 'Angie Docker Proxy', link: '/zh-CN/cookbook/deployment/angie-docker-proxy'},
+                                {text: 'Autoscaling', link: '/zh-CN/cookbook/deployment/autoscaling'},
+                                {
+                                    text: 'Running Background Tasks and Cron Jobs',
+                                    link: '/zh-CN/cookbook/deployment/background-tasks-and-cron'
+                                },
+                                {
+                                    text: 'Rolling Update Migrations',
+                                    link: '/zh-CN/cookbook/deployment/rolling-update-migrations'
+                                }
                             ]
                         }
                     ],
@@ -1595,21 +1852,37 @@ export default {
                     '/pt-BR/cookbook/': [
                         {
                             text: 'Cookbook',
+                            collapsed: false,
                             items: [
                                 {text: 'Prefácio', link: '/pt-BR/cookbook/preface'},
                                 {text: 'Fazendo requisições HTTP', link: '/pt-BR/cookbook/making-http-requests'},
+                                {text: 'Handling Webhooks', link: '/pt-BR/cookbook/handling-webhooks'},
                                 {text: 'Usando htmx para recarregar partes da página', link: '/pt-BR/cookbook/using-htmx-for-partial-reloads'},
                                 {text: 'Desativando a proteção CSRF', link: '/pt-BR/cookbook/disabling-csrf-protection'},
                                 {text: 'Integração com o Sentry', link: '/pt-BR/cookbook/sentry-integration'},
                                 {text: 'Usando um template de migration personalizado', link: '/pt-BR/cookbook/custom-migration-template'},
                                 {text: 'Type casters personalizados para o hydrator', link: '/pt-BR/cookbook/custom-hydrator-type-casters'},
-                                {text: 'Usando o Yii em aplicações de terceiros', link: '/pt-BR/cookbook/using-yii-in-third-party-apps'},
-                                {text: 'Integrações de terceiros', link: '/pt-BR/cookbook/third-party-integrations/'}
+                                {text: 'Usando o Yii em aplicações de terceiros', link: '/pt-BR/cookbook/using-yii-in-third-party-apps'}
+                            ]
+                        },
+                        {
+                            text: 'Integrações de terceiros',
+                            collapsed: true,
+                            items: [
+                                {text: 'Doctrine ORM', link: '/pt-BR/cookbook/third-party-integrations/doctrine-orm'},
+                                {
+                                    text: 'Symfony Messenger',
+                                    link: '/pt-BR/cookbook/third-party-integrations/symfony-messenger-integration-guide'
+                                },
+                                {
+                                    text: 'Symfony Scheduler',
+                                    link: '/pt-BR/cookbook/third-party-integrations/symfony-scheduler-integration-guide'
+                                }
                             ]
                         },
                         {
                             text: 'Ambiente de desenvolvimento',
-                            collapsed: false,
+                            collapsed: true,
                             items: [
                                 {text: 'Trabalhando no Windows', link: '/pt-BR/cookbook/working-on-windows'},
                                 {text: 'Abrindo arquivos no PhpStorm', link: '/pt-BR/cookbook/opening-files-in-phpstorm'},
@@ -1618,7 +1891,7 @@ export default {
                         },
                         {
                             text: 'Configurando servidores web',
-                            collapsed: false,
+                            collapsed: true,
                             items: [
                                 {text: 'Geral', link: '/pt-BR/cookbook/configuring-webservers/general'},
                                 {text: 'Apache', link: '/pt-BR/cookbook/configuring-webservers/apache'},
@@ -1630,6 +1903,7 @@ export default {
                         },
                         {
                             text: 'Organizando o código',
+                            collapsed: true,
                             items: [
                                 {text: 'Vertical slices', link: '/pt-BR/cookbook/organizing-code/structuring-by-use-case-with-vertical-slices'},
                                 {text: 'Domínio', link: '/pt-BR/cookbook/organizing-code/domain'},
@@ -1638,10 +1912,15 @@ export default {
                         },
                         {
                             text: 'Deploy',
+                            collapsed: true,
                             items: [
                                 {text: 'Docker Swarm', link: '/pt-BR/cookbook/deployment/docker-swarm'},
                                 {text: 'Angie Docker Proxy', link: '/pt-BR/cookbook/deployment/angie-docker-proxy'},
                                 {text: 'Autoscaling', link: '/pt-BR/cookbook/deployment/autoscaling'},
+                                {
+                                    text: 'Running Background Tasks and Cron Jobs',
+                                    link: '/pt-BR/cookbook/deployment/background-tasks-and-cron'
+                                },
                                 {text: 'Migrations em rolling updates', link: '/pt-BR/cookbook/deployment/rolling-update-migrations'}
                             ]
                         }
