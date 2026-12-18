@@ -136,7 +136,8 @@ docker compose up -d
 
 ## Adding another application
 
-To expose another application, add it to `services` in `docker-compose.yml` and attach it to the `proxy` network:
+Point a second domain to the same server and replace `example-demo2.example.com` with that domain.
+Add the application to `services` in `docker-compose.yml` and attach it to the `proxy` network:
 
 ```yaml
 services:
@@ -217,6 +218,12 @@ Proxy logs:
 
 ```bash
 docker compose logs -f angie-proxy
+```
+
+If HTTPS fails after you add a domain, check Angie's error log for ACME challenge failures and scheduled retries.
+
+```bash
+docker compose exec angie-proxy tail -n 50 /var/log/angie/error.log
 ```
 
 ## Stopping the services
