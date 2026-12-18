@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-17 22:55+0000\n"
+"POT-Creation-Date: 2026-12-18 07:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -35,7 +35,7 @@ msgid "The Yii community creates the cookbook."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/cookbook/index.md ../src/cookbook/third-party-integrations/index.md
+#: ../src/cookbook/index.md
 msgid "Yii core team members curate and edit it."
 msgstr ""
 
@@ -98,17 +98,6 @@ msgstr ""
 #: ../src/cookbook/index.md
 msgid ""
 "[Using Yii in third-party applications](using-yii-in-third-party-apps.md)"
-msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/index.md
-msgid "[Third-party integrations](third-party-integrations/index.md)"
-msgstr ""
-
-#. type: Bullet: '  - '
-#: ../src/cookbook/index.md
-msgid ""
-"[Using Doctrine ORM with Yii3](third-party-integrations/doctrine-orm.md)"
 msgstr ""
 
 #. type: Bullet: '- '

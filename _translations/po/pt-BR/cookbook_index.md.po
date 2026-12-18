@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-17 22:55+0000\n"
+"POT-Creation-Date: 2026-12-18 07:56+0000\n"
 "PO-Revision-Date: 2026-10-15 11:09+0000\n"
 "Last-Translator: Yuri Neves <yurineves92@gmail.com>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -32,7 +32,7 @@ msgid "The Yii community creates the cookbook."
 msgstr "A comunidade Yii escreve o cookbook."
 
 #. type: Bullet: '- '
-#: ../src/cookbook/index.md ../src/cookbook/third-party-integrations/index.md
+#: ../src/cookbook/index.md
 msgid "Yii core team members curate and edit it."
 msgstr "Membros do time principal do Yii fazem a curadoria e a edição."
 
@@ -92,18 +92,6 @@ msgstr "[Type casters personalizados para o hydrator](custom-hydrator-type-caste
 #: ../src/cookbook/index.md
 msgid "[Using Yii in third-party applications](using-yii-in-third-party-apps.md)"
 msgstr "[Usando o Yii em aplicações de terceiros](using-yii-in-third-party-apps.md)"
-
-#. type: Bullet: '- '
-#: ../src/cookbook/index.md
-msgid "[Third-party integrations](third-party-integrations/index.md)"
-msgstr "[Integrações de terceiros](third-party-integrations/index.md)"
-
-#. type: Bullet: '  - '
-#: ../src/cookbook/index.md
-#, fuzzy
-#| msgid "[Third-party integrations](third-party-integrations/index.md)"
-msgid "[Using Doctrine ORM with Yii3](third-party-integrations/doctrine-orm.md)"
-msgstr "[Integrações de terceiros](third-party-integrations/index.md)"
 
 #. type: Bullet: '- '
 #: ../src/cookbook/index.md

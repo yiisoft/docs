@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-17 22:55+0000\n"
+"POT-Creation-Date: 2026-12-18 07:56+0000\n"
 "PO-Revision-Date: 2026-01-08 08:54+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -32,7 +32,7 @@ msgid "The Yii community creates the cookbook."
 msgstr "Yii 社区创建了这本手册。"
 
 #. type: Bullet: '- '
-#: ../src/cookbook/index.md ../src/cookbook/third-party-integrations/index.md
+#: ../src/cookbook/index.md
 msgid "Yii core team members curate and edit it."
 msgstr "Yii 核心团队成员负责策划和编辑。"
 
@@ -92,20 +92,6 @@ msgstr ""
 #: ../src/cookbook/index.md
 msgid "[Using Yii in third-party applications](using-yii-in-third-party-apps.md)"
 msgstr ""
-
-#. type: Bullet: '- '
-#: ../src/cookbook/index.md
-#, fuzzy
-#| msgid "[Sentry integration](sentry-integration.md)"
-msgid "[Third-party integrations](third-party-integrations/index.md)"
-msgstr "[Sentry 集成](sentry-integration.md)"
-
-#. type: Bullet: '  - '
-#: ../src/cookbook/index.md
-#, fuzzy
-#| msgid "[Sentry integration](sentry-integration.md)"
-msgid "[Using Doctrine ORM with Yii3](third-party-integrations/doctrine-orm.md)"
-msgstr "[Sentry 集成](sentry-integration.md)"
 
 #. type: Bullet: '- '
 #: ../src/cookbook/index.md
