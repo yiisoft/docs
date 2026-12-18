@@ -2,7 +2,7 @@
 
 [Angie Docker Proxy](https://hub.docker.com/r/angiesoftware/proxy) is a small reverse proxy for Docker Compose projects.
 It runs in a separate container alongside your applications and reads the Docker API through the Docker socket.
-It discovers containers using the `VIRTUAL_HOST` and `VIRTUAL_PORT` environment variables.
+It reads Docker labels on each application container to match public domains to internal ports.
 It generates the Angie configuration and automatically obtains TLS certificates using ACME.
 
 This approach is useful when you need to run several web applications on one server and enable HTTPS for them without
@@ -54,12 +54,9 @@ Create `docker-compose.yml` with the following configuration. Replace:
 ```yaml
 services:
   angie-proxy:
-    image: angiesoftware/proxy:latest
+    image: angiesoftware/proxy:1.12.6-r1
     environment:
       - ANGIE_ACME_EMAIL=admin@example.com
-      - ANGIE_ACME_URL=https://acme-v02.api.letsencrypt.org/directory
-      - ANGIE_RESOLVER=1.1.1.1 8.8.8.8
-      - ANGIE_RESOLVER_VALID=300s
       - ANGIE_PROXY_NETWORK=proxy
     ports:
       - "80:80"
@@ -72,9 +69,9 @@ services:
 
   yii-app:
     image: registry.example.com/yii-app:1.0.0
-    environment:
-      - VIRTUAL_HOST=example-demo.example.com
-      - VIRTUAL_PORT=80
+    labels:
+      angie.virtual-host: "example-demo.example.com"
+      angie.virtual-port: "80"
     networks:
       - proxy
 
@@ -86,12 +83,48 @@ volumes:
   angie_acme:
 ```
 
-`VIRTUAL_HOST` is the application's public domain.
+Set the labels on the application service. `angie.virtual-host` specifies the public domain for routing and
+certificate issuance. `angie.virtual-port` specifies the port inside the container (default `80`).
+Only the proxy needs to publish ports on the host.
 
-`VIRTUAL_PORT` is the container's internal port to which Angie should proxy requests.
+Keep proxy settings such as `ANGIE_ACME_EMAIL` and `ANGIE_PROXY_NETWORK` under `environment` on `angie-proxy`.
+By default, Angie uses Docker's DNS resolver (`127.0.0.11`) to look up the service name `yii-app` on the shared network.
 
-Angie Docker Proxy automatically discovers `VIRTUAL_HOST` and `VIRTUAL_PORT` from the environment variables and issues
-certificates using the Angie ACME module and Let's Encrypt.
+> [!NOTE]
+> Existing applications can still use `VIRTUAL_HOST` and `VIRTUAL_PORT`. To migrate, replace them with
+> `angie.virtual-host` and `angie.virtual-port` on all replicas of a service together. For a given domain,
+> Angie prefers containers with the host label and ignores containers that declare it only through `VIRTUAL_HOST`.
+> The port label takes precedence over `VIRTUAL_PORT` on each container.
+>
+> If you used the previous example, remove the `ANGIE_RESOLVER` and `ANGIE_RESOLVER_VALID` overrides from
+> `angie-proxy`. Public DNS servers can't resolve Compose service names.
+
+## Optional application labels
+
+For example, to allow requests up to 20 MB and wait up to two minutes between reads from the application,
+extend the `labels` block on `yii-app`:
+
+```yaml
+labels:
+  angie.virtual-host: "example-demo.example.com"
+  angie.virtual-port: "80"
+  angie.client-max-body-size: "20m"
+  angie.proxy-read-timeout: "120s"
+```
+
+| Label | Effect |
+| --- | --- |
+| `angie.upstream` | Overrides the Compose service name for DNS lookups. Use a network alias such as `yii-backend` without a port. |
+| `angie.lb-method` | Selects how Angie distributes requests across replicas. For example, `least_conn` sends requests to the replica with the fewest active connections. |
+| `angie.virtual-proto` | Sets the protocol Angie uses to reach the application. The default is `http`. Use `https` if the application serves TLS on the specified port. |
+| `angie.ssl-redirect` | Redirects HTTP requests to HTTPS by default. Set it to `"false"` to forward HTTP requests to the application as well. |
+| `angie.client-max-body-size` | Limits the request body size for HTTPS requests. The default is `1m`. |
+| `angie.proxy-read-timeout` | Sets the timeout between successive reads from the application for HTTPS requests. The default is `60s`. |
+| `angie.server-snippet` | Adds directives to the HTTPS `server` block, for example `client_body_timeout 30s;`. |
+| `angie.location-snippet` | Adds directives to the HTTPS `location /` block, for example `proxy_buffering off;`. |
+
+Angie inserts snippets directly into its configuration. Use only trusted directives and include the terminating
+semicolon. For `angie.lb-method`, Angie adds the semicolon for you.
 
 ## Starting the services
 
@@ -109,9 +142,9 @@ To expose another application, add it to `services` in `docker-compose.yml` and 
 services:
   second-app:
     image: traefik/whoami
-    environment:
-      - VIRTUAL_HOST=example-demo2.example.com
-      - VIRTUAL_PORT=80
+    labels:
+      angie.virtual-host: "example-demo2.example.com"
+      angie.virtual-port: "80"
     networks:
       - proxy
 ```
@@ -124,12 +157,12 @@ docker compose up -d
 
 ## How it works
 
-Angie Docker Proxy monitors the Docker API and discovers containers configured with `VIRTUAL_HOST` and `VIRTUAL_PORT`.
+Angie Docker Proxy monitors the Docker API and groups application containers by domain.
 It generates the Angie configuration, obtains TLS certificates using ACME, and forwards incoming requests to the
 corresponding containers through the shared Docker network.
 
-The proxy detects when you add, remove, or update a container. It regenerates its configuration and performs
-a graceful reload, so it continues to handle existing connections while it applies the changes.
+The proxy detects when you add, remove, or update a container. It generates and checks the new configuration.
+If the check succeeds, Angie reloads gracefully and keeps existing connections open.
 
 For configuration options and implementation details, see the
 [Angie Docker Proxy documentation](https://hub.docker.com/r/angiesoftware/proxy).
@@ -161,12 +194,7 @@ Check HTTPS:
 curl -I https://example-demo.example.com/
 ```
 
-Expected result:
-
-```text
-HTTP/1.1 200 OK
-Server: Angie/...
-```
+For an application that serves its home page at `/`, expect a `200` response over HTTP/2 or HTTP/1.1.
 
 Check the certificate:
 
@@ -182,7 +210,6 @@ Expected issuer:
 ```text
 Let's Encrypt
 ```
-
 
 ## Logs
 
